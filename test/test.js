@@ -101,7 +101,7 @@
      { enn, vals, cls(k) }          la figura dell'Enneagramma, come in pagina
      { t, c, s, sans, tight }       testo centrato, a capo da solo; c = text|muted|gold|ok|ko
      { left, right, off }           titolo a sinistra e stato a destra (in oro se off)
-     { bar, frac, ticks, value, soft, wide }  etichetta, barra con le tacche, valore
+     { bar, frac, ticks, value, soft, wide, col }  etichetta, barra con le tacche, valore; col = variabile CSS del colore
      { gap }                        spazio
      I due test dell'Enneagramma passano { vals, cls, lines } al posto di blocks. */
   function resultImage(d) {
@@ -173,7 +173,7 @@
       g.lineCap = 'round'; g.lineWidth = h;
       g.strokeStyle = C.track; g.beginPath(); g.moveTo(x0 + h / 2, cy); g.lineTo(x1 - h / 2, cy); g.stroke();
       if (b.frac > 0) {
-        g.strokeStyle = b.soft ? C.oroSoft : C.oro; g.beginPath(); g.moveTo(x0 + h / 2, cy);
+        g.strokeStyle = b.col ? v(b.col) : b.soft ? C.oroSoft : C.oro; g.beginPath(); g.moveTo(x0 + h / 2, cy);
         g.lineTo(Math.max(x0 + h / 2 + 0.1, x0 + (x1 - x0) * Math.min(1, b.frac) - h / 2), cy); g.stroke();
       }
       g.lineCap = 'butt'; g.lineWidth = 2; g.strokeStyle = C.text; g.globalAlpha = 0.8;
@@ -566,24 +566,37 @@
         }).join('');
       };
 
-      var box = '<span class="code-line">' + esc(max ? lista(top) : '—') + '</span>' +
-        (max ? '<span class="code-line code-sub">' + esc(top.map(function (k) { return R[k].nome; }).join(' · ')) + '</span>' +
-               '<span class="code-line code-sub">' + max + ' / 15</span>' : '');
+      /* un solo raggio: fascia nel suo colore (classe r1…r7, vedi test.css) con
+         numero, nome, parola chiave e motto; a pari merito i raggi in elenco
+         su fondo neutro */
+      var motto = function (k) { var m = R[k].blocchi.filter(function (b) { return b.motto; })[0]; return m ? m.motto : ''; };
+      var box;
+      if (!max) box = '<span class="code-line">—</span>';
+      else if (top.length === 1) {
+        var k1 = top[0], parti = nome(k1).split(' ');
+        box = '<span class="raggi-banda r' + k1 + '"><span class="rb-num">' + esc(parti[0]) + ' <small>' + esc(parti.slice(1).join(' ')) + '</small></span>' +
+          '<span class="rb-nome">' + esc(R[k1].nome) + '</span>' +
+          (R[k1].chiave ? '<span class="rb-chiave">' + esc(R[k1].chiave) + '</span>' : '') +
+          (motto(k1) ? '<span class="rb-motto">' + esc(motto(k1)) + '</span>' : '') + '</span>';
+      } else {
+        box = '<span class="raggi-banda pari">' + top.map(function (k) {
+          return '<span class="rb-pari r' + k + '"><i aria-hidden="true"></i>' + esc(nome(k)) + '<span class="rb-chiave">' + esc(R[k].nome) + '</span></span>';
+        }).join('') + '</span>';
+      }
       var h = '';
       if (!max) h += '<p>' + esc(Lb.nessuna) + '</p>';
       else {
         h += '<h3>' + esc(fmt(top.length > 1 ? Lb.primario_pari : Lb.primario, { tipi: lista(top) })) + '</h3>' +
           '<p>' + esc(fmt(top.length > 1 ? Lb.frasi_pari : Lb.frasi, { n: max })) + '</p>';
-        top.forEach(function (k) { h += '<article class="temp-profile"><h5 class="temp-profile-title">' + esc(titolo(k)) + '</h5>' + profilo(k) + '</article>'; });
       }
-      h += '<table class="result-table temp-table"><caption class="sr-only">' + esc(Lb.tabella) + '</caption><tbody>';
-      order.forEach(function (k, i) {
+      h += '<h4 class="raggi-barre-t">' + esc(Lb.tabella) + '</h4><ul class="raggi-barre">';
+      keys.forEach(function (k) {
         var v = vals[k - 1];
-        h += '<tr' + (top.indexOf(k) >= 0 ? ' class="enn-top"' : '') + '><th scope="row">' + (i + 1) + '. ' + esc(nome(k)) + '<span class="temp-el">' + esc(R[k].nome) + '</span></th>' +
-          '<td class="num">' + v + ' / 15</td>' +
-          '<td class="temp-bar-cell" aria-hidden="true"><span class="temp-bar-track"><span class="temp-bar" style="width:' + Math.round(v * 100 / 15) + '%"></span></span></td></tr>';
+        h += '<li class="r' + k + (top.indexOf(k) >= 0 ? ' top' : '') + '"><span class="rb-riga"><span>' + esc(nome(k)) + ': ' + esc(R[k].nome) + '</span><span class="rb-n">' + v + ' / 15</span></span>' +
+          '<span class="rb-track" aria-hidden="true"><span style="width:' + Math.round(v * 100 / 15) + '%"></span></span></li>';
       });
-      h += '</tbody></table><p class="test-scale-note">' + esc(Lb.totale) + ': ' + tot + '</p>';
+      h += '</ul><p class="test-scale-note">' + esc(Lb.totale) + ': ' + tot + '</p>';
+      top.forEach(function (k) { h += '<article class="temp-profile r' + k + '"><h5 class="temp-profile-title">' + esc(titolo(k)) + '</h5>' + profilo(k) + '</article>'; });
       var altri = order.filter(function (k) { return top.indexOf(k) < 0; });
       if (altri.length) {
         h += '<section class="temp-profiles"><h4 class="temp-group">' + esc(Lb.altri) + '</h4>';
@@ -593,7 +606,11 @@
         h += '</section>';
       }
 
-      ESITI[T.ruolo] = top.map(function (k) { return '<p><strong>' + esc(titolo(k)) + '</strong><br>' + esc(R[k].dialogo) + '</p>'; }).join('');
+      ESITI[T.ruolo] = top.map(function (k) {
+        var p = nome(k).split(' ');
+        return '<div class="raggi-esito r' + k + '"><p class="raggi-esito-num">' + esc(p[0]) + ' <small>' + esc(p.slice(1).join(' ')) + '</small></p>' +
+          '<p><strong>' + esc(R[k].nome) + '</strong></p><p>' + esc(R[k].dialogo) + '</p></div>';
+      }).join('');
       raggiDialogo();
 
       var righe = [max ? fmt(top.length > 1 ? Lb.primario_pari : Lb.primario, { tipi: lista(top) }) + ': ' + max + '/15' : Lb.nessuna];
@@ -603,7 +620,7 @@
         { t: lista(top), c: 'gold', s: 76, tight: true }
       ].concat(top.map(function (k) { return { t: R[k].nome, c: 'text', s: 40, tight: true }; }),
         top.length === 1 ? [{ gap: 14 }, { t: R[top[0]].dialogo, c: 'muted', s: 28, sans: true }] : [], [{ gap: 30 }],
-        order.map(function (k) { return { bar: nome(k), wide: true, frac: vals[k - 1] / 15, value: vals[k - 1] + ' / 15' }; })) };
+        keys.map(function (k) { return { bar: nome(k), wide: true, frac: vals[k - 1] / 15, value: vals[k - 1] + ' / 15', col: '--r' + k }; })) };
       return { box: box, text: text, html: h, img: img };
     }
   };

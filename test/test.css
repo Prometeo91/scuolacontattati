@@ -40,6 +40,17 @@
   --ok-text: #7de0a0;
   --ko-rgb: 224,125,125;
   --ko-text: #e8a0a0;
+  /* Sette Raggi: un colore per raggio, solo nel risultato. --rN riempie barre
+     e fascia, --rN-t è lo stesso colore usato come testo sul fondo della
+     pagina (almeno 4,5:1), --rN-b il fondo della fascia e --r-on / --r4-on
+     il testo che ci sta sopra.
+     Attribuzione: rosso, indaco, verde, giallo, arancio, rosa, viola */
+  --r1: #ee7b6e; --r2: #86a8ec; --r3: #6cc486; --r4: #f0cf5a; --r5: #f29a5c; --r6: #ee8fb8; --r7: #b9a0f2;
+  --r1-t: #ee7b6e; --r2-t: #86a8ec; --r3-t: #6cc486; --r4-t: #f0cf5a; --r5-t: #f29a5c; --r6-t: #ee8fb8; --r7-t: #b9a0f2;
+  /* la fascia ha gli stessi colori pieni nei due temi: nello scuro i toni chiari delle barre, stesi su un riquadro grande, abbagliavano */
+  --r1-b: #a3362a; --r2-b: #2f4f8f; --r3-b: #35713f; --r4-b: #a87d10; --r5-b: #a94e18; --r6-b: #a8456f; --r7-b: #6b4a9a;
+  --r-on: #f8f2e6; --r4-on: #1a1000;
+  --raggi-card: rgba(255,255,255,0.05);
 }
 [data-theme="light"] {
   /* stessi valori del tema chiaro di style.css */
@@ -58,6 +69,9 @@
   --ok-text: #14542c;
   --ko-rgb: 160,40,40;
   --ko-text: #8f2020;
+  --r1: #a3362a; --r2: #2f4f8f; --r3: #35713f; --r4: #a87d10; --r5: #a94e18; --r6: #a8456f; --r7: #6b4a9a;
+  --r1-t: #a3362a; --r2-t: #2f4f8f; --r3-t: #2f6a3a; --r4-t: #755808; --r5-t: #9c4612; --r6-t: #a03d68; --r7-t: #6b4a9a;
+  --raggi-card: #ede2ca;
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
@@ -564,16 +578,68 @@ h2.raggi-titolo { font-size: 30px; margin-bottom: 0.25rem; }
 h6.raggi-h { margin: 1.25rem 0 0.35rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--gold); }
 .temp-profile li { font-size: 16px; }
 .temp-profile ul { margin-bottom: 0; }
-.raggi-tre { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0 1.5rem; margin-bottom: 1.25rem; }
+/* Percezione, Motivazione e Servizio: una riga per voce, titolo a sinistra */
+.raggi-tre { margin: 1rem 0 1.25rem; border-top: 0.5px solid var(--border); }
+.raggi-tre > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 0.75rem; padding: 0.8rem 0; border-bottom: 0.5px solid var(--border); }
+.raggi-tre h6.raggi-h { margin: 0; font-family: var(--font-display); font-size: 21px; line-height: 1.35; color: var(--rg-t, var(--gold-light)); }
+.raggi-tre ul { margin: 0; padding: 0; list-style: none; }
+.raggi-tre li::marker { content: none; }
 .raggi-motto { font-family: var(--font-display); font-style: italic; font-size: 21px !important; line-height: 1.4; color: var(--gold-light); }
-.raggi-coppia { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0 1rem; margin: 1.5rem 0; }
-.raggi-coppia .temp-profile { margin: 0 0 1rem; }
+/* i due esiti affiancati anche su telefono: è il confronto che conta */
+.raggi-coppia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 1.5rem 0; border: 0.5px solid var(--border-hover); border-radius: 14px; }
+.raggi-coppia .temp-profile { margin: 0; padding: 1.1rem 0.9rem 1.2rem; border: 0; border-radius: 0; }
+.raggi-coppia .temp-profile + .temp-profile { border-left: 0.5px solid var(--border-hover); }
+.raggi-coppia p { font-size: 16px; line-height: 1.55; margin-bottom: 0.4rem; }
+.raggi-esito-num { font-family: var(--font-display); font-weight: 500; font-size: 64px !important; line-height: 1 !important; color: var(--rg-t); margin: 0.5rem 0 0.35rem !important; }
+.raggi-esito-num small { font-size: 20px; }
+.raggi-esito + .raggi-esito { margin-top: 1rem; padding-top: 0.5rem; border-top: 0.5px solid var(--border); }
 .raggi-coppia .temp-work-label { margin: 0 0 0.35rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--gold); }
 .raggi-coppia strong { font-family: var(--font-display); font-size: 21px; font-weight: 600; color: var(--gold-light); }
 .raggi-dialogo li { font-size: 16px; margin-bottom: 0.4rem; }
 @media (min-width: 900px) {
   .raggi-dialogo > p, .raggi-dialogo > ol li { font-size: 19px; line-height: 1.7; }
 }
+.r1 { --rg: var(--r1); --rg-b: var(--r1-b); --rg-t: var(--r1-t); --rg-on: var(--r-on); }
+.r2 { --rg: var(--r2); --rg-b: var(--r2-b); --rg-t: var(--r2-t); --rg-on: var(--r-on); }
+.r3 { --rg: var(--r3); --rg-b: var(--r3-b); --rg-t: var(--r3-t); --rg-on: var(--r-on); }
+.r4 { --rg: var(--r4); --rg-b: var(--r4-b); --rg-t: var(--r4-t); --rg-on: var(--r4-on); }
+.r5 { --rg: var(--r5); --rg-b: var(--r5-b); --rg-t: var(--r5-t); --rg-on: var(--r-on); }
+.r6 { --rg: var(--r6); --rg-b: var(--r6-b); --rg-t: var(--r6-t); --rg-on: var(--r-on); }
+.r7 { --rg: var(--r7); --rg-b: var(--r7-b); --rg-t: var(--r7-t); --rg-on: var(--r-on); }
+
+/* Compilazione: ogni affermazione è una scheda piena che si tocca per intero,
+   con la spunta a destra; quella scelta prende bordo e fondo dorati. Qui i
+   colori dei raggi non compaiono mai: direbbero a quale raggio appartiene
+   ogni affermazione, e l'ordine sparso non servirebbe più */
+.raggi-panel .q-check { margin-bottom: 0.5rem; border: 1.5px solid transparent; background: var(--raggi-card); transition: background 0.15s, border-color 0.15s; }
+.raggi-panel .q-check label { align-items: center; gap: 0.9rem; padding: 0.9rem 1rem; }
+.raggi-panel .q-check .q-text { flex: 1; font-size: 17px; line-height: 1.5; color: var(--text); }
+.raggi-panel .q-check .q-mark { order: 2; width: 28px; height: 28px; margin: 0; border-radius: 50%; border-width: 1.5px; background: var(--bg); }
+.raggi-panel .q-check:has(input:checked) { border-color: var(--gold); background: rgba(var(--gold-rgb), 0.2); }
+
+/* Risultato: fascia nel colore del raggio */
+.raggi-panel .code-box { padding: 0; border: 0; border-radius: 0; text-align: left; }
+.raggi-banda { display: flex; flex-direction: column; gap: 0.3rem; padding: 1.6rem 1.25rem 1.5rem; border-radius: 14px; background: var(--rg-b); color: var(--rg-on); }
+.rb-num { font-family: var(--font-display); font-weight: 500; font-size: 104px; line-height: 0.95; }
+.rb-num small { font-size: 30px; }
+.rb-nome { font-family: var(--font-display); font-weight: 600; font-size: 36px; line-height: 1.1; margin-top: 0.25rem; }
+.rb-chiave { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
+.rb-motto { font-family: var(--font-display); font-style: italic; font-size: 24px; line-height: 1.35; margin-top: 0.5rem; }
+.raggi-banda.pari { gap: 1rem; background: var(--raggi-card); color: var(--text); }
+.rb-pari { display: grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: 0.75rem; align-items: center; font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 1.15; }
+.rb-pari i { width: 14px; height: 14px; border-radius: 50%; background: var(--rg); }
+.rb-pari .rb-chiave { grid-column: 2; font-weight: 400; color: var(--text-muted); }
+/* barre: una per raggio, ognuna nel suo colore; nome e numero dicono tutto anche senza colore */
+h4.raggi-barre-t { margin: 2rem 0 0.75rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--text); }
+.raggi-barre { list-style: none; margin: 0 0 0.75rem; padding: 0; }
+.raggi-barre li { margin: 0 0 0.7rem; padding: 0; font-size: 15px; line-height: 1.4; color: var(--text-muted); }
+.raggi-barre li::marker { content: none; }
+.raggi-barre li.top { color: var(--text); font-weight: 600; }
+.rb-riga { display: flex; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.3rem; }
+.rb-n { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rb-track { display: block; height: 10px; border-radius: 5px; background: var(--border); }
+.rb-track span { display: block; height: 100%; border-radius: 5px; background: var(--rg); }
+.raggi-panel .temp-profile[class*=" r"] h5.temp-profile-title { color: var(--rg-t); }
 
 /* «Torna alla home» nel footer: comando isolato, alto 44px come gli altri */
 .footer-home { display: inline-flex; align-items: center; min-height: 44px; }
