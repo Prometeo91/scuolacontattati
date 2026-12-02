@@ -44,6 +44,13 @@
    l'enneatipo primario; a 1–3 punti un'ala (tipo adiacente) o un secondo
    tipo forte.
 
+   Sette Raggi (testi di Anna Carla, dicembre 2026): una pagina con due
+   pannelli, Raggio dell'Anima e Raggio della Personalità, ognuno con 105
+   affermazioni da spuntare liberamente (data-optional) in tre sezioni, 15 per
+   raggio (data-key r1…r7). Conta le spunte: il raggio più alto è quello
+   indicato, a pari punteggio tutti. Ogni pannello scrive poi il suo esito nel
+   riquadro [data-raggi] del «Dialogo tra i due raggi» in fondo alla pagina.
+
    Risultato da mandare alla Scuola: ogni calcolo restituisce in `text` il
    risultato scritto per esteso (le stesse parole della pagina, una voce per
    riga), che finisce nel pulsante Copia e nei messaggi WhatsApp precompilati:
@@ -196,6 +203,17 @@
   /* glifo alchemico dell'Elemento: gli stessi tracciati dei titoli di sezione */
   var GLYPH = { F: 'M10 2 L18.5 17.5 L1.5 17.5 Z', A: 'M10 2 L18.5 17.5 L1.5 17.5 Z M4.5 12 H15.5', Ac: 'M10 18 L1.5 2.5 L18.5 2.5 Z', T: 'M10 18 L1.5 2.5 L18.5 2.5 Z M4.5 8 H15.5' };
   function glyph(k) { return '<svg class="el-glyph" viewBox="0 0 20 20" aria-hidden="true"><path d="' + GLYPH[k] + '"/></svg>'; }
+
+  /* Sette Raggi: l'esito di ogni pannello (anima, personalita) finisce nel
+     riquadro [data-raggi] con lo stesso nome; senza esito resta la riga
+     scritta nell'HTML, che rimanda al test da fare */
+  var ESITI = {};
+  function raggiDialogo() {
+    [].forEach.call(document.querySelectorAll('[data-raggi]'), function (el) {
+      if (el._vuoto == null) el._vuoto = el.innerHTML;
+      el.innerHTML = ESITI[el.getAttribute('data-raggi')] || el._vuoto;
+    });
+  }
 
   var SCORERS = {
     elementi: function (s, T, ui) {
@@ -521,8 +539,76 @@
         order.map(function (k) { return nome(k) + ': ' + vals[k - 1] + '/30'; }).join('\n');
       waLinks(ui, T, text);
       return { box: box, text: text, html: h, img: img };
+    },
+
+    /* Sette Raggi: conta le affermazioni spuntate per raggio (15 ciascuno).
+       T.raggi[k] = { nome, chiave, dialogo, blocchi }, e i blocchi sono
+       { p: [paragrafi] }, { li: [voci] }, { motto } con un titolo h facoltativo,
+       oppure { tre: [[titolo, voci], …] } per Percezione, Motivazione e Servizio. */
+    raggi: function (s, T, ui) {
+      var Lb = T.labels, R = T.raggi, keys = [1, 2, 3, 4, 5, 6, 7];
+      var vals = keys.map(function (k) { return s['r' + k] || 0; });
+      var tot = vals.reduce(function (a, b) { return a + b; }, 0);
+      var max = Math.max.apply(null, vals);
+      var nome = function (k) { return fmt(Lb.raggio, { k: k }); };
+      var titolo = function (k) { return fmt(Lb.titolo, { k: k, nome: R[k].nome }); };
+      var order = keys.slice().sort(function (a, b) { return vals[b - 1] - vals[a - 1] || a - b; });
+      var top = max ? order.filter(function (k) { return vals[k - 1] === max; }) : [];
+      var lista = function (ks) { return ks.map(nome).join(' e '); };
+      var elenco = function (v) { return '<ul>' + v.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
+      var profilo = function (k) {
+        return (R[k].chiave ? '<p class="temp-profile-sub">' + esc(R[k].chiave) + '</p>' : '') + R[k].blocchi.map(function (b) {
+          if (b.tre) return '<div class="raggi-tre">' + b.tre.map(function (c) { return '<div><h6 class="raggi-h">' + esc(c[0]) + '</h6>' + elenco(c[1]) + '</div>'; }).join('') + '</div>';
+          return (b.h ? '<h6 class="raggi-h">' + esc(b.h) + '</h6>' : '') +
+            (b.p ? b.p.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') : '') +
+            (b.li ? elenco(b.li) : '') + (b.motto ? '<p class="raggi-motto">' + esc(b.motto) + '</p>' : '');
+        }).join('');
+      };
+
+      var box = '<span class="code-line">' + esc(max ? lista(top) : '—') + '</span>' +
+        (max ? '<span class="code-line code-sub">' + esc(top.map(function (k) { return R[k].nome; }).join(' · ')) + '</span>' +
+               '<span class="code-line code-sub">' + max + ' / 15</span>' : '');
+      var h = '';
+      if (!max) h += '<p>' + esc(Lb.nessuna) + '</p>';
+      else {
+        h += '<h3>' + esc(fmt(top.length > 1 ? Lb.primario_pari : Lb.primario, { tipi: lista(top) })) + '</h3>' +
+          '<p>' + esc(fmt(top.length > 1 ? Lb.frasi_pari : Lb.frasi, { n: max })) + '</p>';
+        top.forEach(function (k) { h += '<article class="temp-profile"><h5 class="temp-profile-title">' + esc(titolo(k)) + '</h5>' + profilo(k) + '</article>'; });
+      }
+      h += '<table class="result-table temp-table"><caption class="sr-only">' + esc(Lb.tabella) + '</caption><tbody>';
+      order.forEach(function (k, i) {
+        var v = vals[k - 1];
+        h += '<tr' + (top.indexOf(k) >= 0 ? ' class="enn-top"' : '') + '><th scope="row">' + (i + 1) + '. ' + esc(nome(k)) + '<span class="temp-el">' + esc(R[k].nome) + '</span></th>' +
+          '<td class="num">' + v + ' / 15</td>' +
+          '<td class="temp-bar-cell" aria-hidden="true"><span class="temp-bar-track"><span class="temp-bar" style="width:' + Math.round(v * 100 / 15) + '%"></span></span></td></tr>';
+      });
+      h += '</tbody></table><p class="test-scale-note">' + esc(Lb.totale) + ': ' + tot + '</p>';
+      var altri = order.filter(function (k) { return top.indexOf(k) < 0; });
+      if (altri.length) {
+        h += '<section class="temp-profiles"><h4 class="temp-group">' + esc(Lb.altri) + '</h4>';
+        altri.forEach(function (k) {
+          h += '<details class="temp-profile temp-more"><summary>' + esc(titolo(k)) + ' <span class="temp-more-pct">' + vals[k - 1] + ' / 15</span></summary>' + profilo(k) + '</details>';
+        });
+        h += '</section>';
+      }
+
+      ESITI[T.ruolo] = top.map(function (k) { return '<p><strong>' + esc(titolo(k)) + '</strong><br>' + esc(R[k].dialogo) + '</p>'; }).join('');
+      raggiDialogo();
+
+      var righe = [max ? fmt(top.length > 1 ? Lb.primario_pari : Lb.primario, { tipi: lista(top) }) + ': ' + max + '/15' : Lb.nessuna];
+      var text = righe.join('\n') + '\n\n' + Lb.tabella + ':\n' + order.map(function (k) { return nome(k) + ' (' + R[k].nome + '): ' + vals[k - 1] + '/15'; }).join('\n');
+      var img = !max ? null : { title: T.share_title, blocks: [
+        { t: Lb.img, c: 'muted', s: 28, sans: true, tight: true },
+        { t: lista(top), c: 'gold', s: 76, tight: true }
+      ].concat(top.map(function (k) { return { t: R[k].nome, c: 'text', s: 40, tight: true }; }),
+        top.length === 1 ? [{ gap: 14 }, { t: R[top[0]].dialogo, c: 'muted', s: 28, sans: true }] : [], [{ gap: 30 }],
+        order.map(function (k) { return { bar: nome(k), wide: true, frac: vals[k - 1] / 15, value: vals[k - 1] + ' / 15' }; })) };
+      return { box: box, text: text, html: h, img: img };
     }
   };
+  /* Sette Raggi: tolto il risultato di un pannello (Ricomincia), il suo
+     riquadro nel dialogo torna alla riga iniziale */
+  SCORERS.raggi.azzera = function (T) { ESITI[T.ruolo] = ''; raggiDialogo(); };
 
   /* Pagine: un pannello con data-pages="N" tiene le domande in [data-role="pool"]
      e le distribuisce N per sezione in ordine sparso. L'ordine si salva accanto
@@ -775,6 +861,7 @@
       answers = {}; save(answers); form.reset();
       qs.forEach(function (q) { q.classList.remove('missing'); });
       result.hidden = true;
+      if (scorer.azzera) scorer.azzera(T);
       if (pager) pager.reset();
       updateProgress();
       panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
