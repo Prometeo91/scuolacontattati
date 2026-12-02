@@ -100,6 +100,22 @@
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
+  <url>
+    <loc>https://scuolacontattati.com/test/sette-raggi/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://scuolacontattati.com/test/sette-raggi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://scuolacontattati.com/en/test/sette-raggi/"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://scuolacontattati.com/en/test/sette-raggi/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://scuolacontattati.com/test/sette-raggi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://scuolacontattati.com/en/test/sette-raggi/"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
 
   <!-- Pagine proprie di Libro, Ispirazioni, Giochi e Argomenti -->
   <url>

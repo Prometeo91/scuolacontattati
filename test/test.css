@@ -556,6 +556,25 @@ h5.temp-profile-title { margin: 0 0 0.25rem; font-family: var(--font-display); f
 .tri-you { margin-top: -0.2rem; font-size: 14px; color: var(--gold-light); }
 .tri-guide-consult { margin-top: 1.5rem; }
 
+/* Sette Raggi: due test in una pagina e, in fondo, il dialogo fra i due risultati */
+.raggi-panel, .raggi-dialogo { margin-top: 4rem; padding-top: 0.5rem; border-top: 0.5px solid var(--border); }
+h2.raggi-titolo { font-size: 30px; margin-bottom: 0.25rem; }
+.raggi-panel > .page-sub { margin-bottom: 1.25rem; }
+.raggi-panel > form { margin-top: 2rem; }
+h6.raggi-h { margin: 1.25rem 0 0.35rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--gold); }
+.temp-profile li { font-size: 16px; }
+.temp-profile ul { margin-bottom: 0; }
+.raggi-tre { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0 1.5rem; margin-bottom: 1.25rem; }
+.raggi-motto { font-family: var(--font-display); font-style: italic; font-size: 21px !important; line-height: 1.4; color: var(--gold-light); }
+.raggi-coppia { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0 1rem; margin: 1.5rem 0; }
+.raggi-coppia .temp-profile { margin: 0 0 1rem; }
+.raggi-coppia .temp-work-label { margin: 0 0 0.35rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--gold); }
+.raggi-coppia strong { font-family: var(--font-display); font-size: 21px; font-weight: 600; color: var(--gold-light); }
+.raggi-dialogo li { font-size: 16px; margin-bottom: 0.4rem; }
+@media (min-width: 900px) {
+  .raggi-dialogo > p, .raggi-dialogo > ol li { font-size: 19px; line-height: 1.7; }
+}
+
 /* «Torna alla home» nel footer: comando isolato, alto 44px come gli altri */
 .footer-home { display: inline-flex; align-items: center; min-height: 44px; }
 
