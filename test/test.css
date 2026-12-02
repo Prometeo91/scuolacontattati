@@ -50,7 +50,7 @@
   /* la fascia ha gli stessi colori pieni nei due temi: nello scuro i toni chiari delle barre, stesi su un riquadro grande, abbagliavano */
   --r1-b: #a3362a; --r2-b: #2f4f8f; --r3-b: #35713f; --r4-b: #a87d10; --r5-b: #a94e18; --r6-b: #a8456f; --r7-b: #6b4a9a;
   --r-on: #f8f2e6; --r4-on: #1a1000;
-  --raggi-card: rgba(255,255,255,0.05);
+  --card: rgba(255,255,255,0.05);
 }
 [data-theme="light"] {
   /* stessi valori del tema chiaro di style.css */
@@ -71,7 +71,7 @@
   --ko-text: #8f2020;
   --r1: #a3362a; --r2: #2f4f8f; --r3: #35713f; --r4: #a87d10; --r5: #a94e18; --r6: #a8456f; --r7: #6b4a9a;
   --r1-t: #a3362a; --r2-t: #2f4f8f; --r3-t: #2f6a3a; --r4-t: #755808; --r5-t: #9c4612; --r6-t: #a03d68; --r7-t: #6b4a9a;
-  --raggi-card: #ede2ca;
+  --card: #ede2ca;
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
@@ -320,12 +320,13 @@ a:focus-visible, button:focus-visible {
 .test-section-note { font-size: 14px; color: var(--text-muted); margin-bottom: 1rem; }
 .test-center { font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--text); margin: 1.5rem 0 0.5rem; }
 
+/* ogni domanda è una scheda piena, senza bordo: il bordo dorato segna quella
+   scelta (frasi da spuntare) o quella ancora da compilare (.missing) */
 .q {
-  border: 0.5px solid var(--border); border-radius: 14px;
+  border: 1.5px solid transparent; border-radius: 14px;
   padding: 1rem 1.1rem 1.1rem; margin: 0 0 0.75rem;
-  background: rgba(255,255,255,0.018);
+  background: var(--card);
 }
-[data-theme="light"] .q { background: rgba(255,255,255,0.6); }
 .q.missing { border-color: var(--gold); }
 .q legend {
   float: left; width: 100%; padding: 0; margin-bottom: 0.75rem;
@@ -342,7 +343,7 @@ a:focus-visible, button:focus-visible {
   min-height: 44px; border-radius: 10px;
   border: 0.5px solid var(--border-hover);
   font-family: var(--font-sans); font-size: 15px; font-weight: 500;
-  color: var(--text-muted); cursor: pointer;
+  color: var(--text-muted); cursor: pointer; background: var(--bg);
   transition: background 0.15s, color 0.15s, border-color 0.15s;
   font-variant-numeric: tabular-nums;
 }
@@ -458,17 +459,12 @@ a.btn-test-ghost:hover { color: var(--gold-light); }
 .el-bars .num { color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .el-track { position: relative; display: block; height: 8px; border-radius: 999px; background: var(--border); }
 .el-track i { position: absolute; left: 0; top: 0; height: 100%; border-radius: 999px; background: var(--gold); }
-.el-track.excess i { background: rgba(var(--gold-rgb),0.55); }
 .el-track b { position: absolute; top: -4px; width: 1px; height: 16px; background: var(--text); opacity: 0.8; }
 .el-state { margin: 0.6rem 0 0; font-size: 14px; color: var(--text); }
 .el-card.off .el-state { color: var(--gold-light); }
 
 /* Profilo temperamentale */
-.temp-el { display: block; font-size: 14px; color: var(--text-muted); font-weight: 400; }
-.result-table td.temp-bar-cell { width: 34%; vertical-align: middle; }
 .code-line { display: block; }
-.temp-bar-track { display: block; height: 8px; border-radius: 999px; background: var(--border); overflow: hidden; }
-.temp-bar { display: block; height: 100%; border-radius: 999px; background: var(--gold); }
 .temp-predominant { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--gold-light); margin: 0.25rem 0 1rem; }
 .temp-profiles { margin-top: 2.5rem; }
 .temp-profiles > h3 { font-size: 24px; line-height: 1.3; color: var(--gold-light); margin-bottom: 0.5rem; }
@@ -535,23 +531,21 @@ h5.temp-profile-title { margin: 0 0 0.25rem; font-family: var(--font-display); f
 
 /* Frasi tipiche: una casella per frase, tutta la scheda è cliccabile */
 .q-check { padding: 0; }
-.q-check label { display: flex; align-items: flex-start; gap: 0.85rem; padding: 0.9rem 1.1rem; min-height: 44px; cursor: pointer; }
+.q-check { margin-bottom: 0.5rem; transition: background 0.15s, border-color 0.15s; }
+.q-check label { display: flex; align-items: center; gap: 0.9rem; padding: 0.9rem 1rem; min-height: 44px; cursor: pointer; }
 .q-check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .q-mark {
-  flex: none; width: 24px; height: 24px; margin-top: 0.1rem; border-radius: 6px;
-  border: 1px solid var(--border-hover); display: flex; align-items: center; justify-content: center;
+  flex: none; order: 2; width: 28px; height: 28px; border-radius: 50%;
+  border: 1.5px solid var(--border-hover); background: var(--bg); display: flex; align-items: center; justify-content: center;
   transition: background 0.15s, border-color 0.15s;
 }
 .q-mark::after { content: '\2713'; font-size: 15px; font-weight: 600; color: var(--on-gold); opacity: 0; }
 .q-check label:hover .q-mark { border-color: var(--gold); }
 .q-check input:checked ~ .q-mark { background: var(--gold); border-color: var(--gold); }
 .q-check input:checked ~ .q-mark::after { opacity: 1; }
-.q-check input:checked ~ .q-text { color: var(--text); }
 .q-check input:focus-visible ~ .q-mark { outline: 2px solid var(--gold); outline-offset: 2px; }
-.q-text { font-size: 16px; line-height: 1.6; color: var(--text-muted); transition: color 0.15s; }
-.q-check:has(input:checked) { border-color: var(--border-hover); }
-.code-sub { font-size: 16px; font-family: var(--font-sans); color: var(--text-muted); }
-.result-table tr.enn-top th, .result-table tr.enn-top td { color: var(--gold-light); }
+.q-text { flex: 1; font-size: 17px; line-height: 1.5; color: var(--text); }
+.q-check:has(input:checked) { border-color: var(--gold); background: rgba(var(--gold-rgb), 0.2); }
 .enn-focus { padding: 0.9rem 1.1rem; border-radius: 14px; border: 0.5px solid var(--border); }
 .enn-focus strong { font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--gold-light); }
 .temp-more > p { margin-top: 0.25rem; }
@@ -607,25 +601,20 @@ h6.raggi-h { margin: 1.25rem 0 0.35rem; font-family: var(--font-sans); font-size
 .r6 { --rg: var(--r6); --rg-b: var(--r6-b); --rg-t: var(--r6-t); --rg-on: var(--r-on); }
 .r7 { --rg: var(--r7); --rg-b: var(--r7-b); --rg-t: var(--r7-t); --rg-on: var(--r-on); }
 
-/* Compilazione: ogni affermazione è una scheda piena che si tocca per intero,
-   con la spunta a destra; quella scelta prende bordo e fondo dorati. Qui i
-   colori dei raggi non compaiono mai: direbbero a quale raggio appartiene
-   ogni affermazione, e l'ordine sparso non servirebbe più */
-.raggi-panel .q-check { margin-bottom: 0.5rem; border: 1.5px solid transparent; background: var(--raggi-card); transition: background 0.15s, border-color 0.15s; }
-.raggi-panel .q-check label { align-items: center; gap: 0.9rem; padding: 0.9rem 1rem; }
-.raggi-panel .q-check .q-text { flex: 1; font-size: 17px; line-height: 1.5; color: var(--text); }
-.raggi-panel .q-check .q-mark { order: 2; width: 28px; height: 28px; margin: 0; border-radius: 50%; border-width: 1.5px; background: var(--bg); }
-.raggi-panel .q-check:has(input:checked) { border-color: var(--gold); background: rgba(var(--gold-rgb), 0.2); }
+/* Nella compilazione i colori di raggi ed Elementi non compaiono mai: nei
+   Sette Raggi direbbero a quale raggio appartiene ogni affermazione, e
+   l'ordine sparso non servirebbe più */
 
-/* Risultato: fascia nel colore del raggio */
-.raggi-panel .code-box { padding: 0; border: 0; border-radius: 0; text-align: left; }
+/* Risultato: fascia nel colore del raggio, dell'Elemento o in oro (.raggi-banda
+   si chiama così perché è nata nei Sette Raggi, ma la usano tutti i test) */
+.code-box:has(.raggi-banda) { padding: 0; border: 0; border-radius: 0; text-align: left; }
 .raggi-banda { display: flex; flex-direction: column; gap: 0.3rem; padding: 1.6rem 1.25rem 1.5rem; border-radius: 14px; background: var(--rg-b); color: var(--rg-on); }
 .rb-num { font-family: var(--font-display); font-weight: 500; font-size: 104px; line-height: 0.95; }
 .rb-num small { font-size: 30px; }
 .rb-nome { font-family: var(--font-display); font-weight: 600; font-size: 36px; line-height: 1.1; margin-top: 0.25rem; }
 .rb-chiave { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
 .rb-motto { font-family: var(--font-display); font-style: italic; font-size: 24px; line-height: 1.35; margin-top: 0.5rem; }
-.raggi-banda.pari { gap: 1rem; background: var(--raggi-card); color: var(--text); }
+.raggi-banda.pari { gap: 1rem; background: var(--card); color: var(--text); }
 .rb-pari { display: grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: 0.75rem; align-items: center; font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 1.15; }
 .rb-pari i { width: 14px; height: 14px; border-radius: 50%; background: var(--rg); }
 .rb-pari .rb-chiave { grid-column: 2; font-weight: 400; color: var(--text-muted); }
@@ -639,7 +628,21 @@ h4.raggi-barre-t { margin: 2rem 0 0.75rem; font-family: var(--font-sans); font-s
 .rb-n { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .rb-track { display: block; height: 10px; border-radius: 5px; background: var(--border); }
 .rb-track span { display: block; height: 100%; border-radius: 5px; background: var(--rg); }
-.raggi-panel .temp-profile[class*=" r"] h5.temp-profile-title { color: var(--rg-t); }
+.temp-profile.tinta h5.temp-profile-title { color: var(--rg-t); }
+.rb-grande { font-size: 56px; line-height: 1.05; margin-top: 0; }
+.rb-sub { font-weight: 400; color: var(--text-muted); }
+.rb-sub::before { content: '· '; }
+/* Elementi (e i temperamenti che vi corrispondono): Fuoco rosso, Aria giallo,
+   Acqua blu, Terra verde, con gli stessi colori dei raggi 1, 4, 2 e 3 */
+.el-F  { --rg: var(--r1); --rg-t: var(--r1-t); --rg-b: var(--r1-b); --rg-on: var(--r-on); }
+.el-A  { --rg: var(--r4); --rg-t: var(--r4-t); --rg-b: var(--r4-b); --rg-on: var(--r4-on); }
+.el-Ac { --rg: var(--r2); --rg-t: var(--r2-t); --rg-b: var(--r2-b); --rg-on: var(--r-on); }
+.el-T  { --rg: var(--r3); --rg-t: var(--r3-t); --rg-b: var(--r3-b); --rg-on: var(--r-on); }
+/* Enneatipo: nove tipi non hanno un colore proprio, fascia e barre restano in oro */
+.oro { --rg: var(--gold); --rg-t: var(--gold-light); --rg-b: var(--gold); --rg-on: var(--on-gold); }
+.el-card .el-track i { background: var(--rg, var(--gold)); }
+.el-card .el-track.excess i { opacity: 0.55; }
+.el-card .el-glyph { stroke: var(--rg-t, var(--gold)); }
 
 /* «Torna alla home» nel footer: comando isolato, alto 44px come gli altri */
 .footer-home { display: inline-flex; align-items: center; min-height: 44px; }

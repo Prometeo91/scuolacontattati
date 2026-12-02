@@ -173,8 +173,8 @@
       g.lineCap = 'round'; g.lineWidth = h;
       g.strokeStyle = C.track; g.beginPath(); g.moveTo(x0 + h / 2, cy); g.lineTo(x1 - h / 2, cy); g.stroke();
       if (b.frac > 0) {
-        g.strokeStyle = b.col ? v(b.col) : b.soft ? C.oroSoft : C.oro; g.beginPath(); g.moveTo(x0 + h / 2, cy);
-        g.lineTo(Math.max(x0 + h / 2 + 0.1, x0 + (x1 - x0) * Math.min(1, b.frac) - h / 2), cy); g.stroke();
+        g.strokeStyle = b.col ? v(b.col) : b.soft ? C.oroSoft : C.oro; if (b.col && b.soft) g.globalAlpha = 0.55; g.beginPath(); g.moveTo(x0 + h / 2, cy);
+        g.lineTo(Math.max(x0 + h / 2 + 0.1, x0 + (x1 - x0) * Math.min(1, b.frac) - h / 2), cy); g.stroke(); g.globalAlpha = 1;
       }
       g.lineCap = 'butt'; g.lineWidth = 2; g.strokeStyle = C.text; g.globalAlpha = 0.8;
       (b.ticks || []).forEach(function (t) { var x = x0 + (x1 - x0) * t; g.beginPath(); g.moveTo(x, cy - 16); g.lineTo(x, cy + 16); g.stroke(); });
@@ -203,6 +203,10 @@
 
   /* glifo alchemico dell'Elemento: gli stessi tracciati dei titoli di sezione */
   var GLYPH = { F: 'M10 2 L18.5 17.5 L1.5 17.5 Z', A: 'M10 2 L18.5 17.5 L1.5 17.5 Z M4.5 12 H15.5', Ac: 'M10 18 L1.5 2.5 L18.5 2.5 Z', T: 'M10 18 L1.5 2.5 L18.5 2.5 Z M4.5 8 H15.5' };
+  /* colore di ogni Elemento e del temperamento che gli corrisponde: classe per
+     la pagina (el-F…, vedi test.css) e variabile per l'immagine */
+  var EL_VAR = { F: '--r1', A: '--r4', Ac: '--r2', T: '--r3' };
+  var TEMP_EL = { S: 'A', C: 'F', M: 'T', Fl: 'Ac' };
   function glyph(k) { return '<svg class="el-glyph" viewBox="0 0 20 20" aria-hidden="true"><path d="' + GLYPH[k] + '"/></svg>'; }
 
   /* Sette Raggi: l'esito di ogni pannello (anima, personalita) finisce nel
@@ -268,7 +272,7 @@
       }
       var h = '<h3 class="sr-only">' + esc(Lb.elements) + '</h3><div class="el-cards">';
       els.forEach(function (k) {
-        h += '<div class="el-card' + (unbalanced(s[k], s['e' + k]) ? ' off' : '') + '"><div class="el-head">' +
+        h += '<div class="el-card el-' + k + (unbalanced(s[k], s['e' + k]) ? ' off' : '') + '"><div class="el-head">' +
           '<span class="el-name">' + glyph(k) + esc(N[k]) + '</span>' +
           '<span class="el-status">' + esc(qualityStatus(s[k])) + ' · ' + esc(excessStatus(s['e' + k]) || Lb.el.nessuno) + '</span></div>' +
           '<div class="el-bars"><span>' + esc(Lb.quality) + '</span>' + bar('quality', s[k], [18, 24]) + '<span class="num">' + s[k] + ' / 35</span>' +
@@ -349,8 +353,8 @@
       bl.push({ gap: 14 });
       els.forEach(function (k) {
         bl.push({ left: N[k], right: breve(k), off: unbalanced(s[k], s['e' + k]) },
-          { bar: Lb.quality, frac: s[k] / 35, ticks: [18 / 35, 24 / 35], value: s[k] + ' / 35' },
-          { bar: Lb.excess, frac: s['e' + k] / 35, ticks: [18 / 35, 24 / 35, 30 / 35], value: s['e' + k] + ' / 35', soft: true }, { gap: 22 });
+          { bar: Lb.quality, frac: s[k] / 35, ticks: [18 / 35, 24 / 35], value: s[k] + ' / 35', col: EL_VAR[k] },
+          { bar: Lb.excess, frac: s['e' + k] / 35, ticks: [18 / 35, 24 / 35, 30 / 35], value: s['e' + k] + ' / 35', soft: true, col: EL_VAR[k] }, { gap: 22 });
       });
       bl.push({ left: N.TRI, right: triLevel, off: triMin < 20 });
       ['P', 'S', 'V'].forEach(function (k) { bl.push({ bar: N[k], frac: s[k] / 30, ticks: [20 / 30], value: s[k] + ' / 30' }); });
@@ -391,15 +395,25 @@
         order.map(function (k, i) { return (i + 1) + '. ' + Lb.names[k] + ' (' + Lb.el[k] + ') ' + P[k] + '% · ' + s[k] + '/75'; }).join('\n');
       waLinks(ui, T, text);
       /* nel riquadro la gerarchia va a capo un temperamento per riga */
-      var box = order.map(function (k) { return '<span class="code-line">' + esc(Lb.names[k]) + ' ' + P[k] + '%</span>'; }).join('');
+      /* fascia nel colore dell'Elemento del temperamento predominante; a pari
+         punteggio i temperamenti in elenco su fondo neutro */
+      var primi = order.filter(function (k) { return s[k] === top; }), box;
+      if (primi.length === 1) {
+        box = '<span class="raggi-banda el-' + TEMP_EL[primi[0]] + '"><span class="rb-nome rb-grande">' + esc(Lb.names[primi[0]]) + '</span>' +
+          '<span class="rb-chiave">' + esc(Lb.el[primi[0]]) + '</span><span class="rb-chiave">' + P[primi[0]] + '% · ' + s[primi[0]] + ' / 75</span></span>';
+      } else {
+        box = '<span class="raggi-banda pari">' + primi.map(function (k) {
+          return '<span class="rb-pari el-' + TEMP_EL[k] + '"><i aria-hidden="true"></i>' + esc(Lb.names[k]) + '<span class="rb-chiave">' + esc(Lb.el[k]) + ' · ' + P[k] + '%</span></span>';
+        }).join('') + '</span>';
+      }
       var h = '<h3>' + esc(Lb.predominant) + '</h3><p class="temp-predominant">' + esc(pred.join(', ')) + '</p>';
-      h += '<table class="result-table temp-table"><caption class="sr-only">' + esc(Lb.hierarchy) + '</caption><tbody>';
+      h += '<h4 class="raggi-barre-t">' + esc(Lb.hierarchy) + '</h4><ol class="raggi-barre">';
       order.forEach(function (k, i) {
-        h += '<tr><th scope="row">' + (i + 1) + '. ' + esc(Lb.names[k]) + '<span class="temp-el">' + esc(Lb.el[k]) + '</span></th>' +
-          '<td class="num">' + s[k] + ' / 75<br><strong>' + P[k] + '%</strong></td>' +
-          '<td class="temp-bar-cell" aria-hidden="true"><span class="temp-bar-track"><span class="temp-bar" style="width:' + Math.round(s[k] * 100 / 75) + '%"></span></span></td></tr>';
+        h += '<li class="el-' + TEMP_EL[k] + (s[k] === top ? ' top' : '') + '"><span class="rb-riga"><span>' + (i + 1) + '. ' + esc(Lb.names[k]) + ' <span class="rb-sub">' + esc(Lb.el[k]) + '</span></span>' +
+          '<span class="rb-n">' + P[k] + '% · ' + s[k] + ' / 75</span></span>' +
+          '<span class="rb-track" aria-hidden="true"><span style="width:' + Math.round(s[k] * 100 / 75) + '%"></span></span></li>';
       });
-      h += '</tbody></table>';
+      h += '</ol>';
       h += '<p class="test-scale-note">' + esc(Lb.total) + ': ' + tot + '</p>';
 
       /* profili: per intero il predominante (o i predominanti a pari punteggio),
@@ -413,7 +427,7 @@
       var tops = order.filter(function (k) { return s[k] === top; });
       h += '<section class="temp-profiles"><h3>' + esc(PR.intro_title) + '</h3><p>' + esc(PR.intro) + '</p>';
       h += '<h4 class="temp-group">' + esc(PR.profiles_title) + '</h4>';
-      tops.forEach(function (k) { h += '<article class="temp-profile"><h5 class="temp-profile-title">' + esc(PR.p[k].title) + '</h5>' + profile(k) + '</article>'; });
+      tops.forEach(function (k) { h += '<article class="temp-profile tinta el-' + TEMP_EL[k] + '"><h5 class="temp-profile-title">' + esc(PR.p[k].title) + '</h5>' + profile(k) + '</article>'; });
       var rest = order.filter(function (k) { return s[k] !== top; });
       if (rest.length) {
         h += '<h4 class="temp-group">' + esc(PR.others_title) + '</h4>';
@@ -427,7 +441,7 @@
         { t: pred.join(', '), c: 'gold', s: 76, tight: true },
         { t: order.filter(function (k) { return s[k] === top; }).map(function (k) { return Lb.el[k]; }).join(', '), c: 'muted', s: 28, sans: true },
         { gap: 30 }
-      ].concat(order.map(function (k, i) { return { bar: (i + 1) + '. ' + Lb.names[k], wide: true, frac: s[k] / 75, value: P[k] + '%' }; })) };
+      ].concat(order.map(function (k, i) { return { bar: (i + 1) + '. ' + Lb.names[k], wide: true, frac: s[k] / 75, value: P[k] + '%', col: EL_VAR[TEMP_EL[k]] }; })) };
       return { groups: groups, box: box, text: text, html: h, img: img };
     },
 
@@ -493,8 +507,18 @@
       var ali = vicini.filter(function (k) { return adiacente(k, top[0]); }), secondi = vicini.filter(function (k) { return !adiacente(k, top[0]); });
       var pct = function (v) { return Math.round(v * 100 / 30); };
 
-      var box = '<span class="code-line">' + esc(max ? lista(top) : '—') + '</span>' +
-        (max ? '<span class="code-line code-sub">' + max + ' / 30 · ' + pct(max) + '%</span>' : '');
+      var breveK = function (k) { return Lb.tipoBreve ? fmt(Lb.tipoBreve, { k: k }) : nome(k); };
+      var box;
+      if (!max) box = '<span class="code-line">—</span>';
+      else if (top.length === 1 && Lb.tipoBreve) {
+        var parola = breveK(top[0]).replace(String(top[0]), '').trim();
+        box = '<span class="raggi-banda oro"><span class="rb-num"><small>' + esc(parola) + '</small> ' + top[0] + '</span>' +
+          '<span class="rb-nome">' + esc(nomi[top[0]] || '') + '</span><span class="rb-chiave">' + max + ' / 30 · ' + pct(max) + '%</span></span>';
+      } else {
+        box = '<span class="raggi-banda pari">' + top.map(function (k) {
+          return '<span class="rb-pari oro"><i aria-hidden="true"></i>' + esc(breveK(k)) + '<span class="rb-chiave">' + esc(nomi[k] || '') + '</span></span>';
+        }).join('') + '<span class="rb-chiave">' + max + ' / 30 · ' + pct(max) + '%</span></span>';
+      }
       var h = '';
       if (!max) h += '<p>' + esc(Lb.nessuna) + '</p>';
       else {
@@ -507,15 +531,14 @@
         if (ali.length) h += '<p>' + esc(fmt(Lb.ala, { tipi: lista(ali), d: diff(ali) })) + '</p>' + ali.map(scheda).join('');
         if (secondi.length) h += '<p>' + esc(fmt(Lb.secondo, { tipi: lista(secondi), d: diff(secondi) })) + '</p>' + secondi.map(scheda).join('');
       }
-      h += '<table class="result-table temp-table"><caption class="sr-only">' + esc(Lb.tabella) + '</caption><tbody>';
+      h += '<h4 class="raggi-barre-t">' + esc(Lb.tabella) + '</h4><ol class="raggi-barre oro">';
       order.forEach(function (k, i) {
         var v = vals[k - 1];
-        var breve = Lb.tipoBreve ? fmt(Lb.tipoBreve, { k: k }) : nome(k);
-        h += '<tr' + (top.indexOf(k) >= 0 ? ' class="enn-top"' : '') + '><th scope="row">' + (i + 1) + '. ' + esc(breve) + (Lb.tipoBreve && nomi[k] ? '<span class="temp-el">' + esc(nomi[k]) + '</span>' : '') + '</th>' +
-          '<td class="num">' + v + ' / 30<br><strong>' + pct(v) + '%</strong></td>' +
-          '<td class="temp-bar-cell" aria-hidden="true"><span class="temp-bar-track"><span class="temp-bar" style="width:' + pct(v) + '%"></span></span></td></tr>';
+        h += '<li' + (top.indexOf(k) >= 0 ? ' class="top"' : '') + '><span class="rb-riga"><span>' + (i + 1) + '. ' + esc(breveK(k)) + (Lb.tipoBreve && nomi[k] ? ' <span class="rb-sub">' + esc(nomi[k]) + '</span>' : '') + '</span>' +
+          '<span class="rb-n">' + v + ' / 30 · ' + pct(v) + '%</span></span>' +
+          '<span class="rb-track" aria-hidden="true"><span style="width:' + pct(v) + '%"></span></span></li>';
       });
-      h += '</tbody></table><p class="test-scale-note">' + esc(Lb.totale) + ': ' + tot + '</p>';
+      h += '</ol><p class="test-scale-note">' + esc(Lb.totale) + ': ' + tot + '</p>';
       /* gli enneatipi non citati sopra, chiusi, nell'ordine della classifica */
       var citati = top.concat(vicini), altri = order.filter(function (k) { return citati.indexOf(k) < 0; });
       if (Lb.altri && altri.length && titoli[altri[0]]) {
@@ -596,7 +619,7 @@
           '<span class="rb-track" aria-hidden="true"><span style="width:' + Math.round(v * 100 / 15) + '%"></span></span></li>';
       });
       h += '</ul><p class="test-scale-note">' + esc(Lb.totale) + ': ' + tot + '</p>';
-      top.forEach(function (k) { h += '<article class="temp-profile r' + k + '"><h5 class="temp-profile-title">' + esc(titolo(k)) + '</h5>' + profilo(k) + '</article>'; });
+      top.forEach(function (k) { h += '<article class="temp-profile tinta r' + k + '"><h5 class="temp-profile-title">' + esc(titolo(k)) + '</h5>' + profilo(k) + '</article>'; });
       var altri = order.filter(function (k) { return top.indexOf(k) < 0; });
       if (altri.length) {
         h += '<section class="temp-profiles"><h4 class="temp-group">' + esc(Lb.altri) + '</h4>';
