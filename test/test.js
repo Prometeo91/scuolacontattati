@@ -447,16 +447,6 @@
       h += '</tbody></table>';
 
       waLinks(ui, T, text);
-      /* email con tutte le risposte: una riga per energia, S/N nell'ordine
-         originale delle 30 affermazioni (data-n), così chi legge le ritrova */
-      var mail = ui.role('mail');
-      if (mail) {
-        var per = {};
-        ui.risposte().forEach(function (r) { (per[r.key] = per[r.key] || [])[r.n - 1] = r.v ? 'S' : 'N'; });
-        var righe = keys.map(function (k, i) { return k + ' (' + vals[i] + '/30): ' + (per['t' + k] || []).join(''); }).join('\n');
-        mail.href = 'mailto:scuola-contattati@libero.it?subject=' + encodeURIComponent(T.mail_subject) +
-          '&body=' + encodeURIComponent(fmt(T.mail_body, { code: text, risposte: righe }));
-      }
       var img = { title: T.share_title, vals: vals, cls: function (k) { return cls(vals[k - 1]); }, lines: [
         { t: riepilogo, c: 'muted', s: 30, sans: true },
         { t: equilibrio, c: disp <= 2 ? 'ok' : 'ko', s: 38 },
@@ -607,10 +597,6 @@
     var form = ui.role('form'), progress = ui.role('progress'), result = ui.role('result');
     var pager = setupPager(panel, form, LS);
     var qs = [].slice.call(form.querySelectorAll('.q'));
-    /* risposte una per una, per chi le manda alla Scuola */
-    ui.risposte = function () {
-      return qs.map(function (q) { var c = q.querySelector('input:checked'); return { key: q.getAttribute('data-key'), n: +q.getAttribute('data-n'), v: c ? +c.value : null }; });
-    };
     /* «per niente vero / totalmente vero» sono aria-hidden sotto la scala:
        lo screen reader li sente come nome del primo e dell'ultimo valore. */
     qs.forEach(function (q) {
