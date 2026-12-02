@@ -47,7 +47,8 @@
    Sette Raggi (testi di Anna Carla, dicembre 2026): una pagina con due
    pannelli, Raggio dell'Anima e Raggio della Personalità, ognuno con 105
    affermazioni da spuntare liberamente (data-optional) in tre sezioni, 15 per
-   raggio (data-key r1…r7). Conta le spunte: il raggio più alto è quello
+   raggio (data-key r1…r7), in ordine sparso dentro ogni sezione
+   (data-mescola, vedi setupPager). Conta le spunte: il raggio più alto è quello
    indicato, a pari punteggio tutti. Ogni pannello scrive poi il suo esito nel
    riquadro [data-raggi] del «Dialogo tra i due raggi» in fondo alla pagina.
 
@@ -634,6 +635,27 @@
         sec.querySelector('[data-role="slot"]').appendChild(qs[idx]);
       });
       pool.parentNode.removeChild(pool);
+    }
+    /* data-mescola: le sezioni restano quelle dell'HTML, ma dentro ognuna le
+       affermazioni vanno in ordine sparso (nei Sette Raggi l'HTML le ha in
+       ordine di raggio, 1…7 e da capo, e lo schema si noterebbe). L'ordine si
+       salva come sopra e Ricomincia lo cancella. */
+    else if (panel.hasAttribute('data-mescola')) {
+      var gruppi = secs.map(function (sec) { return [].slice.call(sec.querySelectorAll('.q')); }), ordini = null;
+      try { ordini = JSON.parse(localStorage.getItem(key)); } catch (e) {}
+      var valido = ordini && ordini.length === gruppi.length && gruppi.every(function (g, i) { return ordini[i] && ordini[i].length === g.length; });
+      if (!valido) {
+        ordini = gruppi.map(function (g) {
+          var o = g.map(function (_, i) { return i; });
+          for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = o[i]; o[i] = o[j]; o[j] = t; }
+          return o;
+        });
+        try { localStorage.setItem(key, JSON.stringify(ordini)); } catch (e) {}
+      }
+      gruppi.forEach(function (g, i) {
+        var prima = secs[i].querySelector('.sez-nav');
+        ordini[i].forEach(function (idx) { secs[i].insertBefore(g[idx], prima); });
+      });
     }
     var cur = 0, saved = 0, viste = [];
     try { saved = Math.max(0, Math.min(secs.length - 1, +localStorage.getItem(key + '-pagina') || 0)); } catch (e) {}
