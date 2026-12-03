@@ -49,7 +49,7 @@
    affermazioni da spuntare liberamente (data-optional) in tre sezioni, 15 per
    raggio (data-key r1…r7), in ordine sparso dentro ogni sezione
    (data-mescola, vedi setupPager). Conta le spunte: il raggio più alto è quello
-   indicato, a pari punteggio tutti. Ogni pannello scrive poi il suo esito nel
+   indicato, a pari punteggio tutti, con l'invito a rifare il test (frasi_pari). Ogni pannello scrive poi il suo esito nel
    riquadro [data-raggi] del «Dialogo tra i due raggi» in fondo alla pagina.
 
    Risultato da mandare alla Scuola: ogni calcolo restituisce in `text` il
