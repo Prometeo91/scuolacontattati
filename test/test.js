@@ -191,6 +191,68 @@
     return out;
   }
 
+  /* Immagine del risultato da condividere con i pulsanti btns. Il file si
+     prepara appena c'è il risultato e non al clic: navigator.share vuole
+     partire dentro il gesto dell'utente, e su Safari un'attesa (caratteri,
+     toBlob) fra il clic e la chiamata lo fa rifiutare. Se nel frattempo il
+     tema è cambiato si ridisegna. T = { share_file, share_title, share_saved,
+     share_copied }. Restituisce la funzione a cui passare i dati
+     dell'immagine (vedi resultImage), o null per nascondere i pulsanti. */
+  function tema() { return document.documentElement.getAttribute('data-theme') || 'dark'; }
+  function condivisione(shareBtns, T) {
+    var imgData = null, imgFile = null, imgTema = '';
+    function prepara(poi) {
+      var d = imgData, t = tema();
+      var disegna = function () {
+        if (d !== imgData) return;
+        resultImage(d).toBlob(function (blob) {
+          if (d !== imgData || !blob) return;
+          imgTema = t;
+          try { imgFile = new File([blob], T.share_file, { type: 'image/png' }); } catch (e) { imgFile = blob; }
+          if (poi) poi();
+        }, 'image/png');
+      };
+      if (document.fonts && document.fonts.load) {
+        Promise.all([document.fonts.load("600 40px 'EB Garamond'"), document.fonts.load("500 40px 'EB Garamond'"), document.fonts.load("400 26px 'Inter'")]).then(disegna, disegna);
+      } else disegna();
+    }
+    function scarica(b) {
+      var a = document.createElement('a'), url = URL.createObjectURL(imgFile);
+      a.href = url; a.download = T.share_file; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      /* dal computer l'immagine finisce anche negli appunti, per incollarla in
+         WhatsApp Web o in un'email senza cercare il file scaricato */
+      var o = b.getAttribute('data-label') || b.textContent, detto = function (t) {
+        b.setAttribute('data-label', o); b.textContent = t;
+        clearTimeout(b._t); b._t = setTimeout(function () { b.textContent = o; }, 4000);
+      };
+      detto(T.share_saved);
+      try {
+        if (navigator.clipboard && navigator.clipboard.write && window.ClipboardItem)
+          navigator.clipboard.write([new ClipboardItem({ 'image/png': imgFile })]).then(function () { detto(T.share_copied); }, function () {});
+      } catch (e) {}
+    }
+    function condividi(b) {
+      if (!imgFile) return;
+      var dati = { files: [imgFile], title: T.share_title };
+      if (imgFile.name && navigator.canShare && navigator.canShare(dati)) {
+        navigator.share(dati).catch(function (e) { if (!e || e.name !== 'AbortError') scarica(b); });
+      } else scarica(b);
+    }
+    shareBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!imgData) return;
+        if (imgFile && imgTema === tema()) condividi(b);
+        else { imgFile = null; prepara(function () { condividi(b); }); }
+      });
+    });
+    return function (d) {
+      imgData = d || null; imgFile = null;
+      shareBtns.forEach(function (b) { b.hidden = !imgData; });
+      if (imgData) prepara();
+    };
+  }
+
   /* messaggio WhatsApp precompilato: solo un saluto. Il risultato si manda
      come immagine (novembre 2026, chiesto da Anna Carla): il testo coi numeri
      andava ogni volta richiesto di nuovo come immagine. */
@@ -212,12 +274,21 @@
   /* Sette Raggi: l'esito di ogni pannello (anima, personalita) finisce nel
      riquadro [data-raggi] con lo stesso nome; senza esito resta la riga
      scritta nell'HTML, che rimanda al test da fare */
-  var ESITI = {};
+  var ESITI = {}, COPPIA = {}, coppia = null;
   function raggiDialogo() {
     [].forEach.call(document.querySelectorAll('[data-raggi]'), function (el) {
       if (el._vuoto == null) el._vuoto = el.innerHTML;
       el.innerHTML = ESITI[el.getAttribute('data-raggi')] || el._vuoto;
     });
+    /* un'immagine sola con i due raggi, quando ci sono tutti e due: i blocchi
+       sono quelli delle due immagini separate, uno sotto l'altro. I testi del
+       pulsante stanno nei suoi attributi data-* */
+    var btns = [].slice.call(document.querySelectorAll('[data-role="share-coppia"]'));
+    if (!btns.length) return;
+    var b = btns[0], a = COPPIA.anima, p = COPPIA.personalita;
+    if (!coppia) coppia = condivisione(btns, { share_file: b.getAttribute('data-file'), share_title: b.getAttribute('data-title'),
+      share_saved: b.getAttribute('data-saved'), share_copied: b.getAttribute('data-copied') });
+    coppia(a && p ? { title: b.getAttribute('data-title'), blocks: a.concat([{ gap: 50 }], p) } : null);
   }
 
   var SCORERS = {
@@ -634,7 +705,6 @@
         return '<div class="raggi-esito r' + k + '"><p class="raggi-esito-num">' + esc(p[0]) + ' <small>' + esc(p.slice(1).join(' ')) + '</small></p>' +
           '<p><strong>' + esc(R[k].nome) + '</strong></p><p>' + esc(R[k].dialogo) + '</p></div>';
       }).join('');
-      raggiDialogo();
 
       var righe = [max ? fmt(top.length > 1 ? Lb.primario_pari : Lb.primario, { tipi: lista(top) }) + ': ' + max + '/15' : Lb.nessuna];
       var text = righe.join('\n') + '\n\n' + Lb.tabella + ':\n' + order.map(function (k) { return nome(k) + ' (' + R[k].nome + '): ' + vals[k - 1] + '/15'; }).join('\n');
@@ -644,12 +714,13 @@
       ].concat(top.map(function (k) { return { t: R[k].nome, c: 'text', s: 40, tight: true }; }),
         top.length === 1 ? [{ gap: 14 }, { t: R[top[0]].dialogo, c: 'muted', s: 28, sans: true }] : [], [{ gap: 30 }],
         keys.map(function (k) { return { bar: nome(k), wide: true, frac: vals[k - 1] / 15, value: vals[k - 1] + ' / 15', col: '--r' + k }; })) };
+      COPPIA[T.ruolo] = img && img.blocks; raggiDialogo();
       return { box: box, text: text, html: h, img: img };
     }
   };
   /* Sette Raggi: tolto il risultato di un pannello (Ricomincia), il suo
      riquadro nel dialogo torna alla riga iniziale */
-  SCORERS.raggi.azzera = function (T) { ESITI[T.ruolo] = ''; raggiDialogo(); };
+  SCORERS.raggi.azzera = function (T) { ESITI[T.ruolo] = ''; COPPIA[T.ruolo] = null; raggiDialogo(); };
 
   /* Pagine: un pannello con data-pages="N" tiene le domande in [data-role="pool"]
      e le distribuisce N per sezione in ordine sparso. L'ordine si salva accanto
@@ -824,58 +895,7 @@
       return s;
     }
 
-    /* Immagine del risultato. Il file si prepara appena c'è il risultato e non
-       al clic: navigator.share vuole partire dentro il gesto dell'utente, e su
-       Safari un'attesa (caratteri, toBlob) fra il clic e la chiamata lo fa
-       rifiutare. Se nel frattempo il tema è cambiato si ridisegna. */
-    var imgData = null, imgFile = null, imgTema = '';
-    var shareBtns = [].slice.call(panel.querySelectorAll('[data-role="share-img"]'));
-    function tema() { return document.documentElement.getAttribute('data-theme') || 'dark'; }
-    function prepara(poi) {
-      var d = imgData, t = tema();
-      var disegna = function () {
-        if (d !== imgData) return;
-        resultImage(d).toBlob(function (blob) {
-          if (d !== imgData || !blob) return;
-          imgTema = t;
-          try { imgFile = new File([blob], T.share_file, { type: 'image/png' }); } catch (e) { imgFile = blob; }
-          if (poi) poi();
-        }, 'image/png');
-      };
-      if (document.fonts && document.fonts.load) {
-        Promise.all([document.fonts.load("600 40px 'EB Garamond'"), document.fonts.load("500 40px 'EB Garamond'"), document.fonts.load("400 26px 'Inter'")]).then(disegna, disegna);
-      } else disegna();
-    }
-    function scarica(b) {
-      var a = document.createElement('a'), url = URL.createObjectURL(imgFile);
-      a.href = url; a.download = T.share_file; document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-      /* dal computer l'immagine finisce anche negli appunti, per incollarla in
-         WhatsApp Web o in un'email senza cercare il file scaricato */
-      var o = b.getAttribute('data-label') || b.textContent, detto = function (t) {
-        b.setAttribute('data-label', o); b.textContent = t;
-        clearTimeout(b._t); b._t = setTimeout(function () { b.textContent = o; }, 4000);
-      };
-      detto(T.share_saved);
-      try {
-        if (navigator.clipboard && navigator.clipboard.write && window.ClipboardItem)
-          navigator.clipboard.write([new ClipboardItem({ 'image/png': imgFile })]).then(function () { detto(T.share_copied); }, function () {});
-      } catch (e) {}
-    }
-    function condividi(b) {
-      if (!imgFile) return;
-      var dati = { files: [imgFile], title: T.share_title };
-      if (imgFile.name && navigator.canShare && navigator.canShare(dati)) {
-        navigator.share(dati).catch(function (e) { if (!e || e.name !== 'AbortError') scarica(b); });
-      } else scarica(b);
-    }
-    shareBtns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        if (!imgData) return;
-        if (imgFile && imgTema === tema()) condividi(b);
-        else { imgFile = null; prepara(function () { condividi(b); }); }
-      });
-    });
+    var immagine = condivisione([].slice.call(panel.querySelectorAll('[data-role="share-img"]')), T);
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       /* data-optional: ogni frase si può lasciare in bianco, quindi nessuna
@@ -903,9 +923,7 @@
 
     function mostraRisultato(vaiAlRisultato) {
       var r = scorer(sums(), T, ui);
-      imgData = r.img || null; imgFile = null;
-      shareBtns.forEach(function (b) { b.hidden = !imgData; });
-      if (imgData) prepara();
+      immagine(r.img);
       ui.role('code').innerHTML = (r.box || codeHtml(r.groups)) + (r.legend ? '<p class="code-legend">' + esc(r.legend) + '</p>' : '');
       ui.role('detail').innerHTML = r.html;
       result.hidden = false;

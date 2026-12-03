@@ -584,6 +584,9 @@ h6.raggi-h { margin: 1.25rem 0 0.35rem; font-family: var(--font-sans); font-size
 .raggi-coppia .temp-profile { margin: 0; padding: 1.1rem 0.9rem 1.2rem; border: 0; border-radius: 0; }
 .raggi-coppia .temp-profile + .temp-profile { border-left: 0.5px solid var(--border-hover); }
 .raggi-coppia p { font-size: 16px; line-height: 1.55; margin-bottom: 0.4rem; }
+/* pulsante dell'immagine con i due raggi: nascosto finché manca un esito, e allora non deve lasciare spazio */
+.raggi-coppia + .result-buttons { margin: 0; }
+.raggi-coppia + .result-buttons .btn-test { margin-bottom: 1.5rem; }
 .raggi-esito-num { font-family: var(--font-display); font-weight: 500; font-size: 64px !important; line-height: 1 !important; color: var(--rg-t); margin: 0.5rem 0 0.35rem !important; }
 .raggi-esito-num small { font-size: 20px; }
 .raggi-esito + .raggi-esito { margin-top: 1rem; padding-top: 0.5rem; border-top: 0.5px solid var(--border); }
