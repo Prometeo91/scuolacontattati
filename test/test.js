@@ -49,7 +49,7 @@
    affermazioni da spuntare liberamente (data-optional) in tre sezioni, 15 per
    raggio (data-key r1…r7), in ordine sparso dentro ogni sezione
    (data-mescola, vedi setupPager). Conta le spunte: il raggio più alto è quello
-   indicato, a pari punteggio tutti, con l'invito a rifare il test (frasi_pari). Ogni pannello scrive poi il suo esito nel
+   indicato; a pari punteggio decide la domanda di spareggio (T.spareggio). Ogni pannello scrive poi il suo esito nel
    riquadro [data-raggi] del «Dialogo tra i due raggi» in fondo alla pagina.
 
    Risultato da mandare alla Scuola: ogni calcolo restituisce in `text` il
@@ -640,7 +640,7 @@
        T.raggi[k] = { nome, chiave, dialogo, blocchi }, e i blocchi sono
        { p: [paragrafi] }, { li: [voci] }, { motto } con un titolo h facoltativo,
        oppure { tre: [[titolo, voci], …] } per Percezione, Motivazione e Servizio. */
-    raggi: function (s, T, ui) {
+    raggi: function (s, T, ui, scelta) {
       var Lb = T.labels, R = T.raggi, keys = [1, 2, 3, 4, 5, 6, 7];
       var vals = keys.map(function (k) { return s['r' + k] || 0; });
       var tot = vals.reduce(function (a, b) { return a + b; }, 0);
@@ -650,6 +650,18 @@
       var order = keys.slice().sort(function (a, b) { return vals[b - 1] - vals[a - 1] || a - b; });
       var top = max ? order.filter(function (k) { return vals[k - 1] === max; }) : [];
       var lista = function (ks) { return ks.map(nome).join(' e '); };
+      /* pari merito: lo scioglie la domanda di spareggio (T.spareggio, vedi
+         chiedi in setupTest). scelta = "raggio|raggi alla pari": vale finché
+         i raggi alla pari sono gli stessi; senza una scelta valida non c'è
+         esito, e setupTest fa la domanda fra quei raggi */
+      var pari = top, sp = String(scelta || '').split('|');
+      if (top.length > 1 && T.spareggio) {
+        if (sp[1] === top.join(',') && top.indexOf(+sp[0]) >= 0) top = [+sp[0]];
+        else { ESITI[T.ruolo] = ''; COPPIA[T.ruolo] = null; raggiDialogo(); return { spareggio: top }; }
+      }
+      /* «4° e 5° Raggio», «3°, 4° e 5° Raggio» */
+      var gradi = pari.map(function (k) { return nome(k).split(' ')[0]; });
+      var notaPari = pari.length > top.length ? fmt(T.spareggio.nota, { tipi: gradi.slice(0, -1).join(', ') + ' e ' + nome(pari[pari.length - 1]) }) : '';
       var elenco = function (v) { return '<ul>' + v.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
       var profilo = function (k) {
         return (R[k].chiave ? '<p class="temp-profile-sub">' + esc(R[k].chiave) + '</p>' : '') + R[k].blocchi.map(function (b) {
@@ -681,7 +693,7 @@
       if (!max) h += '<p>' + esc(Lb.nessuna) + '</p>';
       else {
         h += '<h3>' + esc(fmt(top.length > 1 ? Lb.primario_pari : Lb.primario, { tipi: lista(top) })) + '</h3>' +
-          '<p>' + esc(fmt(top.length > 1 ? Lb.frasi_pari : Lb.frasi, { n: max })) + '</p>';
+          '<p>' + esc(fmt(top.length > 1 ? Lb.frasi_pari : Lb.frasi, { n: max })) + '</p>' + (notaPari ? '<p>' + esc(notaPari) + '</p>' : '');
       }
       h += '<h4 class="raggi-barre-t">' + esc(Lb.tabella) + '</h4><ul class="raggi-barre">';
       keys.forEach(function (k) {
@@ -712,7 +724,8 @@
         { t: Lb.img, c: 'muted', s: 28, sans: true, tight: true },
         { t: lista(top), c: 'gold', s: 76, tight: true }
       ].concat(top.map(function (k) { return { t: R[k].nome, c: 'text', s: 40, tight: true }; }),
-        top.length === 1 ? [{ gap: 14 }, { t: R[top[0]].dialogo, c: 'muted', s: 28, sans: true }] : [], [{ gap: 30 }],
+        top.length === 1 ? [{ gap: 14 }, { t: R[top[0]].dialogo, c: 'muted', s: 28, sans: true }] : [],
+        notaPari ? [{ t: notaPari, c: 'muted', s: 24, sans: true }] : [], [{ gap: 30 }],
         keys.map(function (k) { return { bar: nome(k), wide: true, frac: vals[k - 1] / 15, value: vals[k - 1] + ' / 15', col: '--r' + k }; })) };
       COPPIA[T.ruolo] = img && img.blocks; raggiDialogo();
       return { box: box, text: text, html: h, img: img };
@@ -921,8 +934,46 @@
       mostraRisultato(true);
     });
 
+    /* Domanda di spareggio (Sette Raggi, chiesta da Anna Carla nel dicembre
+       2026): se il calcolo trova più esiti alla pari, al posto del risultato
+       compare una domanda a scelta singola con le sole risposte di quegli
+       esiti, in ordine sparso e senza il loro nome. La scelta si salva con le
+       altre risposte (answers._sp) e il risultato si ricalcola. Testi in
+       T.spareggio: { titolo, intro, domanda, consegna, risposte, conferma,
+       manca, nota } */
+    var spBox = null;
+    function chiedi(ks, vai) {
+      var S = T.spareggio, o = ks.slice();
+      for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = o[i]; o[i] = o[j]; o[j] = t; }
+      if (!spBox) {
+        spBox = document.createElement('section');
+        spBox.className = 'test-result test-spareggio'; spBox.tabIndex = -1;
+        result.parentNode.insertBefore(spBox, result);
+        spBox.addEventListener('click', function (ev) {
+          if (!ev.target.closest('[data-role="sp-ok"]')) return;
+          var c = spBox.querySelector('input:checked');
+          if (!c) { spBox.querySelector('[data-role="sp-msg"]').textContent = S.manca; return; }
+          answers._sp = c.value + '|' + spBox.getAttribute('data-tra'); save(answers);
+          mostraRisultato(true);
+        });
+      }
+      spBox.setAttribute('data-tra', ks.join(','));
+      spBox.innerHTML = '<h2 id="' + LS + '-sp-t">' + esc(S.titolo) + '</h2><p>' + esc(S.intro) + '</p>' +
+        '<div role="radiogroup" aria-labelledby="' + LS + '-sp-d"><p class="sp-domanda" id="' + LS + '-sp-d">' + esc(S.domanda) + '</p>' +
+        '<p class="test-section-note">' + esc(S.consegna) + '</p>' +
+        o.map(function (k) {
+          return '<div class="q q-check"><label><input type="radio" name="' + LS + '-sp" value="' + k + '"><span class="q-mark" aria-hidden="true"></span><span class="q-text">' + esc(S.risposte[k]) + '</span></label></div>';
+        }).join('') + '</div>' +
+        '<div class="result-buttons"><button class="btn-test" type="button" data-role="sp-ok">' + esc(S.conferma) + '</button></div>' +
+        '<p class="test-scale-note" data-role="sp-msg" aria-live="polite"></p>';
+      spBox.hidden = false; result.hidden = true; immagine(null);
+      if (vai) { spBox.scrollIntoView({ behavior: 'smooth', block: 'start' }); spBox.focus({ preventScroll: true }); }
+    }
+
     function mostraRisultato(vaiAlRisultato) {
-      var r = scorer(sums(), T, ui);
+      var r = scorer(sums(), T, ui, answers._sp);
+      if (r.spareggio) { chiedi(r.spareggio, vaiAlRisultato); return; }
+      if (spBox) spBox.hidden = true;
       immagine(r.img);
       ui.role('code').innerHTML = (r.box || codeHtml(r.groups)) + (r.legend ? '<p class="code-legend">' + esc(r.legend) + '</p>' : '');
       ui.role('detail').innerHTML = r.html;
@@ -940,7 +991,7 @@
       if (!confirm(T.redo_confirm)) return;
       answers = {}; save(answers); form.reset();
       qs.forEach(function (q) { q.classList.remove('missing'); });
-      result.hidden = true;
+      result.hidden = true; if (spBox) spBox.hidden = true;
       if (scorer.azzera) scorer.azzera(T);
       if (pager) pager.reset();
       updateProgress();
