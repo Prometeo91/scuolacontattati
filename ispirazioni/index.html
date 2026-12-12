@@ -27,7 +27,7 @@
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=G-2NTMVVV5GB';
         document.head.appendChild(s);
-        gtag('config', 'G-2NTMVVV5GB', { 'anonymize_ip': true });
+        gtag('config', 'G-2NTMVVV5GB', { 'allow_google_signals': false, 'allow_ad_personalization_signals': false });
       }
     })();
   </script>
@@ -94,7 +94,7 @@
   <meta name="twitter:image" content="https://scuolacontattati.com/og-image.jpg?v=2"/>
 
  <!-- TYPOGRAPHY — EB Garamond (serif display) + Inter (sans body) — self-hosted, zero dipendenze esterne -->
-  <link rel="stylesheet" href="../style.css?v=aa668172"/>
+  <link rel="stylesheet" href="../style.css?v=cd0862be"/>
 
 </head>
 <body id="top">
@@ -309,7 +309,7 @@
     <hr class="footer-divider"/>
     <p><a href="tel:+393349991888" aria-label="Chiama Nicolaos al 334 999 1888">334 999 1888</a> &nbsp;·&nbsp; <span id="email-footer"></span></p>
     <p class="serif-footer serif-footer-quote">"Il lavoro su di sé è ricordare chi si è già."</p>
-    <p class="footer-copyright">© 2026 Scuola ContattaTi · Anna Carla Digregorio & Nicolaos Anifantis</p>
+    <p class="footer-copyright">© 2026 Scuola ContattaTi · Anna Carla Digregorio & Nicolaos Anifantis (P.IVA&nbsp;08713530726)</p>
   </div>
 </footer>
 <!-- Pulsanti fissi: WhatsApp, Condividi, torna su (un landmark, per i lettori di schermo) -->
@@ -332,7 +332,7 @@
 <!-- Cookie banner GDPR / ePrivacy -->
 <div id="cookie-banner" class="cookie-banner" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-desc" hidden>
   <p id="cookie-title" class="cookie-banner-title">Privacy &amp; cookie</p>
-  <p id="cookie-desc">Usiamo <strong>Google Analytics</strong> in forma anonima; il sito funziona anche se rifiuti. <a href="../privacy.html">Informativa</a>.</p>
+  <p id="cookie-desc">Con il tuo consenso usiamo <strong>Google Analytics</strong> per sapere quali pagine vengono lette; il sito funziona anche se rifiuti. <a href="../privacy.html">Informativa</a>.</p>
   <div class="cookie-actions">
     <button type="button" id="cookieReject" class="cookie-btn cookie-btn-reject">Rifiuta</button>
     <button type="button" id="cookieAccept" class="cookie-btn cookie-btn-accept">Accetto</button>
@@ -373,6 +373,6 @@
   next();
 })();
 </script>
-<script src="../app.js?v=7227365a" defer></script>
+<script src="../app.js?v=1e81a2f6" defer></script>
 </body>
 </html>

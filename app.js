@@ -102,7 +102,7 @@ function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
     s.src = 'https://www.googletagmanager.com/gtag/js?id=G-2NTMVVV5GB';
     document.head.appendChild(s);
     if(typeof gtag === 'function'){
-      gtag('config', 'G-2NTMVVV5GB', { 'anonymize_ip': true });
+      gtag('config', 'G-2NTMVVV5GB', { 'allow_google_signals': false, 'allow_ad_personalization_signals': false });
     }
   }
 

@@ -27,7 +27,7 @@
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=G-2NTMVVV5GB';
         document.head.appendChild(s);
-        gtag('config', 'G-2NTMVVV5GB', { 'anonymize_ip': true });
+        gtag('config', 'G-2NTMVVV5GB', { 'allow_google_signals': false, 'allow_ad_personalization_signals': false });
       }
     })();
   </script>
@@ -370,7 +370,7 @@
     </script>
 
  <!-- TYPOGRAPHY — EB Garamond (serif display) + Inter (sans body) — self-hosted, zero dipendenze esterne -->
-  <link rel="stylesheet" href="style.css?v=aa668172"/>
+  <link rel="stylesheet" href="style.css?v=cd0862be"/>
 
 </head>
 <body id="top">
@@ -498,6 +498,7 @@
       </div>
       <div class="video-facade-duration" aria-hidden="true">13:14</div>
     </div>
+    <p class="body-text-xxs mt-1 video-note">Il video si carica da YouTube solo quando premi play: da quel momento Google riceve il tuo indirizzo IP. <a href="privacy.html#cookie">Informativa</a></p>
     <noscript>
       <p style="text-align:center; margin-top:1rem;">
         <a href="https://www.youtube.com/watch?v=PGRpvB_6_rU" target="_blank" rel="noopener" style="color:var(--gold-light); font-family:var(--font-display); font-size:16px;">
@@ -1168,9 +1169,9 @@
             <summary>Leggi l'informativa</summary>
             <p><strong>Titolare del trattamento:</strong> Nicolaos Anifantis, P.IVA 08713530726, Via Giuseppe Capruzzi 316, 70124 Bari (BA). Email: <a href="mailto:scuola-contattati@libero.it">scuola-contattati@libero.it</a>.</p>
             <p><strong>Finalità:</strong> i dati che inserisci (nome, email, messaggio) vengono usati esclusivamente per risponderti. Non vengono ceduti a terzi, non vengono usati per finalità commerciali o newsletter.</p>
-            <p><strong>Conservazione:</strong> i messaggi vengono conservati il tempo necessario a gestire la conversazione, poi eliminati.</p>
+            <p><strong>Conservazione:</strong> i messaggi vengono conservati fino a 24 mesi dall'ultimo scambio, poi eliminati.</p>
             <p><strong>Diritti:</strong> puoi in qualsiasi momento chiedere la cancellazione dei tuoi dati scrivendoci all'indirizzo email che compare qui sopra.</p>
-            <p><strong>Invio del form:</strong> il messaggio viene recapitato tramite il servizio Formspree (formspree.io), che agisce come responsabile del trattamento.</p>
+            <p><strong>Invio del form:</strong> il messaggio viene recapitato tramite il servizio Formspree (Formspree, Inc., Stati Uniti), che agisce come responsabile del trattamento. <a href="privacy.html">Informativa completa</a>.</p>
           </details>
         </label>
       </div>
@@ -1266,7 +1267,7 @@
     <hr class="footer-divider"/>
     <p><a href="tel:+393349991888" aria-label="Chiama Nicolaos al 334 999 1888">334 999 1888</a> &nbsp;·&nbsp; <span id="email-footer"></span></p>
     <p class="serif-footer serif-footer-quote">"Il lavoro su di sé è ricordare chi si è già."</p>
-    <p class="footer-copyright">© 2026 Scuola ContattaTi · Anna Carla Digregorio & Nicolaos Anifantis</p>
+    <p class="footer-copyright">© 2026 Scuola ContattaTi · Anna Carla Digregorio & Nicolaos Anifantis (P.IVA&nbsp;08713530726)</p>
   </div>
 </footer>
 <!-- Pulsanti fissi: WhatsApp, Condividi, torna su (un landmark, per i lettori di schermo) -->
@@ -1289,7 +1290,7 @@
 <!-- Cookie banner GDPR / ePrivacy -->
 <div id="cookie-banner" class="cookie-banner" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-desc" hidden>
   <p id="cookie-title" class="cookie-banner-title">Privacy &amp; cookie</p>
-  <p id="cookie-desc">Usiamo <strong>Google Analytics</strong> in forma anonima; il sito funziona anche se rifiuti. <a href="privacy.html">Informativa</a>.</p>
+  <p id="cookie-desc">Con il tuo consenso usiamo <strong>Google Analytics</strong> per sapere quali pagine vengono lette; il sito funziona anche se rifiuti. <a href="privacy.html">Informativa</a>.</p>
   <div class="cookie-actions">
     <button type="button" id="cookieReject" class="cookie-btn cookie-btn-reject">Rifiuta</button>
     <button type="button" id="cookieAccept" class="cookie-btn cookie-btn-accept">Accetto</button>
@@ -1352,7 +1353,7 @@
 })();
 </script>
 <script src="data/eventi.js?v=89a72091" defer></script>
-<script src="app.js?v=7227365a" defer></script>
+<script src="app.js?v=1e81a2f6" defer></script>
 <script>
 /* SIGILLI GIOCHI — mostra ✦ sulle card dei giochi completati */
 (function(){

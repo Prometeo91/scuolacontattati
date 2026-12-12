@@ -27,7 +27,7 @@
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=G-2NTMVVV5GB';
         document.head.appendChild(s);
-        gtag('config', 'G-2NTMVVV5GB', { 'anonymize_ip': true });
+        gtag('config', 'G-2NTMVVV5GB', { 'allow_google_signals': false, 'allow_ad_personalization_signals': false });
       }
     })();
   </script>
@@ -372,7 +372,7 @@
     </script>
 
  <!-- TYPOGRAPHY — EB Garamond (serif display) + Inter (sans body) — self-hosted, zero dipendenze esterne -->
-  <link rel="stylesheet" href="../style.css?v=aa668172"/>
+  <link rel="stylesheet" href="../style.css?v=cd0862be"/>
 
 </head>
 <body id="top">
@@ -497,6 +497,7 @@
       </div>
       <div class="video-facade-duration" aria-hidden="true">13:14</div>
     </div>
+    <p class="body-text-xxs mt-1 video-note">The video loads from YouTube only when you press play: from then on Google receives your IP address. <a href="privacy.html#cookie">Privacy notice</a></p>
     <noscript>
       <p style="text-align:center; margin-top:1rem;">
         <a href="https://www.youtube.com/watch?v=PGRpvB_6_rU" target="_blank" rel="noopener" style="color:var(--gold-light); font-family:var(--font-display); font-size:16px;">
@@ -1166,9 +1167,9 @@
             <summary>Read the privacy notice</summary>
             <p><strong>Data controller:</strong> Nicolaos Anifantis, P.IVA 08713530726, Via Giuseppe Capruzzi 316, 70124 Bari (BA). Email: <a href="mailto:scuola-contattati@libero.it">scuola-contattati@libero.it</a>.</p>
             <p><strong>Purpose:</strong> the data you enter (name, email, message) are used exclusively to reply to you. They are not shared with third parties, nor used for commercial purposes or newsletters.</p>
-            <p><strong>Retention:</strong> messages are kept for the time necessary to manage the conversation, then deleted.</p>
+            <p><strong>Retention:</strong> messages are kept for up to 24 months from the last exchange, then deleted.</p>
             <p><strong>Rights:</strong> you may request the deletion of your data at any time by writing to the email address shown above.</p>
-            <p><strong>Form delivery:</strong> the message is delivered via the Formspree service (formspree.io), which acts as data processor.</p>
+            <p><strong>Form delivery:</strong> the message is delivered via the Formspree service (Formspree, Inc., United States), which acts as data processor. <a href="privacy.html">Full privacy notice</a>.</p>
           </details>
         </label>
       </div>
@@ -1264,7 +1265,7 @@
     <hr class="footer-divider"/>
     <p><a href="tel:+393349991888" aria-label="Call Nicolaos at 334 999 1888">334 999 1888</a> &nbsp;·&nbsp; <span id="email-footer"></span></p>
     <p class="serif-footer serif-footer-quote">"Working on yourself means remembering who you already are."</p>
-    <p class="footer-copyright">© 2026 Scuola ContattaTi · Anna Carla Digregorio & Nicolaos Anifantis</p>
+    <p class="footer-copyright">© 2026 Scuola ContattaTi · Anna Carla Digregorio & Nicolaos Anifantis (VAT no.&nbsp;IT08713530726)</p>
   </div>
 </footer>
 <!-- Pulsanti fissi: WhatsApp, Condividi, torna su (un landmark, per i lettori di schermo) -->
@@ -1287,7 +1288,7 @@
 <!-- Cookie banner GDPR / ePrivacy -->
 <div id="cookie-banner" class="cookie-banner" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-desc" hidden>
   <p id="cookie-title" class="cookie-banner-title">Privacy &amp; cookie</p>
-  <p id="cookie-desc">We use <strong>Google Analytics</strong> anonymously; the site works even if you decline. <a href="privacy.html">Privacy notice</a>.</p>
+  <p id="cookie-desc">With your consent we use <strong>Google Analytics</strong> to see which pages are read; the site works even if you decline. <a href="privacy.html">Privacy notice</a>.</p>
   <div class="cookie-actions">
     <button type="button" id="cookieReject" class="cookie-btn cookie-btn-reject">Decline</button>
     <button type="button" id="cookieAccept" class="cookie-btn cookie-btn-accept">Accept</button>
@@ -1350,7 +1351,7 @@
 })();
 </script>
 <script src="../data/eventi.js?v=89a72091" defer></script>
-<script src="../app.js?v=7227365a" defer></script>
+<script src="../app.js?v=1e81a2f6" defer></script>
 <script>
 /* GAME SEALS — show ✦ on completed game cards */
 (function(){

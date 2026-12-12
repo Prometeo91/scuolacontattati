@@ -1317,6 +1317,7 @@ section#insegnamenti, section#seminario, section#faq {
 @media (max-width: 800px) {
   .video-facade-bg { background-image: linear-gradient(to bottom, rgba(10,8,20,0.32) 0%, rgba(10,8,20,0.16) 45%, rgba(10,8,20,0.74) 100%), url('images/video-copertina-800.webp'); }
 }
+.video-note a { color: var(--gold-light); text-underline-offset: 3px; }
 .video-facade-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.25); transition: background var(--t-base); z-index: 3; }
 .video-facade:hover .video-facade-overlay,
 .video-facade:focus-visible .video-facade-overlay { background: rgba(0,0,0,0.1); }
