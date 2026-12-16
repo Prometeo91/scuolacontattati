@@ -229,7 +229,10 @@ servono solo alle regole del tema chiaro (`--gold-ink`, `--bg-3`,
 `--input-text`, `--tag-studio-text`) stanno in fondo al blocco
 `[data-theme="light"]`. Da dicembre 2026 in `style.css` nessun colore è
 scritto a mano fuori da questi due blocchi: un colore nuovo si aggiunge lì,
-nella coppia scuro/chiaro se deve cambiare col tema.
+nella coppia scuro/chiaro se deve cambiare col tema. Lo stesso vale per i
+fogli di stile propri dei test (`test/test.css`), dei giochi
+(`giochi/styles.css`) e dei cinque giochi d'avventura
+(`il-cammino-alchimista/rpg.css`), ognuno con le sue variabili in cima.
 
 **La regola dell'oro unico.** L'oro è l'unica famiglia d'accento. Un secondo
 colore va introdotto solo se porta un'informazione che l'oro non può portare.

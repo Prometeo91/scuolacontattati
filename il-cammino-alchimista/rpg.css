@@ -8,6 +8,25 @@
 [data-theme="light"][data-act="albedo"]  { --act-glow: rgba(100,130,180,0.08); }
 [data-theme="light"][data-act="rubedo"]  { --act-glow: rgba(200,100,40,0.08); }
 
+/* Colori delle quattro qualità e del sigillo del boss (dicembre 2026, prima
+   erano scritti nelle regole). Per ogni qualità: i canali del fondo e del
+   bordo dell'icona, i due estremi della barra (uguali nei due temi) e il
+   colore dell'icona, più scuro nel tema chiaro. Il viola del non-giudizio è
+   --purple / --purple-soft di giochi/styles.css. */
+:root {
+  --presenza-rgb: 120,160,220;    --presenza-1: #5a8ac0;  --presenza-2: #8ab4e8;  --presenza: #8ab4e8;
+  --volonta-rgb: 220,160,60;      --volonta-1: #b08030;   --volonta-2: #e0b050;   --volonta: #e0b050;
+  --nongiudizio-rgb: 160,120,200;
+  --compassione-rgb: 200,100,120; --compassione-1: #a04050; --compassione-2: #e09090; --compassione: #e09090;
+  --seal-rgb: 200,80,60;
+  --seal-default: #ccc;           /* simbolo del sigillo fuori dai tre atti */
+}
+[data-theme="light"] {
+  --presenza: #3a6fa0;
+  --volonta: #8a6a10;
+  --compassione: #a04050;
+}
+
 body::after {
   content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
   background: radial-gradient(ellipse 800px 600px at 50% 80%, var(--act-glow, transparent), transparent 70%);
@@ -30,22 +49,18 @@ body::after {
   display: flex; align-items: center; justify-content: center;
   font-size: 14px; border: 0.5px solid var(--border);
 }
-.rpg-stat-icon.presenza   { background: rgba(120,160,220,0.12); color: #8ab4e8; border-color: rgba(120,160,220,0.3); }
-.rpg-stat-icon.volonta    { background: rgba(220,160,60,0.12);  color: #e0b050; border-color: rgba(220,160,60,0.3); }
-.rpg-stat-icon.nongiudizio{ background: rgba(160,120,200,0.12); color: #b49fe0; border-color: rgba(160,120,200,0.3); }
-.rpg-stat-icon.compassione{ background: rgba(200,100,120,0.12); color: #e09090; border-color: rgba(200,100,120,0.3); }
-[data-theme="light"] .rpg-stat-icon.presenza    { color: #3a6fa0; }
-[data-theme="light"] .rpg-stat-icon.volonta     { color: #8a6a10; }
-[data-theme="light"] .rpg-stat-icon.nongiudizio { color: #6b5a9e; }
-[data-theme="light"] .rpg-stat-icon.compassione { color: #a04050; }
+.rpg-stat-icon.presenza   { background: rgba(var(--presenza-rgb),0.12); color: var(--presenza); border-color: rgba(var(--presenza-rgb),0.3); }
+.rpg-stat-icon.volonta    { background: rgba(var(--volonta-rgb),0.12);  color: var(--volonta); border-color: rgba(var(--volonta-rgb),0.3); }
+.rpg-stat-icon.nongiudizio{ background: rgba(var(--nongiudizio-rgb),0.12); color: var(--purple-soft); border-color: rgba(var(--nongiudizio-rgb),0.3); }
+.rpg-stat-icon.compassione{ background: rgba(var(--compassione-rgb),0.12); color: var(--compassione); border-color: rgba(var(--compassione-rgb),0.3); }
 .rpg-stat-info { flex: 1; min-width: 0; }
 .rpg-stat-name { font-size: 13px;   color: var(--text-muted); line-height: 1; margin-bottom: 3px; }
-.rpg-stat-bar { height: 5px; border-radius: 3px; background: var(--surface); overflow: hidden; border: 0.5px solid rgba(255,255,255,0.06); }
+.rpg-stat-bar { height: 5px; border-radius: 3px; background: var(--surface); overflow: hidden; border: 0.5px solid rgba(var(--white-rgb),0.06); }
 .rpg-stat-fill { height: 100%; border-radius: 3px; transition: width 0.6s ease; min-width: 0; }
-.rpg-stat-fill.presenza    { background: linear-gradient(90deg, #5a8ac0, #8ab4e8); }
-.rpg-stat-fill.volonta     { background: linear-gradient(90deg, #b08030, #e0b050); }
-.rpg-stat-fill.nongiudizio { background: linear-gradient(90deg, #7b5ea7, #b49fe0); }
-.rpg-stat-fill.compassione { background: linear-gradient(90deg, #a04050, #e09090); }
+.rpg-stat-fill.presenza    { background: linear-gradient(90deg, var(--presenza-1), var(--presenza-2)); }
+.rpg-stat-fill.volonta     { background: linear-gradient(90deg, var(--volonta-1), var(--volonta-2)); }
+.rpg-stat-fill.nongiudizio { background: linear-gradient(90deg, var(--purple), var(--purple-pale)); }
+.rpg-stat-fill.compassione { background: linear-gradient(90deg, var(--compassione-1), var(--compassione-2)); }
 .rpg-stat-val { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--text-muted); min-width: 20px; text-align: right; }
 
 /* ── Level badge ── */
@@ -64,7 +79,7 @@ body::after {
   background: var(--surface-2); border: 0.5px solid var(--border); border-radius: 16px;
   padding: clamp(1.3rem, 4vw, 2rem); position: relative;
 }
-[data-theme="light"] .rpg-scene { box-shadow: 0 2px 14px rgba(80,60,30,0.07); }
+[data-theme="light"] .rpg-scene { box-shadow: 0 2px 14px rgba(var(--umber-rgb),0.07); }
 .rpg-scene::before {
   content: ''; position: absolute; inset: 7px; border-radius: 11px;
   border: 0.5px solid rgba(var(--gold-rgb),0.12); pointer-events: none;
@@ -92,8 +107,8 @@ body::after {
 .rpg-choice:hover:not(:disabled) { border-color: var(--border-hover); background: var(--surface-hover); }
 .rpg-choice:active:not(:disabled) { transform: scale(0.99); }
 .rpg-choice:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.rpg-choice.chosen-conscious { border-color: var(--green); background: rgba(29,158,117,0.12); }
-.rpg-choice.chosen-mechanical { border-color: var(--danger); background: rgba(216,85,79,0.10); }
+.rpg-choice.chosen-conscious { border-color: var(--green); background: rgba(var(--green-rgb),0.12); }
+.rpg-choice.chosen-mechanical { border-color: var(--danger); background: rgba(var(--danger-rgb),0.10); }
 .rpg-choice.chosen-neutral { border-color: var(--gold); background: rgba(var(--gold-rgb),0.10); }
 .rpg-choice.dim { opacity: 0.45; }
 /* un glifo oltre al colore, come «✦ Esatto / ○ Non esatto» nei quiz */
@@ -117,10 +132,8 @@ body::after {
   font-size: 14px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
   margin-right: 6px; margin-bottom: 4px;
 }
-.rpg-stat-change.positive { background: rgba(29,158,117,0.14); color: var(--green-soft); }
-.rpg-stat-change.negative { background: rgba(216,85,79,0.12); color: #f0a59f; }
-[data-theme="light"] .rpg-stat-change.positive { color: #0f7a52; }
-[data-theme="light"] .rpg-stat-change.negative { color: #b5443e; }
+.rpg-stat-change.positive { background: rgba(var(--green-rgb),0.14); color: var(--green-soft); }
+.rpg-stat-change.negative { background: rgba(var(--danger-rgb),0.12); color: var(--danger-soft); }
 .rpg-teaching {
   font-family: var(--font-display); font-style: italic; font-size: 16px;
   line-height: 1.6; color: var(--gold-light); margin-top: 0.8rem;
@@ -160,11 +173,11 @@ body::after {
   width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1.2rem;
   border: 1.5px solid var(--act-accent2, var(--danger));
   display: flex; align-items: center; justify-content: center;
-  font-size: 36px; color: var(--act-accent, #ccc);
-  background: rgba(200,80,60,0.08);
+  font-size: 36px; color: var(--act-accent, var(--seal-default));
+  background: rgba(var(--seal-rgb),0.08);
   animation: boss-pulse 2s ease-in-out infinite;
 }
-@keyframes boss-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(200,80,60,0); } 50% { box-shadow: 0 0 30px 4px rgba(200,80,60,0.2); } }
+@keyframes boss-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(var(--seal-rgb),0); } 50% { box-shadow: 0 0 30px 4px rgba(var(--seal-rgb),0.2); } }
 .rpg-boss-name {
   font-family: var(--font-display); font-weight: 500;
   font-size: clamp(24px, 5vw, 36px); color: var(--text); margin-bottom: 0.5rem;

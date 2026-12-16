@@ -51,6 +51,15 @@
   --r1-b: #a3362a; --r2-b: #2f4f8f; --r3-b: #35713f; --r4-b: #a87d10; --r5-b: #a94e18; --r6-b: #a8456f; --r7-b: #6b4a9a;
   --r-on: #f8f2e6; --r4-on: #1a1000;
   --card: rgba(255,255,255,0.05);
+  /* Tinte di base, uguali nei due temi, e le coppie che sostituiscono i colori
+     scritti a mano nelle regole (dicembre 2026): come in style.css */
+  --white-rgb: 255,255,255;
+  --black-rgb: 0,0,0;
+  --haze-rgb: 46,31,110;        /* foschia viola dall'alto, tema scuro */
+  --nav-bg: rgba(13,11,26,0.9);
+  --bar-bg: rgba(13,11,26,0.92); /* barra delle azioni in fondo al test */
+  --footer-bg: rgba(0,0,0,0.55);
+  --card-soft: rgba(255,255,255,0.018);
 }
 [data-theme="light"] {
   /* stessi valori del tema chiaro di style.css */
@@ -72,6 +81,12 @@
   --r1: #a3362a; --r2: #2f4f8f; --r3: #35713f; --r4: #a87d10; --r5: #a94e18; --r6: #a8456f; --r7: #6b4a9a;
   --r1-t: #a3362a; --r2-t: #2f4f8f; --r3-t: #2f6a3a; --r4-t: #755808; --r5-t: #9c4612; --r6-t: #a03d68; --r7-t: #6b4a9a;
   --card: #ede2ca;
+  --nav-bg: rgba(245,240,232,0.92);
+  --bar-bg: rgba(245,240,232,0.94);
+  --footer-bg: rgba(30,25,18,0.92);  /* nel chiaro il footer resta scuro */
+  --card-soft: rgba(255,255,255,0.6);
+  --footer-text: #c4b8d0;
+  --footer-link-hover: #e8c97a;
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
@@ -91,7 +106,7 @@ body {
 }
 body::before {
   content: ''; position: fixed; inset: 0;
-  background: radial-gradient(ellipse at 50% 0%, rgba(46,31,110,0.28) 0%, transparent 65%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(var(--haze-rgb),0.28) 0%, transparent 65%);
   pointer-events: none; z-index: 0;
 }
 [data-theme="light"] body::before {
@@ -101,12 +116,11 @@ body::before {
 /* NAV */
 nav.topnav {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(13,11,26,0.9); backdrop-filter: blur(16px);
+  background: var(--nav-bg); backdrop-filter: blur(16px);
   border-bottom: 0.5px solid var(--border);
   display: flex; align-items: center; justify-content: space-between;
   padding: 1rem 2.5rem;
 }
-[data-theme="light"] nav.topnav { background: rgba(245,240,232,0.92); }
 .nav-logo {
   font-family: var(--font-display); font-size: 20px; font-weight: 600;
   color: var(--gold-light); letter-spacing: 0.04em; text-decoration: none;
@@ -213,15 +227,14 @@ ol li::marker { color: var(--gold); font-family: var(--font-display); font-style
 /* CARD */
 .info-card {
   position: relative;
-  background: rgba(255,255,255,0.018);
+  background: var(--card-soft);
   border: 0.5px solid var(--border);
   border-radius: 14px;
   padding: 1.5rem 1.75rem;
   margin: 1.25rem 0;
 }
 [data-theme="light"] .info-card {
-  background: rgba(255,255,255,0.6);
-  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  box-shadow: 0 1px 4px rgba(var(--black-rgb),0.06);
 }
 .info-card::before {
   content: ''; position: absolute;
@@ -249,16 +262,16 @@ ol li::marker { color: var(--gold); font-family: var(--font-display); font-style
 
 /* FOOTER */
 footer {
-  background: rgba(0,0,0,0.55);
+  background: var(--footer-bg);
   border-top: 0.5px solid var(--border);
   color: var(--text-muted);
   text-align: center;
   padding: 3rem 2rem 2.5rem;
 }
-[data-theme="light"] footer { background: rgba(30,25,18,0.92); color: #c4b8d0; }
-[data-theme="light"] footer p { color: #c4b8d0; }
-[data-theme="light"] footer a { color: #c4b8d0; }
-[data-theme="light"] footer a:hover { color: #e8c97a; }
+[data-theme="light"] footer,
+[data-theme="light"] footer p,
+[data-theme="light"] footer a { color: var(--footer-text); }
+[data-theme="light"] footer a:hover { color: var(--footer-link-hover); }
 .footer-logo {
   font-family: var(--font-display); font-size: 22px; font-weight: 600;
   color: var(--gold-light); margin-bottom: 0.5rem; letter-spacing: 0.02em;
@@ -375,10 +388,9 @@ h2 .el-glyph { margin-right: 0.1em; }
   position: sticky; bottom: 0; z-index: 50;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem;
   margin: 2.5rem -1rem 0; padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
-  background: rgba(13,11,26,0.92); backdrop-filter: blur(12px);
+  background: var(--bar-bg); backdrop-filter: blur(12px);
   border-top: 0.5px solid var(--border);
 }
-[data-theme="light"] .test-actions { background: rgba(245,240,232,0.94); }
 .test-progress { font-size: 14px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 /* un segmento per sezione (o per pagina), che si riempie d'oro con le
    risposte; lo costruisce test.js. Nei test a pagine la pagina aperta ha la
@@ -448,8 +460,7 @@ a.btn-test-ghost:hover { color: var(--gold-light); }
    eccesso attenuata) e le tacche alle soglie; dominante e mancante hanno il
    bordo e il nome in oro chiaro */
 .el-cards { display: flex; flex-direction: column; gap: 0.75rem; margin: 0.5rem 0 1.25rem; }
-.el-card { padding: 0.9rem 1.1rem 1rem; border-radius: 14px; border: 0.5px solid var(--border); background: rgba(255,255,255,0.018); }
-[data-theme="light"] .el-card { background: rgba(255,255,255,0.6); }
+.el-card { padding: 0.9rem 1.1rem 1rem; border-radius: 14px; border: 0.5px solid var(--border); background: var(--card-soft); }
 .el-card.off { border-color: var(--border-hover); }
 .el-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
 .el-name { display: inline-flex; align-items: center; gap: 0.4em; font-family: var(--font-display); font-size: 21px; font-weight: 600; color: var(--text); }
