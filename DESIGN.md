@@ -218,8 +218,18 @@ semitrasparente si scrive `rgba(var(--gold-rgb), 0.12)`, mai
 `rgba(201,151,58,0.12)`. `--gold-rgb` vale `201,151,58` nel tema scuro e
 `184,138,46` in Pergamena: un oro medio e non `--gold`, perché l'oro scuro a
 bassa opacità su pergamena diventa color fango. Lo stesso per
-`--gold-light-rgb`. Gli override `[data-theme="light"]` che usano toni scuri
-scritti a mano (`rgba(120,90,30,x)`) sono scelte puntuali e restano.
+`--gold-light-rgb`.
+
+**Le tinte di base.** I colori che non cambiano col tema (bianco e nero delle
+ombre, i veli sul cielo e sulla copertina del video, i bruni delle ombre e
+dei bordi di Pergamena, il verde di WhatsApp, il rosso del conto alla
+rovescia) stanno in fondo a `:root`, quasi tutti come canali RGB:
+`rgba(var(--umber-rgb), 0.07)`, `rgba(var(--bronze-rgb), 0.3)`. Quelli che
+servono solo alle regole del tema chiaro (`--gold-ink`, `--bg-3`,
+`--input-text`, `--tag-studio-text`) stanno in fondo al blocco
+`[data-theme="light"]`. Da dicembre 2026 in `style.css` nessun colore è
+scritto a mano fuori da questi due blocchi: un colore nuovo si aggiunge lì,
+nella coppia scuro/chiaro se deve cambiare col tema.
 
 **La regola dell'oro unico.** L'oro è l'unica famiglia d'accento. Un secondo
 colore va introdotto solo se porta un'informazione che l'oro non può portare.
