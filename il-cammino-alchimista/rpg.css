@@ -54,14 +54,14 @@ body::after {
 .rpg-stat-icon.nongiudizio{ background: rgba(var(--nongiudizio-rgb),0.12); color: var(--purple-soft); border-color: rgba(var(--nongiudizio-rgb),0.3); }
 .rpg-stat-icon.compassione{ background: rgba(var(--compassione-rgb),0.12); color: var(--compassione); border-color: rgba(var(--compassione-rgb),0.3); }
 .rpg-stat-info { flex: 1; min-width: 0; }
-.rpg-stat-name { font-size: 13px;   color: var(--text-muted); line-height: 1; margin-bottom: 3px; }
+.rpg-stat-name { font-size: 14px;   color: var(--text-muted); line-height: 1; margin-bottom: 3px; }
 .rpg-stat-bar { height: 5px; border-radius: 3px; background: var(--surface); overflow: hidden; border: 0.5px solid rgba(var(--white-rgb),0.06); }
 .rpg-stat-fill { height: 100%; border-radius: 3px; transition: width 0.6s ease; min-width: 0; }
 .rpg-stat-fill.presenza    { background: linear-gradient(90deg, var(--presenza-1), var(--presenza-2)); }
 .rpg-stat-fill.volonta     { background: linear-gradient(90deg, var(--volonta-1), var(--volonta-2)); }
 .rpg-stat-fill.nongiudizio { background: linear-gradient(90deg, var(--purple), var(--purple-pale)); }
 .rpg-stat-fill.compassione { background: linear-gradient(90deg, var(--compassione-1), var(--compassione-2)); }
-.rpg-stat-val { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--text-muted); min-width: 20px; text-align: right; }
+.rpg-stat-val { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--text-muted); min-width: 20px; text-align: right; }
 
 /* ── Level badge ── */
 .rpg-level {

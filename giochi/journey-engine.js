@@ -54,7 +54,7 @@ function pianoVars(hex){
 function luceBar(){
   const pct=Math.round(Math.max(0,S.luce)/MAX_LUCE*100);
   return frag(`<div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem">
-    <span style="font-size:13px;color:var(--gold);letter-spacing:0.06em;font-variant-caps:all-small-caps;min-width:40px">${esc(t("luce"))}</span>
+    <span style="font-size:14px;color:var(--gold);min-width:40px">${esc(t("luce"))}</span>
     <div style="flex:1;height:8px;border-radius:4px;background:var(--surface);border:0.5px solid var(--border);overflow:hidden">
       <div class="luce-fill" style="height:100%;border-radius:4px;background:linear-gradient(90deg,#c9973a,#e8c97a);transition:width 0.6s ease;width:${pct}%"></div>
     </div>
