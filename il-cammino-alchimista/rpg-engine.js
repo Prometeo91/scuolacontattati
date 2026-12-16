@@ -112,7 +112,7 @@ function renderActIntro(){
   const actKey=ACT_KEYS[S.act];
   const n=frag('<div class="rpg-act-intro"></div>');
   n.appendChild(frag(`<div class="rpg-act-numeral">⟐ ${esc(t("scene")!=="Trial"?"ATTO":"ACT")} ${ACT_NUMS[S.act]} ⟐</div>`));
-  n.appendChild(frag(`<div class="rpg-act-title">${esc(t("act_"+actKey))}</div>`));
+  n.appendChild(frag(`<h1 class="rpg-act-title">${esc(t("act_"+actKey))}</h1>`));
   n.appendChild(frag(`<div class="rpg-act-sub">${esc(t("act_"+actKey+"_sub"))}</div>`));
   n.appendChild(frag('<div class="gold-rule"><span class="g">◆ ◆ ◆</span></div>'));
   n.appendChild(frag(`<div class="rpg-act-desc">${esc(t("act_"+actKey+"_desc"))}</div>`));
@@ -132,7 +132,7 @@ function renderScene(){
   n.appendChild(buildProgress());
   // Scene card
   const card=frag('<div class="rpg-scene"></div>');
-  card.appendChild(frag(`<div class="rpg-scene-prompt">${esc(t("scene"))} ${S.scene+1} ${esc(t("of"))} ${act.scenes.length}</div>`));
+  card.appendChild(frag(`<h1 class="rpg-scene-prompt">${esc(t("scene"))} ${S.scene+1} ${esc(t("of"))} ${act.scenes.length}</h1>`));
   card.appendChild(frag(`<div class="rpg-scene-text">${esc(L(sc.text))}</div>`));
   // Choices
   const choicesW=frag(`<div class="rpg-choices"></div>`);
@@ -227,7 +227,7 @@ function renderBossIntro(){
   const seals=["☾","◈","✦"];
   n.appendChild(frag(`<div class="rpg-boss-seal">${seals[S.act]||"◈"}</div>`));
   n.appendChild(frag(`<div class="rpg-act-numeral">${esc(t("bossEncounter"))}</div>`));
-  n.appendChild(frag(`<div class="rpg-boss-name">${esc(L(boss.name))}</div>`));
+  n.appendChild(frag(`<h1 class="rpg-boss-name">${esc(L(boss.name))}</h1>`));
   n.appendChild(frag(`<div class="rpg-boss-desc">${esc(L(boss.intro))}</div>`));
   const btn=frag(`<button class="btn btn-primary" style="margin-top:2rem">${esc(t("face"))} →</button>`);
   btn.addEventListener("click",()=>{S.screen="boss";S.answered=false;save();renderBossPhase();});
@@ -243,7 +243,7 @@ function renderBossPhase(){
   n.appendChild(buildLevelBadge());
   n.appendChild(buildStatsPanel());
   // Phase indicator
-  n.appendChild(frag(`<div class="rpg-act-numeral" style="text-align:left;margin-bottom:0.6rem">${esc(L(boss.name))} — ${esc(t("bossPhase"))} ${S.bossPhase+1}/3</div>`));
+  n.appendChild(frag(`<h1 class="rpg-act-numeral" style="text-align:left;margin-bottom:0.6rem">${esc(L(boss.name))} — ${esc(t("bossPhase"))} ${S.bossPhase+1}/3</h1>`));
   const card=frag('<div class="rpg-scene" style="border-color:var(--act-accent2,var(--danger))"></div>');
   card.appendChild(frag(`<div class="rpg-scene-text" style="border-color:var(--act-accent2,var(--danger))">${esc(L(ph.text))}</div>`));
   const choicesW=frag('<div class="rpg-choices"></div>');
@@ -309,7 +309,7 @@ function renderActComplete(){
   const isLastAct=S.act>=2;
   const n=frag('<div class="rpg-act-intro"></div>');
   n.appendChild(frag(`<div class="rpg-act-numeral">✦ ${esc(t("actComplete")).toUpperCase()} ✦</div>`));
-  n.appendChild(frag(`<div class="rpg-act-title">${esc(t("act_"+actKey))}</div>`));
+  n.appendChild(frag(`<h1 class="rpg-act-title">${esc(t("act_"+actKey))}</h1>`));
   n.appendChild(frag(`<div class="rpg-act-sub">${esc(t("act_"+actKey+"_sub"))}</div>`));
   n.appendChild(frag('<div class="gold-rule"><span class="g">◆ ◆ ◆</span></div>'));
   // Stats gained this act
@@ -340,7 +340,7 @@ function renderProfile(){
   const arch=getArchetype();
   const n=frag('<div class="rpg-profile"></div>');
   n.appendChild(frag(`<div class="rpg-profile-seal">${lv.glyph}</div>`));
-  n.appendChild(frag(`<h2>${esc(t("yourProfile"))}</h2>`));
+  n.appendChild(frag(`<h1>${esc(t("yourProfile"))}</h1>`));
   n.appendChild(frag(`<div class="rpg-profile-level">${esc(t("level"))}: ${esc(t("lv_"+lv.key))} — ${tot} ${esc(t("finalScore"))}</div>`));
   n.appendChild(frag(`<div class="rpg-profile-archetype">${esc(t(arch+""))}</div>`));
   // Stats grid

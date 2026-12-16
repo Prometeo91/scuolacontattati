@@ -61,8 +61,8 @@ function renderScene(key){
   if(sc.chapter){
     n.appendChild(frag(`<div class="rpg-act-numeral" style="text-align:center;margin-bottom:0.3rem">${esc(t("chapter"))} ${sc.chapter}</div>`));
   }
-  // h2 con il focus a ogni scena: lo screen reader legge dove si è arrivati
-  n.appendChild(frag(`<h2 class="rpg-act-title" tabindex="-1" style="text-align:center;font-size:clamp(22px,5vw,34px);margin-bottom:1.5rem">${esc(L(sc.title))}</h2>`));
+  // h1 con il focus a ogni scena: lo screen reader legge dove si è arrivati
+  n.appendChild(frag(`<h1 class="rpg-act-title" tabindex="-1" style="text-align:center;font-size:clamp(22px,5vw,34px);margin-bottom:1.5rem">${esc(L(sc.title))}</h1>`));
   // Scene card
   const card=frag('<div class="rpg-scene"></div>');
   card.appendChild(frag(`<div class="rpg-scene-text">${nl2br(L(sc.text))}</div>`));
@@ -115,14 +115,14 @@ function renderScene(key){
   n.appendChild(card);
   mount(n);
   window.scrollTo({top:0,behavior:"smooth"});
-  n.querySelector("h2").focus({preventScroll:true});
+  n.querySelector("h1").focus({preventScroll:true});
 }
 
 function renderEnding(endingKey){
   const endData=D.endings[endingKey]||{glyph:"?",score:0};
   const n=frag('<div class="rpg-profile"></div>');
   n.appendChild(frag(`<div class="rpg-profile-seal">${endData.glyph}</div>`));
-  n.appendChild(frag(`<h2 tabindex="-1">${esc(t("ending"))}</h2>`));
+  n.appendChild(frag(`<h1 tabindex="-1">${esc(t("ending"))}</h1>`));
   n.appendChild(frag(`<div class="rpg-profile-archetype" style="margin-top:1rem">${esc(t("end_"+endingKey))}</div>`));
   n.appendChild(frag(`<div class="rpg-profile-desc" style="white-space:pre-line">${esc(t("end_"+endingKey+"_d"))}</div>`));
   // Stats
@@ -143,7 +143,7 @@ function renderEnding(endingKey){
   n.appendChild(C.schoolNote());
   mount(n);
   window.scrollTo({top:0,behavior:"smooth"});
-  n.querySelector("h2").focus({preventScroll:true});
+  n.querySelector("h1").focus({preventScroll:true});
 }
 
 /* ══════════ CHROME — condiviso in ../giochi/game-core.js ══════════ */

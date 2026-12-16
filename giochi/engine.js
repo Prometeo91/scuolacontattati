@@ -164,14 +164,14 @@
     const it=R.items[R.idx], total=R.items.length;
     const node = frag(`<div class="round"></div>`);
     node.appendChild(backButton());
-    node.appendChild(frag(`<div class="round-head"><div class="round-title">${esc(L(I.STR["mode_"+R.mode+"_t"]))}${R.review?' <span class="review-chip">'+esc(tx("reviewTag"))+'</span>':''}</div><div class="round-stats"><span class="stat-chip">${esc(t("score"))} <b>${R.score}</b></span><span class="stat-chip streak${R.streak>=3?" hot":""}">${esc(t("streak"))} <b>${R.streak}</b></span></div></div>`));
+    node.appendChild(frag(`<div class="round-head"><h1 class="round-title">${esc(L(I.STR["mode_"+R.mode+"_t"]))}${R.review?' <span class="review-chip">'+esc(tx("reviewTag"))+'</span>':''}</h1><div class="round-stats"><span class="stat-chip">${esc(t("score"))} <b>${R.score}</b></span><span class="stat-chip streak${R.streak>=3?" hot":""}">${esc(t("streak"))} <b>${R.streak}</b></span></div></div>`));
     const pips = frag(`<div class="pips"></div>`);
     R.pipStates.forEach((st,i)=>{ let cls="pip"; if(st==="ok") cls+=" done"; else if(st==="no") cls+=" wrong"; else if(i===R.idx) cls+=" current"; pips.appendChild(frag(`<div class="${cls}"></div>`)); });
     node.appendChild(pips);
     const card = frag(`<div class="qcard"></div>`);
     const media=it.media(); if(media) card.appendChild(media);
     card.appendChild(frag(`<div class="q-context">${esc(t("question"))} ${R.idx+1} ${esc(t("of"))} ${total}</div>`));
-    card.appendChild(frag(`<div class="q-prompt">${esc(it.prompt())}</div>`));
+    card.appendChild(frag(`<h2 class="q-prompt">${esc(it.prompt())}</h2>`));
     const optsWrap = frag(`<div class="options"></div>`);
     it.options.forEach((o,i)=>{ const b=frag(`<button class="option" data-i="${i}"><span class="marker">${letter(i)}</span><span class="otext">${esc(L(o))}</span></button>`); b.addEventListener("click",()=>answer(i,card,optsWrap,node,it)); optsWrap.appendChild(b); });
     card.appendChild(optsWrap);
@@ -257,7 +257,7 @@
     currentScreen=()=>renderResult(res);
     const node=frag(`<div class="result"></div>`);
     node.appendChild(frag(`<div class="result-seal">${seal}</div>`));
-    node.appendChild(frag(`<h2>${esc(t(tierKey))}</h2>`));
+    node.appendChild(frag(`<h1>${esc(t(tierKey))}</h1>`));
     if(res.review) node.appendChild(frag(`<div class="review-chip" style="margin-bottom:.6rem">${esc(tx("reviewTag"))}</div>`));
     if(res.newSeal) node.appendChild(frag(`<div class="sigillo-earned"><div class="sigillo-earned-glyph">✦</div><div class="sigillo-earned-title">${esc(tx("sigilloEarned"))}</div><div class="sigillo-earned-sub">${esc(tx("sigilloEarnedSub"))}</div></div>`));
     if(res.mode&&D.modeDefs[res.mode]&&D.modeDefs[res.mode].type==="memory") node.appendChild(frag(`<div class="result-score">${res.moves}<small>${esc(t("moves"))}</small></div>`));
@@ -270,7 +270,7 @@
     const menu=frag(`<button class="btn btn-ghost">${esc(t("backToMenu"))}</button>`); menu.addEventListener("click",renderHome);
     actions.appendChild(again); actions.appendChild(menu); node.appendChild(actions); node.appendChild(C.schoolNote()); mount(node);
     /* l'esito è una schermata nuova: il focus va sul titolo, così lo screen reader lo legge */
-    const h=node.querySelector("h2"); if(h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+    const h=node.querySelector("h1"); if(h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
   }
 
   /* ============ MEMORY ============ */
@@ -286,7 +286,7 @@
   function renderMemory() {
     currentScreen=renderMemory; if(!M){renderHome();return;}
     const node=frag(`<div class="round"></div>`); node.appendChild(backButton());
-    node.appendChild(frag(`<div class="round-head"><div class="round-title">${esc(L(I.STR["mode_"+memMode+"_t"]))}</div><div class="round-stats memory-stats"><span class="stat-chip">${esc(t("pairs"))} <b>${M.matchedCount}/${M.total}</b></span><span class="stat-chip">${esc(t("moves"))} <b>${M.moves}</b></span></div></div>`));
+    node.appendChild(frag(`<div class="round-head"><h1 class="round-title">${esc(L(I.STR["mode_"+memMode+"_t"]))}</h1><div class="round-stats memory-stats"><span class="stat-chip">${esc(t("pairs"))} <b>${M.matchedCount}/${M.total}</b></span><span class="stat-chip">${esc(t("moves"))} <b>${M.moves}</b></span></div></div>`));
     node.appendChild(frag(`<div class="q-context" style="margin-bottom:.4rem">${esc(t("memoryPrompt"))}</div>`));
     const grid=frag(`<div class="memory-grid"></div>`);
     M.cards.forEach(c=>{ const cls="mcard"+(c.flipped?" flipped":"")+(c.matched?" matched":""); const labelText=L(c.label).replace(/\n/g,'<br>'); const b=frag(`<button class="${cls}" data-id="${c.id}" ${c.matched?"disabled":""}><span class="mcard-inner"><span class="mcard-face mcard-back">✶</span><span class="mcard-face mcard-front">${labelText}</span></span></button>`); b.addEventListener("click",()=>flipCard(c.id)); grid.appendChild(b); });

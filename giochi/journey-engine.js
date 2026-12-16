@@ -56,7 +56,7 @@ function luceBar(){
   return frag(`<div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem">
     <span style="font-size:14px;color:var(--gold);min-width:40px">${esc(t("luce"))}</span>
     <div style="flex:1;height:8px;border-radius:4px;background:var(--surface);border:0.5px solid var(--border);overflow:hidden">
-      <div class="luce-fill" style="height:100%;border-radius:4px;background:linear-gradient(90deg,#c9973a,#e8c97a);transition:width 0.6s ease;width:${pct}%"></div>
+      <div class="luce-fill" style="height:100%;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--gold-light));transition:width 0.6s ease;width:${pct}%"></div>
     </div>
     <span style="font-size:14px;color:var(--gold-light);font-weight:600;min-width:30px;text-align:right;font-variant-numeric:tabular-nums">${Math.max(0,S.luce)}/${MAX_LUCE}</span>
   </div>`);
@@ -107,7 +107,7 @@ function renderTitle(){
     const sizes=[130,110,92,76,62,48,36];
     const colors=D.planes.map(p=>p.color);
     sizes.forEach((s,i)=>{
-      sym.appendChild(frag(`<div class="ring" style="width:${s}px;height:${s}px;border-color:${colors[i]||'rgba(201,151,58,0.3)'};opacity:0.5;left:50%;top:50%;transform:translate(-50%,-50%)"></div>`));
+      sym.appendChild(frag(`<div class="ring" style="width:${s}px;height:${s}px;border-color:${colors[i]||'rgba(var(--gold-rgb),0.3)'};opacity:0.5;left:50%;top:50%;transform:translate(-50%,-50%)"></div>`));
     });
     sym.appendChild(frag('<div class="core"></div>'));
   }
@@ -157,7 +157,7 @@ function renderPlaneIntro(){
   const n=frag('<div class="rpg-act-intro"></div>');
   n.appendChild(planeIndicator());
   n.appendChild(frag(`<div class="rpg-act-numeral plane-txt" style="${pianoVars(p.color)}">⟐ ${esc(t("plane"))} ${S.plane+1}/${D.planes.length} ⟐</div>`));
-  n.appendChild(frag(`<div class="rpg-act-title" style="font-size:clamp(28px,6vw,44px)">${p.glyph} ${esc(L(p.title))}</div>`));
+  n.appendChild(frag(`<h1 class="rpg-act-title" style="font-size:clamp(28px,6vw,44px)">${p.glyph} ${esc(L(p.title))}</h1>`));
   n.appendChild(frag(`<div class="rpg-act-sub plane-txt" style="${pianoVars(p.color)}">${esc(L(p.subtitle))}</div>`));
   n.appendChild(frag('<div class="gold-rule"><span class="g">◆ ◆ ◆</span></div>'));
   n.appendChild(frag(`<div class="rpg-act-desc">${esc(L(p.intro))}</div>`));
@@ -177,7 +177,7 @@ function renderRoom(){
   const n=frag('<div class="rpg-round"></div>');
   n.appendChild(planeIndicator());
   n.appendChild(luceBar());
-  n.appendChild(frag(`<div class="rpg-act-numeral plane-txt" style="text-align:left;${pianoVars(p.color)}">${esc(L(p.title))} — ${esc(t("room"))} ${S.room+1}/${p.rooms.length}</div>`));
+  n.appendChild(frag(`<h1 class="rpg-act-numeral plane-txt" style="text-align:left;${pianoVars(p.color)}">${esc(L(p.title))} — ${esc(t("room"))} ${S.room+1}/${p.rooms.length}</h1>`));
   const card=frag('<div class="rpg-scene"></div>');
   card.appendChild(frag(`<div class="rpg-scene-text" style="--act-accent:${p.color}">${nl2br(L(rm.text))}</div>`));
   const choicesW=frag('<div class="rpg-choices"></div>');
@@ -237,7 +237,7 @@ function renderGuardian(){
   const n=frag('<div class="rpg-round"></div>');
   n.appendChild(planeIndicator());
   n.appendChild(luceBar());
-  n.appendChild(frag(`<div class="rpg-act-numeral plane-txt" style="text-align:center;${pianoVars(p.color)}">⚔ ${esc(t("guardian"))} ⚔</div>`));
+  n.appendChild(frag(`<h1 class="rpg-act-numeral plane-txt" style="text-align:center;${pianoVars(p.color)}">⚔ ${esc(t("guardian"))} ⚔</h1>`));
   n.appendChild(frag(`<div class="rpg-boss-name" style="text-align:center;font-size:clamp(20px,4vw,30px);margin-bottom:1rem">${esc(L(g.name))}</div>`));
   const card=frag('<div class="rpg-scene" style="border-color:'+p.color+'"></div>');
   card.appendChild(frag(`<div class="rpg-scene-text" style="--act-accent:${p.color}">${nl2br(L(g.text))}</div>`));
@@ -295,14 +295,14 @@ function renderEnding(){
   const endKey=isGameOver?"gameOver":S.luce>=MAX_LUCE?"perfetto":S.luce>=MAX_LUCE*0.7?"alto":S.luce>=MAX_LUCE*0.4?"medio":"basso";
   const glyphs={gameOver:"☾",basso:"△",medio:"◇",alto:"☉",perfetto:"✦"};
   const n=frag('<div class="rpg-profile"></div>');
-  setTimeout(()=>{const h=document.querySelector('#app .rpg-profile h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}},0);
+  setTimeout(()=>{const h=document.querySelector('#app .rpg-profile h1');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}},0);
   n.appendChild(frag(`<div class="rpg-profile-seal" style="${isGameOver?'border-color:var(--text-muted);color:var(--text-muted)':''}">${glyphs[endKey]||"?"}</div>`));
   if(isGameOver){
-    n.appendChild(frag(`<h2>${esc(t("gameOver"))}</h2>`));
+    n.appendChild(frag(`<h1>${esc(t("gameOver"))}</h1>`));
     n.appendChild(frag(`<div class="rpg-profile-desc">${esc(t("gameOverText"))}</div>`));
   } else {
     try{localStorage.setItem(LS_SIG,String(Date.now()));}catch(e){}
-    n.appendChild(frag(`<h2>${esc(t("victory"))}</h2>`));
+    n.appendChild(frag(`<h1>${esc(t("victory"))}</h1>`));
     n.appendChild(frag(`<div class="rpg-profile-level">${esc(t("luce"))}: ${S.luce}/${MAX_LUCE} — ${esc(t("plane"))} ${Math.min(S.plane+1,D.planes.length)}/${D.planes.length}</div>`));
     n.appendChild(frag(`<div class="rpg-profile-archetype">${esc(t("end_"+endKey))}</div>`));
     n.appendChild(frag(`<div class="rpg-profile-desc" style="white-space:pre-line">${esc(t("end_"+endKey+"_d"))}</div>`));
