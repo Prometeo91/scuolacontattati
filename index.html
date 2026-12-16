@@ -63,6 +63,13 @@
          nel punto giusto: le sezioni lontane si disegnano tutte da subito,
          altrimenti la destinazione si calcola su altezze stimate. */
       if(location.hash)document.documentElement.classList.add('cv-off');
+      /* Su una rete lenta la pagina compare prima che lezioni.js e app.js
+         scrivano la prossima lezione nell'hero: il riquadro occupa già il
+         suo posto, invisibile, e i pulsanti sotto non saltano di 300px.
+         Lo toglie app.js dopo averlo riempito; al «load» comunque, se
+         app.js o lezioni.js non sono arrivati. */
+      document.documentElement.classList.add('hp-attesa');
+      window.addEventListener('load',function(){document.documentElement.classList.remove('hp-attesa');});
       /* Chi torna col tasto Indietro (o ricarica) deve ritrovare il punto in
          cui era. Il browser ricorderebbe i pixel, contati su altezze in parte
          stimate: si atterrava anche duemila pixel più in là. Il ripristino
@@ -370,7 +377,7 @@
     </script>
 
  <!-- TYPOGRAPHY — EB Garamond (serif display) + Inter (sans body) — self-hosted, zero dipendenze esterne -->
-  <link rel="stylesheet" href="style.css?v=cd0862be"/>
+  <link rel="stylesheet" href="style.css?v=d5e2934f"/>
 
 </head>
 <body id="top">
@@ -486,7 +493,7 @@
   <!-- VIDEO CONOSCITIVO -->
   <div class="mt-2">
     <p class="section-label-small">Video di presentazione</p>
-    <div class="video-facade" data-video-id="PGRpvB_6_rU" role="button" tabindex="0" aria-label="Riproduci il video di presentazione della Scuola ContattaTi">
+    <div class="video-facade" data-video-id="PGRpvB_6_rU" role="button" tabindex="0" aria-label="Uno sguardo sulla Scuola, conosci il nostro cammino, 13:14. Riproduci il video">
       <div class="video-facade-bg" aria-hidden="true"></div>
       <div class="video-facade-overlay" aria-hidden="true"></div>
       <div class="video-facade-play" aria-hidden="true">
@@ -960,11 +967,11 @@
         <div class="esp-video-block">
           <p class="esp-video-intro">Scopri com'è un residenziale della Scuola</p>
           <!-- stessa facciata del video dell'hero: poster locale, YouTube si carica solo al clic -->
-          <div class="video-facade video-facade-esp" data-video-id="W8A2Ux5TyrE" data-video-title="Presentazione del residenziale — Scuola ContattaTi" role="button" tabindex="0" aria-label="Riproduci il video di presentazione del residenziale">
+          <div class="video-facade video-facade-esp" data-video-id="W8A2Ux5TyrE" data-video-title="Presentazione del residenziale — Scuola ContattaTi" role="button" tabindex="0" aria-label="Il residenziale esperienziale, guarda la presentazione. Riproduci il video">
             <div class="video-facade-bg" aria-hidden="true"></div>
             <div class="video-facade-overlay" aria-hidden="true"></div>
             <div class="video-facade-play" aria-hidden="true"><div class="video-facade-triangle"></div></div>
-            <div class="video-facade-content"><p class="video-facade-title">Il residenziale esperienziale</p><p class="video-facade-sub">guarda la presentazione</p></div>
+            <div class="video-facade-content"><p class="video-facade-title">Il residenziale esperienziale</p> <p class="video-facade-sub">guarda la presentazione</p></div>
           </div>
         </div>
         <div class="calendar-list" id="calendar-list-esp"></div>
@@ -1353,7 +1360,7 @@
 })();
 </script>
 <script src="data/eventi.js?v=89a72091" defer></script>
-<script src="app.js?v=1e81a2f6" defer></script>
+<script src="app.js?v=902a0dc0" defer></script>
 <script>
 /* SIGILLI GIOCHI — mostra ✦ sulle card dei giochi completati */
 (function(){

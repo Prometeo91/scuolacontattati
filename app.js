@@ -537,6 +537,9 @@ document.addEventListener('DOMContentLoaded', function() {
         });
         hp.hidden=false;
       }
+      /* Riquadro riempito o lasciato nascosto: finisce la riserva di spazio
+         (vedi .hp-attesa in style.css e lo script in <head>) */
+      document.documentElement.classList.remove('hp-attesa');
 
       /* Quale anno si apre all'arrivo: quello scritto nell'URL (#anno-3,
          #anno-esp), altrimenti quello della prossima lezione. */

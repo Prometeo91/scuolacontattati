@@ -569,21 +569,31 @@ body::before {
 /* Con la prossima lezione in vista il pulsante pieno è il suo («Puoi iniziare
    da questa lezione»): questi due diventano link. Senza lezioni in programma
    il riquadro è nascosto e tornano pulsanti. */
-.hero-prossima:not([hidden]) + .hero-ctas { margin-top: 0.15rem; gap: 0 1.5rem; }
-.hero-prossima:not([hidden]) + .hero-ctas a {
+.hero-prossima:not([hidden]) + .hero-ctas,
+.hp-attesa .hero-prossima + .hero-ctas { margin-top: 0.15rem; gap: 0 1.5rem; }
+.hero-prossima:not([hidden]) + .hero-ctas a,
+.hp-attesa .hero-prossima + .hero-ctas a {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; border: 0; border-radius: 0;
   font-family: var(--font-sans); font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--gold-light);
   text-decoration: underline; text-decoration-color: rgba(var(--gold-light-rgb),0.45); text-underline-offset: 3px;
 }
 .hero-prossima:not([hidden]) + .hero-ctas a:hover { text-decoration-color: var(--gold-light); }
+/* Finché app.js non ha scritto la prossima lezione (classe .hp-attesa su
+   html, vedi lo script in <head>) il riquadro tiene il suo posto, invisibile,
+   e i due link sotto sono già dove resteranno. Data e titolo hanno l'altezza
+   di una riga anche vuoti. Se non c'è una lezione in programma il riquadro
+   sparisce quando la classe viene tolta. */
+.hp-attesa .hero-prossima[hidden],
+.hp-attesa .hp-calendario[hidden] { display: block; }
+.hp-attesa .hero-prossima { visibility: hidden; }
 
 /* La prossima lezione nella prima schermata: i dati li scrive app.js */
 .hero-prossima { padding-top: 1.1rem; border-top: 2px solid var(--text); }
 .hp-label { margin: 0 0 0.3rem; font-family: var(--font-sans); font-size: 14px; font-weight: 600; color: var(--gold); }
 .hp-count:not(:empty)::before { content: ', '; }
 .hp-count strong { font-weight: inherit; }
-.hp-data { margin: 0; font-family: var(--font-display); font-size: 32px; font-weight: 600; line-height: 1.1; color: var(--text); }
-.hp-titolo { margin: 0.5rem 0; font-family: var(--font-display); font-size: 21px; line-height: 1.3; }
+.hp-data { margin: 0; min-height: 1.1em; font-family: var(--font-display); font-size: 32px; font-weight: 600; line-height: 1.1; color: var(--text); }
+.hp-titolo { margin: 0.5rem 0; min-height: 1.3em; font-family: var(--font-display); font-size: 21px; line-height: 1.3; }
 .hp-titolo a { color: var(--text); text-decoration: none; }
 .hp-titolo a:hover { text-decoration: underline; text-decoration-color: rgba(var(--gold-light-rgb),0.45); text-underline-offset: 3px; }
 .hp-luogo { margin: 0; font-family: var(--font-sans); font-size: 16px; line-height: 1.55; color: var(--text-muted); }
@@ -1520,6 +1530,15 @@ input[type="radio"]:focus-visible {
 .eventi-avvisa { margin:0; font-size:14px; }
 .eventi-avvisa a { display:inline-flex; align-items:center; min-height:44px; color:var(--gold-light); text-decoration:underline; text-decoration-color:rgba(var(--gold-light-rgb),0.45); text-underline-offset:3px; transition:text-decoration-color var(--t-fast); }
 .eventi-avvisa a:hover { text-decoration-color:var(--gold-light); }
+/* Nel tema chiaro il riquadro «In programma», le schede degli incontri, le
+   etichette del libro e i pulsanti WhatsApp dei contatti hanno un fondo più scuro della pagina (una tinta sopra
+   la fascia --band): l'oro chiaro si fermava a 4,3:1, sotto la soglia AA. Il
+   terzo livello d'oro li porta sopra 5,2:1. */
+[data-theme="light"] .eventi-prossimi .gallery-event-title,
+[data-theme="light"] .evento-giorno,
+[data-theme="light"] .eventi-avvisa a,
+[data-theme="light"] .contact-wa,
+[data-theme="light"] .book-where-pill { color: var(--gold-deep); }
 .eventi-pubblici { margin-top:2.5rem; }
 .eventi-pubblici + .gallery-event { margin-top:3rem; }
 
