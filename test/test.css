@@ -146,7 +146,7 @@ nav.topnav {
   background: none; border: 0.5px solid var(--border);
   border-radius: 999px; padding: 5px 14px 5px 10px;
   cursor: pointer; color: var(--gold-light);
-  font-size: 13px; line-height: 1;
+  font-size: 14px; line-height: 1;
   font-family: var(--font-sans); font-weight: 500;
   letter-spacing: 0.04em;
   transition: border-color 0.2s, color 0.2s, background 0.2s;
@@ -244,6 +244,12 @@ ol li::marker { color: var(--gold); font-family: var(--font-display); font-style
 }
 .info-card > * { position: relative; z-index: 1; }
 .info-card h3 { margin-top: 0; }
+/* «Available in Italian for now» nelle pagine inglesi: è il primo titolo
+   sotto l'h1, quindi un h2, con l'aspetto degli h3 */
+.info-card > h2 {
+  display: block; margin: 0 0 0.5rem; font-size: 19px; line-height: inherit;
+  color: var(--text);
+}
 .info-card p:last-child { margin-bottom: 0; }
 
 /* DIVIDER */
@@ -568,10 +574,10 @@ h5.temp-profile-title { margin: 0 0 0.25rem; font-family: var(--font-display); f
 .tri-guide, .enn-guide { margin-top: 2rem; }
 .tri-guide-lead { color: var(--text); }
 .tri-guide li, .enn-guide li { font-size: 16px; margin-bottom: 0.5rem; }
-.tri-guide h4, .enn-guide h4 { margin: 1.75rem 0 0.4rem; font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--text); }
+.tri-guide h3, .enn-guide h4 { margin: 1.75rem 0 0.4rem; font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--text); letter-spacing: normal; }
 /* i titoli della guida stanno direttamente nel riquadro: stesso rientro degli altri figli di .temp-more */
 .enn-guide .temp-more > h4 { margin-left: 1.25rem; margin-right: 1.25rem; }
-.tri-center.low h4 { color: var(--gold-light); }
+.tri-center.low h3 { color: var(--gold-light); }
 .tri-you { margin-top: -0.2rem; font-size: 14px; color: var(--gold-light); }
 .tri-guide-consult { margin-top: 1.5rem; }
 
@@ -580,13 +586,13 @@ h5.temp-profile-title { margin: 0 0 0.25rem; font-family: var(--font-display); f
 h2.raggi-titolo { font-size: 30px; margin-bottom: 0.25rem; }
 .raggi-panel > .page-sub { margin-bottom: 1.25rem; }
 .raggi-panel > form { margin-top: 2rem; }
-h6.raggi-h { margin: 1.25rem 0 0.35rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--gold); }
+h5.raggi-h { margin: 1.25rem 0 0.35rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--gold); }
 .temp-profile li { font-size: 16px; }
 .temp-profile ul { margin-bottom: 0; }
 /* Percezione, Motivazione e Servizio: una riga per voce, titolo a sinistra */
 .raggi-tre { margin: 1rem 0 1.25rem; border-top: 0.5px solid var(--border); }
 .raggi-tre > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 0.75rem; padding: 0.8rem 0; border-bottom: 0.5px solid var(--border); }
-.raggi-tre h6.raggi-h { margin: 0; font-family: var(--font-display); font-size: 21px; line-height: 1.35; color: var(--rg-t, var(--gold-light)); }
+.raggi-tre h5.raggi-h { margin: 0; font-family: var(--font-display); font-size: 21px; line-height: 1.35; color: var(--rg-t, var(--gold-light)); }
 .raggi-tre ul { margin: 0; padding: 0; list-style: none; }
 .raggi-tre li::marker { content: none; }
 .raggi-motto { font-family: var(--font-display); font-style: italic; font-size: 21px !important; line-height: 1.4; color: var(--gold-light); }

@@ -665,8 +665,8 @@
       var elenco = function (v) { return '<ul>' + v.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
       var profilo = function (k) {
         return (R[k].chiave ? '<p class="temp-profile-sub">' + esc(R[k].chiave) + '</p>' : '') + R[k].blocchi.map(function (b) {
-          if (b.tre) return '<div class="raggi-tre">' + b.tre.map(function (c) { return '<div><h6 class="raggi-h">' + esc(c[0]) + '</h6>' + elenco(c[1]) + '</div>'; }).join('') + '</div>';
-          return (b.h ? '<h6 class="raggi-h">' + esc(b.h) + '</h6>' : '') +
+          if (b.tre) return '<div class="raggi-tre">' + b.tre.map(function (c) { return '<div><h5 class="raggi-h">' + esc(c[0]) + '</h5>' + elenco(c[1]) + '</div>'; }).join('') + '</div>';
+          return (b.h ? '<h5 class="raggi-h">' + esc(b.h) + '</h5>' : '') +
             (b.p ? b.p.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') : '') +
             (b.li ? elenco(b.li) : '') + (b.motto ? '<p class="raggi-motto">' + esc(b.motto) + '</p>' : '');
         }).join('');
@@ -1008,6 +1008,9 @@
     var upd = function () {
       var light = document.documentElement.getAttribute('data-theme') === 'light';
       btn.innerHTML = '<span class="theme-toggle-icon" aria-hidden="true">' + (light ? '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.3 13.5A6.5 6.5 0 0 1 6.5 5.7 6.5 6.5 0 1 0 14.3 13.5z"/></svg>' : '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="10" cy="10" r="3.5"/><line x1="10" y1="2.5" x2="10" y2="4.5"/><line x1="10" y1="15.5" x2="10" y2="17.5"/><line x1="2.5" y1="10" x2="4.5" y2="10"/><line x1="15.5" y1="10" x2="17.5" y2="10"/><line x1="4.7" y1="4.7" x2="6.1" y2="6.1"/><line x1="13.9" y1="13.9" x2="15.3" y2="15.3"/><line x1="4.7" y1="15.3" x2="6.1" y2="13.9"/><line x1="13.9" y1="6.1" x2="15.3" y2="4.7"/></svg>') + '</span><span class="lbl"> ' + esc(light ? PT.theme_dark : PT.theme_light) + '</span>';
+      /* il nome letto ad alta voce è la scritta del pulsante (WCAG 2.5.3):
+         sul telefono la scritta è nascosta e resta solo il nome */
+      btn.setAttribute('aria-label', light ? PT.theme_dark : PT.theme_light);
     };
     upd();
     btn.addEventListener('click', function () {
