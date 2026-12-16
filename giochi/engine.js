@@ -150,15 +150,15 @@
     if (md.type === "memory") { startMemory(mode); return; }
     const items = buildItems(mode);
     R = { mode, items, idx:0, score:0, streak:0, maxStreak:0, correctCount:0, answered:false, missed:[], pipStates:items.map(()=>""), review:false };
-    renderRound();
+    renderRound(true);
   }
 
   function startReview(missed, mode) {
     R = { mode, items: shuffle(missed), idx:0, score:0, streak:0, maxStreak:0, correctCount:0, answered:false, missed:[], pipStates:missed.map(()=>""), review:true };
-    renderRound();
+    renderRound(true);
   }
 
-  function renderRound() {
+  function renderRound(fuoco) {
     currentScreen = renderRound;
     if(!R){ renderHome(); return; }
     const it=R.items[R.idx], total=R.items.length;
@@ -180,6 +180,10 @@
     card.appendChild(frag(`<p class="keys-hint">${esc(tx("keysHint"))}</p>`));
     node.appendChild(card); mount(node);
     if(R.answered) restoreAnswered(card,optsWrap,it);
+    /* Dopo «Avanti» il pulsante sparisce e il fuoco finirebbe in cima alla
+       pagina: va sulla domanda, così tastiera e lettore di schermo ripartono
+       da lì (non al caricamento della pagina né al cambio di lingua) */
+    if(fuoco&&!R.answered){ const q=card.querySelector(".q-prompt"); q.setAttribute("tabindex","-1"); q.focus({preventScroll:true}); }
   }
 
   function answer(i,card,optsWrap,node,it) {
@@ -219,7 +223,7 @@
       e.preventDefault(); nextQuestion();
     }
   });
-  function nextQuestion(){ if(R.idx>=R.items.length-1){ finishRound(); return; } R.idx++; R.answered=false; renderRound(); }
+  function nextQuestion(){ if(R.idx>=R.items.length-1){ finishRound(); return; } R.idx++; R.answered=false; renderRound(true); }
 
   /* Accuratezza migliore per prova + controllo Sigillo */
   function updateAccAndSeal(mode, pct) {

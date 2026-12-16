@@ -258,3 +258,9 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   .rpg-boss-seal { animation: none; }
 }
+
+/* Testi col colore del piano nei giochi di viaggio (Sette Piani, Grande
+   Viaggio, Sentiero): le due varianti leggibili le calcola pianoVars in
+   giochi/journey-engine.js */
+.plane-txt { color: var(--pc-d); }
+[data-theme="light"] .plane-txt { color: var(--pc-l); }

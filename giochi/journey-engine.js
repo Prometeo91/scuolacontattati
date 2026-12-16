@@ -26,6 +26,30 @@ let S;
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}}
 function load(){try{const s=JSON.parse(localStorage.getItem(LS_KEY));if(s&&typeof s.luce==="number")return s;}catch(e){}return null;}
 
+/* Colore di ogni piano come testo. In data.js ogni piano ha un colore solo,
+   uguale nei due temi, e alcuni non si leggevano: il rosso dell'Astrale sul
+   fondo scuro a 2,47:1, l'oro di Adi sulla pergamena a 1,42:1. Lo stesso
+   colore si schiarisce (tema scuro) o si scurisce (tema chiaro) solo quanto
+   basta per 4,5:1 sul fondo più sfavorevole della pagina, foschia e alone
+   compresi. Le due varianti vanno in --pc-d e --pc-l, e .plane-txt (rpg.css)
+   usa quella del tema: il cambio di tema non deve ridisegnare la schermata. */
+const FONDI={d:[[13,11,26],[23,17,51]],l:[[248,242,230],[237,228,208],[236,223,197]]};
+function lumin(c){return c.map(v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)}).reduce((a,v,i)=>a+v*[0.2126,0.7152,0.0722][i],0)}
+function contrasto(a,b){const x=lumin(a),y=lumin(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05)}
+function leggibile(hex,tema){
+  const c=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)),verso=tema==="d"?255:0;
+  for(let k=0;k<=50;k++){
+    const m=c.map(v=>Math.round(v+(verso-v)*k/50));
+    if(FONDI[tema].every(f=>contrasto(m,f)>=4.5))return "#"+m.map(v=>v.toString(16).padStart(2,"0")).join("");
+  }
+  return verso?"#ffffff":"#000000";
+}
+const PV={};
+function pianoVars(hex){
+  if(!/^#[0-9a-f]{6}$/i.test(hex))return "color:"+hex;
+  return PV[hex]||(PV[hex]="--pc-d:"+leggibile(hex,"d")+";--pc-l:"+leggibile(hex,"l"));
+}
+
 /* Luce bar */
 function luceBar(){
   const pct=Math.round(Math.max(0,S.luce)/MAX_LUCE*100);
@@ -43,7 +67,7 @@ function planeIndicator(){
   const w=frag('<div style="display:flex;align-items:center;gap:6px;margin-bottom:0.8rem;flex-wrap:wrap"></div>');
   D.planes.forEach((p,i)=>{
     const cls=i<S.plane?"done":i===S.plane?"current":"";
-    const dot=frag(`<div style="width:${i===S.plane?'32px':'24px'};height:${i===S.plane?'32px':'24px'};border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:${i===S.plane?'14px':'11px'};border:1px solid ${i<=S.plane?p.color:'var(--border)'};background:${i<S.plane?p.color+'22':'transparent'};color:${i<=S.plane?p.color:'var(--text-muted)'};transition:all 0.3s;${i===S.plane?'box-shadow:0 0 10px '+p.color+'44;':''}">${p.glyph}</div>`);
+    const dot=frag(`<div class="${i<=S.plane?'plane-txt':''}" style="width:${i===S.plane?'32px':'24px'};height:${i===S.plane?'32px':'24px'};border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:${i===S.plane?'14px':'11px'};border:1px solid ${i<=S.plane?p.color:'var(--border)'};background:${i<S.plane?p.color+'22':'transparent'};${i<=S.plane?pianoVars(p.color):'color:var(--text-muted)'};transition:all 0.3s;${i===S.plane?'box-shadow:0 0 10px '+p.color+'44;':''}">${p.glyph}</div>`);
     w.appendChild(dot);
     if(i<D.planes.length-1)w.appendChild(frag('<div style="flex:0 0 1px;width:8px;height:1px;background:var(--border)"></div>'));
   });
@@ -132,9 +156,9 @@ function renderPlaneIntro(){
   document.documentElement.style.setProperty("--plane-color",p.color);
   const n=frag('<div class="rpg-act-intro"></div>');
   n.appendChild(planeIndicator());
-  n.appendChild(frag(`<div class="rpg-act-numeral" style="color:${p.color}">⟐ ${esc(t("plane"))} ${S.plane+1}/${D.planes.length} ⟐</div>`));
+  n.appendChild(frag(`<div class="rpg-act-numeral plane-txt" style="${pianoVars(p.color)}">⟐ ${esc(t("plane"))} ${S.plane+1}/${D.planes.length} ⟐</div>`));
   n.appendChild(frag(`<div class="rpg-act-title" style="font-size:clamp(28px,6vw,44px)">${p.glyph} ${esc(L(p.title))}</div>`));
-  n.appendChild(frag(`<div class="rpg-act-sub" style="color:${p.color}">${esc(L(p.subtitle))}</div>`));
+  n.appendChild(frag(`<div class="rpg-act-sub plane-txt" style="${pianoVars(p.color)}">${esc(L(p.subtitle))}</div>`));
   n.appendChild(frag('<div class="gold-rule"><span class="g">◆ ◆ ◆</span></div>'));
   n.appendChild(frag(`<div class="rpg-act-desc">${esc(L(p.intro))}</div>`));
   n.appendChild(luceBar());
@@ -153,7 +177,7 @@ function renderRoom(){
   const n=frag('<div class="rpg-round"></div>');
   n.appendChild(planeIndicator());
   n.appendChild(luceBar());
-  n.appendChild(frag(`<div class="rpg-act-numeral" style="text-align:left;color:${p.color}">${esc(L(p.title))} — ${esc(t("room"))} ${S.room+1}/${p.rooms.length}</div>`));
+  n.appendChild(frag(`<div class="rpg-act-numeral plane-txt" style="text-align:left;${pianoVars(p.color)}">${esc(L(p.title))} — ${esc(t("room"))} ${S.room+1}/${p.rooms.length}</div>`));
   const card=frag('<div class="rpg-scene"></div>');
   card.appendChild(frag(`<div class="rpg-scene-text" style="--act-accent:${p.color}">${nl2br(L(rm.text))}</div>`));
   const choicesW=frag('<div class="rpg-choices"></div>');
@@ -213,7 +237,7 @@ function renderGuardian(){
   const n=frag('<div class="rpg-round"></div>');
   n.appendChild(planeIndicator());
   n.appendChild(luceBar());
-  n.appendChild(frag(`<div class="rpg-act-numeral" style="text-align:center;color:${p.color}">⚔ ${esc(t("guardian"))} ⚔</div>`));
+  n.appendChild(frag(`<div class="rpg-act-numeral plane-txt" style="text-align:center;${pianoVars(p.color)}">⚔ ${esc(t("guardian"))} ⚔</div>`));
   n.appendChild(frag(`<div class="rpg-boss-name" style="text-align:center;font-size:clamp(20px,4vw,30px);margin-bottom:1rem">${esc(L(g.name))}</div>`));
   const card=frag('<div class="rpg-scene" style="border-color:'+p.color+'"></div>');
   card.appendChild(frag(`<div class="rpg-scene-text" style="--act-accent:${p.color}">${nl2br(L(g.text))}</div>`));
