@@ -4,42 +4,93 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="robots" content="noindex"/>
+  <meta name="color-scheme" content="dark light"/>
+  <meta name="theme-color" content="#0d0b1a" id="metaThemeColor"/>
   <title>Pagina non trovata · Scuola ContattaTi</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/>
+  <script>
+    /* Tema come nel resto del sito: chiaro, salvo chi ha scelto lo scuro */
+    (function(){
+      var t=null;try{t=localStorage.getItem('sctema2')}catch(e){}
+      if(t!=='dark'){
+        document.documentElement.setAttribute('data-theme','light');
+        document.getElementById('metaThemeColor').content='#f5f0e8';
+      }
+    })();
+  </script>
   <style>
-    /* Self-contained: nessuna dipendenza da style.css, funziona a qualsiasi profondità di URL */
+    /* Indipendente da style.css: Cloudflare serve questa pagina a qualsiasi
+       indirizzo che non esiste, anche profondo, quindi ogni percorso è
+       assoluto. Colori, font e pulsante sono quelli del sito (DESIGN.md). */
+    @font-face { font-family:'EB Garamond'; font-weight:500; font-style:normal; font-display:swap;
+      src: url('/fonts/eb-garamond-latin-500-normal.woff2') format('woff2'); }
+    @font-face { font-family:'EB Garamond'; font-weight:400; font-style:italic; font-display:swap;
+      src: url('/fonts/eb-garamond-latin-400-italic.woff2') format('woff2'); }
+    @font-face { font-family:'Inter'; font-weight:400; font-style:normal; font-display:swap;
+      src: url('/fonts/inter-latin-400-normal.woff2') format('woff2'); }
+
+    :root {
+      --bg: #0d0b1a;
+      --text: #e8e0f0;
+      --text-muted: #c4b8d0;
+      --gold: #c9973a;
+      --gold-light: #e8c97a;
+      --gold-rgb: 201,151,58;
+      --haze: rgba(46,31,110,0.25);       /* foschia viola dall'alto */
+      --btn-border: rgba(201,151,58,0.4);
+      --btn-hover: rgba(201,151,58,0.08);
+      --font-display: 'EB Garamond', Georgia, serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
+    }
+    [data-theme="light"] {
+      /* stessi valori del tema chiaro di style.css */
+      --bg: #f5f0e8;
+      --text: #2a1f08;
+      --text-muted: #5a4a3a;
+      --gold: #816018;
+      --gold-light: #7d5b1c;
+      --gold-rgb: 184,138,46;
+      --haze: rgba(184,138,46,0.16);      /* alone d'oro, come nei giochi */
+      --btn-border: rgba(120,90,30,0.35);
+      --btn-hover: rgba(184,138,46,0.1);
+    }
+
     *{margin:0;padding:0;box-sizing:border-box}
     body{
       min-height:100vh;display:flex;align-items:center;justify-content:center;
-      background:#0d0b1a;color:#e8e0f0;text-align:center;padding:2rem;
-      font-family:Georgia,'Times New Roman',serif;
-      background-image:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(46,31,110,0.25) 0%, transparent 65%);
+      background:var(--bg);color:var(--text);text-align:center;padding:2rem;
+      font-family:var(--font-sans);
+      background-image:radial-gradient(ellipse 80% 60% at 50% 0%, var(--haze) 0%, transparent 65%);
+      -webkit-font-smoothing:antialiased;
     }
-    .wrap{max-width:480px}
-    .seal{font-size:40px;color:#c9973a;margin-bottom:1.5rem;opacity:0.9}
-    h1{font-size:clamp(64px,14vw,96px);font-weight:500;color:#e8c97a;line-height:1;letter-spacing:0.02em}
-    .motto{font-size:16px;color:#c9973a;margin:1rem 0 1.75rem}
-    p{font-size:17px;line-height:1.7;color:#c4b8d0;margin-bottom:0.5rem}
-    p.en{font-size:16px;font-style:italic;opacity:0.75;margin-bottom:2rem}
+    main{max-width:480px}
+    .seal{font-size:40px;color:var(--gold);margin-bottom:1.5rem;line-height:1}
+    h1{font-family:var(--font-display);font-size:clamp(64px,14vw,96px);font-weight:500;color:var(--gold-light);line-height:1;letter-spacing:0.02em}
+    .motto{font-family:var(--font-display);font-size:21px;font-weight:500;color:var(--gold);margin:1rem 0 1.75rem}
+    p{font-size:17px;line-height:1.7;color:var(--text-muted);margin-bottom:0.5rem}
+    p[lang="en"]{font-size:16px;margin-bottom:2rem}
     a.home{
-      display:inline-block;padding:0.8rem 2.2rem;border:1px solid #c9973a;border-radius:999px;
-      color:#e8c97a;text-decoration:none;font-size:16px;letter-spacing:0.04em;
-      transition:background .3s ease,color .3s ease;
+      display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0.8rem 2rem;
+      border:1px solid var(--btn-border);border-radius:6px;
+      font-family:var(--font-display);font-size:16px;font-weight:500;letter-spacing:0.04em;
+      color:var(--gold-light);text-decoration:none;
+      transition:background .25s ease,border-color .25s ease;
     }
-    a.home:hover{background:#c9973a;color:#1a1000}
-    .quote{margin-top:2.5rem;font-size:14px;font-style:italic;color:#c4b8d0;opacity:0.7;line-height:1.6}
+    a.home:hover{background:var(--btn-hover);border-color:var(--gold)}
+    a.home:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+    .quote{margin-top:2.5rem;font-family:var(--font-display);font-style:italic;font-size:17px;line-height:1.6;color:var(--text-muted)}
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <main>
     <div class="seal" aria-hidden="true">✶</div>
     <h1>404</h1>
     <p class="motto">Pagina non trovata</p>
     <p>La pagina che cerchi non esiste o è stata spostata.</p>
-    <p class="en">The page you are looking for does not exist or has been moved.</p>
-    <a class="home" href="/">Torna alla Home · Back to Home</a>
+    <p lang="en">The page you are looking for does not exist or has been moved.</p>
+    <a class="home" href="/"><span>Torna alla Home · <span lang="en">Back to Home</span></span></a>
     <p class="quote">"Non tutti quelli che vagano sono perduti."</p>
-  </div>
+  </main>
 </body>
 </html>
