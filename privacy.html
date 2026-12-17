@@ -620,6 +620,8 @@
       btn.innerHTML=isDark
         ?'<span class="theme-toggle-icon" aria-hidden="true">\u2600</span><span class="lbl"> Tema chiaro</span>'
         :'<span class="theme-toggle-icon" aria-hidden="true">\u263D</span><span class="lbl"> Tema scuro</span>';
+      /* il nome letto ad alta voce è la scritta del pulsante (WCAG 2.5.3) */
+      btn.setAttribute('aria-label',isDark?'Tema chiaro':'Tema scuro');
     }
     upd();
     btn.addEventListener('click',function(){

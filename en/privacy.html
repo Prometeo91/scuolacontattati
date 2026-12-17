@@ -620,6 +620,8 @@
       btn.innerHTML=isDark
         ?'<span class="theme-toggle-icon" aria-hidden="true">\u2600</span><span class="lbl"> Light theme</span>'
         :'<span class="theme-toggle-icon" aria-hidden="true">\u263D</span><span class="lbl"> Dark theme</span>';
+      /* the name read aloud is the button's own label (WCAG 2.5.3) */
+      btn.setAttribute('aria-label',isDark?'Light theme':'Dark theme');
     }
     upd();
     btn.addEventListener('click',function(){

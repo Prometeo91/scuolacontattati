@@ -13,6 +13,11 @@
 .arg-campo input::placeholder { color: var(--text-muted); opacity: 0.8; }
 .arg-campo input:focus { outline: 2px solid var(--gold); outline-offset: 2px; border-color: var(--gold); }
 .arg-conto { margin: 0.6rem 0 0; font-size: 14px; color: var(--text-muted); }
+/* Prima che argomenti.js scriva il conteggio la riga tiene già la sua altezza,
+   e nota e footer aspettano l'elenco (classe .arg-attesa, script in <head>):
+   senza, la pagina saltava a ogni apertura (0,50). */
+.arg-conto:empty::before { content: "\00a0"; }
+.arg-attesa .arg-nota, .arg-attesa footer { visibility: hidden; }
 
 .arg-lettere { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 0; margin: 0 0 1rem; padding: 0.5rem 0; border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); }
 .arg-lettere[hidden] { display: none; }

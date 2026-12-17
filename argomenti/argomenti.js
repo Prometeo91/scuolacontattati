@@ -154,6 +154,7 @@
   try{ iniziale=new URLSearchParams(location.search).get('q')||''; }catch(e){}
   q.value=iniziale;
   mostra(iniziale);
+  document.documentElement.classList.remove('arg-attesa');  /* vedi lo script in <head> */
   var timer;
   q.addEventListener('input',function(){
     clearTimeout(timer);
