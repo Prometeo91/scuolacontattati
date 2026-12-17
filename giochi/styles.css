@@ -162,7 +162,6 @@ body::before {
   .topbar { padding: 0.45rem 0.75rem; }
   .brand-school { font-size: 16px; }
   .topbar-right { gap: 0.4rem; }
-  .games-link { padding: 6px 10px; }
   .lang-pill button { min-width: 34px; padding: 4px 7px; }
   .theme-toggle { min-width: 40px; }
 }
@@ -170,7 +169,6 @@ body::before {
   .topbar { padding: 0.45rem 0.6rem; }
   .brand-school { font-size: 16px; }
   .topbar-right { gap: 0.3rem; }
-  .games-link { padding: 6px 9px; }
   .lang-pill button { min-width: 32px; padding: 4px 6px; }
 }
 @media (max-width: 360px) { .brand-seal { display: none; } }
@@ -180,7 +178,16 @@ body::before {
   .topbar { gap: 0.5rem; }
   .topbar-right { gap: 0.35rem; }
   .brand { gap: 0.45rem; }
-  .games-link { padding: 6px 11px; }
+}
+/* Sotto i 360px (telefoni da 320) la barra andava su due righe: in inglese
+   chiedeva 358px. Margini e spazi più stretti, niente puntino fra IT ed EN,
+   marchio a 15px: resta su una riga e i comandi restano alti 44px. */
+@media (max-width: 359px) {
+  .topbar { padding: 0.45rem 0.3rem; gap: 0.3rem; }
+  .topbar-right { gap: 0.2rem; }
+  .brand-school { font-size: 15px; }
+  .topbar .games-link { padding: 6px 8px; }  /* .topbar davanti: la regola base sta più in basso nel file */
+  .lang-pill .lang-dot { display: none; }
 }
 
 /* ================= STAGE ================= */
