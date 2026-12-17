@@ -29,6 +29,8 @@
       src: url('/fonts/eb-garamond-latin-400-italic.woff2') format('woff2'); }
     @font-face { font-family:'Inter'; font-weight:400; font-style:normal; font-display:swap;
       src: url('/fonts/inter-latin-400-normal.woff2') format('woff2'); }
+    @font-face { font-family:'Inter'; font-weight:500; font-style:normal; font-display:swap;
+      src: url('/fonts/inter-latin-500-normal.woff2') format('woff2'); }
 
     :root {
       --bg: #0d0b1a;
@@ -80,6 +82,8 @@
     a.home:hover{background:var(--btn-hover);border-color:var(--gold)}
     a.home:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
     .quote{margin-top:2.5rem;font-family:var(--font-display);font-style:italic;font-size:17px;line-height:1.6;color:var(--text-muted)}
+    /* l'autore sotto la citazione, come .section-blockquote cite della home */
+    .quote cite{display:block;margin-top:0.5rem;font-family:var(--font-sans);font-size:15px;font-style:normal;font-weight:500;color:var(--text-muted)}
   </style>
 </head>
 <body>
@@ -90,7 +94,7 @@
     <p>La pagina che cerchi non esiste o è stata spostata.</p>
     <p lang="en">The page you are looking for does not exist or has been moved.</p>
     <a class="home" href="/"><span>Torna alla Home · <span lang="en">Back to Home</span></span></a>
-    <p class="quote">"Non tutti quelli che vagano sono perduti."</p>
+    <blockquote class="quote">"Non tutti quelli che vagano sono perduti."<cite>J.R.R. Tolkien</cite></blockquote>
   </main>
 </body>
 </html>
