@@ -965,7 +965,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
   /* Scroll-spy: evidenzia la voce di menu della sezione corrente */
   if (!('IntersectionObserver' in window)) return;
-  var navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+  /* senza il link della lingua attiva (href="#" anche lui): il suo aria-current="page" non va toccato */
+  var navLinks = document.querySelectorAll('.nav-links a[href^="#"]:not(.lang-active)');
   if (!navLinks.length) return;
   var linkById = {};
   navLinks.forEach(function(a){

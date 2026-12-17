@@ -63,7 +63,7 @@ window.GameCore=function(I){
   /* ── Lingua + intestazione pagina ── */
   function updateChrome(){
     const lang=getLang();
-    document.querySelectorAll(".lang-pill button").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
+    document.querySelectorAll(".lang-pill button").forEach(b=>{const on=b.dataset.lang===lang;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on?"true":"false");});
     document.getElementById("brandSchool").textContent=L(I.STR.school);
     const gl=document.getElementById("gamesLink");if(gl){gl.textContent=lang==="en"?"Games":"Giochi";gl.href=siteHref("#giochi");}
     const bl=document.getElementById("brandLink");if(bl){bl.setAttribute("title",L(I.STR.backToSite));bl.href=siteHref("");}
