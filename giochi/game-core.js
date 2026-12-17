@@ -12,6 +12,20 @@
 "use strict";
 const LS_LANG="sc-lang", LS_THEME="sctema2";
 
+/* La lingua può arrivare nel link (?lang=en dalle pagine inglesi, ?lang=it
+   da quelle italiane): vale come scelta anche se il gioco si apre in una
+   nuova scheda o da un link condiviso, dove il clic che la salvava non
+   c'è. Poi si toglie dall'indirizzo: se si cambia lingua nel gioco e si
+   ricarica, deve valere la scelta fatta lì. */
+try{
+  const u=new URL(location.href),q=u.searchParams.get("lang");
+  if(q==="en"||q==="it"){
+    localStorage.setItem(LS_LANG,q);
+    u.searchParams.delete("lang");
+    history.replaceState(history.state,"",u.pathname+u.search+u.hash);
+  }
+}catch(e){}
+
 /* Service worker: i giochi visitati restano disponibili offline */
 if('serviceWorker' in navigator){
   window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{});});
