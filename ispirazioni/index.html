@@ -350,27 +350,33 @@
   var btn=document.getElementById('quoteBtn');
   if(!textEl||!btn)return;
   var seen=[],current=-1;
-  function show(idx){
+  function scrivi(idx){
+    textEl.textContent='\u201C'+quotes[idx].t+'\u201D';
+    authorEl.textContent='\u2014 '+quotes[idx].a;
+    counterEl.textContent=seen.length+' / '+quotes.length;
+  }
+  /* la prima citazione compare subito: la dissolvenza c'è solo quando si
+     chiede un'altra citazione (niente movimento che parte da solo) */
+  function show(idx,subito){
     current=idx;
+    if(subito){scrivi(idx);return;}
     oracle.classList.add('fading');
     setTimeout(function(){
-      textEl.textContent='\u201C'+quotes[idx].t+'\u201D';
-      authorEl.textContent='\u2014 '+quotes[idx].a;
-      counterEl.textContent=seen.length+' / '+quotes.length;
+      scrivi(idx);
       oracle.classList.remove('fading');
     },400);
   }
-  function next(){
+  function next(subito){
     if(seen.length>=quotes.length)seen=[];
     var idx;
     do{idx=Math.floor(Math.random()*quotes.length);}while(seen.indexOf(idx)!==-1);
     seen.push(idx);
-    show(idx);
+    show(idx,subito);
   }
   /* la freccia gira di mezzo giro a ogni nuova citazione, quando arriva davvero */
   var ico=btn.querySelector('svg'),giri=0;
   btn.addEventListener('click',function(){next();if(ico){giri++;ico.style.transform='rotate('+giri*180+'deg)';}});
-  next();
+  next(true);
 })();
 </script>
 <script src="../app.js?v=902a0dc0" defer></script>
