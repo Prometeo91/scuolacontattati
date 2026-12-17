@@ -149,6 +149,8 @@ Il sito viene servito dal repository senza build: un file tracciato può essere 
 
 15 giochi in JavaScript senza librerie esterne (niente Phaser), ognuno in una cartella propria (`il-risveglio/`, `apprendista-del-mago/`, …) con `index.html` + `data.js` + `i18n.js`; engine e stili condivisi in `giochi/`, che contiene anche la pagina con l'elenco dei giochi (`giochi/index.html`). Raramente oggetto di modifiche: toccare solo se richiesto.
 
+La lingua di un gioco è la chiave `sc-lang`; i link ai giochi dalle pagine del sito portano anche `?lang=en` o `?lang=it`, che `game-core.js` salva e toglie dall'indirizzo (dicembre 2026: senza, un gioco aperto in una nuova scheda dalla pagina inglese partiva in italiano). Due termini restano in italiano anche nella versione inglese, per scelta di Fabio (dicembre 2026): «Immortalamento» (Il Guerriero) e «Alchimia Superior» (Il Corpo e l'Anima). Non sono traduzioni mancanti: un audit che li segnala va ignorato.
+
 ## Stile di scrittura (vale per la copy del sito e per le risposte in chat)
 
 **Niente prosa manierata.** La prosa manierata sostituisce l'affermazione diretta con metafora e ornamento. Al posto di «un parametro che conviene variare» il manierato scrive «una manopola da girare»; al posto di «questo punto conta ancora» scrive «questo punto si guadagna il posto». Sono frasi che esistono per mettere in mostra chi scrive, non per trasmettere l'idea, e il lettore se ne accorge. È per questo che la prosa manierata irrita: costringe il lettore a lavorare di più perché chi scrive possa esibirsi. Ed è anche imprecisa, perché la metafora si porta dietro connotazioni che chi scrive non ha scelto e non controlla. Il rimedio è dire quello che si intende dire: **quando esiste l'espressione letterale, usare quella.**
