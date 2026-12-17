@@ -4,9 +4,12 @@
 [data-act="nigredo"] { --act-glow: rgba(90,60,140,0.25); --act-accent: #8a8a9a; --act-accent2: #6e5a96; }
 [data-act="albedo"]  { --act-glow: rgba(160,180,220,0.20); --act-accent: #c0c4d4; --act-accent2: #8aa0c4; }
 [data-act="rubedo"]  { --act-glow: rgba(200,100,40,0.22); --act-accent: #e0a050; --act-accent2: #c44a2a; }
-[data-theme="light"][data-act="nigredo"] { --act-glow: rgba(90,60,140,0.08); }
-[data-theme="light"][data-act="albedo"]  { --act-glow: rgba(100,130,180,0.08); }
-[data-theme="light"][data-act="rubedo"]  { --act-glow: rgba(200,100,40,0.08); }
+[data-theme="light"][data-act="nigredo"] { --act-glow: rgba(90,60,140,0.08); --act-accent: #61616c; }
+[data-theme="light"][data-act="albedo"]  { --act-glow: rgba(100,130,180,0.08); --act-accent: #60626a; }
+[data-theme="light"][data-act="rubedo"]  { --act-glow: rgba(200,100,40,0.08); --act-accent: #7d5a2d; }
+/* Nel chiaro il colore di ogni atto è lo stesso, scurito quanto basta per
+   4,5:1 sulla pergamena (prima: 2,6, 1,3 e 1,7). Calcolato come i colori dei
+   piani in giochi/journey-engine.js; nello scuro passavano già. */
 
 /* Colori delle quattro qualità e del sigillo del boss (dicembre 2026, prima
    erano scritti nelle regole). Per ogni qualità: i canali del fondo e del
