@@ -451,7 +451,10 @@
    della sezione sotto la barra sticky. L'altezza della nav non è fissa (a
    larghezze intermedie va a capo), quindi app.js la misura e la scrive in
    --nav-h; il valore qui sotto è il ripiego se il JS non gira. */
-html { scroll-behavior: smooth; overflow-x: hidden; scroll-padding-top: calc(var(--nav-h, 67px) + 1rem); }
+/* clip e non hidden: hidden fa di html un contenitore di scorrimento e può
+   rompere gli elementi sticky. */
+html { scroll-behavior: smooth; overflow-x: clip; scroll-padding-top: calc(var(--nav-h, 67px) + 1rem); }
+body { overflow-x: clip; }
 
 /* Ancore: distanza dalla nav sticky quando si naviga via #hash */
 section[id], header[id], main [id] {
@@ -877,8 +880,8 @@ section#insegnamenti, section#seminario, section#faq {
 
 /* GRIDS */
 /* Le due colonne di «Chi siamo»: foto, titolo e testo, senza card intorno */
-.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
-@media (max-width: 640px) { .about-grid { grid-template-columns: 1fr; } }
+.about-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 2.5rem; }
+@media (max-width: 640px) { .about-grid { grid-template-columns: minmax(0,1fr); } }
 /* Le 4 chiavi sono righe separate da un filo, col numero accanto al titolo:
    erano quattro card con un emblema ciascuna, uguali a tutte le altre card. */
 .chiavi-list { display: flex; flex-direction: column; }
@@ -913,8 +916,8 @@ section#insegnamenti, section#seminario, section#faq {
     .chiave-item:has(.chiave-details[open]) .chiave-resto { display: inline; }
   }
 }
-.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
-@media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+.two-col { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px; align-items: stretch; }
+@media (max-width: 640px) { .two-col { grid-template-columns: minmax(0,1fr); } }
 
 /* PILLAR — stile pergamena */
 .pillar-card {
@@ -950,7 +953,7 @@ section#insegnamenti, section#seminario, section#faq {
 
 /* BOOK — layout editoriale */
 .book-editorial {
-  display: grid; grid-template-columns: 280px 1fr;
+  display: grid; grid-template-columns: 280px minmax(0,1fr);
   gap: 3rem; align-items: start; margin-bottom: 2.5rem;
 }
 .book-cover-wrap { position: sticky; top: 6rem; perspective: 800px; }
@@ -1003,7 +1006,7 @@ section#insegnamenti, section#seminario, section#faq {
 .book-content-detail { text-align: left; margin-top: 1rem; padding-top: 1rem; border-top: 0.5px solid rgba(var(--gold-rgb),0.15); }
 .book-content-card[open] { grid-column: 1 / -1; }
 @media (max-width: 700px) {
-  .book-editorial { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+  .book-editorial { grid-template-columns: minmax(0,1fr); gap: 2rem; text-align: center; }
   /* width:100% esplicito: senza, prima che la copertina arrivi il riquadro
      era alto 26px, poi cresceva di 300 e spostava tutto quello che sta
      sotto (i link a #faq e #contatti atterravano 300px prima). */
@@ -1444,7 +1447,6 @@ summary:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
   border-radius: var(--radius-xs);
-  transition: outline-offset var(--t-fast), outline-color var(--t-fast);
 }
 /* Campi del form: stesso anello degli altri elementi. Prima cambiava solo il
    colore del bordo da 0,5px, cioè una linea di un pixel: da tastiera non si
@@ -1666,7 +1668,7 @@ input[type="radio"]:focus-visible {
 
 /* SECTION VISUAL VARIATION — full-width bands */
 .section-band {
-  position:relative; width:100vw; margin-left:calc(-50vw + 50%);
+  position:relative; width:100%; /* main è già largo quanto la pagina: 100vw includeva la barra di scorrimento e sporgeva */
   padding:5rem 2rem; max-width:none;
 }
 .section-band::before {
@@ -2400,9 +2402,9 @@ html[data-theme="light"]::before {
    Sta in coda perche' nell'HTML veniva dopo il <link> a questo foglio e
    quindi vinceva su tutto: la posizione qui conserva la stessa cascata.
    ═══════════════════════════════════════════════════════════════════════ */
-  .gallery-grid{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:8px !important}
-  @media(max-width:768px){.gallery-grid{grid-template-columns:repeat(2,1fr) !important}}
-  @media(max-width:480px){.gallery-grid{grid-template-columns:repeat(2,1fr) !important;gap:6px !important}}
+  .gallery-grid{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px !important}
+  @media(max-width:768px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+  @media(max-width:480px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:6px !important}}
   .gallery-event{margin-top:1.5rem}
   .gallery-event-title{font-family:var(--font-display);font-size:22px;font-weight:600;color:var(--gold-light);margin-bottom:.25rem}
   .gallery-event-sub{font-size:14px;color:var(--text-muted);margin-bottom:1.25rem}
