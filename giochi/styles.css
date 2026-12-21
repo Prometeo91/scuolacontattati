@@ -25,7 +25,6 @@
   --green: #1d9e75;
   --green-soft: #7de0a0;
   --danger: #d8554f;
-  --font-serif: 'EB Garamond', 'EBGaramond-fallback', Georgia, serif;
   --font-sans: 'Inter', 'Inter-fallback', system-ui, -apple-system, sans-serif;
   --font-display: 'EB Garamond', 'EBGaramond-fallback', Georgia, serif;
   --t-fast: 0.18s ease;
@@ -141,6 +140,9 @@ body::before {
   border-radius: 999px; line-height: 1; color: var(--text-muted); font: inherit;
   transition: color var(--t-fast), background var(--t-fast); letter-spacing: 0.04em;
 }
+/* Il selettore resta basso 32px per tenere la forma, ma si tocca su 44px */
+.lang-pill button { position: relative; }
+.lang-pill button::after { content: ''; position: absolute; inset: -6px 0; }
 .lang-pill button.active { background: var(--gold); color: var(--on-gold); }
 .lang-pill button:not(.active):hover { color: var(--gold-light); }
 .lang-dot { color: var(--border); font-size: 8px; padding: 0 1px; user-select: none; }

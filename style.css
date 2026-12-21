@@ -150,13 +150,11 @@
   --ko-bg: rgba(224,125,125,0.08);
   --ko-border: rgba(224,125,125,0.3);
   --ko-text: #e8a0a0;
-  --font-serif: 'EB Garamond', 'EBGaramond-fallback', Georgia, serif;
   --font-sans: 'Inter', 'Inter-fallback', system-ui, sans-serif;
   --font-display: 'EB Garamond', 'EBGaramond-fallback', Georgia, serif;
   /* Timings di transizione — voce cinetica unificata */
   --t-fast: 0.18s ease;   /* color, opacity */
   --t-base: 0.25s ease;   /* background, border, transform, box-shadow */
-  --t-slow: 0.4s ease;    /* max-height, accordion */
   /* Curva d'uscita decisa per ciò che entra o risponde a un gesto: le curve
      predefinite del CSS partono troppo piano. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -199,7 +197,7 @@
 
 /* ── FONT FEATURE SHORTCUTS ── */
 /* Applica font-features display a tutti gli elementi con font-display */
-.section-title, .section-sub, .section-blockquote, .chiave-quote, .hero h1, .hero-motto, .hero-lead, .nav-logo, .card-title, .pillar-title, .teacher-name, .quote-block p, .quote-oracle-text, .lesson-panel-title, .lesson-quote, .video-facade-title, .video-facade-sub, .video-facade-symbol, .contact-info h3, .footer-logo, .serif-footer, .serif-heading-sm, .chiave-num, .event-day, .event-sub, .pm-title {
+.section-title, .section-sub, .section-blockquote, .chiave-quote, .hero h1, .hero-motto, .hero-lead, .nav-logo, .card-title, .pillar-title, .teacher-name, .quote-block p, .quote-oracle-text, .lesson-panel-title, .lesson-quote, .video-facade-title, .video-facade-sub, .contact-info h3, .footer-logo, .serif-footer, .serif-heading-sm, .chiave-num, .event-day, .event-sub, .pm-title {
   font-feature-settings: "kern" 1, "liga" 1, "dlig" 1, "onum" 1, "calt" 1;
   font-variant-numeric: oldstyle-nums;
 }
@@ -225,7 +223,6 @@
      sezioni si alternano fra questo e il fondo pagina (vedi «Fasce di ritmo»). */
   --band: #ede2ca;
   --card-shadow: 0 1px 3px rgba(80,60,30,0.10), 0 4px 18px rgba(80,60,30,0.07);
-  --text-soft: #7a6852;
 
   /* Gerarchia ORO a due livelli (era collassata su un solo tono) */
   /* Toni scuriti per conformità WCAG AA (contrasto ≥4.5:1 su sfondo chiaro) */
@@ -946,9 +943,6 @@ picture > source { display: none; }  /* se no conta nel gap delle righe flex */
 .pillar-card > * { position: relative; z-index: 1; }
 .pillar-title { font-family: var(--font-display); font-size: 24px; font-weight: 500; margin-top: 0; color: var(--gold-light); margin-bottom: 1.25rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(var(--gold-rgb),0.15); letter-spacing: 0.01em; }
 .pillar-title span[aria-hidden="true"] { font-size: 28px; opacity: 0.85; }
-/* Glifi disegnati come SVG inline (oro, monocromatici) — rendering identico su ogni dispositivo, niente lotteria font/emoji */
-.glyph-svg { width: 1em; height: 1em; vertical-align: -0.12em; display: inline-block; }
-.pillar-title .glyph-svg { width: 28px; height: 28px; vertical-align: middle; }
 .pillar-list { list-style: none; flex: 1; }
 .pillar-list li:last-child { border-bottom: none; }
 .pillar-list li::before { content: '✶ '; color: var(--gold); font-size: 11px; }
@@ -995,7 +989,6 @@ picture > source { display: none; }  /* se no conta nel gap delle righe flex */
 .book-content-card::before { content: ''; position: absolute; inset: 6px; border-radius: var(--radius-lg-inner); border: 0.5px solid rgba(var(--gold-rgb),0.12); pointer-events: none; }
 .book-content-card:hover { background: rgba(var(--white-rgb),0.032); border-color: rgba(var(--gold-rgb),0.42); }
 .book-content-card > * { position: relative; z-index: 1; }
-.book-content-num { font-family: var(--font-display); font-size: clamp(36px,5vw,48px); font-weight: 600; color: var(--gold); opacity: 0.3; line-height: 1; margin-bottom: 0.25rem; }
 .book-content-label { font-family: var(--font-display); font-size: 17px; font-weight: 500; color: var(--gold-light); margin-bottom: 0.5rem; }
 .book-content-desc { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
 /* Expandable book content cards */
@@ -1523,7 +1516,6 @@ input[type="radio"]:focus-visible {
 .body-text { font-size: 17px; color:var(--text-reading); line-height:1.8; max-width: var(--measure); }
 .body-text + .body-text, .body-text.mt-125 { margin-top: 1.5rem; }
 .body-text-sm { font-size: 16px; color:var(--text-reading); line-height:1.75; }
-.body-text-xs { font-size: 14px; color:var(--text-muted); }
 .body-text-xxs { font-size: 14px; color:var(--text-muted); }
 .text-center { text-align:center; }
 .text-gold { color:var(--gold); }
@@ -1531,7 +1523,6 @@ input[type="radio"]:focus-visible {
 .mb-1 { margin-bottom:1rem; }
 .mt-1 { margin-top:1rem; }
 .mt-125 { margin-top:1.25rem; }
-.mt-15 { margin-top:1.5rem; }
 .mt-2 { margin-top:2rem; }
 
 /* Serif display heading (used inline in Libro, Conduttori, Footer) */
@@ -1640,7 +1631,6 @@ input[type="radio"]:focus-visible {
 
 /* SVG inline icons */
 .icon-svg { width:1em; height:1em; fill:currentColor; vertical-align:-0.125em; flex-shrink:0; }
-.icon-svg-lg { width:20px; height:20px; }
 .footer-social a .icon-svg { width:20px; height:20px; }
 
 /* Remaining utilities */
@@ -1656,10 +1646,8 @@ input[type="radio"]:focus-visible {
 .gioco-card-lg{text-decoration:none;color:inherit;display:flex;align-items:center;gap:14px;padding:20px 22px;position:relative}
 /* Sigillo conquistato sulla card del gioco */
 .card-sigillo{position:absolute;top:8px;right:10px;font-size:14px;color:var(--gold-light);pointer-events:none}
-.gioco-icon{width:28px;height:28px;flex-shrink:0;filter:brightness(0) saturate(100%) invert(72%) sepia(50%) saturate(500%) hue-rotate(5deg)}
 .gioco-emblema{width:48px;height:48px;flex-shrink:0;border-radius: var(--radius-md);border:0.5px solid var(--border);object-fit:cover;display:block}
 .gioco-emblema-lg{width:56px;height:56px}
-.gioco-icon-lg{width:36px;height:36px;flex-shrink:0;filter:brightness(0) saturate(100%) invert(72%) sepia(50%) saturate(500%) hue-rotate(5deg)}
 /* Sono <strong>, quindi senza queste due righe prendono Inter 700 dal
    browser: DESIGN.md vuole Garamond per il ruolo Title e nessun peso oltre
    il 600. Il tag resta <strong>, cambia solo come si vede. */

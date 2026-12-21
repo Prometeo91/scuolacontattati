@@ -31,7 +31,6 @@
   --surface: rgba(255,255,255,0.04);
   --border: rgba(var(--gold-rgb),0.18);
   --border-hover: rgba(var(--gold-rgb),0.4);
-  --font-serif: 'EB Garamond', Georgia, serif;
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-display: 'EB Garamond', Georgia, serif;
   --on-gold: #1a1000;
@@ -74,6 +73,7 @@
   --border: rgba(120,90,30,0.30);
   --border-hover: rgba(120,90,30,0.55);
   --on-gold: #f8f2e6;
+  --gold-deep: #6b4f18;
   --ok-rgb: 30,120,60;
   --ok-text: #14542c;
   --ko-rgb: 160,40,40;
@@ -393,6 +393,7 @@ a:focus-visible, button:focus-visible {
 /* Sì scelto pieno, No scelto col solo bordo: scorrendo una pagina i sì si
    distinguono senza rileggere la posizione */
 .scale-2 label:last-child input:checked + span { background: var(--surface); border-color: var(--gold); color: var(--gold-light); }
+[data-theme="light"] .scale-2 label:last-child input:checked + span { color: var(--gold-deep); }  /* con --gold-light era a 4,47:1 */
 /* glifo alchemico dell'Elemento, nei titoli di sezione e nelle schede del risultato */
 .el-glyph { width: 0.72em; height: 0.72em; flex: none; fill: none; stroke: var(--gold); stroke-width: 1.5; stroke-linejoin: round; align-self: center; }
 h2 .el-glyph { margin-right: 0.1em; }

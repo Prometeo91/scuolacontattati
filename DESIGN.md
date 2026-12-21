@@ -21,10 +21,10 @@ colors:
 typography:
   display:
     fontFamily: "'EB Garamond', 'EBGaramond-fallback', Georgia, serif"
-    fontSize: "clamp(34px, 6.4vw, 54px)"
-    fontWeight: 500
-    lineHeight: 1.1
-    letterSpacing: "0.02em"
+    fontSize: "clamp(54px, 15.5vw, 92px)"
+    fontWeight: 600
+    lineHeight: 0.98
+    letterSpacing: "-0.01em"
   headline:
     fontFamily: "'EB Garamond', 'EBGaramond-fallback', Georgia, serif"
     fontSize: "clamp(28px, 5vw, 42px)"
@@ -44,9 +44,14 @@ typography:
     fontFeature: "\"kern\" 1, \"liga\" 1, \"calt\" 1, \"ss01\" 1"
   label:
     fontFamily: "'Inter', 'Inter-fallback', system-ui, sans-serif"
-    fontSize: "11px"
+    fontSize: "14px"
     fontWeight: 500
-    letterSpacing: "0.22em"
+    letterSpacing: "0"
+  button:
+    fontFamily: "'EB Garamond', 'EBGaramond-fallback', Georgia, serif"
+    fontSize: "16px"
+    fontWeight: 600
+    letterSpacing: "0.04em"
 rounded:
   xs: "4px"
   sm: "6px"
@@ -58,7 +63,7 @@ components:
   button-primary:
     backgroundColor: "{colors.gold}"
     textColor: "{colors.bg}"
-    typography: "{typography.title}"
+    typography: "{typography.button}"
     rounded: "{rounded.sm}"
     padding: "0.8rem 2rem"
   button-primary-hover:
@@ -67,7 +72,7 @@ components:
   button-ghost:
     backgroundColor: "transparent"
     textColor: "{colors.gold-light}"
-    typography: "{typography.title}"
+    typography: "{typography.button}"
     rounded: "{rounded.sm}"
     padding: "0.8rem 2rem"
   card:
@@ -95,8 +100,8 @@ se stanno guardando una scuola o un corso di spiritualità da vendere.
 
 L'atmosfera la costruiscono palette, tipografia e spaziature. Il linguaggio
 visivo nasce dai mockup del gioco L'Officina Sotterranea, declinati in chiave
-istituzionale: fondo notturno, oro come unico accento, un serif rinascimentale
-per i titoli. Dove il gioco può permettersi effetti, il sito resta fermo.
+istituzionale: fondo di pergamena (notturno nel tema scuro), oro come unico
+accento, un serif rinascimentale per i titoli. Dove il gioco può permettersi effetti, il sito resta fermo.
 
 Anti-reference confermata: l'estetica corporate/startup, il viola-e-oro della
 spiritualità commerciale, i simboli esoterici sparsi come decorazione.
@@ -107,11 +112,11 @@ spiritualità commerciale, i simboli esoterici sparsi come decorazione.
 - Un solo accento cromatico: l'oro, in due livelli
 - Titoli serif, corpo sans: due famiglie in tutto
 - Profondità per stratificazione e filetti, non per ombre
-- Movimento breve e limitato all'ingresso delle sezioni
+- Movimento breve e solo in risposta a un gesto (vedi «Motion»)
 
 ## Colors
 
-Un accento unico su fondo notturno. L'oro porta gerarchia, stato e brand;
+Un accento unico su pergamena o su fondo notturno. L'oro porta gerarchia, stato e brand;
 tutto il resto è neutro. Ogni colore esiste come coppia scuro/chiaro in
 variabili CSS: nessun colore va scritto a mano in una regola singola.
 
@@ -135,26 +140,25 @@ lo scuro due.
   un soffio sotto `--text` per non abbagliare sul fondo scuro.
 
 Tema chiaro: `--text: #2a1f08`, `--text-muted: #5a4a3a`,
-`--text-reading: #3a2c14`, più `--text-soft: #7a6852`. Sono inchiostri caldi,
-non grigi freddi.
+`--text-reading: #3a2c14`. Sono inchiostri caldi, non grigi freddi.
 
 ### Neutral — Superfici
 
 - **Notte** (`#0d0b1a`, `--bg`): fondo pagina del tema scuro.
 - **Pergamena** (`--bg-1: #f8f2e6`, `--bg-2: #ede4d0`, `--bg: #f5f0e8`):
   fondo del tema chiaro, costruito come gradiente avorio caldo.
-- **Velo** (`rgba(255,255,255,0.04)`, `--surface`): superficie delle card,
-  che è una trasparenza sul fondo, non un colore pieno.
+- **Velo** (`rgba(255,255,255,0.04)`, `--surface`): fondo di pulsanti e
+  campi, una trasparenza e non un colore pieno.
 - **Card** (`--card`): fondo di tutte le card (conduttori, eventi, contributo,
   FAQ, contatti, lezioni, libro). Nel tema scuro è uguale al Velo; in Pergamena
   è avorio pieno (`rgba(255,253,247,0.92)`). Fino al dicembre 2026 metà delle
   card usava `--surface` e in chiaro risultava grigio-beige accanto a quelle
-  avorio. `--surface` resta per pulsanti e campi.
+  avorio.
 - **Filetto** (`rgba(201,151,58,0.18)`, `--border`): bordo di default, oro a
   bassissima opacità. Hover: `rgba(201,151,58,0.4)`.
 - **Fascia** (`--band`): fondo a piena larghezza che scandisce il ritmo
-  verticale. Nel tema scuro è una velatura (`rgba(201,151,58,0.035)`) su tre
-  sezioni; nel tema chiaro è un secondo tono pieno di pergamena (`#ede2ca`) e
+  verticale. Nel tema scuro è una velatura (`rgba(201,151,58,0.035)`) su
+  Insegnamenti, FAQ e, quando c'è, il seminario; nel tema chiaro è un secondo tono pieno di pergamena (`#ede2ca`) e
   le sezioni si alternano una sì e una no, dalla prima schermata ai contatti.
 
 ### Foto vere al posto degli emblemi
@@ -258,7 +262,7 @@ altre senza deciderlo qui prima.
 
 **Character:** il Garamond porta il carattere iniziatico e storico, l'Inter
 tiene il corpo neutro e leggibile. Due famiglie in tutto, nessun peso oltre
-il 600 sui testi (il 700 compare solo sui numeri decorativi di sequenza).
+il 600.
 
 Entrambe sono self-hosted in `fonts/` come woff2 con `unicode-range` per
 sottoinsieme, e hanno un fallback con metriche corrette (`size-adjust`,
@@ -284,7 +288,7 @@ sottoinsieme, e hanno un fallback con metriche corrette (`size-adjust`,
   `.faq-answer`, `.section-sub`…) sono a 19px con interlinea 1,7, i titoli
   delle card a 22px e le domande delle FAQ a 20px: con la colonna a 900px
   le righe erano di 80-100 caratteri, ora la media è 72-75.
-- **Label** (Inter 500-600, 14px, minuscolo, senza spaziatura):
+- **Label** (Inter 500, 14px, minuscolo, senza spaziatura):
   `.section-eyebrow`, i gruppi della mappa del percorso (`.pm-group`), le
   etichette dei campi, i mesi degli eventi. **Niente maiuscolo spaziato**:
   fino al novembre 2026 queste etichette erano a 11px in maiuscolo con
@@ -294,33 +298,31 @@ sottoinsieme, e hanno un fallback con metriche corrette (`size-adjust`,
 
 ### La scala in pixel
 
-I cinque ruoli sopra sono i gradini principali, ma il foglio ne usa altri per
-i componenti. Questi sono **tutti** i valori ammessi, con quanti usi ha
-ciascuno: un valore fuori da questo elenco è quasi sempre una svista.
+I ruoli sopra sono i gradini principali, ma il foglio ne usa altri per i
+componenti. Questi sono **tutti** i valori fissi in `style.css`, contati nel
+dicembre 2026: prima di aggiungerne uno nuovo si usa il gradino più vicino.
 
 | px | usi | dove |
 |---|---|---|
-| 32 | 4 | numero del giorno, countdown, controlli del lightbox |
-| 28 | 2 | glifi dei pilastri e dell'oracolo |
-| 26 | 4 | titoli Garamond intermedi: carrozza, contributo, banner lezione, definizioni |
-| 24 | 4 | titoli di pilastro, intestazioni contatti, logo del footer |
-| 22 | 6 | citazioni di sezione, giorno degli eventi, titoli delle card galleria |
-| 20 | 12 | ruolo **Title**: logo, titoli di card, nomi dei conduttori |
-| 17 | 12 | sottotitoli di sezione, testo corrente lungo, domande FAQ |
-| 16 | 24 | ruolo **Body**, pulsanti |
-| 15 | 20 | voci di menu, testi secondari |
-| 14 | 12 | didascalie |
-| 13 | 24 | etichette di interfaccia, summary, ruolo dei collaboratori |
-| 12 | 21 | citazioni firmate, note |
-| 11 | 19 | ruolo **Label**: occhielli, badge |
-| 10 | 2 | badge minuti |
+| 46 | 2 | nome della Scuola sugli schermi bassi |
+| 32 | 5 | numero del giorno, conto alla rovescia, comandi del lightbox |
+| 28 | 3 | data della prossima lezione, simboli dei pilastri e dell'oracolo |
+| 24–27 | 9 | titoli intermedi: pilastri, conduttori, contatti, definizioni, footer |
+| 22 | 8 | titoli delle card da 900px in su, numeri degli anni, giorno degli eventi |
+| 20–21 | 19 | ruolo **Title**: logo, titoli di card, domande FAQ da 900px in su |
+| 18–19 | 7 | paragrafi lunghi da 900px in su (19), frase della prima schermata |
+| 17 | 15 | sottotitoli di sezione, testo corrente lungo, domande FAQ |
+| 16 | 46 | ruolo **Body**, pulsanti |
+| 15 | 13 | voci di menu, pulsanti piccoli |
+| 14 | 59 | ruolo **Label**, didascalie, note |
+| 13 | 9 | tag di competenza, contatore del lightbox, conferma «Link copiato!» |
+| 12 | 5 | lingua, triangolino di «Leggi tutto» |
+| 11 | 6 | badge, contatore dell'oracolo, durata del video |
+| 10 | 1 | segno d'elenco dei temi di lezione |
 
 Fuori dalla scala restano **8, 6 e 5px**, che non sono testo ma ornamenti:
 il separatore fra le lingue, il filetto del footer, il glifo dell'epigrafe.
-
-La scala è stata consolidata da 28 valori distinti a 17: dieci erano orfani
-a un pixel o mezzo pixel da un gradino con dieci o venti usi (27, 25, 21, 19,
-18, 15.5, 14.5, 13.5, 12.5, 11.5), cioè accidenti, non scelte.
+Alcuni titoli usano `clamp()` e stanno fra questi valori.
 
 ### Misura di lettura
 
@@ -409,8 +411,8 @@ delle card e un'ombra appena percettibile.
   scuro. Nel tema chiaro diventa a due livelli —
   `0 1px 3px rgba(80,60,30,0.10), 0 4px 18px rgba(80,60,30,0.07)` — perché su
   fondo avorio serve più lavoro per staccare la superficie.
-- **Alone hover della card**: `0 6px 24px rgba(201,151,58,0.1), 0 2px 8px rgba(0,0,0,0.3)`.
-  È l'unica ombra colorata, e compare solo in risposta al puntatore.
+- **Ombra hover della card**: nel tema scuro `0 6px 20px` nero al 28% più
+  `0 2px 8px` nero al 30%. Compare solo con il mouse.
 
 ### Named Rules
 
@@ -436,11 +438,12 @@ pulsanti ghost. Su schermi a 2x e 3x il mezzo pixel si vede, su 1x si perde;
 
 ### Card (`.glass-card`)
 
-Il componente portante. Superficie `rgba(255,255,255,0.018)`, bordo `0.5px`
+Il componente portante. Fondo `--card` nel tema chiaro e bianco all'1,8% nello
+scuro, bordo `0.5px`
 in `--border`, raggio `lg`, padding `1.85rem`. Il tratto distintivo è il
 **doppio filetto**: uno pseudo-elemento `::before` con `inset: 6px`, raggio
-`lg-inner` e bordo `0.5px rgba(201,151,58,0.12)`. In hover si schiariscono
-entrambi i bordi e compare l'alone dorato.
+`lg-inner` e bordo `0.5px rgba(201,151,58,0.12)`. In hover si rinforzano
+entrambi i bordi e l'ombra.
 
 ### Pulsanti
 
@@ -458,8 +461,9 @@ entrambi i bordi e compare l'alone dorato.
 ### Badge (`.badge`)
 
 11px, peso 500, `letter-spacing: 0.05em`, raggio `pill`, padding `3px 11px`.
-Due varianti: `.badge-gold` (fondo oro al 12%) e `.badge-purple` (fondo viola
-al 15%, testo `#b49fe0`), che è l'unica presenza cromatica fuori dall'oro.
+Quattro varianti: `.badge-gold` (fondo oro al 12%), `.badge-muted` («Svolta»,
+date da definire), `.badge-purple` e `.badge-green` (gli stessi colori dei tag
+di competenza). Oggi il sito usa le prime due.
 
 ### Link
 
@@ -483,7 +487,9 @@ Tre eccezioni, deliberate:
   `min-width` le centrerebbe in una scatola più larga del testo e romperebbe
   la spaziatura regolare fra le voci.
 - **Il selettore di lingua** è 40×32 per metà: a 44 il tondo dorato dell'IT
-  attivo diventa un cerchio e non più una losanga.
+  attivo diventa un cerchio e perde la forma allungata. Nei giochi, dal
+  dicembre 2026, il disegno è lo stesso ma l'area che si tocca arriva a 44px
+  (`.lang-pill button::after` in `giochi/styles.css`).
 
 ### Pulsanti fissi
 
@@ -561,10 +567,10 @@ Ogni riga di lezione porta la classe del suo stato (`futura`, `passata`,
   Si attenua col colore e non con l'opacità, che portava il titolo oro a
   3,65:1.
 
-Il banner «Prossima lezione» mostra la lezione più vicina e, sotto, una riga
-per ogni altro anno in corso con il link alla sua scheda: quando due anni
-procedono insieme, ognuno trova la propria data. La scheda Esperienziali a
-riposo è uguale alle altre.
+Dal novembre 2026 il calendario è una mappa del percorso: un anno per riga
+(`.pm-year`), con titolo e stato calcolato da `lezioni.js`; il pulsante apre
+le lezioni di quell'anno. La prossima lezione sta nella prima schermata
+(`#hero-prossima`), non più in un banner qui.
 
 ### Motion
 
@@ -620,7 +626,7 @@ le due della galleria.
 - La struttura a sezioni.
 - I mockup SVG del gioco (mappa dell'Officina Sotterranea, Fucina dei Ricordi)
   come riferimento cromatico per la sezione giochi e tonale per il resto.
-- L'occhiello `.section-eyebrow` sopra i titoli.
+- L'occhiello `.section-eyebrow` sopra i titoli, dove aggiunge un'informazione.
 
 ### Da evitare
 
@@ -644,7 +650,6 @@ rimosso anche quello. Verificare sempre in entrambi i temi.
 
 ### Cache-bust
 
-`style.css` è servito con un `?v=` in `index.html` e `en/index.html`, ed è
-elencato fra le risorse CORE del service worker. Ogni modifica al file
-richiede di aggiornare entrambi i `?v=`, la voce in `sw.js` e la `VERSION`
-del service worker. Senza, i visitatori di ritorno vedono il CSS vecchio.
+Dopo ogni modifica a `style.css` si lancia `node scripts/versione.js`, che
+aggiorna il `?v=` in tutte le pagine che lo caricano e la `VERSION` del
+service worker. Senza, i visitatori di ritorno vedono il CSS vecchio.
