@@ -89,8 +89,14 @@
   --footer-link-hover: #e8c97a;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+/* In basso c'è la barra «Calcola», che resta attaccata allo schermo: senza
+   scroll-padding-bottom chi va avanti col tasto Tab arrivava su risposte
+   nascoste dietro la barra. */
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; scroll-padding-bottom: 8.5rem; }
 main [id] { scroll-margin-top: 5.5rem; }
+/* il campo vero è un punto di 1px dentro la scheda: il margine fa entrare
+   nello schermo tutta la scheda, non solo quel punto */
+.test-panel input { scroll-margin-block: 3.5rem; }
 @media (max-width: 768px) {
   html { scroll-padding-top: 4.5rem; }
   main [id] { scroll-margin-top: 4.5rem; }
@@ -306,7 +312,7 @@ a:focus-visible, button:focus-visible {
   .lang-pill a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:32px;padding:4px 10px;border-radius:999px;text-decoration:none;transition:color .2s,background .2s;line-height:1}
   .lang-pill a.lang-active{background:var(--gold);color:var(--on-gold)}
   .lang-pill a:not(.lang-active){color:var(--text-muted)}
-  .lang-pill a:not(.active):hover{color:var(--gold-light)}
+  .lang-pill a:not(.lang-active):hover{color:var(--gold-light)}
   .lang-pill .lang-dot{color:var(--border);font-size:8px;padding:0 1px;user-select:none}
 
 /* ─── TEST ─── */

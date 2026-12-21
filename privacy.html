@@ -304,6 +304,18 @@
       .data-table { font-size: 14px; }
       .data-table th, .data-table td { padding: 0.6rem 0.5rem; }
     }
+    /* Sul telefono tre colonne non ci stanno e la pagina scorreva di lato: ogni
+       riga diventa un blocco, con il nome della colonna sopra il testo. I role
+       nell'HTML tengono la tabella leggibile dai lettori di schermo anche così. */
+    @media (max-width: 480px) {
+      .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; }
+      .data-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .data-table tr { padding: 0.9rem 0; border-bottom: 0.5px solid var(--border); }
+      .data-table tbody tr:first-child { border-top: 1px solid var(--border-hover); }
+      .data-table td { padding: 0; border-bottom: 0; }
+      .data-table td + td { margin-top: 0.6rem; }
+      .data-table td[data-label]::before { content: attr(data-label); display: block; color: var(--gold); font-weight: 600; }
+    }
 
     /* DIVIDER */
     .epigraphic-rule {
@@ -406,7 +418,7 @@
   .lang-pill a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:32px;padding:4px 10px;border-radius:999px;text-decoration:none;transition:color .2s,background .2s;line-height:1}
   .lang-pill a.lang-active{background:var(--gold);color:var(--on-gold)}
   .lang-pill a:not(.lang-active){color:var(--text-muted)}
-  .lang-pill a:not(.active):hover{color:var(--gold-light)}
+  .lang-pill a:not(.lang-active):hover{color:var(--gold-light)}
   .lang-pill .lang-dot{color:var(--border);font-size:8px;padding:0 1px;user-select:none}
     /* su schermi larghi le righe arrivavano a 82-90 caratteri: testo più grande,
      come nel resto del sito */
@@ -479,30 +491,30 @@
   <p><strong>Non raccogliamo</strong> dati di geolocalizzazione precisa, dati biometrici, dati sanitari, né dati di alcuna delle categorie particolari di cui all'art. 9 GDPR. Le risposte ai test restano nel tuo browser e non ci vengono inviate.</p>
 
   <h2 id="finalita">Finalità e basi giuridiche del trattamento</h2>
-  <table class="data-table">
-    <thead>
-      <tr><th>Finalità</th><th>Base giuridica</th><th>Dati usati</th></tr>
+  <table class="data-table" role="table">
+    <thead role="rowgroup">
+      <tr role="row"><th role="columnheader">Finalità</th><th role="columnheader">Base giuridica</th><th role="columnheader">Dati usati</th></tr>
     </thead>
-    <tbody>
-      <tr>
-        <td>Rispondere alle richieste inviate via modulo, telefono o WhatsApp</td>
-        <td>Esecuzione di misure precontrattuali su richiesta dell'interessato (art. 6.1.b GDPR)</td>
-        <td>Nome, email, telefono, messaggio</td>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <td role="cell">Rispondere alle richieste inviate via modulo, telefono o WhatsApp</td>
+        <td role="cell" data-label="Base giuridica">Esecuzione di misure precontrattuali su richiesta dell'interessato (art. 6.1.b GDPR)</td>
+        <td role="cell" data-label="Dati usati">Nome, email, telefono, messaggio</td>
       </tr>
-      <tr>
-        <td>Misurare l'uso del sito (Google Analytics)</td>
-        <td>Consenso (art. 6.1.a GDPR)</td>
-        <td>Pagine visitate, durata della visita, tipo di dispositivo, città approssimativa, identificativo casuale del browser</td>
+      <tr role="row">
+        <td role="cell">Misurare l'uso del sito (Google Analytics)</td>
+        <td role="cell" data-label="Base giuridica">Consenso (art. 6.1.a GDPR)</td>
+        <td role="cell" data-label="Dati usati">Pagine visitate, durata della visita, tipo di dispositivo, città approssimativa, identificativo casuale del browser</td>
       </tr>
-      <tr>
-        <td>Mostrare il video di presentazione (YouTube)</td>
-        <td>Consenso, che dai premendo play (art. 6.1.a GDPR)</td>
-        <td>IP, dati tecnici del browser</td>
+      <tr role="row">
+        <td role="cell">Mostrare il video di presentazione (YouTube)</td>
+        <td role="cell" data-label="Base giuridica">Consenso, che dai premendo play (art. 6.1.a GDPR)</td>
+        <td role="cell" data-label="Dati usati">IP, dati tecnici del browser</td>
       </tr>
-      <tr>
-        <td>Consegnare le pagine del sito e proteggerlo da abusi (es. spam, attacchi)</td>
-        <td>Legittimo interesse (art. 6.1.f GDPR)</td>
-        <td>IP, dati tecnici di sicurezza</td>
+      <tr role="row">
+        <td role="cell">Consegnare le pagine del sito e proteggerlo da abusi (es. spam, attacchi)</td>
+        <td role="cell" data-label="Base giuridica">Legittimo interesse (art. 6.1.f GDPR)</td>
+        <td role="cell" data-label="Dati usati">IP, dati tecnici di sicurezza</td>
       </tr>
     </tbody>
   </table>

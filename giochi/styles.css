@@ -248,7 +248,8 @@ body::before {
 }
 .home h1 .accent { color: var(--gold-light); }
 .home-sub { font-family: var(--font-display); font-style: italic; font-size: clamp(15px, 2.6vw, 19px); color: var(--text-muted); margin-top: 0.6rem; position: relative; z-index: 1; }
-.home-author { font-size: 14px;    color: var(--gold); margin-top: 0.5rem; position: relative; z-index: 1; }
+.home-author { font-size: 14px; color: var(--gold); margin-top: 0.5rem; position: relative; z-index: 1; }
+[data-theme="light"] .home-author { color: var(--gold-deep); }  /* sull'alone chiaro --gold era a 4,48:1 */
 
 .epigraph {
   font-family: var(--font-display); font-style: italic;
@@ -284,7 +285,7 @@ body::before {
 }
 .mode-title { font-family: var(--font-display); font-size: 20px; font-weight: 500; color: var(--text); letter-spacing: 0.01em; }
 .mode-desc { font-size: 15px; color: var(--text-muted); line-height: 1.5; }
-.mode-meta { font-size: 14px; letter-spacing: 0.06em; color: var(--gold); margin-top: 0.2rem; opacity: 0.85; display: flex; gap: 0.5rem; align-items: center; }
+.mode-meta { font-size: 14px; letter-spacing: 0.06em; color: var(--gold); margin-top: 0.2rem; display: flex; gap: 0.5rem; align-items: center; }
 .mode-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: 0.6; }
 
 /* barra progresso iniziazione */
@@ -293,12 +294,12 @@ body::before {
 .initiation-label b { color: var(--gold-light); font-weight: 600; }
 .bar { height: 5px; border-radius: 3px; background: var(--surface); overflow: hidden; border: 0.5px solid var(--border); }
 .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), var(--gold-light)); }  /* già piena all'apertura: niente barra che cresce da sola */
-.reset-btn { margin-top: 0.4rem; min-height: 44px; padding: 0 0.6rem; background: none; border: none; color: var(--text-muted); font: inherit; font-size: 14px; letter-spacing: 0.06em; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; opacity: 0.7; }
-.reset-btn:hover { color: var(--danger); opacity: 1; }
+.reset-btn { margin-top: 0.4rem; min-height: 44px; padding: 0 0.6rem; background: none; border: none; color: var(--text-muted); font: inherit; font-size: 14px; letter-spacing: 0.06em; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.reset-btn:hover { color: var(--danger); }
 
 /* ── Sigillo & Ripasso ── */
 .sigillo-badge { display: inline-flex; align-items: center; gap: 0.4rem; margin-bottom: 0.8rem; padding: 5px 16px; border-radius: 999px; background: rgba(var(--gold-rgb),0.1); border: 0.5px solid rgba(var(--gold-rgb),0.4); color: var(--gold-light); font-size: 14px;   }
-.sigillo-hint { margin-top: 0.6rem; font-size: 14px; color: var(--text-muted); opacity: 0.8; line-height: 1.5; letter-spacing: 0.02em; }
+.sigillo-hint { margin-top: 0.6rem; font-size: 14px; color: var(--text-muted); line-height: 1.5; letter-spacing: 0.02em; }
 .review-chip { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; background: rgba(var(--gold-rgb),0.12); border: 0.5px solid rgba(var(--gold-rgb),0.35); color: var(--gold-light); font-size: 14px;   vertical-align: middle; margin-left: 0.4rem; }
 .result .review-chip { align-self: center; margin-left: 0; }
 .sigillo-earned { margin: 0.8rem auto 0.4rem; padding: 1rem 1.5rem; border-radius: 14px; background: rgba(var(--gold-rgb),0.07); border: 0.5px solid rgba(var(--gold-rgb),0.45); max-width: 380px; animation: sigillo-pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1); }

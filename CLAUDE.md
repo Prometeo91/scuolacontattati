@@ -144,7 +144,7 @@ Fabio spesso chiede un **mockup/screenshot prima di implementare**: preparare un
 
 ## Cosa non va nel repository
 
-Il sito viene servito dal repository senza build: un file tracciato può essere raggiungibile online a chi ne conosce l'indirizzo. Materiale di lavoro (foto scaricate, grafiche per i social, screenshot, asset pack) va tenuto fuori; le cartelle di questo tipo già note sono in `.gitignore`. La cronologia git ne contiene ancora una copia e pesa circa 335 MB: ridurla richiede di riscrivere la storia di `main`, e va deciso con Fabio.
+Il sito viene servito dal repository senza build: un file tracciato può essere raggiungibile online a chi ne conosce l'indirizzo. Materiale di lavoro (foto scaricate, grafiche per i social, screenshot, asset pack) va tenuto fuori; le cartelle di questo tipo già note sono in `.gitignore`. I file di lavoro tracciati (`CLAUDE.md`, `DESIGN.md`, `PRODUCT.md`, `scripts/`, `.claude/`, `.impeccable/`…) sono chiusi da `_redirects`, che Cloudflare Pages legge a ogni pubblicazione e che li manda sulla pagina 404 (dicembre 2026): chi aggiunge un file di questo tipo lo aggiunge anche lì. Il repository su GitHub però è pubblico, quindi restano leggibili da lì: non scriverci niente di riservato. La cronologia git ne contiene ancora una copia e pesa circa 335 MB: ridurla richiede di riscrivere la storia di `main`, e va deciso con Fabio.
 
 ## Giochi didattici
 

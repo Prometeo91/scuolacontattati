@@ -304,6 +304,18 @@
       .data-table { font-size: 14px; }
       .data-table th, .data-table td { padding: 0.6rem 0.5rem; }
     }
+    /* Sul telefono tre colonne non ci stanno e la pagina scorreva di lato: ogni
+       riga diventa un blocco, con il nome della colonna sopra il testo. I role
+       nell'HTML tengono la tabella leggibile dai lettori di schermo anche così. */
+    @media (max-width: 480px) {
+      .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; }
+      .data-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .data-table tr { padding: 0.9rem 0; border-bottom: 0.5px solid var(--border); }
+      .data-table tbody tr:first-child { border-top: 1px solid var(--border-hover); }
+      .data-table td { padding: 0; border-bottom: 0; }
+      .data-table td + td { margin-top: 0.6rem; }
+      .data-table td[data-label]::before { content: attr(data-label); display: block; color: var(--gold); font-weight: 600; }
+    }
 
     /* DIVIDER */
     .epigraphic-rule {
@@ -406,7 +418,7 @@
   .lang-pill a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:32px;padding:4px 10px;border-radius:999px;text-decoration:none;transition:color .2s,background .2s;line-height:1}
   .lang-pill a.lang-active{background:var(--gold);color:var(--on-gold)}
   .lang-pill a:not(.lang-active){color:var(--text-muted)}
-  .lang-pill a:not(.active):hover{color:var(--gold-light)}
+  .lang-pill a:not(.lang-active):hover{color:var(--gold-light)}
   .lang-pill .lang-dot{color:var(--border);font-size:8px;padding:0 1px;user-select:none}
     /* su schermi larghi le righe arrivavano a 82-90 caratteri: testo più grande,
      come nel resto del sito */
@@ -479,30 +491,30 @@
   <p>We <strong>do not collect</strong> precise geolocation data, biometric data, health data, or data of any of the special categories referred to in Art. 9 GDPR. Your test answers stay in your browser and are not sent to us.</p>
 
   <h2 id="finalita">Purposes and legal bases of processing</h2>
-  <table class="data-table">
-    <thead>
-      <tr><th>Purpose</th><th>Legal basis</th><th>Data used</th></tr>
+  <table class="data-table" role="table">
+    <thead role="rowgroup">
+      <tr role="row"><th role="columnheader">Purpose</th><th role="columnheader">Legal basis</th><th role="columnheader">Data used</th></tr>
     </thead>
-    <tbody>
-      <tr>
-        <td>Responding to requests sent via the contact form, phone or WhatsApp</td>
-        <td>Performance of pre-contractual measures at the request of the data subject (Art. 6.1.b GDPR)</td>
-        <td>Name, email, phone, message</td>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <td role="cell">Responding to requests sent via the contact form, phone or WhatsApp</td>
+        <td role="cell" data-label="Legal basis">Performance of pre-contractual measures at the request of the data subject (Art. 6.1.b GDPR)</td>
+        <td role="cell" data-label="Data used">Name, email, phone, message</td>
       </tr>
-      <tr>
-        <td>Measuring website usage (Google Analytics)</td>
-        <td>Consent (Art. 6.1.a GDPR)</td>
-        <td>Pages visited, visit duration, device type, approximate city, random browser identifier</td>
+      <tr role="row">
+        <td role="cell">Measuring website usage (Google Analytics)</td>
+        <td role="cell" data-label="Legal basis">Consent (Art. 6.1.a GDPR)</td>
+        <td role="cell" data-label="Data used">Pages visited, visit duration, device type, approximate city, random browser identifier</td>
       </tr>
-      <tr>
-        <td>Showing the presentation video (YouTube)</td>
-        <td>Consent, given by pressing play (Art. 6.1.a GDPR)</td>
-        <td>IP, technical browser data</td>
+      <tr role="row">
+        <td role="cell">Showing the presentation video (YouTube)</td>
+        <td role="cell" data-label="Legal basis">Consent, given by pressing play (Art. 6.1.a GDPR)</td>
+        <td role="cell" data-label="Data used">IP, technical browser data</td>
       </tr>
-      <tr>
-        <td>Delivering the site's pages and protecting it from abuse (e.g. spam, attacks)</td>
-        <td>Legitimate interest (Art. 6.1.f GDPR)</td>
-        <td>IP, technical security data</td>
+      <tr role="row">
+        <td role="cell">Delivering the site's pages and protecting it from abuse (e.g. spam, attacks)</td>
+        <td role="cell" data-label="Legal basis">Legitimate interest (Art. 6.1.f GDPR)</td>
+        <td role="cell" data-label="Data used">IP, technical security data</td>
       </tr>
     </tbody>
   </table>

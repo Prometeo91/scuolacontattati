@@ -664,10 +664,15 @@ document.addEventListener('DOMContentLoaded', function() {
   if(shareBtns.length){
     var canon=document.querySelector('link[rel="canonical"]');
     var siteURL=canon?canon.href:'https://scuolacontattati.com/';
+    /* Il toast sta dentro il pulsante e cambia solo l'opacità: un lettore di
+       schermo non lo annuncia. La conferma va scritta in una regione live a sé. */
+    var annuncio=document.createElement('div');
+    annuncio.className='share-status';annuncio.setAttribute('role','status');
+    document.body.appendChild(annuncio);
     var copyLink=function(btn){
       var showToast=function(){
         var toast=btn.querySelector('.share-toast');
-        if(toast){toast.classList.add('show');setTimeout(function(){toast.classList.remove('show');},2000);}
+        if(toast){toast.classList.add('show');annuncio.textContent=toast.textContent;setTimeout(function(){toast.classList.remove('show');annuncio.textContent='';},2000);}
       };
       if(navigator.clipboard && navigator.clipboard.writeText){
         navigator.clipboard.writeText(siteURL).then(showToast).catch(function(){ window.prompt('Link',siteURL); });

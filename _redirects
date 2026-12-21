@@ -1,0 +1,15 @@
+# File di lavoro: stanno nel repository, ma non sono pagine del sito.
+# Cloudflare Pages pubblica tutto quello che è tracciato; qui chi ne apre
+# l'indirizzo finisce sulla pagina «non trovata».
+/CLAUDE.md /404 302
+/DESIGN.md /404 302
+/PRODUCT.md /404 302
+/README.md /404 302
+/package.json /404 302
+/skills-lock.json /404 302
+/.gitignore /404 302
+/.claude/* /404 302
+/.agents/* /404 302
+/.impeccable/* /404 302
+/.github/* /404 302
+/scripts/* /404 302

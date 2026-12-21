@@ -1213,8 +1213,9 @@ section#insegnamenti, section#seminario, section#faq {
      contenuto entra in dissolvenza. In chiusura sparisce senza attese. */
   transition: opacity var(--t-move);
   opacity: 0;
+  visibility: hidden;  /* chiuso anche per i lettori di schermo */
 }
-.lesson-panel.open { max-height: none; opacity: 1; }
+.lesson-panel.open { max-height: none; opacity: 1; visibility: visible; }
 
 .lesson-panel-inner {
   background: rgba(var(--white-rgb),0.03);
@@ -1865,6 +1866,8 @@ input[type="radio"]:focus-visible {
   transition:opacity var(--t-base), transform var(--t-move);
 }
 .share-toast.show { opacity:1; }
+/* la stessa conferma per chi usa un lettore di schermo: la scrive app.js */
+.share-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .share-site-btn .share-toast { right:0; transform:translateY(4px); }
 .share-site-btn .share-toast.show { transform:translateY(0); }
 @media (max-width:768px) {
