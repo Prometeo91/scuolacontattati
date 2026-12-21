@@ -379,12 +379,11 @@
     </script>
 
  <!-- TYPOGRAPHY — EB Garamond (serif display) + Inter (sans body) — self-hosted, zero dipendenze esterne -->
-  <link rel="stylesheet" href="../style.css?v=e7377578"/>
+  <link rel="stylesheet" href="../style.css?v=81be8bc3"/>
 
 </head>
-<body id="top">
+<body id="top" class="hm">
 
-<!-- Scroll progress bar (sottile barra dorata in cima) -->
 <div class="scroll-progress" aria-hidden="true"></div>
 
 <a class="skip-link" href="#chi-siamo">Skip to content</a>
@@ -411,12 +410,12 @@
       </div>
     </details>
     <a href="https://portale.scuolacontattati.com" target="_blank" rel="noopener" class="btn-portale"><img src="../images/icon-accesso.svg" alt="" width="15" height="15"> Student Portal</a>
-    <span class="lang-pill" role="group" aria-label="Language"><a href="../index.html" onclick="localStorage.setItem('sc-lang','it');var s=document.querySelector('.nav-links a[aria-current=&quot;true&quot;]');if(s)this.href='../index.html'+s.getAttribute('href');return true;">IT</a><span class="lang-dot" aria-hidden="true">·</span><a href="#" class="lang-active" aria-current="page">EN</a></span>
+    <span class="lang-pill" role="group" aria-label="Language"><a href="../index.html" onclick="localStorage.setItem('sc-lang','it');var s=document.querySelector('.nav-links a[aria-current=&quot;true&quot;]');if(s)this.href='../index.html'+s.getAttribute('href');return true;">IT</a><span class="lang-dot" aria-hidden="true">·</span><a href="../index.html" onclick="localStorage.setItem('sc-lang','it');var s=document.querySelector('.nav-links a[aria-current=&quot;true&quot;]');if(s)this.href='../index.html'+s.getAttribute('href');return true;">EN</a></span>
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Change theme"><span class="theme-toggle-icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="10" cy="10" r="3.5"/><line x1="10" y1="2.5" x2="10" y2="4.5"/><line x1="10" y1="15.5" x2="10" y2="17.5"/><line x1="2.5" y1="10" x2="4.5" y2="10"/><line x1="15.5" y1="10" x2="17.5" y2="10"/><line x1="4.7" y1="4.7" x2="6.1" y2="6.1"/><line x1="13.9" y1="13.9" x2="15.3" y2="15.3"/><line x1="4.7" y1="15.3" x2="6.1" y2="13.9"/><line x1="13.9" y1="6.1" x2="15.3" y2="4.7"/></svg></span><span class="lbl"> Light theme</span></button>
   </div>
 </nav>
 
-<!-- HERO -->
+<!-- HERO: postura Counter. A sinistra il nome della Scuola, a destra la prossima lezione in grande -->
 <header class="hero" role="banner">
   <div class="hero-in">
     <div class="hero-testa">
@@ -426,7 +425,6 @@
       <p class="hero-lead">Becoming masters of our own lives. A seven-year path of Awareness and Alchemy, in Bari and online, with lessons on Sunday mornings.</p>
     </div>
     <div class="hero-lato">
-      <!-- Next lesson: filled in by app.js from lezioni.js (see index.html). -->
       <div class="hero-prossima" id="hero-prossima" hidden>
         <p class="hp-label">Next lesson<span class="hp-count" id="hp-count"></span></p>
         <p class="hp-data" id="hp-data"></p>
@@ -444,18 +442,26 @@
 </header>
 
 <main>
-<!-- CHI SIAMO -->
-<section id="chi-siamo">
-  <h2 class="section-title">About us</h2>
-  <p class="section-sub">A school devoted to the awakening of consciousness and the mastery of the self. Our path weaves Ancient Teachings, Alchemy and the 96 Universal Laws to reconnect with the deepest dimension of being: the Soul.</p>
-  <div class="mb-15">
-    <p class="body-text">Our starting point is the most ancient of teachings: <strong lang="el">Γνῶθι Σεαυτόν</strong> — <em>Know thyself</em>. The ancients carved it on the temple of Delphi because they knew that without self-knowledge there is no true freedom. We live mostly asleep: reacting mechanically, driven by conditioning and fears that we mistake for free choices.</p>
 
-    <blockquote class="section-blockquote">
+<!-- CHI SIAMO: Split (testo 7, foto 5), poi Statement, Rows, Showcase -->
+<section id="chi-siamo" class="hm-sec">
+  <div class="hm-c">
+    <div class="hm-split hm-split-75">
+      <div class="hm-split-testo">
+        <h2 class="section-title">About us</h2>
+        <p class="section-sub">A school devoted to the awakening of consciousness and the mastery of the self. Our path weaves Ancient Teachings, Alchemy and the 96 Universal Laws to reconnect with the deepest dimension of being: the Soul.</p>
+        <p class="body-text">Our starting point is the most ancient of teachings: <strong lang="el">Γνῶθι Σεαυτόν</strong> — <em>Know thyself</em>. The ancients carved it on the temple of Delphi because they knew that without self-knowledge there is no true freedom. We live mostly asleep: reacting mechanically, driven by conditioning and fears that we mistake for free choices.</p>
+      </div>
+      <figure class="hm-foto hm-foto-ritratto">
+        <img src="../images/lezione-sala.webp" alt="A lesson by Anna Carla and Nicolaos at the MeetingRoom in Via Argiro, Bari, with the students seated in front of the screen" width="860" height="645" loading="lazy" decoding="async"/>
+      </figure>
+    </div>
+
+    <blockquote class="section-blockquote hm-statement">
       No man is more enslaved than the one who falsely believes himself free.<cite>Johann Wolfgang von Goethe</cite>
     </blockquote>
 
-    <details class="read-more">
+    <details class="read-more hm-misura">
       <summary><span class="read-more-more">Read more</span><span class="read-more-less">Show less</span></summary>
 
       <blockquote class="section-blockquote">
@@ -474,94 +480,90 @@
 
       <p class="body-text mt-125">What at first seems like mere training against mechanicity, at some point becomes a natural attitude: that seed has taken root and become a living plant within us. The School exists for this: to put into each person's hands the tools with which to find their own answers.</p>
     </details>
-  </div>
-  <div class="about-grid" style="margin-top:2rem;">
-    <div class="about-item">
-      <div class="pillar-emblem"><img src="../images/nico-anna-carla.webp" alt="Nicolaos and Anna Carla in front of the flip chart during a lesson" width="800" height="985" loading="lazy" decoding="async" style="object-position:50% 18%"/></div>
-      <h3 class="card-title">Ancient Teachings</h3>
-      <p class="card-body">The path draws from diverse traditions: Initiatic Science, Gurdjieff's Fourth Way, Hermetic Magic, Kabbalah, the Enneagram, Anthroposophy, Theosophy, Buddhism, Taoism, Shamanism. Different languages saying the same thing: from the Hindu OM to the Johannine Logos, at the centre there is always a creative sound that shapes life. The human being is its guardian and co-creator. Their task is to rediscover that programme of the soul, more ancient and profound than any acquired conditioning.</p>
-    </div>
-    <div class="about-item">
-      <div class="pillar-emblem"><img src="../images/lezione-sala.webp" alt="A lesson by Anna Carla and Nicolaos at the MeetingRoom in Via Argiro, Bari, with the students seated in front of the screen" width="860" height="645" loading="lazy" decoding="async" style="object-position:50% 45%"/></div>
-      <h3 class="card-title">Structure & access</h3>
-      <p class="card-body">Seminars are held in person in Bari and online, allowing anyone to access the teachings regardless of their location.</p>
-      <p class="card-body" style="margin-top:1rem;">The path spans <strong class="text-gold-light">7 years</strong> (3 foundational + 4 advanced), with Sunday meetings at regular intervals. Each year builds on the previous one.</p>
-    </div>
-  </div>
 
-  <!-- VIDEO CONOSCITIVO -->
-  <div class="mt-2">
-    <p class="section-label-small">Introduction video</p>
-    <div class="video-facade" data-video-id="PGRpvB_6_rU" role="button" tabindex="0" aria-label="A look at the School, discover our path, 13:14. Play the video">
-      <div class="video-facade-bg" aria-hidden="true"></div>
-      <div class="video-facade-overlay" aria-hidden="true"></div>
-      <div class="video-facade-play" aria-hidden="true">
-        <div class="video-facade-triangle"></div>
+    <!-- Rows: i due fatti del percorso, titolo a sinistra e testo a destra -->
+    <div class="hm-rows">
+      <div class="hm-row">
+        <h3 class="card-title">Ancient Teachings</h3>
+        <p class="card-body">The path draws from diverse traditions: Initiatic Science, Gurdjieff's Fourth Way, Hermetic Magic, Kabbalah, the Enneagram, Anthroposophy, Theosophy, Buddhism, Taoism, Shamanism. Different languages saying the same thing: from the Hindu OM to the Johannine Logos, at the centre there is always a creative sound that shapes life. The human being is its guardian and co-creator. Their task is to rediscover that programme of the soul, more ancient and profound than any acquired conditioning.</p>
       </div>
-      <div class="video-facade-content">
-        <p class="video-facade-title">A look at the School</p>
-        <p class="video-facade-sub">discover our path</p>
+      <div class="hm-row">
+        <h3 class="card-title">Structure & access</h3>
+        <div>
+          <p class="card-body">Seminars are held in person in Bari and online, allowing anyone to access the teachings regardless of their location.</p>
+          <p class="card-body" style="margin-top:1rem;">The path spans <strong class="text-gold-light">7 years</strong> (3 foundational + 4 advanced), with Sunday meetings at regular intervals. Each year builds on the previous one.</p>
+        </div>
       </div>
-      <div class="video-facade-duration" aria-hidden="true">13:14</div>
     </div>
-    <p class="body-text-xxs mt-1 video-note">The video loads from YouTube only when you press play: from then on Google receives your IP address. <a href="privacy.html#cookie">Privacy notice</a></p>
-    <noscript>
-      <p style="text-align:center; margin-top:1rem;">
-        <a href="https://www.youtube.com/watch?v=PGRpvB_6_rU" target="_blank" rel="noopener" style="color:var(--gold-light); font-family:var(--font-display); font-size:16px;">
-          ▶ Watch the introduction video on YouTube
-        </a>
-      </p>
-    </noscript>
+
+    <!-- Showcase: il video a tutta larghezza, sotto la foto dei diplomati -->
+    <div class="hm-showcase">
+      <h3 class="hm-h3">Introduction video</h3>
+      <div class="video-facade" data-video-id="PGRpvB_6_rU" role="button" tabindex="0" aria-label="A look at the School, discover our path, 13:14. Play the video">
+        <div class="video-facade-bg" aria-hidden="true"></div>
+        <div class="video-facade-overlay" aria-hidden="true"></div>
+        <div class="video-facade-play" aria-hidden="true">
+          <div class="video-facade-triangle"></div>
+        </div>
+        <div class="video-facade-content">
+          <p class="video-facade-title">A look at the School</p>
+          <p class="video-facade-sub">discover our path</p>
+        </div>
+        <div class="video-facade-duration" aria-hidden="true">13:14</div>
+      </div>
+      <p class="body-text-xxs mt-1 video-note">The video loads from YouTube only when you press play: from then on Google receives your IP address. <a href="privacy.html#cookie">Privacy notice</a></p>
+      <noscript>
+        <p style="margin-top:1rem;">
+          <a href="https://www.youtube.com/watch?v=PGRpvB_6_rU" target="_blank" rel="noopener">Watch the introduction video on YouTube</a>
+        </p>
+      </noscript>
+
+      <figure class="foto-diplomati hm-diplomati">
+        <img src="../images/certificati-settimo-anno.webp" width="1280" height="960" alt="The 7th Year graduates with Anna Carla, Nicolaos and Eleonora — 24 May 2026" loading="lazy" decoding="async"/>
+        <figcaption><span class="hm-cap-titolo">Seven years of journey, a new threshold</span>The 7th Year graduates, 24 May 2026</figcaption>
+      </figure>
+    </div>
   </div>
-
-  <!-- FOTO DI GRUPPO CERTIFICATI -->
-  <figure class="foto-diplomati">
-    <img src="../images/certificati-settimo-anno.webp" width="1280" height="960" alt="The 7th Year graduates with Anna Carla, Nicolaos and Eleonora — 24 May 2026" loading="lazy" decoding="async"/>
-    <figcaption>Seven years of journey, a new threshold · The 7th Year graduates - 24 May 2026</figcaption>
-  </figure>
-
 </section>
 
-<!-- INSEGNAMENTI -->
-<section id="insegnamenti">
-  <div class="section-eyebrow"><span>The path</span></div>
-  <h2 class="section-title">Awareness & Alchemy</h2>
-  <p class="section-sub">What we study and how we work: the two pillars of the path.</p>
-  <div class="two-col">
-    <div class="pillar-card">
-      <h3 class="pillar-title">Awareness</h3>
-      <ul class="pillar-list">
-        <li>Self-knowledge — lower and higher nature</li>
-        <li>Knowledge of the 96 Universal Laws</li>
-        <li>Ancient Teachings: Initiatic Science, Fourth Way, Kabbalah, Hermetic Magic, Agni Yoga, Buddhism, Taoism, Shamanism...</li>
-        <li>Understanding of Sacred Texts (primarily the Gospel)</li>
-        <li>Symbolic study of Myth and Archetypes</li>
-      </ul>
+<!-- INSEGNAMENTI: fascia. Testa divisa, due colonne, Statement, Steps, Index, Split, Rows -->
+<section id="insegnamenti" class="hm-sec hm-band">
+  <div class="hm-c">
+    <div class="hm-testa">
+      <h2 class="section-title">Awareness & Alchemy</h2>
+      <p class="section-sub">What we study and how we work: the two pillars of the path.</p>
     </div>
-    <div class="pillar-card">
-      <h3 class="pillar-title">Alchemy</h3>
-      <ul class="pillar-list">
-        <li>Transmutation of lead into gold: Shadow into Light</li>
-        <li>Practical training with inner Alchemy exercises</li>
-        <li>Applying the Universal Laws in daily life</li>
-        <li>Transmuting one's everyday life</li>
-        <li>Becoming conscious creators of one's own reality</li>
-      </ul>
+    <div class="hm-colonne">
+      <div class="pillar-card">
+        <h3 class="pillar-title">Awareness</h3>
+        <ul class="pillar-list">
+          <li>Self-knowledge — lower and higher nature</li>
+          <li>Knowledge of the 96 Universal Laws</li>
+          <li>Ancient Teachings: Initiatic Science, Fourth Way, Kabbalah, Hermetic Magic, Agni Yoga, Buddhism, Taoism, Shamanism…</li>
+          <li>Understanding of Sacred Texts (primarily the Gospel)</li>
+          <li>Symbolic study of Myth and Archetypes</li>
+        </ul>
+      </div>
+      <div class="pillar-card">
+        <h3 class="pillar-title">Alchemy</h3>
+        <ul class="pillar-list">
+          <li>Transmutation of lead into gold: Shadow into Light</li>
+          <li>Practical training with inner Alchemy exercises</li>
+          <li>Applying the Universal Laws in daily life</li>
+          <li>Transmuting one's everyday life</li>
+          <li>Becoming conscious creators of one's own reality</li>
+        </ul>
+      </div>
     </div>
-  </div>
 
-  <!-- IL METODO: EVOLUZIONE A SPIRALE E LE 3 CHIAVI -->
-  <div class="mt-2">
-    <div class="quote-block">
+    <div class="quote-block hm-statement">
       <p>The School's path is a spiral: each turn brings us back to the same knots from a deeper level. What was invisible becomes observable; what was observable becomes transformable.</p>
       <cite>The School's method</cite>
     </div>
 
-    <h3 class="section-eyebrow" style="margin-top:2rem; margin-bottom:1rem;">
-      <span>The 4 keys to awakening</span>
-    </h3>
-    <div class="chiavi-list">
-      <div class="chiave-item">
+    <h3 class="hm-h2b">The 4 keys to awakening</h3>
+    <ol class="chiavi-list hm-chiavi">
+      <li class="chiave-item">
         <div class="chiave-side" aria-hidden="true"><span class="chiave-num">1</span></div>
         <div class="chiave-content">
           <h4 class="card-title">Presence & Observation</h4>
@@ -570,8 +572,8 @@
             <p>Meditating here is a mental attitude: self-observation, divided attention, unfiltered introspection. Every time we unconsciously give in to a vice, an addiction, an automatic reaction, we are surrendering our <strong>sovereignty</strong>, the personal power that was bestowed upon us. Reclaiming it begins with a simple gesture: observing.</p>
           </div></details>
         </div>
-      </div>
-      <div class="chiave-item">
+      </li>
+      <li class="chiave-item">
         <div class="chiave-side" aria-hidden="true"><span class="chiave-num">2</span></div>
         <div class="chiave-content">
           <h4 class="card-title">The Alchemical Fire</h4>
@@ -581,8 +583,8 @@
             <p>Our wounds are the very engine of evolution. But we cannot change our life without having changed our essence, otherwise everything will realign and return to how it was before. What is observed and named loses its power. The mechanism does not vanish: it becomes visible. And when it is visible, one can choose.</p>
           </div></details>
         </div>
-      </div>
-      <div class="chiave-item">
+      </li>
+      <li class="chiave-item">
         <div class="chiave-side" aria-hidden="true"><span class="chiave-num">3</span></div>
         <div class="chiave-content">
           <h4 class="card-title">Taking Back the Reins</h4>
@@ -591,13 +593,13 @@
             <p>The work on oneself consists in awakening the passenger: recognising one's automatisms, masks, conditioning, and gradually becoming masters of one's own life. From victims of the external, one becomes a conscious creator of one's own path.</p>
             <figure class="chiave-figura"><img src="../images/carrozza-gurdjieff.webp" width="900" height="678" alt="Gurdjieff's Carriage metaphor — illustration with carriage, horses, coachman and passenger" loading="lazy" decoding="async"/></figure>
             <blockquote class="carrozza-quote">
-        "Man's fundamental condition is sleep; man is asleep, his consciousness is hypnotised, confused; he does not know who he is, nor why he acts…"
-        <div class="carrozza-source">— G. I. Gurdjieff, <em>Views from the Real World</em></div>
-      </blockquote>
+              "Man's fundamental condition is sleep; man is asleep, his consciousness is hypnotised, confused; he does not know who he is, nor why he acts…"
+              <div class="carrozza-source">— G. I. Gurdjieff, <em>Views from the Real World</em></div>
+            </blockquote>
           </div></details>
         </div>
-      </div>
-      <div class="chiave-item">
+      </li>
+      <li class="chiave-item">
         <div class="chiave-side" aria-hidden="true"><span class="chiave-num">4</span></div>
         <div class="chiave-content">
           <h4 class="card-title">The Ascent</h4>
@@ -608,670 +610,667 @@
             <blockquote class="chiave-quote"><em>Abracadabra</em> — I create as I speak.</blockquote>
           </div></details>
         </div>
-      </div>
-    </div>
-  </div>
-
-  
-  <!-- SEVEN-YEAR PATH -->
-  <h3 class="section-eyebrow" style="margin-top:2.5rem; margin-bottom:1rem;"><span>The path year by year</span></h3>
-  <p class="section-sub">Seven years of inner work. The first three form a complete cycle; the following four deepen the operative practice.</p>
-
-  <!-- INDEX OF THE SEVEN YEARS — see index.html -->
-  <div class="pi">
-    <p class="pi-group">Foundation cycle · 3 years · 7 lessons a year</p>
-    <ol class="pi-list">
-      <li><a href="#anno-1"><span class="pi-num">1</span><span class="pi-title">Transmutative Alchemy & the Fourth Way</span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="#anno-2"><span class="pi-num">2</span><span class="pi-title">Enneagram & Numerology</span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="#anno-3"><span class="pi-num">3</span><span class="pi-title">Kabbalah & Christic Teaching</span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
+      </li>
     </ol>
-    <p class="pi-group">Advanced cycle · 4 years · 3 lessons a year</p>
-    <ol class="pi-list" start="4">
-      <li><a href="#anno-4"><span class="pi-num">4</span><span class="pi-title">Theosophy & Anthroposophy</span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="#anno-5"><span class="pi-num">5</span><span class="pi-title">Hermetic Philosophy & the 7 Principles</span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="#anno-6"><span class="pi-num">6</span><span class="pi-title">Emerald Tablets & Archetypal Magic</span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="#anno-7"><span class="pi-num">7</span><span class="pi-title">Operative Magic & Shamanism</span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
-    </ol>
-    <p class="pi-more"><a class="btn-ghost" href="#calendario">Descriptions, lessons and dates in the calendar</a></p>
-  </div>
 
-  <h3 class="section-eyebrow" style="margin-top:2.5rem; margin-bottom:1rem;"><span>Individual Transmutative Alchemy Path</span></h3>
-  <p class="section-sub">A personalised journey, built around the specific evolutionary goal of the person undertaking it. It may arise from a moment of crisis, a delicate transition, or the drive to accelerate a transformation already underway.</p>
-  <p class="pind-cta"><a class="btn-ghost" href="#contatti" data-oggetto="Individual path">Ask for a first consultation</a></p>
-
-  <div>
-    <h3 class="section-eyebrow" style="margin-top:2.5rem; margin-bottom:1rem;"><span>Two paths that complete each other</span></h3>
-    <p class="body-text">In the School you work together with others: you study the Laws, train with exercises, and the group acts as a mirror. In the Individual Path you work on a specific knot of your own, with the focused listening of a guide. Those attending the School who encounter a deep knot can untie it in the individual path; those starting from the individual path often feel the need for a broader framework. That is why they work well together.</p>
-    <details class="read-more confronto">
-      <summary><span class="read-more-more">Read more</span><span class="read-more-less">Show less</span></summary>
-  <div class="two-col">
-    <div class="pillar-card">
-      <div class="pillar-emblem" aria-hidden="true"><img src="../images/pilastro-cerchio.webp" alt="" width="860" height="860" loading="lazy" decoding="async" style="object-position:50% 68%"/></div>
-      <h4 class="pillar-title">The School</h4>
-      <ul class="pillar-list">
-        <li>Structured and shared educational path</li>
-        <li>Manifesting one's Soul in daily life</li>
-        <li>Ancient Teachings and the 96 Universal Laws</li>
-        <li>Universal tools of Alchemy and self-observation</li>
-        <li>Shared journey with other participants</li>
-      </ul>
+    <!-- Index: i sette anni, due cicli affiancati. Ogni riga apre l'anno nel calendario -->
+    <div class="hm-testa hm-testa-sub">
+      <h3 class="hm-h2b">The path year by year</h3>
+      <p class="section-sub">Seven years of inner work. The first three form a complete cycle; the following four deepen the operative practice.</p>
     </div>
-    <div class="pillar-card">
-      <div class="pillar-emblem" aria-hidden="true"><img src="../images/pilastro-viandante.webp" alt="" width="860" height="860" loading="lazy" decoding="async" style="object-position:50% 60%"/></div>
-      <h4 class="pillar-title">Individual Path</h4>
-      <ul class="pillar-list">
-        <li>Personalised journey based on your evolutionary goal</li>
-        <li>Arises from a moment of crisis or a delicate transition</li>
-        <li>Work on the Unconscious through targeted sessions</li>
-        <li>Illumination of shadow areas</li>
-        <li>Intimate and concrete transformation</li>
-      </ul>
+    <div class="pi hm-indice">
+      <div class="hm-ciclo">
+        <p class="pi-group"><span class="hm-ciclo-nome">Foundation cycle</span><span class="hm-ciclo-dati">3 years, 7 lessons a year</span></p>
+        <ol class="pi-list">
+          <li><a href="#anno-1"><span class="pi-num">1</span><span class="pi-title">Transmutative Alchemy & the Fourth Way</span></a></li>
+          <li><a href="#anno-2"><span class="pi-num">2</span><span class="pi-title">Enneagram & Numerology</span></a></li>
+          <li><a href="#anno-3"><span class="pi-num">3</span><span class="pi-title">Kabbalah & Christic Teaching</span></a></li>
+        </ol>
+      </div>
+      <div class="hm-ciclo">
+        <p class="pi-group"><span class="hm-ciclo-nome">Advanced cycle</span><span class="hm-ciclo-dati">4 years, 3 lessons a year</span></p>
+        <ol class="pi-list" start="4">
+          <li><a href="#anno-4"><span class="pi-num">4</span><span class="pi-title">Theosophy & Anthroposophy</span></a></li>
+          <li><a href="#anno-5"><span class="pi-num">5</span><span class="pi-title">Hermetic Philosophy & the 7 Principles</span></a></li>
+          <li><a href="#anno-6"><span class="pi-num">6</span><span class="pi-title">Emerald Tablets & Archetypal Magic</span></a></li>
+          <li><a href="#anno-7"><span class="pi-num">7</span><span class="pi-title">Operative Magic & Shamanism</span></a></li>
+        </ol>
+      </div>
+      <p class="pi-more"><a class="btn-ghost" href="#calendario">Descriptions, lessons and dates in the calendar</a></p>
     </div>
-  </div>
-    </details>
-  </div>
 
-  <div>
-    <h3 class="section-eyebrow" style="margin-top:2.5rem; margin-bottom:1rem;"><span>For students</span></h3>
-    <!-- l'indice degli argomenti, poi un test per riga, gli stessi della tendina «Test» del menu: chi ne aggiunge uno lo aggiunge anche qui -->
-    <ul class="test-lista">
-      <li><a href="argomenti/"><span class="tl-testo"><span class="tl-nome">Lesson topics</span><span class="tl-desc">Every topic from the lessons from A to Z, with a search. Next to each topic, the year and the lesson where it was taught.</span></span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="test/quattro-elementi/"><span class="tl-testo"><span class="tl-nome">Four Elements</span><span class="tl-desc">Fire, Air, Water and Earth, the three centres, attention and will. At the end, your Elemental Code.</span></span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="test/temperamento/"><span class="tl-testo"><span class="tl-nome">Temperament</span><span class="tl-desc">The four temperaments of Hippocrates and Galen: how far you are sanguine, choleric, melancholic and phlegmatic, in percentages.</span></span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="test/enneagramma/"><span class="tl-testo"><span class="tl-nome">Enneagram Type</span><span class="tl-desc">270 typical phrases of the nine types, to tick if you recognise yourself. At the end, your primary type and a possible wing. In Italian.</span></span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="test/enneagramma-mappa/"><span class="tl-testo"><span class="tl-nome">Individual Enneagram Map</span><span class="tl-desc">270 yes/no statements. At the end, the Enneagram figure with the nine energies, charged and discharged. In Italian.</span></span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="test/sette-raggi/"><span class="tl-testo"><span class="tl-nome">Seven Rays</span><span class="tl-desc">Two tests based on Alice Bailey’s Seven Rays, a third-year topic: the Soul Ray and the Personality Ray, then the two read together. In Italian.</span></span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
-    </ul>
-  </div>
-
-</section>
-
-<!-- CONDUTTORI -->
-<section id="conduttori">
-  <h2 class="section-title">The Guides</h2>
-  <p class="section-sub">They lead individual and group paths of Awareness and Alchemy.</p>
-
-  <!-- I due conduttori: schede uguali, affiancate da 760px -->
-  <div class="conductor-grid">
-    <div class="conductor-card">
-      <div class="conductor-head">
-        <img src="../images/anna-carla.jpg" alt="Anna Carla Digregorio" class="conductor-photo-lg" width="200" height="200" loading="lazy" decoding="async"/>
-        <div>
-          <h3 class="conductor-name">Anna Carla Digregorio</h3>
-          <p class="conductor-role">Guide & author</p>
-        </div>
+    <!-- Split: il percorso individuale e il confronto con la Scuola -->
+    <div class="hm-split hm-split-56 hm-individuale">
+      <div>
+        <h3 class="hm-h2b">Individual Transmutative Alchemy Path</h3>
+        <p class="section-sub">A personalised journey, built around the specific evolutionary goal of the person undertaking it. It may arise from a moment of crisis, a delicate transition, or the drive to accelerate a transformation already underway.</p>
+        <p class="pind-cta"><a class="btn-ghost" href="#contatti" data-oggetto="Individual path">Ask for a first consultation</a></p>
       </div>
-      <p class="conductor-bio">With a degree in Pharmacy, for over eleven years she managed a large Parapharmacy in the heart of Bari, transforming it into a centre dedicated to Integrated Health. Her journey led her from healing the body to healing the being: a natural passage, where science meets awareness.</p>
-      <details class="conductor-tags-wrap">
-        <summary class="conductor-tags-btn">Training & expertise</summary>
-        <div class="conductor-tags">
-          <span class="bio-tag tag-ermetica">Scuola Ermetica — Emiliano Soldani</span>
-          <span class="bio-tag tag-ermetica">Scuola di Risveglio Crisopea — Salvatore Brizzi</span>
-          <span class="bio-tag tag-olistica">Holistic Practitioner</span>
-          <span class="bio-tag tag-olistica">Holistic Counsellor</span>
-          <span class="bio-tag tag-olistica">Naturopath</span>
-          <span class="bio-tag tag-olistica">Homeopath</span>
-          <span class="bio-tag tag-olistica">Flower Therapist</span>
-          <span class="bio-tag tag-coaching">Life Coach</span>
-          <span class="bio-tag tag-coaching">Master PNL Bioetica</span>
-          <span class="bio-tag tag-studio">Biointegrated Kinesiology</span>
-          <span class="bio-tag tag-studio">Psychosomatics</span>
-          <span class="bio-tag tag-studio">Shamanism</span>
-          <span class="bio-tag tag-studio">PNEI</span>
-          <span class="bio-tag tag-studio">Enneagramma</span>
-        </div>
-      </details>
-    </div>
-    <div class="conductor-card">
-      <div class="conductor-head">
-        <img src="../images/nicolaos.jpg" alt="Nicolaos Anifantis" class="conductor-photo-lg" width="200" height="200" loading="lazy" decoding="async"/>
-        <div>
-          <h3 class="conductor-name">Nicolaos Anifantis</h3>
-          <p class="conductor-role">Guide & author</p>
-        </div>
-      </div>
-      <p class="conductor-bio">A solid background in industrial pharmaceutical production, combined with a long research path that interweaves science, tradition and spirituality. From the chemical laboratory to the inner laboratory: a journey where scientific rigour becomes a tool of transformation.</p>
-      <details class="conductor-tags-wrap">
-        <summary class="conductor-tags-btn">Training & expertise</summary>
-        <div class="conductor-tags">
-          <span class="bio-tag tag-ermetica">Scuola Ermetica — Emiliano Soldani</span>
-          <span class="bio-tag tag-ermetica">Scuola di Risveglio Crisopea — Salvatore Brizzi</span>
-          <span class="bio-tag tag-olistica">Holistic Practitioner</span>
-          <span class="bio-tag tag-olistica">Holistic Counsellor</span>
-          <span class="bio-tag tag-coaching">Life Coach</span>
-          <span class="bio-tag tag-coaching">Master PNL Bioetica</span>
-          <span class="bio-tag tag-studio">Biointegrated Kinesiology</span>
-          <span class="bio-tag tag-studio">Systemic Constellations</span>
-          <span class="bio-tag tag-studio">Psychosomatics</span>
-          <span class="bio-tag tag-studio">Shamanism</span>
-          <span class="bio-tag tag-studio">PNEI</span>
-          <span class="bio-tag tag-studio">Enneagramma</span>
-          <span class="bio-tag tag-studio">Mindfulness</span>
-          <span class="bio-tag tag-studio">Reiki</span>
-          <span class="bio-tag tag-studio">Tibetan Singing Bowls</span>
-        </div>
-      </details>
-    </div>
-  </div>
-
-  <!-- STORIA CONDIVISA -->
-  <div class="shared-story">
-    <p>For eleven years they worked as entrepreneurs in the pharmaceutical sector, bringing into their profession a principle that already guided their vision: care must be directed at the human being as a whole, not at the isolated disease. The symptom is always the voice of a deeper imbalance, a misalignment between Soul, mind and body.</p>
-    <div class="bio-divider"></div>
-    <p>That professional path intertwined with years of shared spiritual research: Hermetic schools, Christic teachings, the Enneagram, Anthroposophy, Theosophy, Kabbalah, shamanic practices. Different traditions, traversed with rigour and heart, until finding the thread that unites them. Today they transmit what they have received, integrated and lived in their own skin, connecting ancient philosophies to frontier sciences in the process of reunifying matter and Spirit.</p>
-    <div class="bio-divider"></div>
-    <p>They offer individual consultations on inner growth and evolution: transmutative alchemy, evolutionary kinesiology, ego disidentification, deep imaginotherapy, reconnection with the ancestral Self through shamanic practice and mindfulness.</p>
-    <div class="bio-divider"></div>
-    <p>Since 1994 they have also been carrying out a soul project as a couple: a concrete testimony that Alchemy is built day by day, in love, in union and in communion, before it is ever a doctrine. They teach what they live.</p>
-  </div>
-
-  <figure class="collab-group-photo">
-    <img src="../images/nico-anna-carla.webp" alt="Nicolaos and Anna Carla during a lesson" width="800" height="985" loading="lazy" decoding="async"/>
-    <figcaption>Nicolaos and Anna Carla during a lesson</figcaption>
-  </figure>
-
-  <!-- COLLABORATRICE -->
-  <div class="collab-card">
-    <img src="../images/eleonora.jpg" alt="Eleonora Digregorio" class="collab-photo" width="80" height="80" loading="lazy" decoding="async"/>
-    <div class="collab-info">
-      <h3 class="teacher-name">Eleonora Digregorio</h3>
-      <p class="teacher-role">Collaborator · lessons and experiential seminars</p>
-      <p class="teacher-bio" style="margin-top:0.75rem; font-size:14px;"><em>Ambula ab intra</em> — walk from within. Eleonora supports the guides in lessons and experiential seminars, bringing her own daily practice and a sensitivity cultivated through the School's path.</p>
-    </div>
-  </div>
-
-  <figure class="collab-group-photo">
-    <img src="../images/eleonora-nico-anna-carla.webp" alt="Eleonora, Nicolaos and Anna Carla" width="800" height="558" loading="lazy" decoding="async"/>
-    <figcaption>Eleonora, Nicolaos and Anna Carla</figcaption>
-  </figure>
-</section>
-
-<!-- GALLERIA EVENTI -->
-<section id="galleria">
-  <h2 class="section-title">Our events</h2>
-  <p class="section-sub">Meetings open to the public: upcoming and past.</p>
-
-  <div class="eventi-prossimi">
-    <h3 class="gallery-event-title">Coming up</h3>
-    <div class="pres-list" id="prossimiList" hidden></div>
-    <div id="prossimiVuoto">
-      <p class="eventi-vuoto">There are no public meetings scheduled at the moment.</p>
-      <p class="eventi-avvisa"><a href="#contatti" data-oggetto="Let me know about the next public meeting">Write to us to hear about the next one</a></p>
-    </div>
-  </div>
-
-  <div class="eventi-pubblici">
-    <h3 class="gallery-event-title">Past meetings</h3>
-    <p class="gallery-event-sub">Presentations, conferences, festivals and seminars from recent years.</p>
-    <div class="pres-list" id="presList"></div>
-    <button class="gallery-toggle" id="presToggle" aria-expanded="false" aria-controls="presList" hidden>Show all events ▾</button>
-  </div>
-
-  <div class="gallery-event">
-    <p class="gallery-event-title">The 7 Chakras — Loving Oneself</p>
-    <p class="gallery-event-sub">8 July 2023 · Masseria Chinunno, Cassano (BA)</p>
-
-    <div class="gallery-grid" id="galleryGrid">
-      <div class="gallery-item" data-src="../images/gallery/06-foto-gruppo.webp"><img src="../images/gallery/06-foto-gruppo-thumb.webp" width="640" height="305" alt="Group photo from the 7 Chakras seminar" loading="lazy" decoding="async"/></div>
-      <div class="gallery-item" data-src="../images/gallery/01-nicolaos-parla.webp"><img src="../images/gallery/01-nicolaos-parla-thumb.webp" width="640" height="480" alt="Nicolaos Anifantis leads the seminar" loading="lazy" decoding="async"/></div>
-      <div class="gallery-item" data-src="../images/gallery/03-anna-carla.webp"><img src="../images/gallery/03-anna-carla-thumb.webp" width="460" height="640" alt="Anna Carla Digregorio leads the seminar" loading="lazy" decoding="async" style="object-position:top"/></div>
-      <div class="gallery-item" data-src="../images/gallery/02-sala-platea.webp"><img src="../images/gallery/02-sala-platea-thumb.webp" width="640" height="480" alt="Seminar audience in the gazebo" loading="lazy" decoding="async"/></div>
-      <div class="gallery-item" data-src="../images/gallery/12-anna-carla-insegna.webp"><img src="../images/gallery/12-anna-carla-insegna-thumb.webp" width="480" height="640" alt="Anna Carla teaching at the whiteboard" loading="lazy" decoding="async" style="object-position:top"/></div>
-      <div class="gallery-item" data-src="../images/gallery/10-nicolaos-chakra.webp"><img src="../images/gallery/10-nicolaos-chakra-thumb.webp" width="640" height="480" alt="Nicolaos with the Chakra banner" loading="lazy" decoding="async"/></div>
-      <div class="gallery-item gallery-hidden" data-src="../images/gallery/08-anna-carla-platea.webp"><img src="../images/gallery/08-anna-carla-platea-thumb.webp" width="640" height="480" alt="Anna Carla speaks to the audience" loading="lazy" decoding="async"/></div>
-      <div class="gallery-item gallery-hidden" data-src="../images/gallery/04-nicolaos-tamburo.webp"><img src="../images/gallery/04-nicolaos-tamburo-thumb.webp" width="296" height="640" alt="Nicolaos with musical instruments" loading="lazy" decoding="async"/></div>
-      <div class="gallery-item gallery-hidden" data-src="../images/gallery/15-eleonora-tamburo.webp"><img src="../images/gallery/15-eleonora-tamburo-thumb.webp" width="295" height="640" alt="Eleonora with the drum" loading="lazy" decoding="async"/></div>
-      <div class="gallery-item gallery-hidden" data-src="../images/gallery/18-anna-carla-palco.webp"><img src="../images/gallery/18-anna-carla-palco-thumb.webp" width="640" height="480" alt="Anna Carla on stage" loading="lazy" decoding="async"/></div>
-      <div class="gallery-item gallery-hidden" data-src="../images/gallery/07-gazebo-pubblico.webp"><img src="../images/gallery/07-gazebo-pubblico-thumb.webp" width="640" height="480" alt="View of the gazebo during the seminar" loading="lazy" decoding="async"/></div>
-      <div class="gallery-item gallery-hidden" data-src="../images/gallery/09-conduttori-lavagna.webp"><img src="../images/gallery/09-conduttori-lavagna-thumb.webp" width="640" height="517" alt="The guides at the whiteboard" loading="lazy" decoding="async"/></div>
-      <div class="gallery-item gallery-hidden" data-src="../images/gallery/05-esercizi-natura.webp"><img src="../images/gallery/05-esercizi-natura-thumb.webp" width="640" height="480" alt="Exercises in nature" loading="lazy" decoding="async"/></div>
-      <div class="gallery-item gallery-hidden" data-src="../images/gallery/16-sala-laterale.webp"><img src="../images/gallery/16-sala-laterale-thumb.webp" width="640" height="480" alt="Side view of the hall" loading="lazy" decoding="async"/></div>
-      <div class="gallery-item gallery-hidden" data-src="../images/gallery/14-pausa-natura.webp"><img src="../images/gallery/14-pausa-natura-thumb.webp" width="640" height="480" alt="Break among the trees" loading="lazy" decoding="async"/></div>
-      <div class="gallery-item gallery-hidden" data-src="../images/gallery/17-nicolaos-legge.webp"><img src="../images/gallery/17-nicolaos-legge-thumb.webp" width="640" height="480" alt="Nicolaos reads" loading="lazy" decoding="async"/></div>
-      <div class="gallery-item gallery-hidden" data-src="../images/gallery/11-abbraccio.webp"><img src="../images/gallery/11-abbraccio-thumb.webp" width="640" height="517" alt="Embrace between participants" loading="lazy" decoding="async"/></div>
-      <div class="gallery-item gallery-hidden" data-src="../images/gallery/13-panoramica.webp"><img src="../images/gallery/13-panoramica-thumb.webp" width="640" height="177" alt="Panoramic view of the gazebo" loading="lazy" decoding="async"/></div>
-    </div>
-    <button class="gallery-toggle" id="galleryToggle">Show all photos ▾</button>
-  </div>
-
-  <div class="gallery-event">
-    <p class="gallery-event-title">The School in person</p>
-    <p class="gallery-event-sub">Moments from lessons, circles in nature and gatherings</p>
-
-    <div class="gallery-grid">
-      <div class="gallery-item" data-src="../images/gallery/19-cerchio-natura.webp"><img src="../images/gallery/19-cerchio-natura-thumb.webp" width="400" height="300" alt="Circle in nature overlooking the gulf" loading="lazy" decoding="async"/></div>
-      <div class="gallery-item" data-src="../images/gallery/20-cerchio-natura-abbraccio.webp"><img src="../images/gallery/20-cerchio-natura-abbraccio-thumb.webp" width="400" height="300" alt="Group embrace in a circle, in nature" loading="lazy" decoding="async"/></div>
-      <div class="gallery-item" data-src="../images/gallery/21-gruppo-panorama.webp"><img src="../images/gallery/21-gruppo-panorama-thumb.webp" width="400" height="300" alt="The group lined up before the gulf panorama" loading="lazy" decoding="async"/></div>
-      <div class="gallery-item" data-src="../images/gallery/22-conferenza-sala.webp"><img src="../images/gallery/22-conferenza-sala-thumb.webp" width="400" height="300" alt="Conference hall with audience" loading="lazy" decoding="async"/></div>
-      <div class="gallery-item" data-src="../images/gallery/23-conferenza-arcangelo.webp"><img src="../images/gallery/23-conferenza-arcangelo-thumb.webp" width="400" height="300" alt="Conference in the great hall" loading="lazy" decoding="async"/></div>
-      <div class="gallery-item" data-src="../images/gallery/24-lezione-iceberg.webp"><img src="../images/gallery/24-lezione-iceberg-thumb.webp" width="400" height="300" alt="Lesson with the conscious-unconscious iceberg slide" loading="lazy" decoding="async"/></div>
-    </div>
-  </div>
-</section>
-
-<!-- CALENDARIO con logica automatica -->
-<section id="calendario">
-  <div class="section-eyebrow"><span>Course programme</span></div>
-  <h2 class="section-title">Lesson calendar</h2>
-  <p class="section-sub">Seven years of progressive deepening, structured in annual cycles. Each lesson builds on the previous one, and what you study is then tested in everyday life.</p>
-
-  <!-- CONTRIBUTO — messaggio elevato dal banner Porte Aperte, reso visibile una volta sola -->
-  <div class="contributo">
-    <p class="contributo-eyebrow">The contribution</p>
-    <div class="contributo-row">
-      <div class="contributo-item">
-        <p class="contributo-amount">30&nbsp;€ <span class="contributo-unit">/ lesson</span></p>
-        <p class="contributo-note">Pay as you go, no commitment</p>
-      </div>
-      <div class="contributo-divider" aria-hidden="true"></div>
-      <div class="contributo-item">
-        <p class="contributo-amount">180&nbsp;€ <span class="contributo-unit">/ year</span> <span class="contributo-was">210&nbsp;€</span></p>
-        <p class="contributo-note">Years 1-3 only · 7 lessons, 1 offered by the School</p>
-      </div>
-    </div>
-    <p class="contributo-trust">Also available online · Start, pause and resume whenever you like</p>
-  </div>
-
-  <!-- MAPPA DEL PERCORSO — un anno per riga, con lo stato calcolato da app.js
-       su lezioni.js (concluso, in corso con la prossima data, date da definire).
-       Il pulsante apre il pannello con le lezioni (i link #anno-3 e #anno-esp
-       aprono quello e ci scorrono). I titoli degli anni sono anche
-       nell'indice di #insegnamenti: chi ne cambia uno cambia anche l'altro. -->
-  <div class="pm" id="anno-tabs" role="group" aria-label="The path year by year">
-    <p class="pm-group">Foundation cycle · 3 years · 7 lessons a year</p>
-    <div class="pm-years">
-      <div class="pm-year" id="pm-anno-1">
-        <h3 class="pm-h"><button class="pm-head" type="button" id="tab-anno-1" data-anno="1" aria-expanded="false" aria-controls="panel-anno-1">
-          <span class="pm-text"><span class="pm-num">Year 1</span><span class="pm-title">Transmutative Alchemy & the Fourth Way</span><span class="pm-stato" id="stato-anno-1"></span></span>
-          <span class="pm-chev" aria-hidden="true"></span>
-        </button></h3>
-        <div class="pm-body" id="panel-anno-1" role="region" aria-labelledby="tab-anno-1" hidden>
-          <p class="pm-desc">Gurdjieff's Carriage and the awakening of consciousness. The 96 Universal Laws, the Alchemical Fire, the three phases of the Great Work (Nigredo, Albedo, Rubedo). Self-observation as the first tool of transformation.</p>
-          <div class="calendar-list" id="calendar-list"></div>
-        </div>
-      </div>
-      <div class="pm-year" id="pm-anno-2">
-        <h3 class="pm-h"><button class="pm-head" type="button" id="tab-anno-2" data-anno="2" aria-expanded="false" aria-controls="panel-anno-2">
-          <span class="pm-text"><span class="pm-num">Year 2</span><span class="pm-title">Enneagram & Numerology</span><span class="pm-stato" id="stato-anno-2"></span></span>
-          <span class="pm-chev" aria-hidden="true"></span>
-        </button></h3>
-        <div class="pm-body" id="panel-anno-2" role="region" aria-labelledby="tab-anno-2" hidden>
-          <p class="pm-desc">The Sacred Geometry of the Soul: the 9 Enneatypes through the three centres (instinctive, emotional, mental). Passions, fixations and Numerological Archetypes. The Law of Polarity, the Tao and the discovery of one's Mission.</p>
-          <div class="calendar-list" id="calendar-list-anno2"></div>
-        </div>
-      </div>
-      <div class="pm-year" id="pm-anno-3">
-        <h3 class="pm-h"><button class="pm-head" type="button" id="tab-anno-3" data-anno="3" aria-expanded="false" aria-controls="panel-anno-3">
-          <span class="pm-text"><span class="pm-num">Year 3</span><span class="pm-title">Kabbalah & Christic Teaching</span><span class="pm-stato" id="stato-anno-3"></span></span>
-          <span class="pm-chev" aria-hidden="true"></span>
-        </button></h3>
-        <div class="pm-body" id="panel-anno-3" role="region" aria-labelledby="tab-anno-3" hidden>
-          <p class="pm-desc">The Tree of Life and the Sephiroth, Sacred Geometry and the Creative Word. The 7 Rays, the 7 Initiations and the initiatic life of Christ. Da'at, the hidden Sephira, and the path towards Shamballah.</p>
-          <div class="calendar-list" id="calendar-list-anno3"></div>
-        </div>
-      </div>
-    </div>
-    <p class="pm-group">Advanced cycle · 4 years · 3 lessons a year</p>
-    <div class="pm-years">
-      <div class="pm-year" id="pm-anno-4">
-        <h3 class="pm-h"><button class="pm-head" type="button" id="tab-anno-4" data-anno="4" aria-expanded="false" aria-controls="panel-anno-4">
-          <span class="pm-text"><span class="pm-num">Year 4</span><span class="pm-title">Theosophy & Anthroposophy</span><span class="pm-stato" id="stato-anno-4"></span></span>
-          <span class="pm-chev" aria-hidden="true"></span>
-        </button></h3>
-        <div class="pm-body" id="panel-anno-4" role="region" aria-labelledby="tab-anno-4" hidden>
-          <p class="pm-desc">The 7 subtle bodies and the Monad through the 4 kingdoms. Life after death: Kamaloka, Devachan and the law of Reincarnation. The formation of destiny, Karma and the Violet Flame of Saint Germain.</p>
-          <div class="calendar-list" id="calendar-list-anno4"></div>
-        </div>
-      </div>
-      <div class="pm-year" id="pm-anno-5">
-        <h3 class="pm-h"><button class="pm-head" type="button" id="tab-anno-5" data-anno="5" aria-expanded="false" aria-controls="panel-anno-5">
-          <span class="pm-text"><span class="pm-num">Year 5</span><span class="pm-title">Hermetic Philosophy & the 7 Principles</span><span class="pm-stato" id="stato-anno-5"></span></span>
-          <span class="pm-chev" aria-hidden="true"></span>
-        </button></h3>
-        <div class="pm-body" id="panel-anno-5" role="region" aria-labelledby="tab-anno-5" hidden>
-          <p class="pm-desc">Hermes Trismegistus and the Emerald Tablets. The Kybalion and the 7 Hermetic Principles: Mentalism, Correspondence, Vibration, Rhythm, Gender, Causation. Mental Transmutation and Magic through the 5 Elements.</p>
-          <div class="calendar-list" id="calendar-list-anno5"></div>
-        </div>
-      </div>
-      <div class="pm-year" id="pm-anno-6">
-        <h3 class="pm-h"><button class="pm-head" type="button" id="tab-anno-6" data-anno="6" aria-expanded="false" aria-controls="panel-anno-6">
-          <span class="pm-text"><span class="pm-num">Year 6</span><span class="pm-title">Emerald Tablets & Archetypal Magic</span><span class="pm-stato" id="stato-anno-6"></span></span>
-          <span class="pm-chev" aria-hidden="true"></span>
-        </button></h3>
-        <div class="pm-body" id="panel-anno-6" role="region" aria-labelledby="tab-anno-6" hidden>
-          <p class="pm-desc">The Propositions of the Emerald Tablets, Astral Wounds and Spiritual Talents. The incarnatory process, Astrological Archetypes and the 7 Keys of Inner Realisation.</p>
-          <div class="calendar-list" id="calendar-list-anno6"></div>
-        </div>
-      </div>
-      <div class="pm-year" id="pm-anno-7">
-        <h3 class="pm-h"><button class="pm-head" type="button" id="tab-anno-7" data-anno="7" aria-expanded="false" aria-controls="panel-anno-7">
-          <span class="pm-text"><span class="pm-num">Year 7</span><span class="pm-title">Operative Magic & Shamanism</span><span class="pm-stato" id="stato-anno-7"></span></span>
-          <span class="pm-chev" aria-hidden="true"></span>
-        </button></h3>
-        <div class="pm-body" id="panel-anno-7" role="region" aria-labelledby="tab-anno-7" hidden>
-          <p class="pm-desc">The shamanic journey and the drum as a vehicle of consciousness. Kundalini awakening, Third Eye activation, White Theurgy and the Hebrew Letters. Final integration of the path.</p>
-          <div class="calendar-list" id="calendar-list-anno7"></div>
-        </div>
-      </div>
-    </div>
-    <p class="pm-group">Experiential seminars</p>
-    <div class="pm-years">
-      <div class="pm-year" id="pm-anno-esp">
-        <h3 class="pm-h"><button class="pm-head" type="button" id="tab-anno-esp" data-anno="esp" aria-expanded="false" aria-controls="panel-anno-esp">
-          <span class="pm-text"><span class="pm-num">Residential</span><span class="pm-title">The experiential seminars</span><span class="pm-stato">They are offered again periodically</span></span>
-          <span class="pm-chev" aria-hidden="true"></span>
-        </button></h3>
-        <div class="pm-body" id="panel-anno-esp" role="region" aria-labelledby="tab-anno-esp" hidden>
-        <div class="esp-video-block">
-          <p class="esp-video-intro">Discover what a School residential is like</p>
-          <!-- stessa facciata del video dell'hero: poster locale, YouTube si carica solo al clic -->
-          <div class="video-facade video-facade-esp" data-video-id="W8A2Ux5TyrE" data-video-title="Residential presentation — Scuola ContattaTi" role="button" tabindex="0" aria-label="The experiential residential, watch the presentation. Play the video">
-            <div class="video-facade-bg" aria-hidden="true"></div>
-            <div class="video-facade-overlay" aria-hidden="true"></div>
-            <div class="video-facade-play" aria-hidden="true"><div class="video-facade-triangle"></div></div>
-            <div class="video-facade-content"><p class="video-facade-title">The experiential residential</p> <p class="video-facade-sub">watch the presentation</p></div>
+      <div>
+        <h4 class="hm-h3">Two paths that complete each other</h4>
+        <p class="body-text">In the School you work together with others: you study the Laws, train with exercises, and the group acts as a mirror. In the Individual Path you work on a specific knot of your own, with the focused listening of a guide. Those attending the School who encounter a deep knot can untie it in the individual path; those starting from the individual path often feel the need for a broader framework. That is why they work well together.</p>
+        <details class="read-more confronto">
+          <summary><span class="read-more-more">Read more</span><span class="read-more-less">Show less</span></summary>
+          <div class="two-col">
+            <div class="pillar-card">
+              <div class="pillar-emblem" aria-hidden="true"><img src="../images/pilastro-cerchio.webp" alt="" width="860" height="860" loading="lazy" decoding="async" style="object-position:50% 68%"/></div>
+              <h4 class="pillar-title">The School</h4>
+              <ul class="pillar-list">
+                <li>Structured and shared educational path</li>
+                <li>Manifesting one's Soul in daily life</li>
+                <li>Ancient Teachings and the 96 Universal Laws</li>
+                <li>Universal tools of Alchemy and self-observation</li>
+                <li>Shared journey with other participants</li>
+              </ul>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-emblem" aria-hidden="true"><img src="../images/pilastro-viandante.webp" alt="" width="860" height="860" loading="lazy" decoding="async" style="object-position:50% 60%"/></div>
+              <h4 class="pillar-title">Individual Path</h4>
+              <ul class="pillar-list">
+                <li>Personalised journey based on your evolutionary goal</li>
+                <li>Arises from a moment of crisis or a delicate transition</li>
+                <li>Work on the Unconscious through targeted sessions</li>
+                <li>Illumination of shadow areas</li>
+                <li>Intimate and concrete transformation</li>
+              </ul>
+            </div>
           </div>
-        </div>
-        <div class="calendar-list" id="calendar-list-esp"></div>
-        <div class="esp-banner">
-          <div class="icon-lg">✶</div>
+        </details>
+      </div>
+    </div>
+
+    <!-- Rows: per gli studenti, testa a sinistra e righe a destra -->
+    <div class="hm-righe">
+      <h3 class="hm-h2b">For students</h3>
+      <ul class="test-lista">
+        <li><a href="argomenti/"><span class="tl-testo"><span class="tl-nome">Lesson topics</span><span class="tl-desc">Every topic from the lessons from A to Z, with a search. Next to each topic, the year and the lesson where it was taught.</span></span></a></li>
+        <li><a href="test/quattro-elementi/"><span class="tl-testo"><span class="tl-nome">Four Elements</span><span class="tl-desc">Fire, Air, Water and Earth, the three centres, attention and will. At the end, your Elemental Code.</span></span></a></li>
+        <li><a href="test/temperamento/"><span class="tl-testo"><span class="tl-nome">Temperament</span><span class="tl-desc">The four temperaments of Hippocrates and Galen: how far you are sanguine, choleric, melancholic and phlegmatic, in percentages.</span></span></a></li>
+        <li><a href="test/enneagramma/"><span class="tl-testo"><span class="tl-nome">Enneagram Type</span><span class="tl-desc">270 typical phrases of the nine types, to tick if you recognise yourself. At the end, your primary type and a possible wing. In Italian.</span></span></a></li>
+        <li><a href="test/enneagramma-mappa/"><span class="tl-testo"><span class="tl-nome">Individual Enneagram Map</span><span class="tl-desc">270 yes/no statements. At the end, the Enneagram figure with the nine energies, charged and discharged. In Italian.</span></span></a></li>
+        <li><a href="test/sette-raggi/"><span class="tl-testo"><span class="tl-nome">Seven Rays</span><span class="tl-desc">Two tests based on Alice Bailey’s Seven Rays, a third-year topic: the Soul Ray and the Personality Ray, then the two read together. In Italian.</span></span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONDUTTORI: due ritratti affiancati, la storia in due colonne, Eleonora in uno Split -->
+<section id="conduttori" class="hm-sec">
+  <div class="hm-c">
+    <div class="hm-testa">
+      <h2 class="section-title">The Guides</h2>
+      <p class="section-sub">They lead individual and group paths of Awareness and Alchemy.</p>
+    </div>
+
+    <div class="conductor-grid hm-conduttori">
+      <div class="conductor-card">
+        <div class="conductor-head">
+          <img src="../images/anna-carla.jpg" alt="Anna Carla Digregorio" class="conductor-photo-lg" width="200" height="200" loading="lazy" decoding="async"/>
           <div>
-            <p class="esp-banner-title">Want to participate?</p>
-            <p class="body-text-sm">Experiential seminars are offered periodically. <a href="#contatti" class="text-gold-light">Contact us</a> to learn about upcoming dates and details.</p>
+            <h3 class="conductor-name">Anna Carla Digregorio</h3>
+            <p class="conductor-role">Guide & author</p>
           </div>
         </div>
+        <p class="conductor-bio">With a degree in Pharmacy, for over eleven years she managed a large Parapharmacy in the heart of Bari, transforming it into a centre dedicated to Integrated Health. Her journey led her from healing the body to healing the being: a natural passage, where science meets awareness.</p>
+        <details class="conductor-tags-wrap">
+          <summary class="conductor-tags-btn">Training & expertise</summary>
+          <div class="conductor-tags">
+            <span class="bio-tag tag-ermetica">Scuola Ermetica — Emiliano Soldani</span>
+            <span class="bio-tag tag-ermetica">Scuola di Risveglio Crisopea — Salvatore Brizzi</span>
+            <span class="bio-tag tag-olistica">Holistic Practitioner</span>
+            <span class="bio-tag tag-olistica">Holistic Counsellor</span>
+            <span class="bio-tag tag-olistica">Naturopath</span>
+            <span class="bio-tag tag-olistica">Homeopath</span>
+            <span class="bio-tag tag-olistica">Flower Therapist</span>
+            <span class="bio-tag tag-coaching">Life Coach</span>
+            <span class="bio-tag tag-coaching">Master PNL Bioetica</span>
+            <span class="bio-tag tag-studio">Biointegrated Kinesiology</span>
+            <span class="bio-tag tag-studio">Psychosomatics</span>
+            <span class="bio-tag tag-studio">Shamanism</span>
+            <span class="bio-tag tag-studio">PNEI</span>
+            <span class="bio-tag tag-studio">Enneagramma</span>
+          </div>
+        </details>
+      </div>
+      <div class="conductor-card">
+        <div class="conductor-head">
+          <img src="../images/nicolaos.jpg" alt="Nicolaos Anifantis" class="conductor-photo-lg" width="200" height="200" loading="lazy" decoding="async"/>
+          <div>
+            <h3 class="conductor-name">Nicolaos Anifantis</h3>
+            <p class="conductor-role">Guide & author</p>
+          </div>
+        </div>
+        <p class="conductor-bio">A solid background in industrial pharmaceutical production, combined with a long research path that interweaves science, tradition and spirituality. From the chemical laboratory to the inner laboratory: a journey where scientific rigour becomes a tool of transformation.</p>
+        <details class="conductor-tags-wrap">
+          <summary class="conductor-tags-btn">Training & expertise</summary>
+          <div class="conductor-tags">
+            <span class="bio-tag tag-ermetica">Scuola Ermetica — Emiliano Soldani</span>
+            <span class="bio-tag tag-ermetica">Scuola di Risveglio Crisopea — Salvatore Brizzi</span>
+            <span class="bio-tag tag-olistica">Holistic Practitioner</span>
+            <span class="bio-tag tag-olistica">Holistic Counsellor</span>
+            <span class="bio-tag tag-coaching">Life Coach</span>
+            <span class="bio-tag tag-coaching">Master PNL Bioetica</span>
+            <span class="bio-tag tag-studio">Biointegrated Kinesiology</span>
+            <span class="bio-tag tag-studio">Systemic Constellations</span>
+            <span class="bio-tag tag-studio">Psychosomatics</span>
+            <span class="bio-tag tag-studio">Shamanism</span>
+            <span class="bio-tag tag-studio">PNEI</span>
+            <span class="bio-tag tag-studio">Enneagramma</span>
+            <span class="bio-tag tag-studio">Mindfulness</span>
+            <span class="bio-tag tag-studio">Reiki</span>
+            <span class="bio-tag tag-studio">Tibetan Singing Bowls</span>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- La storia condivisa accanto alla foto dei due conduttori -->
+    <div class="hm-split hm-split-57 hm-storia">
+      <figure class="collab-group-photo hm-foto">
+        <img src="../images/nico-anna-carla.webp" alt="Nicolaos and Anna Carla during a lesson" width="800" height="985" loading="lazy" decoding="async"/>
+        <figcaption>Nicolaos and Anna Carla during a lesson</figcaption>
+      </figure>
+      <div class="shared-story">
+        <p>For eleven years they worked as entrepreneurs in the pharmaceutical sector, bringing into their profession a principle that already guided their vision: care must be directed at the human being as a whole, not at the isolated disease. The symptom is always the voice of a deeper imbalance, a misalignment between Soul, mind and body.</p>
+        <p>That professional path intertwined with years of shared spiritual research: Hermetic schools, Christic teachings, the Enneagram, Anthroposophy, Theosophy, Kabbalah, shamanic practices. Different traditions, traversed with rigour and heart, until finding the thread that unites them. Today they transmit what they have received, integrated and lived in their own skin, connecting ancient philosophies to frontier sciences in the process of reunifying matter and Spirit.</p>
+        <p>They offer individual consultations on inner growth and evolution: transmutative alchemy, evolutionary kinesiology, ego disidentification, deep imaginotherapy, reconnection with the ancestral Self through shamanic practice and mindfulness.</p>
+        <p>Since 1994 they have also been carrying out a soul project as a couple: a concrete testimony that Alchemy is built day by day, in love, in union and in communion, before it is ever a doctrine. They teach what they live.</p>
+      </div>
+    </div>
+
+    <div class="hm-split hm-split-57 hm-eleonora">
+      <div class="collab-card">
+        <img src="../images/eleonora.jpg" alt="Eleonora Digregorio" class="collab-photo" width="80" height="80" loading="lazy" decoding="async"/>
+        <div class="collab-info">
+          <h3 class="teacher-name">Eleonora Digregorio</h3>
+          <p class="teacher-role">Collaborator, lessons and experiential seminars</p>
+          <p class="teacher-bio"><em>Ambula ab intra</em> — walk from within. Eleonora supports the guides in lessons and experiential seminars, bringing her own daily practice and a sensitivity cultivated through the School's path.</p>
+        </div>
+      </div>
+      <figure class="collab-group-photo hm-foto">
+        <img src="../images/eleonora-nico-anna-carla.webp" alt="Eleonora, Nicolaos and Anna Carla" width="800" height="558" loading="lazy" decoding="async"/>
+        <figcaption>Eleonora, Nicolaos and Anna Carla</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTI: In programma come fascia, passati come indice, foto a mosaico -->
+<section id="galleria" class="hm-sec hm-band">
+  <div class="hm-c">
+    <div class="hm-testa">
+      <h2 class="section-title">Our events</h2>
+      <p class="section-sub">Meetings open to the public: upcoming and past.</p>
+    </div>
+
+    <div class="hm-eventi">
+      <div class="eventi-prossimi">
+        <h3 class="gallery-event-title">Coming up</h3>
+        <div class="pres-list" id="prossimiList" hidden></div>
+        <div id="prossimiVuoto">
+          <p class="eventi-vuoto">There are no public meetings scheduled at the moment.</p>
+          <p class="eventi-avvisa"><a href="#contatti" data-oggetto="Let me know about the next public meeting">Write to us to hear about the next one</a></p>
+        </div>
+      </div>
+
+      <div class="eventi-pubblici">
+        <h3 class="gallery-event-title">Past meetings</h3>
+        <p class="gallery-event-sub">Presentations, conferences, festivals and seminars from recent years.</p>
+        <div class="pres-list" id="presList"></div>
+        <button class="gallery-toggle" id="presToggle" aria-expanded="false" aria-controls="presList" hidden>Show all events ▾</button>
+      </div>
+    </div>
+
+    <div class="gallery-event hm-mosaico">
+      <h3 class="gallery-event-title">The 7 Chakras — Loving Oneself</h3>
+      <p class="gallery-event-sub">8 July 2023, Masseria Chinunno, Cassano (BA)</p>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item" data-src="../images/gallery/06-foto-gruppo.webp"><img src="../images/gallery/06-foto-gruppo-thumb.webp" width="640" height="305" alt="Group photo from the 7 Chakras seminar" loading="lazy" decoding="async"/></div>
+        <div class="gallery-item" data-src="../images/gallery/01-nicolaos-parla.webp"><img src="../images/gallery/01-nicolaos-parla-thumb.webp" width="640" height="480" alt="Nicolaos Anifantis leads the seminar" loading="lazy" decoding="async"/></div>
+        <div class="gallery-item" data-src="../images/gallery/03-anna-carla.webp"><img src="../images/gallery/03-anna-carla-thumb.webp" width="460" height="640" alt="Anna Carla Digregorio leads the seminar" loading="lazy" decoding="async" style="object-position:top"/></div>
+        <div class="gallery-item" data-src="../images/gallery/02-sala-platea.webp"><img src="../images/gallery/02-sala-platea-thumb.webp" width="640" height="480" alt="Seminar audience in the gazebo" loading="lazy" decoding="async"/></div>
+        <div class="gallery-item" data-src="../images/gallery/12-anna-carla-insegna.webp"><img src="../images/gallery/12-anna-carla-insegna-thumb.webp" width="480" height="640" alt="Anna Carla teaching at the whiteboard" loading="lazy" decoding="async" style="object-position:top"/></div>
+        <div class="gallery-item" data-src="../images/gallery/10-nicolaos-chakra.webp"><img src="../images/gallery/10-nicolaos-chakra-thumb.webp" width="640" height="480" alt="Nicolaos with the Chakra banner" loading="lazy" decoding="async"/></div>
+        <div class="gallery-item gallery-hidden" data-src="../images/gallery/08-anna-carla-platea.webp"><img src="../images/gallery/08-anna-carla-platea-thumb.webp" width="640" height="480" alt="Anna Carla speaks to the audience" loading="lazy" decoding="async"/></div>
+        <div class="gallery-item gallery-hidden" data-src="../images/gallery/04-nicolaos-tamburo.webp"><img src="../images/gallery/04-nicolaos-tamburo-thumb.webp" width="296" height="640" alt="Nicolaos with musical instruments" loading="lazy" decoding="async"/></div>
+        <div class="gallery-item gallery-hidden" data-src="../images/gallery/15-eleonora-tamburo.webp"><img src="../images/gallery/15-eleonora-tamburo-thumb.webp" width="295" height="640" alt="Eleonora with the drum" loading="lazy" decoding="async"/></div>
+        <div class="gallery-item gallery-hidden" data-src="../images/gallery/18-anna-carla-palco.webp"><img src="../images/gallery/18-anna-carla-palco-thumb.webp" width="640" height="480" alt="Anna Carla on stage" loading="lazy" decoding="async"/></div>
+        <div class="gallery-item gallery-hidden" data-src="../images/gallery/07-gazebo-pubblico.webp"><img src="../images/gallery/07-gazebo-pubblico-thumb.webp" width="640" height="480" alt="View of the gazebo during the seminar" loading="lazy" decoding="async"/></div>
+        <div class="gallery-item gallery-hidden" data-src="../images/gallery/09-conduttori-lavagna.webp"><img src="../images/gallery/09-conduttori-lavagna-thumb.webp" width="640" height="517" alt="The guides at the whiteboard" loading="lazy" decoding="async"/></div>
+        <div class="gallery-item gallery-hidden" data-src="../images/gallery/05-esercizi-natura.webp"><img src="../images/gallery/05-esercizi-natura-thumb.webp" width="640" height="480" alt="Exercises in nature" loading="lazy" decoding="async"/></div>
+        <div class="gallery-item gallery-hidden" data-src="../images/gallery/16-sala-laterale.webp"><img src="../images/gallery/16-sala-laterale-thumb.webp" width="640" height="480" alt="Side view of the hall" loading="lazy" decoding="async"/></div>
+        <div class="gallery-item gallery-hidden" data-src="../images/gallery/14-pausa-natura.webp"><img src="../images/gallery/14-pausa-natura-thumb.webp" width="640" height="480" alt="Break among the trees" loading="lazy" decoding="async"/></div>
+        <div class="gallery-item gallery-hidden" data-src="../images/gallery/17-nicolaos-legge.webp"><img src="../images/gallery/17-nicolaos-legge-thumb.webp" width="640" height="480" alt="Nicolaos reads" loading="lazy" decoding="async"/></div>
+        <div class="gallery-item gallery-hidden" data-src="../images/gallery/11-abbraccio.webp"><img src="../images/gallery/11-abbraccio-thumb.webp" width="640" height="517" alt="Embrace between participants" loading="lazy" decoding="async"/></div>
+        <div class="gallery-item gallery-hidden" data-src="../images/gallery/13-panoramica.webp"><img src="../images/gallery/13-panoramica-thumb.webp" width="640" height="177" alt="Panoramic view of the gazebo" loading="lazy" decoding="async"/></div>
+      </div>
+      <button class="gallery-toggle" id="galleryToggle">Show all photos ▾</button>
+    </div>
+
+    <div class="gallery-event hm-mosaico">
+      <h3 class="gallery-event-title">The School in person</h3>
+      <p class="gallery-event-sub">Moments from lessons, circles in nature and gatherings</p>
+      <div class="gallery-grid">
+        <div class="gallery-item" data-src="../images/gallery/19-cerchio-natura.webp"><img src="../images/gallery/19-cerchio-natura-thumb.webp" width="400" height="300" alt="Circle in nature overlooking the gulf" loading="lazy" decoding="async"/></div>
+        <div class="gallery-item" data-src="../images/gallery/20-cerchio-natura-abbraccio.webp"><img src="../images/gallery/20-cerchio-natura-abbraccio-thumb.webp" width="400" height="300" alt="Group embrace in a circle, in nature" loading="lazy" decoding="async"/></div>
+        <div class="gallery-item" data-src="../images/gallery/21-gruppo-panorama.webp"><img src="../images/gallery/21-gruppo-panorama-thumb.webp" width="400" height="300" alt="The group lined up before the gulf panorama" loading="lazy" decoding="async"/></div>
+        <div class="gallery-item" data-src="../images/gallery/22-conferenza-sala.webp"><img src="../images/gallery/22-conferenza-sala-thumb.webp" width="400" height="300" alt="Conference hall with audience" loading="lazy" decoding="async"/></div>
+        <div class="gallery-item" data-src="../images/gallery/23-conferenza-arcangelo.webp"><img src="../images/gallery/23-conferenza-arcangelo-thumb.webp" width="400" height="300" alt="Conference in the great hall" loading="lazy" decoding="async"/></div>
+        <div class="gallery-item" data-src="../images/gallery/24-lezione-iceberg.webp"><img src="../images/gallery/24-lezione-iceberg-thumb.webp" width="400" height="300" alt="Lesson with the conscious-unconscious iceberg slide" loading="lazy" decoding="async"/></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALENDARIO: il contributo come offerta, la mappa come indice, le informazioni pratiche in tre colonne -->
+<section id="calendario" class="hm-sec">
+  <div class="hm-c">
+    <div class="hm-testa">
+      <h2 class="section-title">Lesson calendar</h2>
+      <p class="section-sub">Seven years of progressive deepening, structured in annual cycles. Each lesson builds on the previous one, and what you study is then tested in everyday life.</p>
+    </div>
+
+    <div class="hm-calendario">
+      <div class="contributo">
+        <h3 class="contributo-eyebrow">The contribution</h3>
+        <div class="contributo-row">
+          <div class="contributo-item">
+            <p class="contributo-amount">30&nbsp;€ <span class="contributo-unit">per lesson</span></p>
+            <p class="contributo-note">Pay as you go, no commitment</p>
+          </div>
+          <div class="contributo-item">
+            <p class="contributo-amount">180&nbsp;€ <span class="contributo-unit">per year</span> <span class="contributo-was">210&nbsp;€</span></p>
+            <p class="contributo-note">Years 1-3 only: 7 lessons, 1 offered by the School</p>
+          </div>
+        </div>
+        <p class="contributo-trust">Also available online. Start, pause and resume whenever you like.</p>
+        <dl class="hm-pratico">
+          <div><dt>Time</dt><dd>9:00–13:30</dd></div>
+          <div><dt>Venue</dt><dd>MeetingRoom, Via Argiro 135 (3rd floor), Bari</dd></div>
+          <div><dt>Bring</dt><dd>A pen and your “Know Thyself Notebook”</dd></div>
+        </dl>
+      </div>
+
+      <div class="pm" id="anno-tabs" role="group" aria-label="The path year by year">
+        <p class="pm-group"><span class="hm-ciclo-nome">Foundation cycle</span><span class="hm-ciclo-dati">3 years, 7 lessons a year</span></p>
+        <div class="pm-years">
+          <div class="pm-year" id="pm-anno-1">
+            <h3 class="pm-h"><button class="pm-head" type="button" id="tab-anno-1" data-anno="1" aria-expanded="false" aria-controls="panel-anno-1">
+              <span class="pm-text"><span class="pm-num">Year 1</span><span class="pm-title">Transmutative Alchemy & the Fourth Way</span><span class="pm-stato" id="stato-anno-1"></span></span>
+              <span class="pm-chev" aria-hidden="true"></span>
+            </button></h3>
+            <div class="pm-body" id="panel-anno-1" role="region" aria-labelledby="tab-anno-1" hidden>
+              <p class="pm-desc">Gurdjieff's Carriage and the awakening of consciousness. The 96 Universal Laws, the Alchemical Fire, the three phases of the Great Work (Nigredo, Albedo, Rubedo). Self-observation as the first tool of transformation.</p>
+              <div class="calendar-list" id="calendar-list"></div>
+            </div>
+          </div>
+          <div class="pm-year" id="pm-anno-2">
+            <h3 class="pm-h"><button class="pm-head" type="button" id="tab-anno-2" data-anno="2" aria-expanded="false" aria-controls="panel-anno-2">
+              <span class="pm-text"><span class="pm-num">Year 2</span><span class="pm-title">Enneagram & Numerology</span><span class="pm-stato" id="stato-anno-2"></span></span>
+              <span class="pm-chev" aria-hidden="true"></span>
+            </button></h3>
+            <div class="pm-body" id="panel-anno-2" role="region" aria-labelledby="tab-anno-2" hidden>
+              <p class="pm-desc">The Sacred Geometry of the Soul: the 9 Enneatypes through the three centres (instinctive, emotional, mental). Passions, fixations and Numerological Archetypes. The Law of Polarity, the Tao and the discovery of one's Mission.</p>
+              <div class="calendar-list" id="calendar-list-anno2"></div>
+            </div>
+          </div>
+          <div class="pm-year" id="pm-anno-3">
+            <h3 class="pm-h"><button class="pm-head" type="button" id="tab-anno-3" data-anno="3" aria-expanded="false" aria-controls="panel-anno-3">
+              <span class="pm-text"><span class="pm-num">Year 3</span><span class="pm-title">Kabbalah & Christic Teaching</span><span class="pm-stato" id="stato-anno-3"></span></span>
+              <span class="pm-chev" aria-hidden="true"></span>
+            </button></h3>
+            <div class="pm-body" id="panel-anno-3" role="region" aria-labelledby="tab-anno-3" hidden>
+              <p class="pm-desc">The Tree of Life and the Sephiroth, Sacred Geometry and the Creative Word. The 7 Rays, the 7 Initiations and the initiatic life of Christ. Da'at, the hidden Sephira, and the path towards Shamballah.</p>
+              <div class="calendar-list" id="calendar-list-anno3"></div>
+            </div>
+          </div>
+        </div>
+        <p class="pm-group"><span class="hm-ciclo-nome">Advanced cycle</span><span class="hm-ciclo-dati">4 years, 3 lessons a year</span></p>
+        <div class="pm-years">
+          <div class="pm-year" id="pm-anno-4">
+            <h3 class="pm-h"><button class="pm-head" type="button" id="tab-anno-4" data-anno="4" aria-expanded="false" aria-controls="panel-anno-4">
+              <span class="pm-text"><span class="pm-num">Year 4</span><span class="pm-title">Theosophy & Anthroposophy</span><span class="pm-stato" id="stato-anno-4"></span></span>
+              <span class="pm-chev" aria-hidden="true"></span>
+            </button></h3>
+            <div class="pm-body" id="panel-anno-4" role="region" aria-labelledby="tab-anno-4" hidden>
+              <p class="pm-desc">The 7 subtle bodies and the Monad through the 4 kingdoms. Life after death: Kamaloka, Devachan and the law of Reincarnation. The formation of destiny, Karma and the Violet Flame of Saint Germain.</p>
+              <div class="calendar-list" id="calendar-list-anno4"></div>
+            </div>
+          </div>
+          <div class="pm-year" id="pm-anno-5">
+            <h3 class="pm-h"><button class="pm-head" type="button" id="tab-anno-5" data-anno="5" aria-expanded="false" aria-controls="panel-anno-5">
+              <span class="pm-text"><span class="pm-num">Year 5</span><span class="pm-title">Hermetic Philosophy & the 7 Principles</span><span class="pm-stato" id="stato-anno-5"></span></span>
+              <span class="pm-chev" aria-hidden="true"></span>
+            </button></h3>
+            <div class="pm-body" id="panel-anno-5" role="region" aria-labelledby="tab-anno-5" hidden>
+              <p class="pm-desc">Hermes Trismegistus and the Emerald Tablets. The Kybalion and the 7 Hermetic Principles: Mentalism, Correspondence, Vibration, Rhythm, Gender, Causation. Mental Transmutation and Magic through the 5 Elements.</p>
+              <div class="calendar-list" id="calendar-list-anno5"></div>
+            </div>
+          </div>
+          <div class="pm-year" id="pm-anno-6">
+            <h3 class="pm-h"><button class="pm-head" type="button" id="tab-anno-6" data-anno="6" aria-expanded="false" aria-controls="panel-anno-6">
+              <span class="pm-text"><span class="pm-num">Year 6</span><span class="pm-title">Emerald Tablets & Archetypal Magic</span><span class="pm-stato" id="stato-anno-6"></span></span>
+              <span class="pm-chev" aria-hidden="true"></span>
+            </button></h3>
+            <div class="pm-body" id="panel-anno-6" role="region" aria-labelledby="tab-anno-6" hidden>
+              <p class="pm-desc">The Propositions of the Emerald Tablets, Astral Wounds and Spiritual Talents. The incarnatory process, Astrological Archetypes and the 7 Keys of Inner Realisation.</p>
+              <div class="calendar-list" id="calendar-list-anno6"></div>
+            </div>
+          </div>
+          <div class="pm-year" id="pm-anno-7">
+            <h3 class="pm-h"><button class="pm-head" type="button" id="tab-anno-7" data-anno="7" aria-expanded="false" aria-controls="panel-anno-7">
+              <span class="pm-text"><span class="pm-num">Year 7</span><span class="pm-title">Operative Magic & Shamanism</span><span class="pm-stato" id="stato-anno-7"></span></span>
+              <span class="pm-chev" aria-hidden="true"></span>
+            </button></h3>
+            <div class="pm-body" id="panel-anno-7" role="region" aria-labelledby="tab-anno-7" hidden>
+              <p class="pm-desc">The shamanic journey and the drum as a vehicle of consciousness. Kundalini awakening, Third Eye activation, White Theurgy and the Hebrew Letters. Final integration of the path.</p>
+              <div class="calendar-list" id="calendar-list-anno7"></div>
+            </div>
+          </div>
+        </div>
+        <p class="pm-group"><span class="hm-ciclo-nome">Experiential seminars</span></p>
+        <div class="pm-years">
+          <div class="pm-year" id="pm-anno-esp">
+            <h3 class="pm-h"><button class="pm-head" type="button" id="tab-anno-esp" data-anno="esp" aria-expanded="false" aria-controls="panel-anno-esp">
+              <span class="pm-text"><span class="pm-num">Residential</span><span class="pm-title">The experiential seminars</span><span class="pm-stato">They are offered again periodically</span></span>
+              <span class="pm-chev" aria-hidden="true"></span>
+            </button></h3>
+            <div class="pm-body" id="panel-anno-esp" role="region" aria-labelledby="tab-anno-esp" hidden>
+              <div class="esp-video-block">
+                <p class="esp-video-intro">Discover what a School residential is like</p>
+                <div class="video-facade video-facade-esp" data-video-id="W8A2Ux5TyrE" data-video-title="Residential presentation — Scuola ContattaTi" role="button" tabindex="0" aria-label="The experiential residential, watch the presentation. Play the video">
+                  <div class="video-facade-bg" aria-hidden="true"></div>
+                  <div class="video-facade-overlay" aria-hidden="true"></div>
+                  <div class="video-facade-play" aria-hidden="true"><div class="video-facade-triangle"></div></div>
+                  <div class="video-facade-content"><p class="video-facade-title">The experiential residential</p> <p class="video-facade-sub">watch the presentation</p></div>
+                </div>
+              </div>
+              <div class="calendar-list" id="calendar-list-esp"></div>
+              <div class="esp-banner">
+                <div>
+                  <p class="esp-banner-title">Want to participate?</p>
+                  <p class="body-text-sm">Experiential seminars are offered periodically. <a href="#contatti" class="text-gold-light">Contact us</a> to learn about upcoming dates and details.</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
+
+    <div class="hm-calendario-piede">
+      <p class="calendario-faq">You can join once the path has started: earlier lessons can be caught up through the recordings. Other answers are in the <a href="#faq" class="text-gold-light">FAQ</a>.</p>
+      <p class="sezione-pagina"><a class="btn-ghost" href="argomenti/">Search for a topic in the lessons</a></p>
+    </div>
   </div>
-
-  <p class="pm-nota">Lessons: 9:00–13:30 · MeetingRoom, Via Argiro 135 (3rd floor), Bari<br/>Bring a pen and your “Know Thyself Notebook”</p>
-
-  <p class="calendario-faq">You can join once the path has started: earlier lessons can be caught up through the recordings. Other answers are in the <a href="#faq" class="text-gold-light">FAQ</a>.</p>
-
-  <p class="sezione-pagina"><a class="btn-ghost" href="argomenti/">Search for a topic in the lessons</a></p>
-
 </section>
 
-<!-- LIBRO -->
-<section id="libro">
-  <div class="section-eyebrow"><span>The publication</span></div>
-  <h2 class="section-title">The Book</h2>
-  <p class="section-sub">Anna Carla Digregorio and Nicolaos Anifantis gather in these pages the heart of the School's teachings: a practical path to recognise and untie the inner knots that separate us from our authentic Abundance.</p>
-
-  <!-- Layout editoriale -->
-  <div class="book-editorial">
-    <div class="book-cover-wrap">
-      <img src="../images/libro-copertina-hq.jpg" height="416" alt="Copertina del libro Ricchezza, Abbondanza e Mission" class="book-cover-editorial" width="280" loading="lazy" decoding="async"/>
-    </div>
-    <div class="book-text-editorial">
-      <span class="book-publisher-tag">Gagliano Edizioni</span>
-      <h3 class="book-title-editorial">Ricchezza, Abbondanza e Mission</h3>
-      <p class="book-subtitle-editorial">The keys to inner realisation</p>
-      <p class="book-authors-editorial">Anna Carla Digregorio & Nicolaos Anifantis</p>
-      <p class="book-desc-editorial">The universal Laws of prosperity and spiritual evolution become concrete tools to untie inner knots and break limiting patterns. Archetypal keys and ancient wisdoms guide us to recognise Abundance as a natural state to live in.</p>
-      <blockquote class="book-quote-editorial">
-        Aim for inner Abundance, and Wealth in matter will follow. Realisation is not a destination, but a state of Being.
-        <cite>Anna Carla Digregorio & Nicolaos Anifantis</cite>
-      </blockquote>
-      <div class="book-where-editorial">
-        <span class="book-where-pill">Libreria Roma — P.zza Aldo Moro 13, Bari</span>
-        <span class="book-where-pill">Available at all bookshops and online</span>
+<!-- LIBRO: Split, la copertina grande a sinistra -->
+<section id="libro" class="hm-sec hm-band">
+  <div class="hm-c">
+    <div class="book-editorial hm-libro">
+      <div class="book-cover-wrap">
+        <img src="../images/libro-copertina-hq.jpg" height="416" alt="Copertina del libro Ricchezza, Abbondanza e Mission" class="book-cover-editorial" width="280" loading="lazy" decoding="async"/>
+      </div>
+      <div class="book-text-editorial">
+        <h2 class="section-title">The Book</h2>
+        <p class="section-sub">Anna Carla Digregorio and Nicolaos Anifantis gather in these pages the heart of the School's teachings: a practical path to recognise and untie the inner knots that separate us from our authentic Abundance.</p>
+        <h3 class="book-title-editorial">Ricchezza, Abbondanza e Mission</h3>
+        <p class="book-subtitle-editorial">The keys to inner realisation</p>
+        <p class="book-authors-editorial">Anna Carla Digregorio & Nicolaos Anifantis<br><span class="book-publisher-tag">Gagliano Edizioni</span></p>
+        <p class="book-desc-editorial">The universal Laws of prosperity and spiritual evolution become concrete tools to untie inner knots and break limiting patterns. Archetypal keys and ancient wisdoms guide us to recognise Abundance as a natural state to live in.</p>
+        <blockquote class="book-quote-editorial">
+          Aim for inner Abundance, and Wealth in matter will follow. Realisation is not a destination, but a state of Being.
+          <cite>Anna Carla Digregorio & Nicolaos Anifantis</cite>
+        </blockquote>
+        <dl class="hm-pratico hm-pratico-2">
+          <div><dt>Where to find it</dt><dd>Libreria Roma, P.zza Aldo Moro 13, Bari</dd></div>
+          <div><dt>Elsewhere</dt><dd>Available at all bookshops and online</dd></div>
+        </dl>
+        <p class="sezione-pagina"><a class="btn-ghost" href="libro/">Inside the book</a></p>
       </div>
     </div>
   </div>
-
-  <p class="sezione-pagina"><a class="btn-ghost" href="libro/">Inside the book</a></p>
 </section>
 
-<div class="epigraphic-rule"><span class="glyph">◆</span></div>
-
-<!-- DOMANDE FREQUENTI -->
-<section id="faq">
-  <div class="section-eyebrow"><span>Frequently asked questions</span></div>
-  <h2 class="section-title">What you ask us most often</h2>
-  <p class="section-sub">Answers to the most common questions for those approaching the School.</p>
-
-  <div class="faq-breve">
-    <h3 class="faq-gruppo">At a glance</h3>
-    <dl>
-      <div><dt>When</dt><dd>Sunday mornings, 9:00–13:30</dd></div>
-      <div><dt>Where</dt><dd>MeetingRoom, Via Argiro 135, Bari</dd></div>
-      <div><dt>Cost</dt><dd>30 € per lesson, no obligations. Annual package at 180 € (years 1-3)</dd></div>
-      <div><dt>Online</dt><dd>Every lesson is recorded and stays available</dd></div>
-      <div><dt>Starting</dt><dd>At any time, catching up with the recordings</dd></div>
-    </dl>
-  </div>
-
-  <h3 class="faq-gruppo">Practical information</h3>
-  <div class="faq-list">
-
-    <details class="faq-item">
-      <summary class="faq-question">How much does it cost?</summary>
-      <div class="faq-answer">
-        <p>The contribution is <strong>30 € per lesson</strong>, payable each time. For those who prefer, an annual package is available (years 1-3, 7 lessons) at 180 € instead of 210 €, with one lesson offered by the School. There are no ties or obligations: we embody the principle of free choice. You can start, pause and resume whenever you wish.</p>
+<!-- FAQ: testa e «In breve» a sinistra, fissi; le domande a destra -->
+<section id="faq" class="hm-sec">
+  <div class="hm-c hm-faq">
+    <div class="hm-faq-lato">
+      <h2 class="section-title">What you ask us most often</h2>
+      <p class="section-sub">Answers to the most common questions for those approaching the School.</p>
+      <div class="faq-breve">
+        <h3 class="faq-gruppo">At a glance</h3>
+        <dl>
+          <div><dt>When</dt><dd>Sunday mornings, 9:00–13:30</dd></div>
+          <div><dt>Where</dt><dd>MeetingRoom, Via Argiro 135, Bari</dd></div>
+          <div><dt>Cost</dt><dd>30 € per lesson, no obligations. Annual package at 180 € (years 1-3)</dd></div>
+          <div><dt>Online</dt><dd>Every lesson is recorded and stays available</dd></div>
+          <div><dt>Starting</dt><dd>At any time, catching up with the recordings</dd></div>
+        </dl>
       </div>
-    </details>
-
-    <details class="faq-item">
-      <summary class="faq-question">Where do the in-person lessons take place?</summary>
-      <div class="faq-answer">
-        <p>At <strong>MeetingRoom</strong> — <strong>Via Argiro 135, 3rd floor, Bari</strong>. The venue is a few minutes from the central station and a short walk from the Gestipark Battisti (Ateneo) car park. On Sundays the blue-line parking spaces in the centre are <strong>free</strong>: arriving in good time, you can park right next to the venue. We ask for the utmost punctuality: we begin at 9:00. Arriving a few minutes early leaves time to sign the attendance sheet and pay the fee.</p>
-      </div>
-    </details>
-
-    <details class="faq-item">
-      <summary class="faq-question">Can I follow the lessons online?</summary>
-      <div class="faq-answer">
-        <p>Yes. Every lesson is recorded and made available through a reserved YouTube link, active permanently. You can rewatch the lesson as many times as you like, at your own pace. The in-person experience is naturally richer, but the online option ensures anyone can follow the path regardless of their location.</p>
-      </div>
-    </details>
-
-    <details class="faq-item">
-      <summary class="faq-question">Can I start even if lessons have already begun?</summary>
-      <div class="faq-answer">
-        <p>Yes. Thanks to the recordings, you can catch up on previous lessons and join the path at any time. There are no barriers or time-bound prerequisites.</p>
-      </div>
-    </details>
-
-    <details class="faq-item">
-      <summary class="faq-question">How long does the path last and how is it structured?</summary>
-      <div class="faq-answer">
-        <p>The School spans <strong>7 years</strong>: 3 foundational and 4 advanced. Even just the first 3 years constitute a complete path. Each year includes <strong>7 lessons</strong> at the foundational levels and 3 at the advanced levels, at intervals of about six weeks. Lessons take place on <strong>Sunday mornings from 9:00 to 13:30</strong>.</p>
-      </div>
-    </details>
-
-    <details class="faq-item">
-      <summary class="faq-question">What should I bring to the lessons?</summary>
-      <div class="faq-answer">
-        <p>A pen and a dedicated notebook, which will accompany you throughout the entire cycle of the School: we call it the <strong>“Know Thyself Notebook”</strong>. In it you record insights, self-observations and exercises: over time it becomes the written mirror of your journey. Re-reading it over the years is one of the most powerful tools of the path.</p>
-      </div>
-    </details>
-
-  </div>
-
-  <h3 class="faq-gruppo">About the School</h3>
-  <div class="faq-list">
-
-    <details class="faq-item">
-      <summary class="faq-question">Why a school? Can't I study on my own?</summary>
-      <div class="faq-answer">
-        <p>You can, of course, and every search is precious. But there is a substantial difference. The self-taught person gathers fragmented information from different books, videos and courses: half-truths that risk never composing into a complete picture. As Gestalt psychology teaches us, when our brain lacks data, it reconstructs it according to the most convenient model, not according to the real map.</p>
-        <p>A school instead offers a <strong>progressive structure</strong>, a consolidated method that has been travelled for centuries by those who preceded us. Like Virgil for Dante, the guides who have walked that path know where one falls, how to get back up, what escapes the eye. If the inner journey is a journey, could you ever reach the destination with an inaccurate map?</p>
-      </div>
-    </details>
-
-    <details class="faq-item">
-      <summary class="faq-question">What is the difference between a course and a school?</summary>
-      <div class="faq-answer">
-        <p>A course teaches, a school educates. You leave a course with information; you leave a school autonomous, like children who after a while can do on their own what the teacher used to repeat every time. Here the autonomy is emotional and mental: the ability to discern for yourself whether a teaching holds up, without needing to ask anyone for confirmation. At first you stumble, but that is the destination.</p>
-      </div>
-    </details>
-
-    <details class="faq-item">
-      <summary class="faq-question">Is prior experience or spiritual training required?</summary>
-      <div class="faq-answer">
-        <p>No. The path starts from the foundations and accompanies each person from wherever they are. The only requirement is what in alchemy is called the <em>thirst of the soul</em>: that inner drive to know oneself more deeply which, once it arises, does not rest until it finds an answer. No prior reading or specific skills are needed.</p>
-      </div>
-    </details>
-
-    <details class="faq-item">
-      <summary class="faq-question">What do you actually study?</summary>
-      <div class="faq-answer">
-        <p>The heart of the path is the study of the <strong>96 Universal Laws</strong>, the laws that govern the macrocosm and the microcosm. But knowledge is only half the work: the other half is <strong>alchemical practice</strong>, that is, the concrete transmutation of oneself in daily life. Among the tools: the Enneagram, Kabbalah, symbolic study of myths and archetypes, Hermetic Magic, self-observation exercises and guided meditations. Each year builds on the previous one, creating an organic and progressive path.</p>
-      </div>
-    </details>
-
-    <details class="faq-item">
-      <summary class="faq-question">Is it a religious school?</summary>
-      <div class="faq-answer">
-        <p>No. The School integrates teachings from multiple spiritual traditions, from the Gospel to Eastern wisdom, from Hermeticism to depth psychology, seeking the common thread that unites them. Our approach is one of <em>reductio ad unum</em>: bringing the plurality of teachings back to a single underlying truth. We treat it as a <strong>spiritual science</strong>, to be verified through practice and direct experience.</p>
-      </div>
-    </details>
-
-  </div>
-</section>
-
-<div class="epigraphic-rule"><span class="glyph">◆</span></div>
-
-<!-- CONTATTI -->
-<section id="contatti">
-  <div class="section-eyebrow"><span>We are here</span></div>
-  <h2 class="section-title">Contact</h2>
-  <p class="section-sub">If you feel something in these pages resonates with you, write to us. We will be happy to reply.</p>
-  <div class="contact-wrapper">
-    <div class="contact-info">
-      <div class="contact-persona">
-        <h3>Nicolaos Anifantis</h3>
-        <a class="contact-wa" href="https://wa.me/393349991888" target="_blank" rel="noopener"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.4-1.2A8.5 8.5 0 1 0 12 3.5z"/></svg> WhatsApp · 334 999 1888</a>
-      </div>
-      <div class="contact-persona">
-        <h3>Anna Carla Digregorio</h3>
-        <a class="contact-wa" href="https://wa.me/393929116441" target="_blank" rel="noopener"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.4-1.2A8.5 8.5 0 1 0 12 3.5z"/></svg> WhatsApp · 392 911 6441</a>
-      </div>
-      <dl class="contact-altri">
-        <div><dt>Email</dt><dd id="email-display"></dd></div>
-        <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/nicolaosanifantis" target="_blank" rel="noopener">ContattaTi</a></dd></div>
-      </dl>
     </div>
-    <form id="contact-form" class="contact-form" action="https://formspree.io/f/xwvavebr" method="POST" novalidate>
-      <div class="form-row">
-        <div class="field"><label for="cf-nome">Name</label><input id="cf-nome" type="text" name="nome" placeholder="Your name" required autocomplete="name" /></div>
-        <div class="field"><label for="cf-email">Email</label><input id="cf-email" type="email" name="email" placeholder="your@email.com" required autocomplete="email" /></div>
+    <div class="hm-faq-domande">
+      <h3 class="faq-gruppo">Practical information</h3>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary class="faq-question">How much does it cost?</summary>
+          <div class="faq-answer">
+            <p>The contribution is <strong>30 € per lesson</strong>, payable each time. For those who prefer, an annual package is available (years 1-3, 7 lessons) at 180 € instead of 210 €, with one lesson offered by the School. There are no ties or obligations: we embody the principle of free choice. You can start, pause and resume whenever you wish.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-question">Where do the in-person lessons take place?</summary>
+          <div class="faq-answer">
+            <p>At <strong>MeetingRoom</strong> — <strong>Via Argiro 135, 3rd floor, Bari</strong>. The venue is a few minutes from the central station and a short walk from the Gestipark Battisti (Ateneo) car park. On Sundays the blue-line parking spaces in the centre are <strong>free</strong>: arriving in good time, you can park right next to the venue. We ask for the utmost punctuality: we begin at 9:00. Arriving a few minutes early leaves time to sign the attendance sheet and pay the fee.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-question">Can I follow the lessons online?</summary>
+          <div class="faq-answer">
+            <p>Yes. Every lesson is recorded and made available through a reserved YouTube link, active permanently. You can rewatch the lesson as many times as you like, at your own pace. The in-person experience is naturally richer, but the online option ensures anyone can follow the path regardless of their location.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-question">Can I start even if lessons have already begun?</summary>
+          <div class="faq-answer">
+            <p>Yes. Thanks to the recordings, you can catch up on previous lessons and join the path at any time. There are no barriers or time-bound prerequisites.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-question">How long does the path last and how is it structured?</summary>
+          <div class="faq-answer">
+            <p>The School spans <strong>7 years</strong>: 3 foundational and 4 advanced. Even just the first 3 years constitute a complete path. Each year includes <strong>7 lessons</strong> at the foundational levels and 3 at the advanced levels, at intervals of about six weeks. Lessons take place on <strong>Sunday mornings from 9:00 to 13:30</strong>.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-question">What should I bring to the lessons?</summary>
+          <div class="faq-answer">
+            <p>A pen and a dedicated notebook, which will accompany you throughout the entire cycle of the School: we call it the <strong>“Know Thyself Notebook”</strong>. In it you record insights, self-observations and exercises: over time it becomes the written mirror of your journey. Re-reading it over the years is one of the most powerful tools of the path.</p>
+          </div>
+        </details>
       </div>
-      <div class="field"><label for="cf-oggetto">Subject</label><input id="cf-oggetto" type="text" name="_subject" placeholder="E.g. lesson enrolment, information..." /></div>
-      <div class="field"><label for="cf-messaggio">Message</label><textarea id="cf-messaggio" rows="5" name="messaggio" placeholder="Your message" required></textarea></div>
-      <!-- Honeypot: real users don't see this field; bots fill it and get blocked -->
-      <div class="hp-field" aria-hidden="true">
-        <label for="cf-website">Website (do not fill in)</label>
-        <input id="cf-website" type="text" name="_gotcha" tabindex="-1" autocomplete="off"/>
+
+      <h3 class="faq-gruppo">About the School</h3>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary class="faq-question">Why a school? Can't I study on my own?</summary>
+          <div class="faq-answer">
+            <p>You can, of course, and every search is precious. But there is a substantial difference. The self-taught person gathers fragmented information from different books, videos and courses: half-truths that risk never composing into a complete picture. As Gestalt psychology teaches us, when our brain lacks data, it reconstructs it according to the most convenient model, not according to the real map.</p>
+            <p>A school instead offers a <strong>progressive structure</strong>, a consolidated method that has been travelled for centuries by those who preceded us. Like Virgil for Dante, the guides who have walked that path know where one falls, how to get back up, what escapes the eye. If the inner journey is a journey, could you ever reach the destination with an inaccurate map?</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-question">What is the difference between a course and a school?</summary>
+          <div class="faq-answer">
+            <p>A course teaches, a school educates. You leave a course with information; you leave a school autonomous, like children who after a while can do on their own what the teacher used to repeat every time. Here the autonomy is emotional and mental: the ability to discern for yourself whether a teaching holds up, without needing to ask anyone for confirmation. At first you stumble, but that is the destination.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-question">Is prior experience or spiritual training required?</summary>
+          <div class="faq-answer">
+            <p>No. The path starts from the foundations and accompanies each person from wherever they are. The only requirement is what in alchemy is called the <em>thirst of the soul</em>: that inner drive to know oneself more deeply which, once it arises, does not rest until it finds an answer. No prior reading or specific skills are needed.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-question">What do you actually study?</summary>
+          <div class="faq-answer">
+            <p>The heart of the path is the study of the <strong>96 Universal Laws</strong>, the laws that govern the macrocosm and the microcosm. But knowledge is only half the work: the other half is <strong>alchemical practice</strong>, that is, the concrete transmutation of oneself in daily life. Among the tools: the Enneagram, Kabbalah, symbolic study of myths and archetypes, Hermetic Magic, self-observation exercises and guided meditations. Each year builds on the previous one, creating an organic and progressive path.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-question">Is it a religious school?</summary>
+          <div class="faq-answer">
+            <p>No. The School integrates teachings from multiple spiritual traditions, from the Gospel to Eastern wisdom, from Hermeticism to depth psychology, seeking the common thread that unites them. Our approach is one of <em>reductio ad unum</em>: bringing the plurality of teachings back to a single underlying truth. We treat it as a <strong>spiritual science</strong>, to be verified through practice and direct experience.</p>
+          </div>
+        </details>
       </div>
-      <div class="privacy-consent">
-        <input type="checkbox" id="cf-privacy" name="privacy_consenso" required value="accettato"/>
-        <label for="cf-privacy">
-          I have read the privacy notice and consent to the processing of my data to respond to this request.
-          <details>
-            <summary>Read the privacy notice</summary>
-            <p><strong>Data controller:</strong> Nicolaos Anifantis, P.IVA 08713530726, Via Giuseppe Capruzzi 316, 70124 Bari (BA). Email: <a href="mailto:scuola-contattati@libero.it">scuola-contattati@libero.it</a>.</p>
-            <p><strong>Purpose:</strong> the data you enter (name, email, message) are used exclusively to reply to you. They are not shared with third parties, nor used for commercial purposes or newsletters.</p>
-            <p><strong>Retention:</strong> messages are kept for up to 24 months from the last exchange, then deleted.</p>
-            <p><strong>Rights:</strong> you may request the deletion of your data at any time by writing to the email address shown above.</p>
-            <p><strong>Form delivery:</strong> the message is delivered via the Formspree service (Formspree, Inc., United States), which acts as data processor. <a href="privacy.html">Full privacy notice</a>.</p>
-          </details>
-        </label>
-      </div>
-      <button type="submit" class="submit-btn" id="contact-submit">Send message</button>
-      <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
-      <p class="body-text-xxs text-center mt-025">We will receive your message by email and reply as soon as possible.</p>
-    </form>
+    </div>
   </div>
 </section>
 
-<div class="epigraphic-rule"><span class="glyph">◆</span></div>
-
-<!-- PENSIERI & ISPIRAZIONI -->
-<section id="ispirazioni" class="section-band">
-  <div class="section-eyebrow"><span>Reflections</span></div>
-  <h2 class="section-title">Thoughts & Inspirations</h2>
-  <p class="section-sub">Words that have marked the journey. From masters of all ages, and from those who walk with the School today.</p>
-
-  <div class="quote-oracle" id="quoteOracle">
-    <div class="quote-oracle-symbol" aria-hidden="true">✶</div>
-    <p class="quote-oracle-text" id="quoteText"></p>
-    <p class="quote-oracle-author" id="quoteAuthor"></p>
+<!-- CONTATTI: Form, i recapiti a sinistra e il modulo a destra -->
+<section id="contatti" class="hm-sec hm-band">
+  <div class="hm-c">
+    <div class="contact-wrapper hm-contatti">
+      <div class="contact-info">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-sub">If you feel something in these pages resonates with you, write to us. We will be happy to reply.</p>
+        <div class="contact-persona">
+          <h3>Nicolaos Anifantis</h3>
+          <a class="contact-wa" href="https://wa.me/393349991888" target="_blank" rel="noopener"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.4-1.2A8.5 8.5 0 1 0 12 3.5z"/></svg> WhatsApp 334 999 1888</a>
+        </div>
+        <div class="contact-persona">
+          <h3>Anna Carla Digregorio</h3>
+          <a class="contact-wa" href="https://wa.me/393929116441" target="_blank" rel="noopener"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.4-1.2A8.5 8.5 0 1 0 12 3.5z"/></svg> WhatsApp 392 911 6441</a>
+        </div>
+        <dl class="contact-altri">
+          <div><dt>Email</dt><dd id="email-display"></dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/nicolaosanifantis" target="_blank" rel="noopener">ContattaTi</a></dd></div>
+        </dl>
+      </div>
+      <form id="contact-form" class="contact-form" action="https://formspree.io/f/xwvavebr" method="POST" novalidate>
+        <div class="form-row">
+          <div class="field"><label for="cf-nome">Name</label><input id="cf-nome" type="text" name="nome" placeholder="Your name" required autocomplete="name" /></div>
+          <div class="field"><label for="cf-email">Email</label><input id="cf-email" type="email" name="email" placeholder="your@email.com" required autocomplete="email" /></div>
+        </div>
+        <div class="field"><label for="cf-oggetto">Subject</label><input id="cf-oggetto" type="text" name="_subject" placeholder="Es. iscrizione lezione, informazioni…" /></div>
+        <div class="field"><label for="cf-messaggio">Message</label><textarea id="cf-messaggio" rows="5" name="messaggio" placeholder="Your message" required></textarea></div>
+        <div class="hp-field" aria-hidden="true">
+          <label for="cf-website">Website (do not fill in)</label>
+          <input id="cf-website" type="text" name="_gotcha" tabindex="-1" autocomplete="off"/>
+        </div>
+        <div class="privacy-consent">
+          <input type="checkbox" id="cf-privacy" name="privacy_consenso" required value="accettato"/>
+          <label for="cf-privacy">
+            I have read the privacy notice and consent to the processing of my data to respond to this request.
+            <details>
+              <summary>Read the privacy notice</summary>
+              <p><strong>Data controller:</strong> Nicolaos Anifantis, P.IVA 08713530726, Via Giuseppe Capruzzi 316, 70124 Bari (BA). Email: <a href="mailto:scuola-contattati@libero.it">scuola-contattati@libero.it</a>.</p>
+              <p><strong>Purpose:</strong> the data you enter (name, email, message) are used exclusively to reply to you. They are not shared with third parties, nor used for commercial purposes or newsletters.</p>
+              <p><strong>Retention:</strong> messages are kept for up to 24 months from the last exchange, then deleted.</p>
+              <p><strong>Rights:</strong> you may request the deletion of your data at any time by writing to the email address shown above.</p>
+              <p><strong>Form delivery:</strong> the message is delivered via the Formspree service (Formspree, Inc., United States), which acts as data processor. <a href="privacy.html">Full privacy notice</a>.</p>
+            </details>
+          </label>
+        </div>
+        <button type="submit" class="submit-btn" id="contact-submit">Send message</button>
+        <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
+        <p class="body-text-xxs mt-025">We will receive your message by email and reply as soon as possible.</p>
+      </form>
+    </div>
   </div>
-
-  <div style="text-align:center">
-    <button class="quote-oracle-btn" id="quoteBtn" type="button">
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 4v6h6"/><path d="M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
-      Another inspiration
-    </button>
-    <p class="quote-oracle-counter" id="quoteCounter"></p>
-  </div>
-
-  <p class="sezione-pagina"><a class="btn-ghost" href="ispirazioni/">Reflections from the notebook</a></p>
 </section>
 
-<!-- GIOCHI -->
-<section id="giochi" style="padding-top:2rem !important">
-  <!-- ── Initiatic Trials ── -->
-  <div class="section-eyebrow"><span>Initiatic trials</span></div>
-  <h2 class="section-title">Learn by playing</h2>
-  <p class="section-sub" style="margin-bottom:1.5rem">Quizzes, scenarios and memory · 5-minute games · we recommend starting with <em>The Awakening</em></p>
-  <div class="giochi-grid">
-    <a class="glass-card gioco-card" href="../il-risveglio/?lang=en" onclick="try{localStorage.setItem('sc-lang','en')}catch(e){}">
-      <img src="../images/gioco-risveglio-144.webp" class="gioco-emblema" alt="" width="144" height="144" loading="lazy" decoding="async">
-      <span><strong class="gioco-title">The Awakening</strong><br><span class="gioco-sub">Sleep, presence and self-remembering</span></span>
-    </a>
-    <a class="glass-card gioco-card" href="../la-responsabilita/?lang=en" onclick="try{localStorage.setItem('sc-lang','en')}catch(e){}">
-      <img src="../images/gioco-responsabilita-144.webp" class="gioco-emblema" alt="" width="144" height="144" loading="lazy" decoding="async">
-      <span><strong class="gioco-title">Responsibility</strong><br><span class="gioco-sub">Magus or slave, within or without</span></span>
-    </a>
-    <a class="glass-card gioco-card" href="../le-emozioni/?lang=en" onclick="try{localStorage.setItem('sc-lang','en')}catch(e){}">
-      <img src="../images/gioco-emozioni-144.webp" class="gioco-emblema" alt="" width="144" height="144" loading="lazy" decoding="async">
-      <span><strong class="gioco-title">Emotions</strong><br><span class="gioco-sub">Transmutation, non-judgment and forgiveness</span></span>
-    </a>
+<!-- ISPIRAZIONI: Statement, una citazione grande alla volta -->
+<section id="ispirazioni" class="hm-sec">
+  <div class="hm-c hm-ispirazioni">
+    <div class="hm-testa">
+      <h2 class="section-title">Thoughts & Inspirations</h2>
+      <p class="section-sub">Words that have marked the journey. From masters of all ages, and from those who walk with the School today.</p>
+    </div>
+    <div class="quote-oracle" id="quoteOracle">
+      <p class="quote-oracle-text" id="quoteText"></p>
+      <p class="quote-oracle-author" id="quoteAuthor"></p>
+    </div>
+    <div class="hm-oracolo-azioni">
+      <button class="quote-oracle-btn" id="quoteBtn" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 4v6h6"/><path d="M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+        Another inspiration
+      </button>
+      <p class="quote-oracle-counter" id="quoteCounter"></p>
+      <p class="sezione-pagina"><a class="btn-ghost" href="ispirazioni/">Reflections from the notebook</a></p>
+    </div>
   </div>
-  <p class="sezione-pagina"><a class="btn-ghost" href="giochi/">All the games</a></p>
+</section>
+
+<!-- GIOCHI: Grid, tre giochi -->
+<section id="giochi" class="hm-sec hm-band">
+  <div class="hm-c">
+    <div class="hm-testa">
+      <h2 class="section-title">Learn by playing</h2>
+      <p class="section-sub">Quizzes, scenarios and memory in 5-minute games. We recommend starting with <em>The Awakening</em>.</p>
+    </div>
+    <div class="giochi-grid">
+      <a class="glass-card gioco-card" href="../il-risveglio/?lang=en" onclick="try{localStorage.setItem('sc-lang','en')}catch(e){}">
+        <img src="../images/gioco-risveglio-144.webp" class="gioco-emblema" alt="" width="144" height="144" loading="lazy" decoding="async">
+        <span><strong class="gioco-title">The Awakening</strong><br><span class="gioco-sub">Sleep, presence and self-remembering</span></span>
+      </a>
+      <a class="glass-card gioco-card" href="../la-responsabilita/?lang=en" onclick="try{localStorage.setItem('sc-lang','en')}catch(e){}">
+        <img src="../images/gioco-responsabilita-144.webp" class="gioco-emblema" alt="" width="144" height="144" loading="lazy" decoding="async">
+        <span><strong class="gioco-title">Responsibility</strong><br><span class="gioco-sub">Magus or slave, within or without</span></span>
+      </a>
+      <a class="glass-card gioco-card" href="../le-emozioni/?lang=en" onclick="try{localStorage.setItem('sc-lang','en')}catch(e){}">
+        <img src="../images/gioco-emozioni-144.webp" class="gioco-emblema" alt="" width="144" height="144" loading="lazy" decoding="async">
+        <span><strong class="gioco-title">Emotions</strong><br><span class="gioco-sub">Transmutation, non-judgment and forgiveness</span></span>
+      </a>
+    </div>
+    <p class="sezione-pagina"><a class="btn-ghost" href="giochi/">All the games</a></p>
+  </div>
 </section>
 
 </main>
 
-<!-- FOOTER -->
-<footer>
+<!-- FOOTER: mast, il nome grande sopra i link -->
+<footer class="hm-footer">
   <div class="footer-inner">
-    <div class="footer-seal" aria-hidden="true">✶</div>
-    <p class="footer-logo">Scuola ContattaTi</p>
-    <p class="serif-footer serif-footer-motto"><span lang="el">Γνῶθι Σεαυτόν</span> · Know Thyself</p>
+    <div class="hm-mast">
+      <p class="footer-logo">Scuola ContattaTi</p>
+      <p class="serif-footer serif-footer-motto"><span lang="el">Γνῶθι Σεαυτόν</span><br>Know Thyself</p>
+    </div>
 
-    <div class="footer-rule" aria-hidden="true"><span>◆  ◆  ◆</span></div>
+    <div class="hm-footer-colonne">
+      <nav class="footer-links" aria-label="Quick links">
+        <a href="#chi-siamo">About us</a>
+        <a href="#insegnamenti">Teachings</a>
+        <a href="#conduttori">Guides</a>
+        <a href="#galleria">Events</a>
+        <a href="#calendario">Calendar</a>
+        <a href="argomenti/">Topics</a>
+        <a href="libro/">Book</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contatti">Contact</a>
+        <a href="ispirazioni/">Inspirations</a>
+        <a href="giochi/">Games</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="#" id="manageCookies">Manage cookies</a>
+      </nav>
 
-    <nav class="footer-links" aria-label="Quick links">
-      <a href="#chi-siamo">About us</a>
-      <a href="#insegnamenti">Teachings</a>
-      <a href="#conduttori">Guides</a>
-      <a href="#galleria">Events</a>
-      <a href="#calendario">Calendar</a>
-      <a href="argomenti/">Topics</a>
-      <a href="libro/">Book</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contatti">Contact</a>
-      <a href="ispirazioni/">Inspirations</a>
-      <a href="giochi/">Games</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="#" id="manageCookies">Manage cookies</a>
-    </nav>
-
-    <div class="footer-social">
+      <div class="hm-footer-recapiti">
+        <p><a href="tel:+393349991888" aria-label="Call Nicolaos at 334 999 1888">334 999 1888</a></p>
+        <p><span id="email-footer"></span></p>
+        <div class="footer-social">
       <a href="https://www.facebook.com/nicolaosanifantis" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.12 8.44 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99C18.34 21.12 22 16.99 22 12z"/></svg></a>
       <a href="tel:+393349991888" aria-label="Phone"><svg class="icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg></a>
       <a href="https://wa.me/393349991888" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a10 10 0 00-8.6 14.9L2 22l5.2-1.4A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1112 20zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4-.1-.1-.5-1.3-.7-1.8-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.4 3.8 3.4.5.2 1 .4 1.3.5.6.2 1.1.1 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.3-.2-.5-.3z"/></svg></a>
       <button class="footer-share js-share" type="button" aria-label="Share this site"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg><span class="share-toast" role="status">Link copied!</span></button>
     </div>
+      </div>
+    </div>
 
     <hr class="footer-divider"/>
-    <p><a href="tel:+393349991888" aria-label="Call Nicolaos at 334 999 1888">334 999 1888</a> &nbsp;·&nbsp; <span id="email-footer"></span></p>
-    <p class="serif-footer serif-footer-quote">"Working on yourself means remembering who you already are."</p>
+    <p class="serif-footer serif-footer-quote">“Working on yourself means remembering who you already are.”</p>
     <p class="footer-copyright">© 2026 Scuola ContattaTi · Anna Carla Digregorio & Nicolaos Anifantis (VAT no.&nbsp;IT08713530726)</p>
   </div>
 </footer>
