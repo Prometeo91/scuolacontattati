@@ -597,6 +597,10 @@ body::before {
       url('images/hero-cielo-800.webp') center top / cover no-repeat;
   }
 }
+/* Titoli su più righe divisi in parti pari, senza una parola sola in fondo
+   (dicembre 2026). Escluse le righe del calendario (.pm-h): il titolo lì
+   contiene anche la riga di stato, che bilanciata spezzava «prossima lezione». */
+h1, h2, h3:not(.pm-h) { text-wrap: balance; }
 .hero-in { position: relative; z-index: 1; max-width: 836px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 .hero-emblem { display: block; width: 64px; height: 64px; margin: 0 0 1rem -4px; }
 .hero h1 { margin: 0; font-family: var(--font-display); font-size: clamp(54px, 15.5vw, 92px); font-weight: 600; line-height: 0.98; letter-spacing: -0.01em; color: var(--text); }
