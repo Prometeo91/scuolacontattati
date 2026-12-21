@@ -145,6 +145,11 @@ non grigi freddi.
   fondo del tema chiaro, costruito come gradiente avorio caldo.
 - **Velo** (`rgba(255,255,255,0.04)`, `--surface`): superficie delle card,
   che è una trasparenza sul fondo, non un colore pieno.
+- **Card** (`--card`): fondo di tutte le card (conduttori, eventi, contributo,
+  FAQ, contatti, lezioni, libro). Nel tema scuro è uguale al Velo; in Pergamena
+  è avorio pieno (`rgba(255,253,247,0.92)`). Fino al dicembre 2026 metà delle
+  card usava `--surface` e in chiaro risultava grigio-beige accanto a quelle
+  avorio. `--surface` resta per pulsanti e campi.
 - **Filetto** (`rgba(201,151,58,0.18)`, `--border`): bordo di default, oro a
   bassissima opacità. Hover: `rgba(201,151,58,0.4)`.
 - **Fascia** (`--band`): fondo a piena larghezza che scandisce il ritmo
@@ -194,6 +199,10 @@ blocco.
   di un archetipo, e viceversa.
 
 Contrasto misurato fra 5:1 e 11,7:1 in entrambi i temi.
+
+Il titolo e il sottotitolo sulla copertina del video hanno colori che non
+cambiano col tema (`--on-photo` e bianco all'85%): sotto c'è una foto scura
+anche in Pergamena.
 
 Il verde di WhatsApp (`#25d366`) sul pulsante sticky non rientra qui: è un
 colore di marca di terze parti, non una scelta di palette.
@@ -337,7 +346,8 @@ I testi display usano cifre oldstyle e legature discrezionali
 ### Named Rules
 
 **La regola dell'occhiello.** `.section-eyebrow` è il piccolo testo in
-minuscolo dorato sopra un titolo di sezione, con due filetti sfumati ai lati.
+minuscolo dorato sopra un titolo di sezione, allineato al titolo, con un
+filetto sfumato solo a destra (quello a sinistra lo faceva rientrare di 48px).
 Fa parte del sistema, ma si mette solo quando aggiunge un'informazione che
 il titolo non dà («Programma didattico», «Ciclo base · 3 anni»): quelli che
 ripetevano il titolo con altre parole («La nostra visione» sopra «Chi
@@ -370,7 +380,7 @@ sull'italiano, che ha le voci più lunghe.
 
 - **≥ 1492px**: una riga, spaziatura `1.45rem`, toggle con la scritta.
 - **1024–1491px**: spaziatura `0.65rem`, voci a 14px, toggle alla sola icona.
-  Da 1210 in su ci stanno accanto al logo; sotto, la barra va a due righe,
+  Da 1215 in su ci stanno accanto al logo; sotto, la barra va a due righe,
   logo sopra e menu sotto, che è un assetto ordinato e voluto.
 - **≤ 1023px**: hamburger. Sotto i 1024 le voci si spezzerebbero su due righe
   anche strette, e la barra diventava tre tronconi disallineati.
@@ -380,7 +390,8 @@ Chi tocca il menu deve rimisurare: aggiungere una voce può far saltare la
 riga a 1024, dove il margine è di 4px. La voce «Test» è una tendina
 (`<details class="nav-drop">`); la sua freccina è stata compensata
 stringendo le spaziature sopra (da 1.5 e 0.7rem), perché le soglie
-restassero 1210 e 1492. Su desktop il testo delle voci è centrato nella
+restassero 1210 e 1492 (la prima è 1215 da dicembre 2026, con lo spazio fra
+la stella e il nome nel logo). Su desktop il testo delle voci è centrato nella
 riga da 44px e la sottolineatura gli sta attaccata.
 
 Non esiste una scala di spaziature in variabili: i valori sono espressi in
@@ -436,6 +447,10 @@ entrambi i bordi e compare l'alone dorato.
 - **`.btn-primary`**: fondo `--gold` pieno, testo `--bg`, Garamond 600 16px,
   `letter-spacing: 0.04em`, raggio `sm`, padding `0.8rem 2rem`. Hover: il
   fondo passa a `--gold-light`.
+- **Allineamento**: i pulsanti a fine sezione e quelli che allungano un elenco
+  (`.sezione-pagina`, `.pi-more`, `.gallery-toggle`) stanno a sinistra, sul
+  bordo dei titoli. Resta centrato «Un'altra ispirazione», che è il comando
+  della card dell'oracolo, centrata anche lei.
 - **`.btn-ghost`**: trasparente, bordo `1px --border-hover`, testo
   `--gold-light`, Garamond 500. Hover: velo `rgba(201,151,58,0.08)` e bordo
   `--gold`.
