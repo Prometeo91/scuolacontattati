@@ -338,45 +338,22 @@ I testi display usano cifre oldstyle e legature discrezionali
 
 **La regola dell'occhiello.** `.section-eyebrow` è il piccolo testo in
 minuscolo dorato sopra un titolo di sezione, con due filetti sfumati ai lati.
-Dal redesign del dicembre 2026 **le due home non ne hanno più**: dove diceva
-qualcosa è diventato un titolo («Le 4 chiavi del risveglio», «Per gli
-studenti»), dove ripeteva il titolo è stato tolto. Resta nelle pagine proprie
-(`libro/`, `ispirazioni/`, `giochi/`, `argomenti/`), con la stessa regola di
-prima: solo quando aggiunge un'informazione che il titolo non dà.
+Fa parte del sistema, ma si mette solo quando aggiunge un'informazione che
+il titolo non dà («Programma didattico», «Ciclo base · 3 anni»): quelli che
+ripetevano il titolo con altre parole («La nostra visione» sopra «Chi
+siamo», «Le guide», «La Scuola in azione») sono stati tolti nel novembre
+2026.
 
 ## Layout
 
-**Le due home** (dicembre 2026, redesign con Hallmark: blocco «Composizione
-della home» in fondo a `style.css`, tutto sotto `body.hm`): ogni sezione
-occupa tutta la larghezza e dentro ha un contenitore `.hm-c` largo al massimo
-1200px più i margini (`--hm-gutter`, da 20 a 64px). Le sezioni non usano card:
-righe divise da filetti (`--hm-rule`), colonne affiancate, una frase grande da
-sola (`.hm-statement`) dove c'è una citazione che regge la schermata. Le
-composizioni in uso:
+Colonna singola centrata. `section` ha `max-width: 900px`, `margin: 0 auto` e
+padding `clamp(3rem, 7vw, 5rem) 2rem`: la misura di lettura resta stretta e
+il respiro verticale cresce con la viewport.
 
-- **testa divisa** (`.hm-testa`): titolo a sinistra, la riga che lo spiega a
-  destra, allineati in basso;
-- **split** (`.hm-split-75`, `-56`, `-57`): testo e foto affiancati;
-- **righe** (`.hm-row`, `.hm-righe`): titolo su quattro colonne, testo su otto;
-- **due colonne fisse**: in Calendario, Libro e FAQ la colonna sinistra
-  (contributo, copertina, «In breve») resta ferma mentre si scorre l'altra.
-
-I paragrafi lunghi restano a 760-900px anche dentro il contenitore largo: la
-misura di lettura non cambia. I titoli di sezione delle home arrivano a 52px
-(`--hm-head`), quelli delle pagine proprie restano a 42. Sotto i 60rem
-(960px) ogni composizione va in colonna.
-
-Il ritmo verticale è dato dall'alternanza fra sezioni sul fondo pagina e
-sezioni con la fascia `--band`, decisa dalla classe `.hm-band` nell'HTML:
-hero, Insegnamenti, Eventi, Libro, Contatti e Giochi sono fascia, le altre no.
-Chi aggiunge o toglie una sezione sposta la classe perché l'alternanza resti.
-Il filetto epigrafico con il ◆ fra le sezioni è stato tolto.
-
-Le pagine proprie (`libro/`, `ispirazioni/`, `giochi/`, `argomenti/`) restano a
-colonna singola: `section` ha `max-width: 900px`, `margin: 0 auto` e padding
-`clamp(3rem, 7vw, 5rem) 2rem`. Il footer invece è lo stesso in tutte e dieci
-(`.hm-footer`): il nome della Scuola in grande con il motto a destra, sotto i
-link su tre colonne e i recapiti.
+Il ritmo verticale è dato dall'alternanza tra sezioni normali e sezioni con
+la fascia `--band` a piena larghezza (nel tema chiaro una sì e una no: chi
+aggiunge una sezione rimette in fila l'alternanza), più il filetto epigrafico
+(`.epigraphic-rule`) che separa i blocchi con un glifo al centro.
 
 I breakpoint in uso sono **1024px** (navigazione), **768px** e **700px**
 e **640px** (griglie a due colonne che collassano a una) e **480px** (card che
@@ -628,7 +605,7 @@ le due della galleria.
 - La struttura a sezioni.
 - I mockup SVG del gioco (mappa dell'Officina Sotterranea, Fucina dei Ricordi)
   come riferimento cromatico per la sezione giochi e tonale per il resto.
-- L'occhiello `.section-eyebrow` sopra i titoli delle pagine proprie (non più nelle home).
+- L'occhiello `.section-eyebrow` sopra i titoli.
 
 ### Da evitare
 
