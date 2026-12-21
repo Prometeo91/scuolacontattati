@@ -864,6 +864,10 @@ section#insegnamenti, section#seminario, section#faq {
 .confronto > .two-col { text-align: left; margin-top: 1rem; }
 
 /* EMBLEMI CHI-SIAMO — tavole in testa alle card Antichi Insegnamenti / Struttura e accesso */
+/* <picture> serve solo a dare al telefono un file più piccolo: per il layout
+   conta solo l'<img> */
+picture { display: contents; }
+picture > source { display: none; }  /* se no conta nel gap delle righe flex */
 .pillar-emblem { border-radius: var(--radius-md); border: 0.5px solid var(--border); overflow: hidden; margin-bottom: 1.1rem; }
 .pillar-emblem img { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; display: block; }
 
