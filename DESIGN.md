@@ -586,10 +586,11 @@ che compare solo dopo uno schermo di scroll. Dal tablet in su WhatsApp è
 nascosto e restano gli altri due. La colonna sul telefono è alta 180px e
 sporge di 32px sulla colonna di testo (il margine della pagina è 32px, i
 pulsanti stanno a 12px dal bordo).
-Restano sempre visibili: per qualche giorno, nell'ottobre 2026, uscivano a
-destra mentre si scorreva verso il basso, e Fabio ha chiesto di tenerli
-fermi. All'apertura coprono il margine destro dello slogan: è una scelta di
-Fabio.
+All'apertura della home WhatsApp e Condividi non ci sono: compaiono quando il
+pulsante pieno della prima schermata e i link sotto sono usciti dallo schermo
+(scelta di Fabio su mockup, 22 dicembre 2026). Da lì in poi restano sempre
+visibili: per qualche giorno, nell'ottobre 2026, uscivano a destra mentre si
+scorreva verso il basso, e Fabio ha chiesto di tenerli fermi.
 Chi vuole aggiungere un pulsante fisso sul telefono deve toglierne un altro.
 Il Condividi c'è anche nel footer, come quarta icona della fila social: i
 due pulsanti hanno la classe `.js-share` e ognuno mostra il proprio toast.
@@ -616,7 +617,8 @@ programma. **Il pulsante pieno deve stare nella prima schermata**:
   logo, titolo a 46px, caratteri e spazi più stretti.
 - **Telefono in orizzontale** (altezza fino a 500px): due colonne, senza logo.
 - I pulsanti fissi WhatsApp e Condividi, sul telefono, compaiono solo quando
-  `.hero-ctas` esce dallo schermo; il banner dei cookie sta in alto, sotto la
+  `#hp-partecipa` e `.hero-ctas` sono usciti dallo schermo (guardando solo i
+  link, a 360×640, 360×740 e 393×727 coprivano la fine di «scrivici»); il banner dei cookie sta in alto, sotto la
   barra, per non coprirli alla prima visita.
 
 Ogni modifica alla hero va rimisurata a 360×640, 375×667, 390×844, 844×390,
