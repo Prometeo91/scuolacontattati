@@ -82,7 +82,7 @@ window.GameCore=function(I){
         app=document.getElementById("app");
         document.documentElement.setAttribute("lang",getLang());
         document.querySelectorAll(".lang-pill button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
-        const tt=document.getElementById("themeToggle");if(tt)tt.addEventListener("click",toggleTheme);
+        const tt=document.getElementById("themeToggle");if(tt)tt.addEventListener("click",()=>{if(window.SC_TRAMONTO)SC_TRAMONTO(isLight(),toggleTheme);else toggleTheme();});
         updateChrome();
         firstRender();
       }

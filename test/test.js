@@ -1226,13 +1226,16 @@
       btn.setAttribute('aria-label', light ? PT.theme_dark : PT.theme_light);
     };
     upd();
-    btn.addEventListener('click', function () {
+    var cambia = function () {
       var light = document.documentElement.getAttribute('data-theme') === 'light';
       var m = document.getElementById('metaThemeColor');
       if (light) { document.documentElement.removeAttribute('data-theme'); if (m) m.content = '#0d0b1a'; }
       else { document.documentElement.setAttribute('data-theme', 'light'); if (m) m.content = '#f5f0e8'; }
       try { localStorage.setItem('sctema2', light ? 'dark' : 'light'); } catch (e) {}
       upd();
+    };
+    btn.addEventListener('click', function () {
+      if (window.SC_TRAMONTO) SC_TRAMONTO(document.documentElement.getAttribute('data-theme') === 'light', cambia); else cambia();
     });
   }
 })();

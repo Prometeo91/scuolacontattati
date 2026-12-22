@@ -754,6 +754,17 @@ cambiano di colpo.
 da sinistra a destra in `--t-giro`, una volta sola. Con «riduci movimento» compare
 fermo.
 
+**Dal giorno alla notte** (`tramonto.js`, pulsante del tema, in tutte le pagine): 0,95
+secondi. Verso lo scuro la pagina chiara si raccoglie in un disco largo due quinti del
+lato corto dello schermo, passa all'oro della prima schermata (`--s0` del tema chiaro) e
+scende a destra, più ambrata e un poco schiacciata all'orizzonte; la pagina scura si scopre
+dall'alto e si ferma dov'è il sole, così quasi nessun testo finisce dietro al disco. Verso il
+chiaro è l'alba, da sinistra, più rapida all'inizio. Il disco ha il bordo netto, senza
+alone. Il cielo (blu notte, stelle, fascia ambrata in basso) si vede solo in quel mezzo
+secondo e non va usato come fondo altrove. Premendo di nuovo a metà strada il sole torna
+indietro. I colori sono in cima al file, perché vale per cinque fogli di stile diversi. Con
+«riduci movimento» il tema cambia di colpo.
+
 **Passaggio fra le pagine** (`passaggio.js`, dicembre 2026). Risponde a un tocco
 su un link interno: la figura toccata si sposta al suo posto in 0,45s, una riga
 o un pulsante si apre fino a diventare la pagina in 0,48s e con Indietro si
