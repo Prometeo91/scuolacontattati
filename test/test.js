@@ -275,6 +275,10 @@
      riquadro [data-raggi] con lo stesso nome; senza esito resta la riga
      scritta nell'HTML, che rimanda al test da fare */
   var ESITI = {}, COPPIA = {}, coppia = null;
+  /* CAMBIATI[ruolo]: le spunte non sono più quelle del risultato mostrato.
+     APRI[ruolo]: apre il pannello che aspettava quel risultato (data-dopo).
+     STATI: una funzione per pannello, dice a che punto è (vedi ripresa) */
+  var CAMBIATI = {}, APRI = {}, STATI = [];
   function raggiDialogo() {
     [].forEach.call(document.querySelectorAll('[data-raggi]'), function (el) {
       if (el._vuoto == null) el._vuoto = el.innerHTML;
@@ -288,7 +292,14 @@
     var b = btns[0], a = COPPIA.anima, p = COPPIA.personalita;
     if (!coppia) coppia = condivisione(btns, { share_file: b.getAttribute('data-file'), share_title: b.getAttribute('data-title'),
       share_saved: b.getAttribute('data-saved'), share_copied: b.getAttribute('data-copied') });
-    coppia(a && p ? { title: b.getAttribute('data-title'), blocks: a.concat([{ gap: 50 }], p) } : null);
+    var cambiato = CAMBIATI.anima ? 'anima' : CAMBIATI.personalita ? 'personalita' : '';
+    coppia(a && p && !cambiato ? { title: b.getAttribute('data-title'), blocks: a.concat([{ gap: 50 }], p) } : null);
+    /* al posto del pulsante nascosto, la riga che dice come farlo comparire */
+    var nota = document.querySelector('[data-role="coppia-nota"]');
+    if (nota) {
+      nota.hidden = !!(a && p && !cambiato);
+      nota.innerHTML = a && p && cambiato ? '<a href="#' + cambiato + '">' + esc(nota.getAttribute('data-cambiato-' + cambiato)) + '</a>' : esc(nota.getAttribute('data-manca'));
+    }
   }
 
   var SCORERS = {
@@ -648,8 +659,10 @@
       var nome = function (k) { return fmt(Lb.raggio, { k: k }); };
       var titolo = function (k) { return fmt(Lb.titolo, { k: k, nome: R[k].nome }); };
       var order = keys.slice().sort(function (a, b) { return vals[b - 1] - vals[a - 1] || a - b; });
-      var top = max ? order.filter(function (k) { return vals[k - 1] === max; }) : [];
+      var top = order.filter(function (k) { return vals[k - 1] === max; });
       var lista = function (ks) { return ks.map(nome).join(' e '); };
+      /* nessuna spunta: niente barre vuote né profili, solo la frase */
+      if (!max) { SCORERS.raggi.azzera(T); return { vuoto: Lb.nessuna }; }
       /* pari merito: lo scioglie la domanda di spareggio (T.spareggio, vedi
          chiedi in setupTest). scelta = "raggio|raggi alla pari": vale finché
          i raggi alla pari sono gli stessi; senza una scelta valida non c'è
@@ -677,8 +690,7 @@
          su fondo neutro */
       var motto = function (k) { var m = R[k].blocchi.filter(function (b) { return b.motto; })[0]; return m ? m.motto : ''; };
       var box;
-      if (!max) box = '<span class="code-line">—</span>';
-      else if (top.length === 1) {
+      if (top.length === 1) {
         var k1 = top[0], parti = nome(k1).split(' ');
         box = '<span class="raggi-banda r' + k1 + '"><span class="rb-num">' + esc(parti[0]) + ' <small>' + esc(parti.slice(1).join(' ')) + '</small></span>' +
           '<span class="rb-nome">' + esc(R[k1].nome) + '</span>' +
@@ -689,12 +701,8 @@
           return '<span class="rb-pari r' + k + '"><i aria-hidden="true"></i>' + esc(nome(k)) + '<span class="rb-chiave">' + esc(R[k].nome) + '</span></span>';
         }).join('') + '</span>';
       }
-      var h = '';
-      if (!max) h += '<p>' + esc(Lb.nessuna) + '</p>';
-      else {
-        h += '<h3>' + esc(fmt(top.length > 1 ? Lb.primario_pari : Lb.primario, { tipi: lista(top) })) + '</h3>' +
-          '<p>' + esc(fmt(top.length > 1 ? Lb.frasi_pari : Lb.frasi, { n: max })) + '</p>' + (notaPari ? '<p>' + esc(notaPari) + '</p>' : '');
-      }
+      var h = '<h3>' + esc(fmt(top.length > 1 ? Lb.primario_pari : Lb.primario, { tipi: lista(top) })) + '</h3>' +
+        '<p>' + esc(fmt(top.length > 1 ? Lb.frasi_pari : max === 1 ? Lb.frasi_una : Lb.frasi, { n: max })) + '</p>' + (notaPari ? '<p>' + esc(notaPari) + '</p>' : '');
       h += '<h4 class="raggi-barre-t">' + esc(Lb.tabella) + '</h4><ul class="raggi-barre">';
       keys.forEach(function (k) {
         var v = vals[k - 1];
@@ -718,17 +726,16 @@
           '<p><strong>' + esc(R[k].nome) + '</strong></p><p>' + esc(R[k].dialogo) + '</p></div>';
       }).join('');
 
-      var righe = [max ? fmt(top.length > 1 ? Lb.primario_pari : Lb.primario, { tipi: lista(top) }) + ': ' + max + '/15' : Lb.nessuna];
-      var text = righe.join('\n') + '\n\n' + Lb.tabella + ':\n' + order.map(function (k) { return nome(k) + ' (' + R[k].nome + '): ' + vals[k - 1] + '/15'; }).join('\n');
-      var img = !max ? null : { title: T.share_title, blocks: [
+      var text = fmt(top.length > 1 ? Lb.primario_pari : Lb.primario, { tipi: lista(top) }) + ': ' + max + '/15\n\n' + Lb.tabella + ':\n' + order.map(function (k) { return nome(k) + ' (' + R[k].nome + '): ' + vals[k - 1] + '/15'; }).join('\n');
+      var img = { title: T.share_title, blocks: [
         { t: Lb.img, c: 'muted', s: 28, sans: true, tight: true },
         { t: lista(top), c: 'gold', s: 76, tight: true }
       ].concat(top.map(function (k) { return { t: R[k].nome, c: 'text', s: 40, tight: true }; }),
         top.length === 1 ? [{ gap: 14 }, { t: R[top[0]].dialogo, c: 'muted', s: 28, sans: true }] : [],
         notaPari ? [{ t: notaPari, c: 'muted', s: 24, sans: true }] : [], [{ gap: 30 }],
         keys.map(function (k) { return { bar: nome(k), wide: true, frac: vals[k - 1] / 15, value: vals[k - 1] + ' / 15', col: '--r' + k }; })) };
-      COPPIA[T.ruolo] = img && img.blocks; raggiDialogo();
-      return { box: box, text: text, html: h, img: img };
+      COPPIA[T.ruolo] = img.blocks; raggiDialogo();
+      return { box: box, text: text, html: h, img: img, breve: lista(top) };
     }
   };
   /* Sette Raggi: tolto il risultato di un pannello (Ricomincia), il suo
@@ -808,6 +815,7 @@
     return {
       show: show, saved: saved,
       reveal: function (q) { show(pageOf(q)); },
+      pagina: function () { return cur; },
       viste: function () { return viste.length; },
       vista: function (i) { return viste.indexOf(i) >= 0; },
       totale: secs.length,
@@ -819,6 +827,23 @@
         show(0);
       }
     };
+  }
+
+  /* Chi riapre la pagina con dei test già cominciati trova in alto a che punto
+     era e un solo pulsante: il test lasciato a metà, quello ancora da fare o,
+     finiti tutti, l'ultima parte della pagina. Testi in ripresa di #pageTxt.
+     Compare solo al caricamento (avviata), poi si tiene aggiornata */
+  var avviata = false;
+  function ripresa() {
+    var el = document.querySelector('[data-role="ripresa"]'), R = PT.ripresa;
+    if (!el || !avviata || el.hidden) return;
+    var st = STATI.map(function (f, i) { var o = f(); o.n = i + 1; return o; });
+    var fatti = st.filter(function (o) { return o.stato; });
+    var meta = fatti.filter(function (o) { return o.stato !== 'finito'; })[0], nuovo = st.filter(function (o) { return !o.stato; })[0];
+    var va = meta || nuovo;
+    el.innerHTML = '<p>' + fatti.map(function (o) { return esc(fmt(R[o.stato], o)); }).join(' ') + '</p>' +
+      '<a class="btn-test" href="#' + (va ? va.id : R.fine_id) + '">' + esc(va ? fmt(meta ? R.riprendi : R.vai, va) : R.fine) + '</a>';
+    if (!fatti.length) el.hidden = true;
   }
 
   function setupTest(panel) {
@@ -844,7 +869,7 @@
 
     var answers = load();
     /* chi riprende un test non ha bisogno di rileggere le istruzioni */
-    var intro = panel.querySelector('details.test-intro');
+    var intro = panel.querySelector('details.test-intro') || document.querySelector('main > details.test-intro');
     if (intro && Object.keys(answers).length) intro.open = false;
     Object.keys(answers).forEach(function (name) {
       var el = form.querySelector('input[name="' + name + '"][value="' + answers[name] + '"]');
@@ -859,6 +884,11 @@
     var secs = [].slice.call(form.querySelectorAll('.test-section')).filter(function (sec) { return sec.querySelector('.q'); });
     var submit = form.querySelector('.test-actions button[type="submit"]');
     var segs = null;
+    /* T.vai: il pulsante della barra porta alla sezione dopo e calcola solo
+       dall'ultima. letti[i] = quanta parte della sezione i è già passata sopra
+       la barra scorrendo, da 0 a 1 */
+    var guida = !!(T.vai && pager), calcola = submit ? submit.textContent : '';
+    var letti = secs.map(function (_, i) { return guida && (answers._done || i < pager.saved) ? 1 : 0; });
     if (progress && secs.length > 1) {
       segs = document.createElement('span');
       segs.className = 'test-segments'; segs.setAttribute('aria-hidden', 'true');
@@ -869,13 +899,36 @@
       if (!segs) return;
       [].slice.call(segs.children).forEach(function (seg, i) {
         var all = [].slice.call(secs[i].querySelectorAll('.q')), done;
-        if (optional) done = pager && pager.vista(i) ? all.length : 0;
+        if (guida) done = letti[i] * all.length;
+        else if (optional) done = pager && pager.vista(i) ? all.length : 0;
         else done = all.filter(function (q) { return q.querySelector('input:checked'); }).length;
         seg.firstChild.style.transform = 'scaleX(' + (done / all.length) + ')';
         seg.classList.toggle('cur', !!pager && !secs[i].hidden);
       });
     }
+    /* una sezione è letta almeno fino all'ultima affermazione spuntata */
+    function leggi() {
+      var i = pager.pagina(), all = [].slice.call(secs[i].querySelectorAll('.q'));
+      /* pannello chiuso, o sezione già tutta sopra lo schermo: non la si sta leggendo */
+      if (!secs[i].offsetHeight || secs[i].getBoundingClientRect().bottom <= 0) return;
+      var barra = submit.parentNode.getBoundingClientRect().top, n = 0;
+      all.forEach(function (q, k) { if (q.getBoundingClientRect().bottom <= barra + 1 || q.querySelector('input:checked')) n = k + 1; });
+      if (n / all.length <= letti[i]) return;
+      letti[i] = n / all.length;
+      updateSegments(); pulsante();
+    }
+    function pulsante() {
+      var i = pager.pagina(), ultima = i === secs.length - 1;
+      submit.textContent = cambiato ? T.ricalcola : ultima ? calcola : fmt(T.vai, { k: i + 2 });
+      submit.classList.toggle('btn-test-ghost', !cambiato && letti[i] < 1);
+    }
     function updateProgress() {
+      if (guida) {
+        var n = answered().length;
+        progress.textContent = cambiato ? T.cambiate : fmt(n === 1 ? T.progress_una : T.progress, { n: n, k: pager.pagina() + 1, tot: secs.length });
+        leggi(); updateSegments(); pulsante(); ripresa();
+        return;
+      }
       progress.textContent = fmt(T.progress, { n: answered().length, tot: qs.length });
       updateSegments();
       var complete = optional ? !pager || pager.daVedere() < 0 : answered().length === qs.length;
@@ -889,6 +942,29 @@
       /* cambiando sezione l'avviso sulle sezioni mancanti torna il conteggio */
       form.addEventListener('click', function (ev) { if (ev.target.closest('[data-go]')) updateProgress(); });
     }
+    /* spunte cambiate dopo il risultato (T.cambiate): l'esito resta com'è, un
+       avviso chiede di ricalcolare e la condivisione si nasconde. Le spunte
+       usate per il calcolo sono in answers._calc, così vale anche ricaricando
+       la pagina; rimettendole com'erano l'avviso sparisce */
+    var cambiato = false, vuoto = false, breve = '';
+    function segnate() { return answered().map(function (q) { return q.querySelector('input').name; }).join(' '); }
+    function confronta() {
+      cambiato = !!(T.cambiate && answers._done && segnate() !== answers._calc);
+      if (!T.cambiate) return;
+      if (spBox) spBox.hidden = cambiato || !answers._done || !result.hidden;
+      ui.role('vecchio').hidden = !cambiato;
+      if (!!CAMBIATI[T.ruolo] !== cambiato) { CAMBIATI[T.ruolo] = cambiato; raggiDialogo(); }
+    }
+    if (T.cambiate && answers._done && answers._calc == null) answers._calc = segnate();
+    if (guida) {
+      /* conta solo chi scorre in giù: Ricomincia riporta in cima passando sopra tutta la sezione */
+      var inAttesa = false, y0 = window.scrollY;
+      window.addEventListener('scroll', function () {
+        if (inAttesa) return; inAttesa = true;
+        requestAnimationFrame(function () { inAttesa = false; if (window.scrollY > y0) leggi(); y0 = window.scrollY; });
+      }, { passive: true });
+    }
+    var spBox = null;
     updateProgress();
 
     form.addEventListener('change', function (ev) {
@@ -896,13 +972,16 @@
       if (t.checked) answers[t.name] = +t.value; else delete answers[t.name];
       save(answers);
       t.closest('.q').classList.remove('missing');
+      if (vuoto) { vuoto = false; result.hidden = true; }
+      confronta();
       updateProgress();
     });
 
     function sums() {
-      var s = {};
+      var s = {}, usate = T.cambiate && answers._calc != null ? answers._calc.split(' ') : null;
       qs.forEach(function (q) {
-        var k = q.getAttribute('data-key'), c = q.querySelector('input:checked');
+        var k = q.getAttribute('data-key'), c = q.querySelector(usate ? 'input' : 'input:checked');
+        if (usate && usate.indexOf(c.name) < 0) c = null;
         s[k] = (s[k] || 0) + (c ? +c.value : 0);
       });
       return s;
@@ -911,6 +990,10 @@
     var immagine = condivisione([].slice.call(panel.querySelectorAll('[data-role="share-img"]')), T);
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
+      if (guida && !cambiato && pager.pagina() < secs.length - 1) {
+        pager.show(pager.pagina() + 1, true); updateProgress();
+        return;
+      }
       /* data-optional: ogni frase si può lasciare in bianco, quindi nessuna
          risposta manca mai; si ricorda che il risultato è stato calcolato */
       var missing = optional ? [] : qs.filter(function (q) { return !q.querySelector('input:checked'); });
@@ -923,7 +1006,7 @@
         progress.textContent = fmt(T.unvisited, { n: pager.viste(), tot: pager.totale });
         return;
       }
-      if (optional) { answers._done = 1; save(answers); }
+      if (optional) { answers._done = 1; if (T.cambiate) answers._calc = segnate(); save(answers); }
       if (missing.length) {
         progress.textContent = fmt(T.missing, { n: missing.length });
         if (pager) pager.reveal(missing[0]);
@@ -941,7 +1024,6 @@
        altre risposte (answers._sp) e il risultato si ricalcola. Testi in
        T.spareggio: { titolo, intro, domanda, consegna, risposte, conferma,
        manca, nota } */
-    var spBox = null;
     function chiedi(ks, vai) {
       var S = T.spareggio, o = ks.slice();
       for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = o[i]; o[i] = o[j]; o[j] = t; }
@@ -972,7 +1054,16 @@
 
     function mostraRisultato(vaiAlRisultato) {
       var r = scorer(sums(), T, ui, answers._sp);
-      if (r.spareggio) { chiedi(r.spareggio, vaiAlRisultato); return; }
+      vuoto = !!r.vuoto; breve = r.breve || '';
+      result.classList.toggle('vuoto', vuoto);
+      if (vuoto) {
+        delete answers._done; delete answers._calc; delete answers._sp; save(answers);
+        r = { box: ' ', html: '<p>' + esc(r.vuoto) + '</p><button class="btn-test" type="button" data-role="riprendi">' + esc(T.riprendi) + '</button>' };
+      }
+      if (guida && !vuoto) letti = secs.map(function () { return 1; });
+      if (T.cambiate) { confronta(); updateProgress(); }
+      if (r.spareggio) { chiedi(r.spareggio, vaiAlRisultato); confronta(); return; }
+      if (breve && APRI[T.ruolo]) APRI[T.ruolo]();
       if (spBox) spBox.hidden = true;
       immagine(r.img);
       ui.role('code').innerHTML = (r.box || codeHtml(r.groups)) + (r.legend ? '<p class="code-legend">' + esc(r.legend) + '</p>' : '');
@@ -987,6 +1078,43 @@
        dover premere di nuovo il pulsante */
     if (qs.length && (optional ? answers._done : answered().length === qs.length)) mostraRisultato(false);
 
+    if (T.cambiate) confronta();
+    if (guida) updateProgress();
+
+    result.addEventListener('click', function (ev) {
+      if (ev.target.closest('[data-role="ricalcola"]')) submit.click();
+      if (ev.target.closest('[data-role="riprendi"]')) { pager.show(0, true); updateProgress(); }
+    });
+
+    /* data-dopo="anima": finché quel test non ha un risultato e qui non c'è
+       nessuna spunta, del pannello si vedono solo il titolo e il pulsante per
+       aprirlo; lo aprono anche i link che ci portano */
+    var dopo = panel.getAttribute('data-dopo');
+    if (dopo) {
+      var apri = function () { panel.classList.remove('chiuso'); };
+      APRI[dopo] = apri;
+      if (!ESITI[dopo] && !answered().length && location.hash !== '#' + panel.id) panel.classList.add('chiuso');
+      ui.role('apri').addEventListener('click', function () {
+        apri();
+        var h = panel.querySelector('h2');
+        panel.scrollIntoView({ block: 'start' }); h.focus({ preventScroll: true });
+      });
+      document.addEventListener('click', function (ev) { if (ev.target.closest('a[href="#' + panel.id + '"]')) apri(); });
+      window.addEventListener('hashchange', function () { if (location.hash === '#' + panel.id) apri(); });
+    }
+
+    if (guida) STATI.push(function () {
+      var o = { id: panel.id, k: pager.pagina() + 1, tot: secs.length, esito: breve };
+      if (answers._done && !cambiato) {
+        o.stato = breve ? 'finito' : 'spareggio';
+        if (!breve) o.id = LS + '-sp-t';
+      } else {
+        o.stato = cambiato ? 'cambiato' : answered().length ? 'corso' : '';
+        if (o.stato) o.id = secs[o.k - 1].querySelector('h2').id;
+      }
+      return o;
+    });
+
     ui.role('redo').addEventListener('click', function () {
       if (!confirm(T.redo_confirm)) return;
       answers = {}; save(answers); form.reset();
@@ -994,6 +1122,8 @@
       result.hidden = true; if (spBox) spBox.hidden = true;
       if (scorer.azzera) scorer.azzera(T);
       if (pager) pager.reset();
+      letti = secs.map(function () { return 0; }); breve = '';
+      confronta();
       updateProgress();
       panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -1001,6 +1131,9 @@
 
   var panels = [].slice.call(document.querySelectorAll('.test-panel'));
   panels.forEach(setupTest);
+  avviata = true;
+  var rip = document.querySelector('[data-role="ripresa"]');
+  if (rip) { rip.hidden = false; ripresa(); }
 
   /* Tema chiaro/scuro: stessa chiave (sctema2) e stessa logica del sito */
   var btn = document.getElementById('themeToggle');
