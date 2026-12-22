@@ -701,7 +701,8 @@ arriva fin lì e la figura si ingrandisce, da 1 a 1,9 secondi secondo la distanz
 (`T` in `app.js`); le righe si aprono in `--t-giro` (0.45s). Il colore è un solo
 oro in otto toni, `--s0`…`--s7`, con il testo in `--s-ink` sui primi tre e in
 `--s-carta` dal quarto. Sul telefono il blocco va da bordo a bordo, dai 900px sta
-nella colonna.
+nella colonna. È alto quanto serve all'anno con più testo, quindi cambiando anno la
+pagina sotto sta ferma; con gli altri anni resta un po' di spazio in fondo all'elenco.
 
 Toccando un punto l'anello gli si apre intorno in 250ms e la riga dell'anno si
 allunga in 0,45s per il titolo della lezione; l'altezza è quella del titolo più
@@ -724,7 +725,8 @@ compongono la successiva in 0,9–1,5 secondi secondo la lunghezza. Partono in o
 lettura, curvano tutte dallo stesso lato e in volo passano per `--oro-segno`; ferme
 sono sempre in inchiostro. La firma sfuma e ricompare nello stesso tempo. Col dito il
 passaggio segue il trascinamento e si completa oltre il 40% o con un gesto veloce,
-altrimenti torna indietro. Un tocco a metà strada riparte da dove sono le lettere. Con
+altrimenti torna indietro. Un tocco o un altro gesto a metà strada riparte da dove sono
+le lettere. Con
 «riduci movimento» c'è una dissolvenza di 0,2s. La scheda è alta 350px (430 fino a
 640px di larghezza, 470 sotto i 360) per tutte le citazioni: pulsante e pagina
 stanno fermi. «Torna alla precedente» compare dopo la prima, nello spazio già riservato.
@@ -733,7 +735,9 @@ stanno fermi. «Torna alla precedente» compare dopo la prima, nello spazio già
 riempie lo schermo in circa 0,4 secondi, mentre il ritaglio 4:3 si apre fino ai bordi
 veri; chiudendo fa la strada inversa e il riquadro, intanto, resta vuoto. Sono molle a
 smorzamento critico, senza rimbalzo: un gesto prende la foto dove si trova e, lasciandola,
-il movimento riparte dalla velocità del dito. Il fondo è `--foto-fondo` (la notte nello
+il movimento riparte dalla velocità del dito. Si cambia foto oltre il 30% della larghezza
+o con un colpo di dito (oltre 250px al secondo); un colpo vale sempre una foto, anche se
+la precedente sta ancora arrivando. Il fondo è `--foto-fondo` (la notte nello
 scuro, `--s7` nel chiaro) e si dirada trascinando per chiudere. Lo spazio riservato alla
 foto è `.foto-area`: margini diversi si danno solo lì. Con «riduci movimento» restano il
 trascinamento e una dissolvenza di 0,18s.
@@ -745,8 +749,8 @@ da destra (due colonne: da 760px, e sul telefono di traverso). Il fondo è il to
 dell'anno nella spirale, da `--s0` (primo anno) a `--s6` (settimo), con titolo e data in
 `--s-ink` nei primi tre anni e in `--s-carta` dal quarto: tutte le coppie stanno sopra
 4,5:1 nei due temi. La lezione aperta è sempre in cima alla spirale; passando alla
-successiva la spirale gira insieme al dito. Stesse molle delle foto. Si cambia lezione
-oltre il 30% della larghezza o con un gesto veloce, si chiude trascinando in giù per il
+successiva la spirale gira insieme al dito. Stesse molle e stessa regola delle foto per
+passare da una all'altra: oltre il 30% della larghezza o con un colpo di dito. Si chiude trascinando in giù per il
 13% dell'altezza. Con «riduci movimento» la scheda compare in 0,18s e le lezioni si
 cambiano di colpo.
 

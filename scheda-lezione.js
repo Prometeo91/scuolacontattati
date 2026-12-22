@@ -109,6 +109,7 @@ document.addEventListener('DOMContentLoaded',function(){
     /* la linea già percorsa esce dal bordo sinistro sopra l'angolo in basso: non
        passa sul titolo */
     var angolo=0.25+Math.atan2(HT-Y,X)/TAU; C=(Math.log(Math.hypot(X,HT-Y)*1.08/R)/Math.log(K)/angolo-1)/angolo;
+    pagine.forEach(function(p){p.alto=null;});
     dpr=Math.min(2,window.devicePixelRatio||1);
     if(tela.width!==Math.round(LT*dpr)||tela.height!==Math.round(HT*dpr)){
       tela.width=Math.round(LT*dpr); tela.height=Math.round(HT*dpr); tela.style.width=LT+'px'; tela.style.height=HT+'px';
@@ -158,13 +159,16 @@ document.addEventListener('DOMContentLoaded',function(){
       j=Math.min(7,Math.floor((i-c)*4+1.001)/4+c); var dentro=e+Math.floor((i+j)/2-c);
       g.beginPath(); traccia(i,j,c); g.strokeStyle=rgb(misto(sopra(dentro),tono(dentro+1),0.35)); g.lineWidth=Math.max(0.6,1.3*S*raggio(i-c)/R); g.stroke();
     }
-    /* il numero dell'anno, a metà della sua fascia; sparisce quando il giro è passato */
-    g.textAlign='center';
+    /* il numero dell'anno, a metà della sua fascia; sparisce quando il giro è
+       passato e dove ci arriva sopra il titolo (sugli schermi più piccoli) */
+    g.textAlign='center'; g.font='500 100px "EB Garamond", serif';   /* un corpo solo e la scala: vedi app.js */
     for(i=1;i<=7;i++){
       var s=i-0.885, d=s-c, vivo=entro(1+(d+0.05)/0.12,0,1); if(!vivo)continue;
-      var f=(raggio(d)+raggio(d+1))/2, corpo=0.42*f, ang=(d-0.25)*TAU; if(corpo<5)continue;
-      g.globalAlpha=vivo; g.font='500 '+corpo+'px "EB Garamond", serif'; g.fillStyle=rgb(sopra(e+1+Math.floor(d)));
-      g.fillText(i,X+f*Math.cos(ang),Y+f*Math.sin(ang)+corpo*0.32);
+      var f=(raggio(d)+raggio(d+1))/2, corpo=0.42*f, ang=(d-0.25)*TAU, ny=Y+f*Math.sin(ang); if(corpo<5)continue;
+      pagine.forEach(function(p){if(p.vede)vivo=Math.min(vivo,1-p.vede*entro((ny+corpo*0.33-p.alto-2)/8,0,1));});
+      if(!vivo)continue;
+      g.globalAlpha=vivo; g.fillStyle=rgb(sopra(e+1+Math.floor(d)));
+      g.save(); g.translate(X+f*Math.cos(ang),ny); g.scale(corpo/100,corpo/100); g.fillText(i,0,32); g.restore();
     }
     g.globalAlpha=1;
     corso.forEach(function(x){
@@ -208,7 +212,7 @@ document.addEventListener('DOMContentLoaded',function(){
   function monta(v){
     var p=pagine[((v%3)+3)%3], x=quale(v);
     p.v=v; if(p.x===x)return p;
-    p.x=x||null; p.el.classList.toggle('vuota',!x);
+    p.x=x||null; p.alto=null; p.el.classList.toggle('vuota',!x);
     if(!x){p.el.textContent=''; return p;}
     var c=cal.loc(x.l), io=fila.indexOf(x), dopo=fila[io+1], esp=x.anno==='esp', t=titolo(x), d=data(x), n=nota(x);
     p.el.innerHTML='<header class="sl-testa"><h2 class="sl-titolo'+(t.length>58?' lungo':'')+'">'+t+'</h2>'+
@@ -297,15 +301,17 @@ document.addEventListener('DOMContentLoaded',function(){
   function disegna(){
     var a=entro(M.a.p,0,1), centro=Math.round(M.k.p), via=1-a;
     for(var v=centro-1;v<=centro+1;v++){
-      var p=monta(v); if(!p.x)continue;
-      var o=v-M.k.p, vedi=Math.abs(o)<0.999;
+      var o=v-M.k.p, vedi=Math.abs(o)<0.999, p=vedi?monta(v):pagine[((v%3)+3)%3];   /* quelle accanto le prepara riordina(), da ferma: così la prima si apre prima */
       p.el.style.visibility=vedi?'visible':'hidden'; p.el.style.zIndex=v===centro?1:0;
-      if(!vedi)continue;
+      p.vede=0;
+      if(!vedi||!p.x)continue;
+      if(p.alto===null)p.alto=p.testa.firstChild.offsetTop;
+      p.vede=Math.max(0,1-Math.abs(o)*1.7);
       /* sul telefono la pagina segue il dito e il titolo sfuma; a due colonne
          cambiano solo i testi */
       p.el.style.transform=due||!o?'none':'translate3d('+px(o*(W+20))+',0,0)';
       p.testa.style.transform=o?'translate3d('+px(due?o*90:0)+',0,0)':'none';
-      p.testa.style.opacity=o?Math.max(0,1-Math.abs(o)*1.7).toFixed(3):'';
+      p.testa.style.opacity=o?p.vede.toFixed(3):'';
       p.dentro.style.transform=due&&o?'translate3d('+px(o*70)+',0,0)':'';
       p.dentro.style.opacity=due&&o?Math.max(0,1-Math.abs(o)*1.9).toFixed(3):'';
       /* il foglio sale dal basso, o entra da destra, mentre la scheda si apre */
@@ -475,6 +481,7 @@ document.addEventListener('DOMContentLoaded',function(){
     if(li===qui)return;
     if(Math.abs(li-qui)>1){
       if(M.k.p!==vk){poni('k',vk);}
+      pagine.forEach(function(p){if(p.x!==ora)p.x=null;});   /* la fila cambia: quelle di prima si rifanno */
       mappa={}; mappa[vk]=ora; mappa[v]=x; M.k.w=13/(1+0.55*Math.abs(x.s-ora.s));
     }
     vai(v);
@@ -525,7 +532,7 @@ document.addEventListener('DOMContentLoaded',function(){
     if(fase!=='aperta')return;
     if(e.touches.length>1){if(gesto&&gesto.tipo)lascia(e); gesto=null; return;}
     var t=e.touches[0];
-    gesto={tipo:'', x0:t.clientX, y0:t.clientY, k:M.k.p, y:M.y.p, orme:[]}; salvaOrma(gesto,t,e);
+    gesto={tipo:'', x0:t.clientX, y0:t.clientY, k:M.k.p, y:M.y.p, da:vk, orme:[]}; salvaOrma(gesto,t,e);
   },{passive:true});
   foglio.addEventListener('touchmove',function(e){
     var g=gesto; if(!g||fase!=='aperta'||g.tipo==='scorri')return;
@@ -555,7 +562,11 @@ document.addEventListener('DOMContentLoaded',function(){
     if(fase!=='aperta')return;
     var v=velocita(g,e.timeStamp);
     if(g.tipo==='sfoglia'){
-      var o=M.k.p-v.x*0.16/W-vk, a=vk+(o>0.3?1:o<-0.3?-1:0); if(!quale(a))a=vk;
+      /* un colpo di dito vale sempre una lezione, anche se la precedente sta
+         ancora arrivando, e un colpo all'indietro annulla; trascinando piano
+         conta dove ci si ferma */
+      var u=g.orme[g.orme.length-1], o=Math.abs(v.x)<250?M.k.p-g.da:(u.x-g.x0)*v.x>0?-v.x:0,
+          a=g.da+(o>0.3?1:o<-0.3?-1:0); if(!quale(a))a=vk;
       vai(a); M.k.v=-v.x/(W+20);
     }else if(g.tipo==='congeda'){
       if(e.type!=='touchcancel'&&(M.y.p>H*0.13&&v.y>-200||v.y>650))esci(); else{M.y.a=0; M.s.a=1;}

@@ -200,8 +200,15 @@
      dell'immagine (vedi resultImage), o null per nascondere i pulsanti. */
   function tema() { return document.documentElement.getAttribute('data-theme') || 'dark'; }
   function condivisione(shareBtns, T) {
-    var imgData = null, imgFile = null, imgTema = '';
+    var imgData = null, imgFile = null, imgTema = '', attesa = 0;
+    /* disegnarla tiene occupato un telefono lento per un quarto di secondo:
+       si aspetta che l'esito abbia finito di comporsi (vedi entra) */
+    function appena() {
+      var manca = FERMO - Date.now();
+      if (manca > 0) attesa = setTimeout(appena, manca); else prepara();
+    }
     function prepara(poi) {
+      clearTimeout(attesa);
       var d = imgData, t = tema();
       var disegna = function () {
         if (d !== imgData) return;
@@ -247,9 +254,9 @@
       });
     });
     return function (d) {
-      imgData = d || null; imgFile = null;
+      imgData = d || null; imgFile = null; clearTimeout(attesa);
       shareBtns.forEach(function (b) { b.hidden = !imgData; });
-      if (imgData) prepara();
+      if (imgData) attesa = setTimeout(appena);
     };
   }
 
@@ -333,7 +340,7 @@
       (unita ? '<span class="sc-grado"><b>°</b> <small>' + esc(unita) + '</small></span>' : '') + '</p>';
   }
 
-  var TOCCO = null;
+  var TOCCO = null, FERMO = 0;   /* FERMO: quando finisce l'animazione dell'esito */
   document.addEventListener('pointerdown', function (ev) { TOCCO = { x: ev.clientX, y: ev.clientY, t: Date.now() }; }, true);
   /* L'ingresso, solo in risposta a «Calcola»: il colore parte dal punto toccato
      e copre lo schermo, sotto la pagina si sposta sul risultato, poi le caselle
@@ -346,6 +353,7 @@
     };
     if (!el.animate) { salta(); return; }
     var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    FERMO = Date.now() + (calmo ? 500 : 3400);
     var a = document.activeElement.getBoundingClientRect(), o = TOCCO && Date.now() - TOCCO.t < 1000 ? TOCCO : { x: a.left + a.width / 2, y: a.top + a.height / 2 };
     var onda = document.createElement('div');
     onda.className = 'sc-onda'; onda.style.background = getComputedStyle(el).backgroundColor;

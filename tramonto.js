@@ -26,25 +26,26 @@
      disco è il gruppo sc-giorno: ha l'oro come sfondo e dentro la pagina chiara
      che sfuma. Il ritaglio sta sul gruppo, uno solo per tutti e due: con due
      ritagli uguali, se il telefono era occupato, si vedevano due soli. */
-  var stile = document.createElement('style');
+  var stile = document.createElement('style'), cielo = document.createElement('style');
+  var SERA = 'linear-gradient(to top, rgba(150,92,22,0.95) 0%, rgba(118,70,22,0.72) 8%, rgba(82,48,26,0.46) 18%, rgba(50,32,34,0.24) 31%, rgba(28,22,38,0.1) 46%, rgba(20,16,36,0) 62%)';
   stile.textContent =
     /* con la grana in mix-blend-mode Chrome cattura la pagina vuota (vedi passaggio.js) */
     'html.sc-tema body::after { mix-blend-mode: normal !important; }' +
-    'html.sc-tema::view-transition { pointer-events: none; background: ' +
-      'linear-gradient(to top, rgba(150,92,22,0.95) 0%, rgba(118,70,22,0.72) 8%, rgba(82,48,26,0.46) 18%, rgba(50,32,34,0.24) 31%, rgba(28,22,38,0.1) 46%, rgba(20,16,36,0) 62%), ' +
-      'var(--sc-stelle, none) 0 0 / 100% 100% no-repeat, ' + NOTTE + '; }' +
+    'html.sc-tema::view-transition { pointer-events: none; background: ' + SERA + ', ' + NOTTE + '; }' +
     'html.sc-tema::view-transition-group(*), html.sc-tema::view-transition-old(*), html.sc-tema::view-transition-new(*) { animation: none; mix-blend-mode: normal; }' +
     'html.sc-tema::view-transition-group(sc-notte) { z-index: 1; }' +
     'html.sc-tema::view-transition-group(sc-giorno) { z-index: 2; }' +
     'html.sc-tema::view-transition-old(sc-notte), html.sc-tema::view-transition-new(sc-notte) { mask: linear-gradient(#000 45%, transparent 52%) 0 0 / 100% 500% no-repeat; }';
-  document.head.appendChild(stile);
+  document.head.appendChild(stile); document.head.appendChild(cielo);
 
   /* Le stelle: poche grandi, molte piccole, sempre le stesse. L'immagine del
      cielo della prima schermata, ingrandita su un telefono in verticale, veniva
      sgranata. Sono un SVG e non un canvas: Mullvad, Tor e Firefox con la
      protezione dall'impronta riempiono di rumore i canvas che si rileggono, e
      al posto del cielo si vedevano righe verdi. Si preparano quando il puntatore
-     arriva sul pulsante o si apre il menu. */
+     arriva sul pulsante o si apre il menu. Stanno in una regola e non in una
+     variabile su html: quella la ereditano tutti gli elementi, e il browser
+     ricalcolava gli stili dell'intera pagina prima di far partire il sole. */
   var misura = '';
   function stelle() {
     var W = innerWidth, H = innerHeight, seme = 7, punti = '';
@@ -57,7 +58,7 @@
       punti += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (0.5 + 1.3 * m).toFixed(2) + '" fill="' + STELLE[caso() < 0.55 ? 0 : 1] + '" opacity="' + luce.toFixed(2) + '"/>';
     }
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' + punti + '</svg>';
-    html.style.setProperty('--sc-stelle', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
+    cielo.textContent = 'html.sc-tema::view-transition { background: ' + SERA + ', url("data:image/svg+xml,' + encodeURIComponent(svg) + '") 0 0 / 100% 100% no-repeat, ' + NOTTE + '; }';
   }
 
   function tratto(t, a, b) { return Math.min(1, Math.max(0, (t - a) / (b - a))); }

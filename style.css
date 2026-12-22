@@ -878,7 +878,9 @@ section#insegnamenti, section#seminario, section#galleria, section#libro, sectio
 .sp-det { display: grid; grid-template-rows: 0fr; visibility: hidden; padding-left: 2rem; font-size: 16px; line-height: 1.45; transition: grid-template-rows var(--t-giro), visibility 0s 0.45s; }
 .sp-det > div { overflow: hidden; }
 .su > .sp-det { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows var(--t-giro); }
-.su > .sp-det > div { min-height: 5.8rem; }
+/* altezza minima delle righe aperte. Un min-height sul div farebbe saltare la riga
+   a tutta altezza invece di aprirla, e la pagina sotto scenderebbe e risalirebbe */
+.sp-det > div::before { content: ""; float: left; height: var(--alto, 5.8rem); }
 .sp-lez-titolo { margin-top: 0.2rem; font-family: var(--font-display); font-size: var(--fs-voce); font-weight: 500; line-height: 1.25; text-wrap: balance; }
 .sp-det a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 @media (min-width: 900px) {
@@ -889,6 +891,7 @@ section#insegnamenti, section#seminario, section#galleria, section#libro, sectio
   .su > .sp-riga { font-size: 29px; }
 }
 @media (prefers-reduced-motion: reduce) { .sp-riga, .sp .sp-det { transition: none; } }
+.sp-misura :is(.sp-riga, .sp-det) { transition: none !important; }  /* mentre app.js misura l'anno più lungo */
 /* «Per gli studenti»: un test per riga, nome e cosa restituisce, come
    l'indice dei sette anni */
 .test-lista { list-style: none; margin: 0; padding: 0; border-top: 0.5px solid var(--border); }
@@ -1689,6 +1692,9 @@ input[type="radio"]:focus-visible {
     overflow-y: auto; overscroll-behavior: contain;
   }
 }
+/* sotto i 340px logo e pulsante non stavano su una riga, e la barra copriva un
+   quarto dello schermo */
+@media (max-width: 339px) { nav { padding-left: 1.25rem; padding-right: 1.25rem; } }
 @media (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) {
   nav { padding-top: 0.25rem; padding-bottom: 0.25rem; }
   .nav-links.open { max-height: calc(100vh - 54px); max-height: calc(100dvh - 54px); }
