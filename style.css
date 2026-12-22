@@ -136,6 +136,8 @@
   --arch-urano: #e8c97a;
   --arch-nettuno: #b49fe0;
   --arch-plutone: #e07d7d;
+  --urgent-text: #f0a090;   /* conto alla rovescia sotto i sette giorni */
+  --urgent-label: #e07060;
   /* Esito dell'invio del form. Nel tema chiaro il rosa e il verde chiari del
      tema scuro finivano sotto 2:1 sull'avorio: qui la coppia si inverte. */
   --ok-bg: rgba(40,160,80,0.1);
@@ -187,8 +189,6 @@
   --gold-dark-rgb: 129,96,24;     /* l'oro scuro di Pergamena (--gold) */
   --esp-tint-rgb: 29,158,117;     /* fondo del riquadro degli esperienziali */
   --urgent-rgb: 220,80,60;        /* conto alla rovescia sotto i sette giorni */
-  --urgent-text: #f0a090;
-  --urgent-label: #e07060;
   /* gli aloni del cielo dietro la pagina: tre nello scuro, due nel chiaro */
   --sky-violet-rgb: 30,18,50;
   --sky-blue-rgb: 15,25,45;
@@ -266,6 +266,8 @@
   --arch-urano: #8a6a10;
   --arch-nettuno: #6b5a9e;
   --arch-plutone: #a84040;
+  --urgent-text: #943020;
+  --urgent-label: #9c2f1e;
   --ok-bg: rgba(30,120,60,0.09);
   --ok-border: rgba(30,120,60,0.35);
   --ok-text: #14542c;
@@ -358,11 +360,6 @@
 }
 [data-theme="light"] .footer-links a:hover {
   color: var(--gold);
-}
-[data-theme="light"] footer nav.footer-links {
-  background: transparent;
-  backdrop-filter: none;
-  border: none;
 }
 [data-theme="light"] .footer-social a:hover,
 [data-theme="light"] .footer-share:hover {
@@ -1905,6 +1902,9 @@ input[type="radio"]:focus-visible {
 /* Le voci sono alte 44px per il tocco: il gap verticale va a zero, altrimenti
    il footer cresce di trecento pixel per la sola spaziatura. */
 .footer-links { display:flex; flex-wrap:wrap; gap:0 1.5rem; justify-content:center; margin-bottom:0; }
+/* È un <nav>: senza questa regola prende fondo, sfocatura e filetto della barra in
+   alto. Il selettore è lungo perché deve vincere su [data-theme="light"] nav. */
+footer nav.footer-links { background:transparent; backdrop-filter:none; border:none; }
 .footer-links a { display:inline-flex; align-items:center; min-height:44px; font-size: 14px; color:var(--text-muted); text-decoration:none; transition: color var(--t-fast); font-family: var(--font-sans); }
 .footer-links a:hover { color:var(--gold-light); }
 .footer-social { display:flex; gap:14px; justify-content:center; margin-top:1.25rem; }
@@ -2523,7 +2523,7 @@ html[data-theme="light"]::before {
 .seminar-countdown{display:inline-flex;align-items:center;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap}
 .countdown-number{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:58px;padding:7px 11px;background:rgba(var(--gold-rgb),0.08);border:0.5px solid rgba(var(--gold-rgb),0.35);border-radius: var(--radius-md)}
 .countdown-value{font-family:var(--font-display);font-size:32px;font-weight:600;color:var(--gold-light);line-height:1.1;font-variant-numeric:tabular-nums}
-.countdown-label{font-family:var(--font-sans);font-size: 13px;font-weight:500;color:var(--gold); opacity:0.8}
+.countdown-label{font-family:var(--font-sans);font-size: 13px;font-weight:500;color:var(--text-muted)}
 .countdown-sep{font-family:var(--font-display);font-size:20px;color:var(--gold);opacity:0.4;margin:0 2px}
 .countdown-tag{display:inline-flex;align-items:center;gap:0.4rem;font-family:var(--font-sans);font-size:12px;font-weight:500;color:var(--gold-light);letter-spacing:0.06em;margin-left:0.75rem;padding:4px 12px;border-radius: var(--radius-pill);background:rgba(var(--gold-rgb),0.1);border:0.5px solid rgba(var(--gold-rgb),0.25)}
 .countdown-urgent .countdown-number{background:rgba(var(--urgent-rgb),0.08);border-color:rgba(var(--urgent-rgb),0.4)}
