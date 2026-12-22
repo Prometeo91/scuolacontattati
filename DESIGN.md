@@ -593,6 +593,12 @@ reagiscono alla pressione. Non c'è movimento che parte da solo: la
 dissolvenza d'ingresso dei blocchi (`.sr`) e lo sfondo che si muoveva
 (`sfondo-respira`) sono stati tolti nel novembre 2026, e non vanno rimessi.
 
+**Eccezione, solo nei test:** il risultato (`.scena` in `test/test.css`) si apre
+a tutto schermo nel colore dell'esito, con un'animazione di circa tre secondi
+(620ms il colore, 950ms le caselle) che parte premendo «Calcola». Nessun'altra
+pagina usa questo trattamento; `--notte` e `--notte-1`…`--notte-4` servono
+soltanto lì.
+
 Con `prefers-reduced-motion: reduce` spariscono spostamenti, ingrandimenti e
 animazioni; restano le dissolvenze di colore e opacità, che aiutano a capire
 un cambio di stato.

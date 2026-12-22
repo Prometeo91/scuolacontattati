@@ -302,6 +302,96 @@
     }
   }
 
+  /* ── Scena del risultato (dicembre 2026) ──
+     Il risultato si apre a tutto schermo nel colore dell'esito, con una casella
+     per ogni risposta. d = { cls, segno, parola, nome, note: [], titolo,
+     righe: [{ k, lab, n, cls }], celle: [{ k, v }] }: segno è HTML (numero,
+     glifo o figura), v va da 0 a 1 e le celle sono nell'ordine in cui la persona
+     ha letto le domande. Ogni riga raccoglie le proprie, piene prima; data-da è
+     il posto di partenza per l'animazione (vedi entra). */
+  function caselle(celle) {
+    return '<span class="sc-celle" aria-hidden="true">' + celle.map(function (c) {
+      return '<i data-da="' + c.i + '"' + (c.v ? ' class="on" style="--v:' + Math.round(c.v * 100) + '%"' : '') + '></i>';
+    }).join('') + '</span>';
+  }
+  function mie(celle, k) {
+    return celle.map(function (c, i) { return { k: c.k, v: c.v, i: i }; }).filter(function (c) { return c.k === k; })
+      .sort(function (a, b) { return b.v - a.v || a.i - b.i; });
+  }
+  function scena(d) {
+    var per = d.celle.length / d.righe.length;
+    return '<div class="scena ' + d.cls + (per > 20 ? ' fitta' : '') + '" style="--per:' + per + '"><div class="sc-dentro">' +
+      '<div class="sc-segno"><p class="sc-titolo" aria-hidden="true"></p>' + d.segno + '</div>' +
+      '<div class="sc-testo">' + (d.nome ? '<p class="sc-nome' + (d.parola ? ' ' + d.parola : '') + '">' + esc(d.nome) + '</p>' : '') + (d.note || []).filter(Boolean).join('') +
+      '<h3 class="sr-only">' + esc(d.titolo) + '</h3><ul class="sc-righe">' + d.righe.map(function (r) {
+        return '<li class="sc-riga ' + (r.cls || '') + '"><span class="sc-lab">' + esc(r.lab) + '</span>' + caselle(mie(d.celle, r.k)) + '<span class="sc-n">' + esc(r.n) + '</span></li>';
+      }).join('') + '</ul></div></div></div>';
+  }
+  /* numeri in grande: uno, o più d'uno a pari merito */
+  function cifre(ns, unita) {
+    return '<p class="sc-num" style="--quanti:' + ns.length + '">' + ns.map(function (n) { return '<span>' + esc(n) + '</span>'; }).join(' <small class="sc-e">e</small> ') +
+      (unita ? '<span class="sc-grado"><b>°</b> <small>' + esc(unita) + '</small></span>' : '') + '</p>';
+  }
+
+  var TOCCO = null;
+  document.addEventListener('pointerdown', function (ev) { TOCCO = { x: ev.clientX, y: ev.clientY, t: Date.now() }; }, true);
+  /* L'ingresso, solo in risposta a «Calcola»: il colore parte dal punto toccato
+     e copre lo schermo, sotto la pagina si sposta sul risultato, poi le caselle
+     passano dall'ordine di lettura alla propria fila. Il risultato è già
+     completo nella pagina: se l'animazione manca o si interrompe non si perde
+     niente. Con «riduci movimento» resta solo una dissolvenza. */
+  function entra(el) {
+    var salta = function () {
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - document.querySelector('nav.topnav').offsetHeight, behavior: 'instant' });
+    };
+    if (!el.animate) { salta(); return; }
+    var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var a = document.activeElement.getBoundingClientRect(), o = TOCCO && Date.now() - TOCCO.t < 1000 ? TOCCO : { x: a.left + a.width / 2, y: a.top + a.height / 2 };
+    var onda = document.createElement('div');
+    onda.className = 'sc-onda'; onda.style.background = getComputedStyle(el).backgroundColor;
+    document.body.appendChild(onda);
+    var raggio = Math.hypot(Math.max(o.x, innerWidth - o.x), Math.max(o.y, innerHeight - o.y)), dove = 'px at ' + o.x + 'px ' + o.y + 'px)';
+    var copre = calmo ? onda.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, fill: 'forwards' })
+      : onda.animate([{ clipPath: 'circle(0' + dove }, { clipPath: 'circle(' + raggio + dove }], { duration: 620, easing: 'cubic-bezier(0.5, 0, 0.15, 1)', fill: 'forwards' });
+    copre.onfinish = function () {
+      salta();
+      /* il salto si disegna sotto il colore, che resta altri due fotogrammi */
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        if (calmo) onda.animate([{ opacity: 1 }, { opacity: 0 }], 180).onfinish = function () { onda.remove(); };
+        else { componi(el); onda.remove(); }
+      }); });
+    };
+  }
+  function componi(el) {
+    var arriva = 'cubic-bezier(0.16, 1, 0.3, 1)', scambia = 'cubic-bezier(0.65, 0, 0.1, 1)';
+    var tutti = function (q, f) { [].forEach.call(el.querySelectorAll(q), f); };
+    var compare = function (q, ritardo, y) {
+      tutti(q, function (e) { e.animate([{ opacity: 0, transform: 'translateY(' + y + 'px)' }, { transform: 'none' }], { duration: 600, delay: ritardo, easing: arriva, fill: 'backwards' }); });
+    };
+    compare('.sc-titolo', 80, 0);
+    tutti('.sc-num, .sc-glifi', function (e) {
+      e.animate([{ clipPath: 'inset(-20% -5% 100% -5%)', transform: 'translateY(34%)' }, { clipPath: 'inset(-20% -5% -30% -5%)', transform: 'none' }], { duration: 850, easing: arriva, fill: 'backwards' });
+    });
+    /* figura della Mappa: prima il cerchio e le linee, poi i nove totali */
+    tutti('.enn-circle, .enn-lines line', function (e, i) {
+      e.setAttribute('pathLength', 1);
+      e.animate([{ strokeDasharray: '1 1', strokeDashoffset: 1 }, { strokeDasharray: '1 1', strokeDashoffset: 0 }], { duration: 700, delay: i * 45, easing: arriva, fill: 'backwards' });
+    });
+    compare('.enn-box, .enn-n', 700, 0);
+    compare('.sc-nome, .sc-nota', 220, 14);
+    /* Quattro Elementi: le fasce partono uguali e prendono lo spazio del punteggio */
+    tutti('.sc-el', function (e) { e.animate([{ flexGrow: 20 }, { flexGrow: getComputedStyle(e).flexGrow }], { duration: 1100, delay: 450, easing: scambia, fill: 'backwards' }); });
+    compare('.sc-el > *', 100, 14);
+    var c = [].slice.call(el.querySelectorAll('.sc-righe .sc-celle i')), p = c.map(function (i) { var r = i.getBoundingClientRect(); return { x: r.left, y: r.top }; });
+    c.forEach(function (i, n) {
+      var q = p[+i.getAttribute('data-da')], t = 'translate(' + (q.x - p[n].x) + 'px,' + (q.y - p[n].y) + 'px)';
+      i.animate([{ opacity: 0 }, {}], { duration: 260, fill: 'backwards' });
+      i.animate([{ transform: t }, { transform: 'none' }], { duration: 950, delay: 700 + (n % 15) * 22, easing: scambia, fill: 'backwards' });
+    });
+    tutti('.sc-riga .sc-celle', function (e) { e.animate([{ opacity: 1 }, {}], { duration: 500, delay: 1750, fill: 'backwards' }); });
+    compare('.sc-lab, .sc-n', 1600, 0);
+  }
+
   var SCORERS = {
     elementi: function (s, T, ui) {
       var Lb = T.labels, N = Lb.names, els = ['F', 'A', 'Ac', 'T'];
@@ -448,7 +538,16 @@
       /* legenda sotto il codice: le sigle con i nomi, nello stesso ordine */
       var legend = els.map(function (k) { return k + ' ' + N[k]; }).join(' · ') + ' (' + Lb.quality + ' / ' + Lb.excess + ') · ' +
                    'P ' + N.P + ' · S ' + N.S + ' · V ' + N.V + ' · A ' + N.ATT + ' · W ' + N.VOL;
-      return { groups: groups, text: text, html: h, legend: legend, img: img };
+      /* quattro fasce, tanto più ampie quanto più è alta la qualità; in ognuna
+         le sette risposte della qualità e le sette dell'eccesso */
+      var sc = '<div class="scena sc-quattro notte" style="--per:7"><p class="sc-titolo" aria-hidden="true"></p><div class="sc-fasce">' + els.map(function (k) {
+        var riga = function (nome, ch) {
+          return '<li><span>' + esc(nome) + '</span>' + caselle(mie(ui.celle, ch)) + '<span class="sc-n">' + s[ch] + ' / 35</span></li>';
+        };
+        return '<div class="sc-el el-' + k + '" style="flex-grow:' + s[k] + '">' + glyph(k) + '<h3 class="sc-el-nome">' + esc(N[k]) + '</h3><p class="sc-el-stato">' + esc(breve(k)) + '</p>' +
+          '<ul>' + riga(Lb.quality, k) + riga(Lb.excess, 'e' + k) + '</ul></div>';
+      }).join('') + '</div></div>';
+      return { scena: sc, groups: groups, text: text, html: h, legend: legend, img: img };
     },
 
     temperamento: function (s, T, ui) {
@@ -471,31 +570,23 @@
       var top = s[order[0]];
       var pred = order.filter(function (k) { return s[k] === top; }).map(function (k) { return Lb.names[k]; });
 
-      var groups = [order.map(function (k) { return Lb.names[k] + ' ' + P[k] + '%'; }).join(' – ')];
       /* per esteso: il predominante e la gerarchia, un temperamento per riga */
       var text = Lb.predominant + ': ' + pred.join(', ') + '\n' + Lb.hierarchy + ':\n' +
         order.map(function (k, i) { return (i + 1) + '. ' + Lb.names[k] + ' (' + Lb.el[k] + ') ' + P[k] + '% · ' + s[k] + '/75'; }).join('\n');
       waLinks(ui, T, text);
-      /* nel riquadro la gerarchia va a capo un temperamento per riga */
-      /* fascia nel colore dell'Elemento del temperamento predominante; a pari
-         punteggio i temperamenti in elenco su fondo neutro */
-      var primi = order.filter(function (k) { return s[k] === top; }), box;
-      if (primi.length === 1) {
-        box = '<span class="raggi-banda el-' + TEMP_EL[primi[0]] + '"><span class="rb-nome rb-grande">' + esc(Lb.names[primi[0]]) + '</span>' +
-          '<span class="rb-chiave">' + esc(Lb.el[primi[0]]) + '</span><span class="rb-chiave">' + P[primi[0]] + '% · ' + s[primi[0]] + ' / 75</span></span>';
-      } else {
-        box = '<span class="raggi-banda pari">' + primi.map(function (k) {
-          return '<span class="rb-pari el-' + TEMP_EL[k] + '"><i aria-hidden="true"></i>' + esc(Lb.names[k]) + '<span class="rb-chiave">' + esc(Lb.el[k]) + ' · ' + P[k] + '%</span></span>';
-        }).join('') + '</span>';
-      }
-      var h = '<h3>' + esc(Lb.predominant) + '</h3><p class="temp-predominant">' + esc(pred.join(', ')) + '</p>';
-      h += '<h4 class="raggi-barre-t">' + esc(Lb.hierarchy) + '</h4><ol class="raggi-barre">';
-      order.forEach(function (k, i) {
-        h += '<li class="el-' + TEMP_EL[k] + (s[k] === top ? ' top' : '') + '"><span class="rb-riga"><span>' + (i + 1) + '. ' + esc(Lb.names[k]) + ' <span class="rb-sub">' + esc(Lb.el[k]) + '</span></span>' +
-          '<span class="rb-n">' + P[k] + '% · ' + s[k] + ' / 75</span></span>' +
-          '<span class="rb-track" aria-hidden="true"><span style="width:' + Math.round(s[k] * 100 / 75) + '%"></span></span></li>';
+      /* il segno è il glifo dell'Elemento del temperamento predominante, nel suo
+         colore; a pari punteggio i glifi stanno insieme su fondo notte */
+      var primi = order.filter(function (k) { return s[k] === top; }), uno = primi.length === 1;
+      var sc = scena({
+        cls: uno ? 'el-' + TEMP_EL[primi[0]] : 'notte',
+        segno: '<p class="sc-glifi" style="--quanti:' + primi.length + '" aria-hidden="true">' + primi.map(function (k) { return '<span class="el-' + TEMP_EL[k] + '">' + glyph(TEMP_EL[k]) + '</span>'; }).join('') + '</p>',
+        nome: pred.join(', '), parola: uno ? 'sc-parola' : '',
+        note: ['<p class="sc-nota">' + primi.map(function (k) { return (uno ? '' : esc(Lb.names[k]) + ': ') + esc(Lb.el[k]); })
+          .concat(P[primi[0]] + '% · ' + top + ' / 75').join('<br>') + '</p>'],
+        titolo: Lb.hierarchy, celle: ui.celle,
+        righe: keys.map(function (k) { return { k: k, lab: Lb.names[k], n: P[k] + '%', cls: 'sc-larga el-' + TEMP_EL[k] + (s[k] === top ? ' top' : '') }; })
       });
-      h += '</ol>';
+      var h = '';
       h += '<p class="test-scale-note">' + esc(Lb.total) + ': ' + tot + '</p>';
 
       /* profili: per intero il predominante (o i predominanti a pari punteggio),
@@ -514,7 +605,7 @@
       if (rest.length) {
         h += '<h4 class="temp-group">' + esc(PR.others_title) + '</h4>';
         rest.forEach(function (k) {
-          h += '<details class="temp-profile temp-more"><summary>' + esc(PR.p[k].title) + ' <span class="temp-more-pct">' + P[k] + '%</span></summary>' + profile(k) + '</details>';
+          h += '<details class="temp-profile temp-more"><summary>' + esc(PR.p[k].title) + ' <span class="temp-more-pct">' + P[k] + '% · ' + s[k] + ' / 75</span></summary>' + profile(k) + '</details>';
         });
       }
       h += '</section>';
@@ -524,7 +615,7 @@
         { t: order.filter(function (k) { return s[k] === top; }).map(function (k) { return Lb.el[k]; }).join(', '), c: 'muted', s: 28, sans: true },
         { gap: 30 }
       ].concat(order.map(function (k, i) { return { bar: (i + 1) + '. ' + Lb.names[k], wide: true, frac: s[k] / 75, value: P[k] + '%', col: EL_VAR[TEMP_EL[k]] }; })) };
-      return { groups: groups, box: box, text: text, html: h, img: img };
+      return { scena: sc, text: text, html: h, img: img };
     },
 
     enneagramma: function (s, T, ui) {
@@ -544,15 +635,11 @@
       /* per esteso: una riga per energia con lo stato scritto, perché nel testo i colori non ci sono */
       var text = riepilogo + '\n' + equilibrio + '\n\n' +
         keys.map(function (k, i) { return fmt(Lb.tipo, { k: k }) + ': ' + vals[i] + '/30, ' + stato(i); }).join('\n');
-      /* nel riquadro tre energie per riga */
-      var box = [[0, 1, 2], [3, 4, 5], [6, 7, 8]].map(function (r) {
-        return '<span class="code-line">' + r.map(function (i) { return '<span class="code-item">' + keys[i] + ' · ' + vals[i] + '</span>'; }).join(' – ') + '</span>';
-      }).join('');
       var svg = ennSvg(vals, function (k) { return cls(vals[k - 1]); }, Lb.svg);
 
       var h = '<div class="enn-media"><span>' + esc(Lb.min) + ' <b>' + min + '</b></span><span>' + esc(Lb.max) + ' <b>' + max + '</b></span>' +
         '<span>' + esc(Lb.media) + ' <b>' + num(media) + '</b></span><span>' + esc(Lb.si) + ' <b>' + tot + '</b></span>' +
-        '<span>' + esc(Lb.scariche) + ' <b>' + nScariche + ' / 9</b></span></div>' + svg +
+        '<span>' + esc(Lb.scariche) + ' <b>' + nScariche + ' / 9</b></span></div>' +
         '<p class="enn-legenda">' + esc(Lb.legenda) + '</p>' +
         '<p class="enn-equilibrio ' + (disp <= 2 ? 'su' : 'giu') + '">' + esc(equilibrio) + '</p>';
       h += '<table class="result-table enn-table"><caption class="sr-only">' + esc(Lb.tabella) + '</caption><tbody>';
@@ -566,7 +653,9 @@
         { t: riepilogo, c: 'muted', s: 30, sans: true },
         { t: equilibrio, c: disp <= 2 ? 'ok' : 'ko', s: 38 },
         { t: Lb.legenda, c: 'muted', s: 28, sans: true }] };
-      return { box: box, text: text, html: h, img: img };
+      var sc = scena({ cls: 'notte sc-mappa', segno: svg, titolo: Lb.tabella, celle: ui.celle,
+        righe: keys.map(function (k, i) { return { k: 't' + k, lab: String(k), n: vals[i], cls: cls(vals[i]) }; }) });
+      return { scena: sc, text: text, html: h, img: img };
     },
 
     /* Frasi tipiche: conta le frasi spuntate per enneatipo; il più alto è il
@@ -591,17 +680,9 @@
       var ali = vicini.filter(function (k) { return adiacente(k, top[0]); }), secondi = vicini.filter(function (k) { return !adiacente(k, top[0]); });
       var pct = function (v) { return Math.round(v * 100 / 30); };
 
-      var breveK = function (k) { return Lb.tipoBreve ? fmt(Lb.tipoBreve, { k: k }) : nome(k); };
-      var box;
-      if (top.length === 1 && Lb.tipoBreve) {
-        var parola = breveK(top[0]).replace(String(top[0]), '').trim();
-        box = '<span class="raggi-banda oro"><span class="rb-num"><small>' + esc(parola) + '</small> ' + top[0] + '</span>' +
-          '<span class="rb-nome">' + esc(nomi[top[0]] || '') + '</span><span class="rb-chiave">' + max + ' / 30 · ' + pct(max) + '%</span></span>';
-      } else {
-        box = '<span class="raggi-banda pari">' + top.map(function (k) {
-          return '<span class="rb-pari oro"><i aria-hidden="true"></i>' + esc(breveK(k)) + '<span class="rb-chiave">' + esc(nomi[k] || '') + '</span></span>';
-        }).join('') + '<span class="rb-chiave">' + max + ' / 30 · ' + pct(max) + '%</span></span>';
-      }
+      var sc = scena({ cls: 'oro', segno: cifre(top), nome: top.map(function (k) { return nomi[k] || ''; }).join(', '), parola: top.length > 1 ? 'sc-molti' : '',
+        note: ['<p class="sc-nota">' + max + ' / 30 · ' + pct(max) + '%</p>'], titolo: Lb.tabella, celle: ui.celle,
+        righe: keys.map(function (k) { return { k: 't' + k, lab: String(k), n: vals[k - 1], cls: top.indexOf(k) >= 0 ? 'top' : '' }; }) });
       var h = '';
       /* figura: il primario in oro pieno, ala e secondo tipo forte con il bordo in oro */
       if (Lb.svg) h += ennSvg(vals, function (k) { return top.indexOf(k) >= 0 ? 'top' : vicini.indexOf(k) >= 0 ? 'vicino' : ''; }, fmt(Lb.svg, { tipi: lista(top) }));
@@ -613,20 +694,13 @@
       top.forEach(function (k) { h += scheda(k); });
       if (ali.length) h += '<p>' + esc(fraseAla) + '</p>' + ali.map(scheda).join('');
       if (secondi.length) h += '<p>' + esc(fraseSecondo) + '</p>' + secondi.map(scheda).join('');
-      h += '<h4 class="raggi-barre-t">' + esc(Lb.tabella) + '</h4><ol class="raggi-barre oro">';
-      order.forEach(function (k, i) {
-        var v = vals[k - 1];
-        h += '<li' + (top.indexOf(k) >= 0 ? ' class="top"' : '') + '><span class="rb-riga"><span>' + (i + 1) + '. ' + esc(breveK(k)) + (Lb.tipoBreve && nomi[k] ? ' <span class="rb-sub">' + esc(nomi[k]) + '</span>' : '') + '</span>' +
-          '<span class="rb-n">' + v + ' / 30 · ' + pct(v) + '%</span></span>' +
-          '<span class="rb-track" aria-hidden="true"><span style="width:' + pct(v) + '%"></span></span></li>';
-      });
-      h += '</ol><p class="test-scale-note">' + esc(Lb.totale) + ': ' + tot + '</p>';
+      h += '<p class="test-scale-note">' + esc(Lb.totale) + ': ' + tot + '</p>';
       /* gli enneatipi non citati sopra, chiusi, nell'ordine della classifica */
       var citati = top.concat(vicini), altri = order.filter(function (k) { return citati.indexOf(k) < 0; });
       if (Lb.altri && altri.length && titoli[altri[0]]) {
         h += '<section class="temp-profiles"><h4 class="temp-group">' + esc(Lb.altri) + '</h4>';
         altri.forEach(function (k) {
-          h += '<details class="temp-profile temp-more"><summary>' + esc(titoli[k]) + ' <span class="temp-more-pct">' + vals[k - 1] + ' / 30</span></summary><p>' + esc(focus[k] || '') + '</p></details>';
+          h += '<details class="temp-profile temp-more"><summary>' + esc(titoli[k]) + ' <span class="temp-more-pct">' + vals[k - 1] + ' / 30 · ' + pct(vals[k - 1]) + '%</span></summary><p>' + esc(focus[k] || '') + '</p></details>';
         });
         h += '</section>';
       }
@@ -641,7 +715,7 @@
       var text = righe.join('\n') + '\n\n' + Lb.tabella + ':\n' +
         order.map(function (k) { return nome(k) + ': ' + vals[k - 1] + '/30'; }).join('\n');
       waLinks(ui, T, text);
-      return { box: box, text: text, html: h, img: img };
+      return { scena: sc, text: text, html: h, img: img };
     },
 
     /* Sette Raggi: conta le affermazioni spuntate per raggio (15 ciascuno).
@@ -682,31 +756,16 @@
         }).join('');
       };
 
-      /* un solo raggio: fascia nel suo colore (classe r1…r7, vedi test.css) con
-         numero, nome, parola chiave e motto; a pari merito i raggi in elenco
-         su fondo neutro */
-      var motto = function (k) { var m = R[k].blocchi.filter(function (b) { return b.motto; })[0]; return m ? m.motto : ''; };
-      var box;
-      if (top.length === 1) {
-        var k1 = top[0], parti = nome(k1).split(' ');
-        box = '<span class="raggi-banda r' + k1 + '"><span class="rb-num">' + esc(parti[0]) + ' <small>' + esc(parti.slice(1).join(' ')) + '</small></span>' +
-          '<span class="rb-nome">' + esc(R[k1].nome) + '</span>' +
-          (R[k1].chiave ? '<span class="rb-chiave">' + esc(R[k1].chiave) + '</span>' : '') +
-          (motto(k1) ? '<span class="rb-motto">' + esc(motto(k1)) + '</span>' : '') + '</span>';
-      } else {
-        box = '<span class="raggi-banda pari">' + top.map(function (k) {
-          return '<span class="rb-pari r' + k + '"><i aria-hidden="true"></i>' + esc(nome(k)) + '<span class="rb-chiave">' + esc(R[k].nome) + '</span></span>';
-        }).join('') + '</span>';
-      }
+      /* il raggio è sempre uno: a pari punteggio lo ha deciso la domanda di
+         spareggio. La scena è nel suo colore (classe r1…r7, vedi test.css) */
+      var k1 = top[0], parti = nome(k1).split(' '), motto = R[k1].blocchi.filter(function (b) { return b.motto; })[0];
+      var sc = scena({ cls: 'r' + k1, segno: cifre([parti[0].replace('°', '')], parti.slice(1).join(' ')), nome: R[k1].nome,
+        note: [R[k1].chiave ? '<p class="sc-nota">' + esc(R[k1].chiave) + '</p>' : '', motto ? '<p class="sc-nota sc-motto">' + esc(motto.motto) + '</p>' : ''],
+        titolo: Lb.tabella, celle: ui.celle,
+        righe: keys.map(function (k) { return { k: 'r' + k, lab: nome(k).split(' ')[0], n: vals[k - 1], cls: k === k1 ? 'top' : '' }; }) });
       var h = '<h3>' + esc(fmt(top.length > 1 ? Lb.primario_pari : Lb.primario, { tipi: lista(top) })) + '</h3>' +
         '<p>' + esc(fmt(top.length > 1 ? Lb.frasi_pari : max === 1 ? Lb.frasi_una : Lb.frasi, { n: max })) + '</p>' + (notaPari ? '<p>' + esc(notaPari) + '</p>' : '');
-      h += '<h4 class="raggi-barre-t">' + esc(Lb.tabella) + '</h4><ul class="raggi-barre">';
-      keys.forEach(function (k) {
-        var v = vals[k - 1];
-        h += '<li class="r' + k + (top.indexOf(k) >= 0 ? ' top' : '') + '"><span class="rb-riga"><span>' + esc(nome(k)) + ': ' + esc(R[k].nome) + '</span><span class="rb-n">' + v + ' / 15</span></span>' +
-          '<span class="rb-track" aria-hidden="true"><span style="width:' + Math.round(v * 100 / 15) + '%"></span></span></li>';
-      });
-      h += '</ul><p class="test-scale-note">' + esc(Lb.totale) + ': ' + tot + '</p>';
+      h += '<p class="test-scale-note">' + esc(Lb.totale) + ': ' + tot + '</p>';
       top.forEach(function (k) { h += '<article class="temp-profile tinta r' + k + '"><h5 class="temp-profile-title">' + esc(titolo(k)) + '</h5>' + profilo(k) + '</article>'; });
       var altri = order.filter(function (k) { return top.indexOf(k) < 0; });
       if (altri.length) {
@@ -732,7 +791,7 @@
         notaPari ? [{ t: notaPari, c: 'muted', s: 24, sans: true }] : [], [{ gap: 30 }],
         keys.map(function (k) { return { bar: nome(k), wide: true, frac: vals[k - 1] / 15, value: vals[k - 1] + ' / 15', col: '--r' + k }; })) };
       COPPIA[T.ruolo] = img.blocks; raggiDialogo();
-      return { box: box, text: text, html: h, img: img, breve: lista(top) };
+      return { scena: sc, text: text, html: h, img: img, breve: lista(top) };
     }
   };
   /* Sette Raggi: tolto il risultato di un pannello (Ricomincia), il suo
@@ -971,7 +1030,7 @@
         requestAnimationFrame(function () { inAttesa = false; if (window.scrollY > y0) leggi(); y0 = window.scrollY; });
       }, { passive: true });
     }
-    var spBox = null;
+    var spBox = null, scBox = null;
     updateProgress();
 
     form.addEventListener('change', function (ev) {
@@ -984,16 +1043,15 @@
       updateProgress();
     });
 
+    /* { nome: valore } delle risposte del calcolo, o di quelle attuali */
+    function valori() {
+      var v = {};
+      (T.cambiate && answers._calc != null ? answers._calc : segnate()).split(' ').forEach(function (x) { var p = x.split(':'); v[p[0]] = p.length > 1 ? +p[1] : 1; });
+      return v;
+    }
     function sums() {
-      var s = {}, usate = null;
-      if (T.cambiate && answers._calc != null) {
-        usate = {};
-        answers._calc.split(' ').forEach(function (x) { var p = x.split(':'); usate[p[0]] = p.length > 1 ? +p[1] : 1; });
-      }
-      qs.forEach(function (q) {
-        var k = q.getAttribute('data-key'), c = q.querySelector('input:checked');
-        s[k] = (s[k] || 0) + (usate ? usate[q.querySelector('input').name] || 0 : c ? +c.value : 0);
-      });
+      var s = {}, v = valori();
+      qs.forEach(function (q) { var k = q.getAttribute('data-key'); s[k] = (s[k] || 0) + (v[q.querySelector('input').name] || 0); });
       return s;
     }
 
@@ -1065,12 +1123,17 @@
     }
 
     function mostraRisultato(vaiAlRisultato) {
+      var v = valori();
+      ui.celle = qs.map(function (q) {
+        var i = [].slice.call(q.querySelectorAll('input'));
+        return { k: q.getAttribute('data-key'), v: (v[i[0].name] || 0) / (i[0].type === 'radio' ? Math.max.apply(null, i.map(function (x) { return +x.value; })) : 1) };
+      });
       var r = scorer(sums(), T, ui, answers._sp);
       vuoto = !!r.vuoto; breve = r.breve || '';
       result.classList.toggle('vuoto', vuoto);
       if (vuoto) {
         delete answers._done; delete answers._calc; delete answers._sp; save(answers);
-        r = { box: ' ', html: '<p>' + esc(r.vuoto) + '</p><button class="btn-test" type="button" data-role="riprendi">' + esc(T.riprendi) + '</button>' };
+        r = { html: '<p>' + esc(r.vuoto) + '</p><button class="btn-test" type="button" data-role="riprendi">' + esc(T.riprendi) + '</button>' };
       }
       if (guida && !vuoto) letti = secs.map(function () { return 1; });
       if (T.cambiate) { confronta(); updateProgress(); }
@@ -1078,11 +1141,16 @@
       if (breve && APRI[T.ruolo]) APRI[T.ruolo]();
       if (spBox) spBox.hidden = true;
       img = r.img || null; immagine(cambiato ? null : img);
-      ui.role('code').innerHTML = (r.box || codeHtml(r.groups)) + (r.legend ? '<p class="code-legend">' + esc(r.legend) + '</p>' : '');
+      if (!scBox) { scBox = document.createElement('div'); scBox.className = 'sc-posto'; ui.role('code').parentNode.insertBefore(scBox, ui.role('code')); }
+      scBox.innerHTML = r.scena || '';
+      result.classList.toggle('con-scena', !!r.scena);
+      if (r.scena) scBox.querySelector('.sc-titolo').textContent = result.querySelector('h2').textContent;
+      ui.role('code').hidden = !r.groups;
+      if (r.groups) ui.role('code').innerHTML = codeHtml(r.groups) + (r.legend ? '<p class="code-legend">' + esc(r.legend) + '</p>' : '');
       ui.role('detail').innerHTML = r.html;
       result.hidden = false;
       if (vaiAlRisultato) {
-        result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (r.scena) entra(scBox.firstChild); else result.scrollIntoView({ behavior: 'smooth', block: 'start' });
         result.focus({ preventScroll: true });
       }
     }

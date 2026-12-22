@@ -49,6 +49,8 @@
   /* la fascia ha gli stessi colori pieni nei due temi: nello scuro i toni chiari delle barre, stesi su un riquadro grande, abbagliavano */
   --r1-b: #a3362a; --r2-b: #2f4f8f; --r3-b: #35713f; --r4-b: #a87d10; --r5-b: #a94e18; --r6-b: #a8456f; --r7-b: #6b4a9a;
   --r-on: #f8f2e6; --r4-on: #1a1000;
+  /* fondo notte della scena del risultato e colori che ci stanno sopra, uguali nei due temi */
+  --notte: #17132b; --notte-1: #ee7b6e; --notte-2: #86a8ec; --notte-3: #6cc486; --notte-4: #f0cf5a;
   --card: rgba(255,255,255,0.05);
   /* Tinte di base, uguali nei due temi, e le coppie che sostituiscono i colori
      scritti a mano nelle regole (dicembre 2026): come in style.css */
@@ -492,8 +494,6 @@ a.btn-test-ghost:hover { color: var(--gold-light); }
 .el-card.off .el-state { color: var(--gold-light); }
 
 /* Profilo temperamentale */
-.code-line { display: block; }
-.temp-predominant { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--gold-light); margin: 0.25rem 0 1rem; }
 .temp-profiles { margin-top: 2.5rem; }
 .temp-profiles > h3 { font-size: 24px; line-height: 1.3; color: var(--gold-light); margin-bottom: 0.5rem; }
 h4.temp-group { margin: 1.75rem 0 0.25rem; font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--text); }
@@ -645,7 +645,7 @@ h5.raggi-h { margin: 1.25rem 0 0.35rem; font-family: var(--font-sans); font-size
 @media (min-width: 900px) {
   /* risultati, guide e inviti alla consulenza di tutti i test: vale per il testo
      senza classe, chi ha una classe propria (note, etichette, stati) tiene la sua misura */
-  .test-result :is(.temp-profile, .temp-profiles, .enn-guide, .tri-guide, .excess-desc, [data-role="detail"]) :is(p, li:not(.raggi-barre li)):not([class]),
+  .test-result :is(.temp-profile, .temp-profiles, .enn-guide, .tri-guide, .excess-desc, [data-role="detail"]) :is(p, li):not([class]),
   .test-result :is(.enn-focus, .temp-profile-sub, .tri-guide-lead, .tri-guide-consult),
   .test-consult p,
   .raggi-panel > p:not(.page-sub), .test-chiuso p, .test-spareggio > p:not(.test-scale-note) { font-size: 19px; line-height: 1.7; }
@@ -663,33 +663,7 @@ h5.raggi-h { margin: 1.25rem 0 0.35rem; font-family: var(--font-sans); font-size
    Sette Raggi direbbero a quale raggio appartiene ogni affermazione, e
    l'ordine sparso non servirebbe più */
 
-/* Risultato: fascia nel colore del raggio, dell'Elemento o in oro (.raggi-banda
-   si chiama così perché è nata nei Sette Raggi, ma la usano tutti i test) */
-.code-box:has(.raggi-banda) { padding: 0; border: 0; border-radius: 0; text-align: left; }
-.raggi-banda { display: flex; flex-direction: column; gap: 0.3rem; padding: 1.6rem 1.25rem 1.5rem; border-radius: 14px; background: var(--rg-b); color: var(--rg-on); }
-.rb-num { font-family: var(--font-display); font-weight: 500; font-size: 104px; line-height: 0.95; }
-.rb-num small { font-size: 30px; }
-.rb-nome { font-family: var(--font-display); font-weight: 600; font-size: 36px; line-height: 1.1; margin-top: 0.25rem; }
-.rb-chiave { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
-.rb-motto { font-family: var(--font-display); font-style: italic; font-size: 24px; line-height: 1.35; margin-top: 0.5rem; }
-.raggi-banda.pari { gap: 1rem; background: var(--card); color: var(--text); }
-.rb-pari { display: grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: 0.75rem; align-items: center; font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 1.15; }
-.rb-pari i { width: 14px; height: 14px; border-radius: 50%; background: var(--rg); }
-.rb-pari .rb-chiave { grid-column: 2; font-weight: 400; color: var(--text-muted); }
-/* barre: una per raggio, ognuna nel suo colore; nome e numero dicono tutto anche senza colore */
-h4.raggi-barre-t { margin: 2rem 0 0.75rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--text); }
-.raggi-barre { list-style: none; margin: 0 0 0.75rem; padding: 0; }
-.raggi-barre li { margin: 0 0 0.7rem; padding: 0; font-size: 15px; line-height: 1.4; color: var(--text-muted); }
-.raggi-barre li::marker { content: none; }
-.raggi-barre li.top { color: var(--text); font-weight: 600; }
-.rb-riga { display: flex; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.3rem; }
-.rb-n { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.rb-track { display: block; height: 10px; border-radius: 5px; background: var(--border); }
-.rb-track span { display: block; height: 100%; border-radius: 5px; background: var(--rg); }
 .temp-profile.tinta h5.temp-profile-title { color: var(--rg-t); }
-.rb-grande { font-size: 56px; line-height: 1.05; margin-top: 0; }
-.rb-sub { font-weight: 400; color: var(--text-muted); }
-.rb-sub::before { content: '· '; }
 /* Elementi (e i temperamenti che vi corrispondono): Fuoco rosso, Aria giallo,
    Acqua blu, Terra verde, con gli stessi colori dei raggi 1, 4, 2 e 3 */
 .el-F  { --rg: var(--r1); --rg-t: var(--r1-t); --rg-b: var(--r1-b); --rg-on: var(--r-on); }
@@ -710,4 +684,92 @@ h4.raggi-barre-t { margin: 2rem 0 0.75rem; font-family: var(--font-sans); font-s
    caratteri */
 @media (min-width: 900px) {
   .test-intro, .test-intro p, .test-intro li, .test-key, .test-key p, .test-key li { font-size: 19px; line-height: 1.7; }
+}
+
+/* ── Scena del risultato (dicembre 2026) ──
+   A tutto schermo sotto la barra, nel colore dell'esito (--rg-b e --rg-on dalle
+   classi r1…r7, el-F…el-T, oro; .notte quando l'esito non è uno solo). Una
+   casella per risposta: costruita in test.js (scena), animata da entra() solo
+   dopo «Calcola». 61 e 77px sono le altezze della barra. */
+.notte { --rg-b: var(--notte); --rg-on: var(--r-on); }
+.sc-onda { position: fixed; inset: 0; z-index: 90; }
+.con-scena > .page-eyebrow { display: none; }
+.con-scena > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.scena { margin: 0 calc(50% - 50vw) 2.5rem; background: var(--rg-b); color: var(--rg-on); font-family: var(--font-display); text-align: left; }
+.scena :is(p, h3, ul, li) { margin: 0; padding: 0; color: inherit; list-style: none; }
+.scena li::marker { content: none; }
+.sc-dentro { box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; max-width: 1240px; min-height: calc(100svh - 61px); margin: 0 auto; padding: 1.5rem 2rem 1.75rem; }
+.scena .sc-titolo { font-size: 21px; font-weight: 500; line-height: 1.3; }
+.scena .sc-num { display: flex; align-items: baseline; gap: 0.12em; font-size: min(74vw / var(--quanti), 44svh); font-weight: 500; line-height: 0.74; font-variant-numeric: lining-nums; margin: 0.1em 0 0 -0.03em; }
+.sc-e { font-size: 0.3em; }
+.sc-grado { display: flex; align-self: stretch; flex-direction: column; justify-content: space-between; margin-left: -0.09em; padding: 0.03em 0 0.02em; }
+.sc-grado b { font-size: 0.72em; font-weight: 400; line-height: 0.5; height: 0.4em; }
+.sc-grado small { font-size: 0.135em; line-height: 1; }
+.scena .sc-glifi { display: flex; gap: 6%; margin-top: 1.75rem; }
+.sc-glifi .el-glyph { display: block; width: min(56vw / var(--quanti), 30svh); height: auto; margin: 0; stroke: var(--rg-on); stroke-width: 0.7; overflow: visible; }
+.scena .sc-nome { font-size: clamp(34px, 9.6vw, 44px); font-weight: 600; line-height: 1.05; text-wrap: balance; }
+.scena .sc-parola { font-size: min(16vw, 84px); font-weight: 500; }
+.scena .sc-molti { font-size: 30px; }
+.scena .sc-nota { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; margin-top: 0.5rem; }
+.scena .sc-motto { font-family: var(--font-display); font-style: italic; font-size: 24px; line-height: 1.3; margin-top: 0.25rem; }
+.scena .sc-righe { display: grid; gap: 4px; margin-top: 1.5rem; }
+.sc-riga { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr) 1.5rem; align-items: center; gap: 0.5rem; font-family: var(--font-sans); font-size: 14px; line-height: 1; font-variant-numeric: tabular-nums; }
+.sc-riga.sc-larga { grid-template-columns: 5.6rem minmax(0, 1fr) 2.2rem; }
+.sc-riga.top { font-weight: 600; }
+.sc-n { text-align: right; }
+.sc-celle { display: grid; grid-template-columns: repeat(var(--per), minmax(0, 1fr)); gap: clamp(2px, 0.8vw, 5px); }
+.sc-celle i { display: block; aspect-ratio: 1; border-radius: 22%; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent); }
+.sc-celle i.on { background: linear-gradient(to top, currentColor var(--v), transparent var(--v)); }
+.fitta .sc-celle i { aspect-ratio: 3 / 5; border-radius: 1.5px; }
+.sc-riga:not(.top) .sc-celle { opacity: 0.62; }
+/* su fondo notte ogni riga e ogni glifo tiene il suo colore, nella tinta chiara */
+.notte .el-F { --rg: var(--notte-1); } .notte .el-A { --rg: var(--notte-4); }
+.notte .el-Ac { --rg: var(--notte-2); } .notte .el-T { --rg: var(--notte-3); }
+.notte .sc-glifi .el-glyph { stroke: var(--rg); }
+.notte .sc-riga .sc-celle { color: var(--rg, currentColor); }
+/* Mappa: la figura al posto del numero, verde carica e rosso scarica */
+.sc-mappa .su { --rg: var(--notte-3); } .sc-mappa .giu { --rg: var(--notte-1); }
+.sc-mappa .sc-riga .sc-celle { opacity: 1; }
+.sc-mappa .enn { display: block; width: min(100% + 2.5rem, 45svh); max-width: none; margin: 0.25rem -1.25rem 0; }
+.sc-mappa .enn-circle { stroke: color-mix(in srgb, currentColor 40%, transparent); }
+.sc-mappa .enn-lines line { stroke: currentColor; opacity: 0.7; }
+.sc-mappa .enn-n { fill: currentColor; }
+.sc-mappa .enn-box rect { fill: var(--notte); stroke: var(--rg); }
+.sc-mappa .enn-box text { fill: var(--rg); }
+/* Quattro Elementi: una fascia per Elemento, alta (o larga) quanto la sua qualità */
+.sc-quattro { display: flex; flex-direction: column; min-height: calc(100svh - 61px); }
+.scena.sc-quattro > .sc-titolo { padding: 1.1rem 2rem; }
+.sc-fasce { flex: 1; display: flex; flex-direction: column; }
+.sc-el { flex: 1 1 0; display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; align-items: center; column-gap: 0.8rem; padding: 0.75rem 2rem; background: var(--rg-b); color: var(--rg-on); }
+.sc-el .el-glyph { width: 30px; height: 30px; margin: 0; stroke: currentColor; stroke-width: 1.2; }
+.scena .sc-el-nome { font-family: var(--font-display); font-size: 32px; font-weight: 600; line-height: 1.05; letter-spacing: normal; }
+.scena .sc-el-stato { grid-column: 1 / -1; font-family: var(--font-sans); font-size: 16px; line-height: 1.4; }
+.sc-el ul { grid-column: 1 / -1; display: grid; gap: 4px; margin-top: 0.4rem; }
+.sc-el li { display: grid; grid-template-columns: 4rem minmax(0, 9.5rem) 1fr; align-items: center; gap: 0.6rem; font-family: var(--font-sans); font-size: 14px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.sc-el .sc-n { white-space: nowrap; }
+@media (min-width: 600px) { .sc-el ul { max-width: 24rem; } }
+@media (min-width: 900px) {
+  .sc-dentro { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: end; gap: 3rem; min-height: calc(100svh - 77px); padding: 2.5rem 3rem 3rem; }
+  .sc-segno { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
+  .scena .sc-titolo { font-size: 26px; }
+  .scena .sc-num { font-size: min(46vw / var(--quanti), 90svh); }
+  .sc-glifi .el-glyph { width: min(34vw / var(--quanti), 58svh); }
+  .scena .sc-nome { font-size: clamp(44px, 4.4vw, 64px); }
+  .scena .sc-parola { font-size: min(7.4vw, 104px); }
+  .scena .sc-molti { font-size: 40px; }
+  .scena .sc-nota { font-size: 19px; }
+  .scena .sc-motto { font-size: 28px; }
+  .scena .sc-righe { margin-top: 2.25rem; gap: 6px; }
+  .sc-mappa .enn { width: min(100%, 70svh); margin: 0; }
+  .sc-quattro { min-height: calc(100svh - 77px); }
+}
+@media (min-width: 1100px) {
+  .scena.sc-quattro > .sc-titolo { padding: 1.5rem 1.75rem; }
+  .sc-fasce { flex-direction: row; }
+  .sc-el { min-width: 15rem; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto auto auto; align-content: stretch; align-items: start; padding: 2.25rem 1.75rem 2.75rem; }
+  .sc-el .el-glyph { align-self: start; width: min(9vw, 130px); height: auto; stroke-width: 0.7; overflow: visible; }
+  .scena .sc-el-nome { font-size: 48px; }
+  .sc-el ul { gap: 0.6rem; margin-top: 1rem; }
+  .sc-el li { grid-template-columns: 1fr auto; gap: 0.35rem; width: 11rem; }
+  .sc-el .sc-celle { grid-row: 2; grid-column: 1 / -1; }
 }
