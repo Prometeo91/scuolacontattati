@@ -12,7 +12,14 @@
    - almeno due anni diversi; un tema sta in un filo solo;
    - chi cambia il testo di un tema in lezioni.js lo cambia anche qui:
      scripts/controlla.js dà errore se non lo trova.
-   L'elenco è stato fatto dai titoli, in attesa della conferma di Anna Carla.
+   L'elenco è stato fatto dai titoli. I casi dubbi li ha decisi Anna Carla il
+   22 dicembre 2026, e valgono anche quando i titoli non si somigliano:
+   - uniti: il Focus del primo anno con la Messa a Fuoco; la Spirale Aurea e il
+     Tempo come Spirale con la Legge della Misura; la Pineale con il Terzo Occhio;
+     la Legge del Compenso con lo Scambio Magico; gli Arcani Evolutivi con i 22
+     Sentieri Arcani;
+   - separati: lo Studio a Spirale dalla Spirale Aurea; la Legge di Compensazione
+     dalla Legge del Compenso.
    ═══════════════════════════════════════════════════ */
 window.SC_FILI=[
   ['Il Ricordo di Sé', 'Self-Remembering', [
@@ -110,9 +117,10 @@ window.SC_FILI=[
     '1-4 La Legge di Creazione Intenzionale',
     '4-1 La Legge di Creazione'
   ]],
-  ['La Pineale', 'The Pineal Gland', [
+  ['La Pineale e il Terzo Occhio', 'The Pineal Gland and the Third Eye', [
     '1-4 La Pineale: DMT, Amandanide, Pinealina e Onde Gamma',
-    '2-6 Pineale, Occhio di Horus e Occhio di Ra'
+    '2-6 Pineale, Occhio di Horus e Occhio di Ra',
+    '7-3 Attivazione del Terzo Occhio'
   ]],
   ['Il Karma', 'Karma', [
     '1-5 Legge del Karma e del Dharma',
@@ -137,9 +145,10 @@ window.SC_FILI=[
     '1-5 Legge del Servizio',
     '3-4 Il Servizio e Agni Yoga'
   ]],
-  ['La Spirale', 'The Spiral', [
-    '1-6 Lo Studio a Spirale e la Scuola Iniziatica',
+  ['La Spirale Aurea e la Misura', 'The Golden Spiral and Measure', [
     '3-2 La Spirale Aurea e la Costante di Fidia Φ (PHI)',
+    '4-2 Legge della Misura',
+    '6-2 Legge della Misura',
     '7-1 Multidimensionalità: il Tempo come Spirale e l\'Io come Frattale'
   ]],
   ['La Trasmutazione', 'Transmutation', [
@@ -211,10 +220,18 @@ window.SC_FILI=[
     '5-3 15 Elementi nella Magia Ermetica',
     '7-1 Magia Ermetica e Sciamanesimo: un Percorso di Trasformazione'
   ]],
-  ['Il Sacrificio', 'Sacrifice', [
+  ['Lo Scambio Magico e il Sacrificio', 'Magical Exchange and Sacrifice', [
     '3-3 La Legge dello Scambio Magico, i Sacrifici e i Re Magi',
     '4-1 Sofferenza e Sacrificio',
-    '4-3 Legge del Sacrificio e Sacrum Facere'
+    '4-3 Legge del Sacrificio e Sacrum Facere',
+    '5-2 Legge del Compenso o del Prezzo'
+  ]],
+  ['Gli Arcani', 'The Arcana', [
+    '1-1 Arcani Evolutivi VII-XI',
+    '1-2 Gli Arcani Evolutivi XII-XIII',
+    '1-4 Arcani Evolutivi La Torre e La Stella',
+    '1-6 Arcani Evolutivi: La Luna, il Sole, il Giudizio, il Mondo',
+    '3-2 I 22 Sentieri Arcani'
   ]],
   ['La Legge di Connessione', 'The Law of Connection', [
     '3-3 Legge della Connessione',
@@ -243,10 +260,6 @@ window.SC_FILI=[
   ['La Legge di Corrispondenza', 'The Law of Correspondence', [
     '4-2 Legge di Corrispondenza',
     '5-2 Legge di Corrispondenza'
-  ]],
-  ['La Legge della Misura', 'The Law of Measure', [
-    '4-2 Legge della Misura',
-    '6-2 Legge della Misura'
   ]],
   ['Il Filo della Coscienza', 'The Thread of Consciousness', [
     '4-3 Il Sutratma: il filo di memoria monadico',
