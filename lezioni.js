@@ -225,7 +225,7 @@ L5: [
 
  {titolo:'The 7 Great Hermetic Principles',
   sottotitolo:'The Universal Laws — Lesson 2, Year 5',
-  temi:['The 7 Hermetic Principles — The Kybalion','The Law of Mentalism','The Law of Correspondence','The Law of Vibration','The Law of Rhythm','The Law of Neutralisation','The Law of Gender','The Law of Causality','The Law of Compensation, or of the Price','The Law of Use','The Law of Assumption, or Responsibility','Mental Transmutation','The Law of the Divine Paradox','The Law of the All','The All and the Spirit','Mental Gender: the Sacred and Desecrated Feminine and Masculine','Room 101: the Daring to Face One’s Own Demons','How the Mind Works in Magic','Mental Suggestion'],
+  temi:['The 7 Hermetic Principles — The Kybalion','The Law of Mentalism','The Law of Correspondence','The Law of Vibration','The Law of Rhythm','The Law of Neutralisation','The Law of Gender','The Law of Causality','The Law of Recompense, or of the Price','The Law of Use','The Law of Assumption, or Responsibility','Mental Transmutation','The Law of the Divine Paradox','The Law of the All','The All and the Spirit','Mental Gender: the Sacred and Desecrated Feminine and Masculine','Room 101: the Daring to Face One’s Own Demons','How the Mind Works in Magic','Mental Suggestion'],
   citazione:'"When the ears of the pupil are ready to hear, then cometh the lips to fill them with wisdom. The lips of Wisdom are closed, except to the ears of Understanding."',
   autore:'The Kybalion — Hermetic Teachings'},
 
