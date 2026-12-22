@@ -575,14 +575,16 @@
     enneatipo: function (s, T, ui) {
       var Lb = T.labels, keys = [1, 2, 3, 4, 5, 6, 7, 8, 9];
       var vals = keys.map(function (k) { return s['t' + k] || 0; });
-      var tot = vals.reduce(function (a, b) { return a + b; }, 0);
       var max = Math.max.apply(null, vals);
+      /* nessuna frase: niente figura né classifica vuote, solo l'avviso */
+      if (!max) return { vuoto: T.labels.nessuna };
+      var tot = vals.reduce(function (a, b) { return a + b; }, 0);
       var nomi = Lb.nomi || {}, titoli = Lb.titoli || {}, focus = Lb.focus || {};
       var nome = function (k) { return fmt(Lb.tipo, { k: k, nome: nomi[k] || '' }); };
       /* scheda di un enneatipo: titolo completo del PDF e frase di focus */
       var scheda = function (k) { return titoli[k] ? '<p class="enn-focus"><strong>' + esc(titoli[k]) + '</strong><br>' + esc(focus[k] || '') + '</p>' : ''; };
       var order = keys.slice().sort(function (a, b) { return vals[b - 1] - vals[a - 1] || a - b; });
-      var top = max ? order.filter(function (k) { return vals[k - 1] === max; }) : [];
+      var top = order.filter(function (k) { return vals[k - 1] === max; });
       var lista = function (ks) { return ks.map(nome).join(' e '); };
       var adiacente = function (a, b) { var d = Math.abs(a - b); return d === 1 || d === 8; };
       var vicini = top.length === 1 ? order.filter(function (k) { var d = max - vals[k - 1]; return d >= 1 && d <= 3; }) : [];
@@ -591,8 +593,7 @@
 
       var breveK = function (k) { return Lb.tipoBreve ? fmt(Lb.tipoBreve, { k: k }) : nome(k); };
       var box;
-      if (!max) box = '<span class="code-line">—</span>';
-      else if (top.length === 1 && Lb.tipoBreve) {
+      if (top.length === 1 && Lb.tipoBreve) {
         var parola = breveK(top[0]).replace(String(top[0]), '').trim();
         box = '<span class="raggi-banda oro"><span class="rb-num"><small>' + esc(parola) + '</small> ' + top[0] + '</span>' +
           '<span class="rb-nome">' + esc(nomi[top[0]] || '') + '</span><span class="rb-chiave">' + max + ' / 30 · ' + pct(max) + '%</span></span>';
@@ -602,17 +603,16 @@
         }).join('') + '<span class="rb-chiave">' + max + ' / 30 · ' + pct(max) + '%</span></span>';
       }
       var h = '';
-      if (!max) h += '<p>' + esc(Lb.nessuna) + '</p>';
-      else {
-        /* figura: il primario in oro pieno, ala e secondo tipo forte con il bordo in oro */
-        if (Lb.svg) h += ennSvg(vals, function (k) { return top.indexOf(k) >= 0 ? 'top' : vicini.indexOf(k) >= 0 ? 'vicino' : ''; }, fmt(Lb.svg, { tipi: lista(top) }));
-        h += '<h3>' + esc(fmt(top.length > 1 ? Lb.primario_pari : Lb.primario, { tipi: lista(top) })) + '</h3>' +
-          '<p>' + esc(fmt(top.length > 1 ? Lb.frasi_pari : Lb.frasi, { n: max, tipo: nome(top[0]) })) + '</p>';
-        var diff = function (ks) { var ds = ks.map(function (k) { return max - vals[k - 1]; }); return ds.length > 1 && ds[0] !== ds[ds.length - 1] ? ds[0] + '–' + ds[ds.length - 1] : ds[0]; };
-        top.forEach(function (k) { h += scheda(k); });
-        if (ali.length) h += '<p>' + esc(fmt(Lb.ala, { tipi: lista(ali), d: diff(ali) })) + '</p>' + ali.map(scheda).join('');
-        if (secondi.length) h += '<p>' + esc(fmt(Lb.secondo, { tipi: lista(secondi), d: diff(secondi) })) + '</p>' + secondi.map(scheda).join('');
-      }
+      /* figura: il primario in oro pieno, ala e secondo tipo forte con il bordo in oro */
+      if (Lb.svg) h += ennSvg(vals, function (k) { return top.indexOf(k) >= 0 ? 'top' : vicini.indexOf(k) >= 0 ? 'vicino' : ''; }, fmt(Lb.svg, { tipi: lista(top) }));
+      h += '<h3>' + esc(fmt(top.length > 1 ? Lb.primario_pari : Lb.primario, { tipi: lista(top) })) + '</h3>' +
+        '<p>' + esc(fmt(top.length > 1 ? (max === 1 ? Lb.frasi_pari_una : Lb.frasi_pari) : max === 1 ? Lb.frasi_una : Lb.frasi, { n: max, tipo: nome(top[0]) })) + '</p>';
+      var diff = function (ks) { var ds = ks.map(function (k) { return max - vals[k - 1]; }); return ds.length > 1 && ds[0] !== ds[ds.length - 1] ? ds[0] + '–' + ds[ds.length - 1] : ds[0]; };
+      var fraseAla = ali.length ? fmt(diff(ali) === 1 ? Lb.ala_una : Lb.ala, { tipi: lista(ali), d: diff(ali) }) : '';
+      var fraseSecondo = secondi.length ? fmt(diff(secondi) === 1 ? Lb.secondo_una : Lb.secondo, { tipi: lista(secondi), d: diff(secondi) }) : '';
+      top.forEach(function (k) { h += scheda(k); });
+      if (ali.length) h += '<p>' + esc(fraseAla) + '</p>' + ali.map(scheda).join('');
+      if (secondi.length) h += '<p>' + esc(fraseSecondo) + '</p>' + secondi.map(scheda).join('');
       h += '<h4 class="raggi-barre-t">' + esc(Lb.tabella) + '</h4><ol class="raggi-barre oro">';
       order.forEach(function (k, i) {
         var v = vals[k - 1];
@@ -632,15 +632,12 @@
       }
 
       /* per esteso: primario, ala e secondo tipo con le frasi della pagina, poi le frasi segnate per tipo */
-      var righe = [], img = null;
-      if (max) {
-        righe.push(fmt(top.length > 1 ? Lb.primario_pari : Lb.primario, { tipi: lista(top) }) + ': ' + max + '/30');
-        if (ali.length) righe.push(fmt(Lb.ala, { tipi: lista(ali), d: diff(ali) }));
-        if (secondi.length) righe.push(fmt(Lb.secondo, { tipi: lista(secondi), d: diff(secondi) }));
-        img = { title: T.share_title, vals: vals, cls: function (k) { return top.indexOf(k) >= 0 ? 'top' : vicini.indexOf(k) >= 0 ? 'vicino' : ''; },
-          lines: righe.map(function (t, i) { return i ? { t: t, c: 'text', s: 30, sans: true } : { t: t, c: 'gold', s: 40 }; })
-            .concat([{ t: Lb.legendaImg, c: 'muted', s: 28, sans: true }]) };
-      } else righe.push(Lb.nessuna);
+      var righe = [fmt(top.length > 1 ? Lb.primario_pari : Lb.primario, { tipi: lista(top) }) + ': ' + max + '/30'];
+      if (fraseAla) righe.push(fraseAla);
+      if (fraseSecondo) righe.push(fraseSecondo);
+      var img = { title: T.share_title, vals: vals, cls: function (k) { return top.indexOf(k) >= 0 ? 'top' : vicini.indexOf(k) >= 0 ? 'vicino' : ''; },
+        lines: righe.map(function (t, i) { return i ? { t: t, c: 'text', s: 30, sans: true } : { t: t, c: 'gold', s: 40 }; })
+          .concat([{ t: Lb.legendaImg, c: 'muted', s: 28, sans: true }]) };
       var text = righe.join('\n') + '\n\n' + Lb.tabella + ':\n' +
         order.map(function (k) { return nome(k) + ': ' + vals[k - 1] + '/30'; }).join('\n');
       waLinks(ui, T, text);
@@ -929,7 +926,8 @@
         leggi(); updateSegments(); pulsante(); ripresa();
         return;
       }
-      progress.textContent = fmt(T.progress, { n: answered().length, tot: qs.length });
+      progress.textContent = cambiato ? T.cambiate : fmt(T.progress, { n: answered().length, tot: qs.length });
+      if (submit) submit.textContent = cambiato ? T.ricalcola : calcola;
       updateSegments();
       var complete = optional ? !pager || pager.daVedere() < 0 : answered().length === qs.length;
       if (submit) submit.classList.toggle('btn-test-ghost', !complete);
@@ -942,20 +940,29 @@
       /* cambiando sezione l'avviso sulle sezioni mancanti torna il conteggio */
       form.addEventListener('click', function (ev) { if (ev.target.closest('[data-go]')) updateProgress(); });
     }
-    /* spunte cambiate dopo il risultato (T.cambiate): l'esito resta com'è, un
-       avviso chiede di ricalcolare e la condivisione si nasconde. Le spunte
-       usate per il calcolo sono in answers._calc, così vale anche ricaricando
-       la pagina; rimettendole com'erano l'avviso sparisce */
-    var cambiato = false, vuoto = false, breve = '';
-    function segnate() { return answered().map(function (q) { return q.querySelector('input').name; }).join(' '); }
+    /* risposte cambiate dopo il risultato (T.cambiate): l'esito resta com'è, un
+       avviso chiede di ricalcolare e la condivisione si nasconde. Le risposte
+       usate per il calcolo sono in answers._calc («nome» per una spunta,
+       «nome:valore» per una scelta), così vale anche ricaricando la pagina;
+       rimettendole com'erano l'avviso sparisce */
+    var cambiato = false, vuoto = false, breve = '', img = null;
+    function segnate() {
+      return answered().map(function (q) {
+        var c = q.querySelector('input:checked');
+        return c.type === 'checkbox' ? c.name : c.name + ':' + c.value;
+      }).join(' ');
+    }
     function confronta() {
-      cambiato = !!(T.cambiate && answers._done && segnate() !== answers._calc);
       if (!T.cambiate) return;
+      var prima = cambiato;
+      cambiato = answers._calc != null && segnate() !== answers._calc;
+      if (cambiato !== prima) immagine(cambiato ? null : img);
       if (spBox) spBox.hidden = cambiato || !answers._done || !result.hidden;
       ui.role('vecchio').hidden = !cambiato;
       if (!!CAMBIATI[T.ruolo] !== cambiato) { CAMBIATI[T.ruolo] = cambiato; raggiDialogo(); }
     }
-    if (T.cambiate && answers._done && answers._calc == null) answers._calc = segnate();
+    function completo() { return optional ? answers._done : answered().length === qs.length; }
+    if (T.cambiate && completo() && answers._calc == null) answers._calc = segnate();
     if (guida) {
       /* conta solo chi scorre in giù: Ricomincia riporta in cima passando sopra tutta la sezione */
       var inAttesa = false, y0 = window.scrollY;
@@ -978,11 +985,14 @@
     });
 
     function sums() {
-      var s = {}, usate = T.cambiate && answers._calc != null ? answers._calc.split(' ') : null;
+      var s = {}, usate = null;
+      if (T.cambiate && answers._calc != null) {
+        usate = {};
+        answers._calc.split(' ').forEach(function (x) { var p = x.split(':'); usate[p[0]] = p.length > 1 ? +p[1] : 1; });
+      }
       qs.forEach(function (q) {
-        var k = q.getAttribute('data-key'), c = q.querySelector(usate ? 'input' : 'input:checked');
-        if (usate && usate.indexOf(c.name) < 0) c = null;
-        s[k] = (s[k] || 0) + (c ? +c.value : 0);
+        var k = q.getAttribute('data-key'), c = q.querySelector('input:checked');
+        s[k] = (s[k] || 0) + (usate ? usate[q.querySelector('input').name] || 0 : c ? +c.value : 0);
       });
       return s;
     }
@@ -1006,7 +1016,7 @@
         progress.textContent = fmt(T.unvisited, { n: pager.viste(), tot: pager.totale });
         return;
       }
-      if (optional) { answers._done = 1; if (T.cambiate) answers._calc = segnate(); save(answers); }
+      if (optional) answers._done = 1;
       if (missing.length) {
         progress.textContent = fmt(T.missing, { n: missing.length });
         if (pager) pager.reveal(missing[0]);
@@ -1014,6 +1024,8 @@
         missing[0].querySelector('input').focus({ preventScroll: true });
         return;
       }
+      if (T.cambiate) answers._calc = segnate();
+      save(answers);
       mostraRisultato(true);
     });
 
@@ -1065,7 +1077,7 @@
       if (r.spareggio) { chiedi(r.spareggio, vaiAlRisultato); confronta(); return; }
       if (breve && APRI[T.ruolo]) APRI[T.ruolo]();
       if (spBox) spBox.hidden = true;
-      immagine(r.img);
+      img = r.img || null; immagine(cambiato ? null : img);
       ui.role('code').innerHTML = (r.box || codeHtml(r.groups)) + (r.legend ? '<p class="code-legend">' + esc(r.legend) + '</p>' : '');
       ui.role('detail').innerHTML = r.html;
       result.hidden = false;
@@ -1076,10 +1088,10 @@
     }
     /* chi torna con tutte le risposte salvate ritrova il risultato, senza
        dover premere di nuovo il pulsante */
-    if (qs.length && (optional ? answers._done : answered().length === qs.length)) mostraRisultato(false);
+    if (qs.length && completo()) mostraRisultato(false);
 
     if (T.cambiate) confronta();
-    if (guida) updateProgress();
+    updateProgress();
 
     result.addEventListener('click', function (ev) {
       if (ev.target.closest('[data-role="ricalcola"]')) submit.click();

@@ -533,6 +533,7 @@ h5.temp-profile-title { margin: 0 0 0.25rem; font-family: var(--font-display); f
 .test-section[hidden] { display: none; }
 .test-section h2[tabindex="-1"]:focus, .raggi-titolo[tabindex="-1"]:focus, .test-result:focus { outline: none; }
 .sez-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; }
+@media (max-width: 480px) { .sez-nav .btn-test { padding-inline: 1rem; } }
 .enn { display: block; width: min(100%, 420px); margin: 1.5rem auto; }
 .enn-circle { fill: none; stroke: var(--border-hover); stroke-width: 1; }
 .enn-lines line { stroke: var(--gold); stroke-width: 1.4; stroke-linecap: round; opacity: 0.85; }
@@ -611,7 +612,7 @@ h5.raggi-h { margin: 1.25rem 0 0.35rem; font-family: var(--font-sans); font-size
 /* nessuna spunta: solo la frase e il pulsante per tornare al test */
 .test-result.vuoto > :not(h2, [data-role="detail"]) { display: none; }
 .test-result.vuoto .btn-test { margin-top: 1rem; }
-.raggi-panel .test-actions .btn-test { padding-inline: 1.25rem; }
+.test-panel[data-optional] .test-actions .btn-test { padding-inline: 1.25rem; }
 .temp-profile ul { margin-bottom: 0; }
 /* Percezione, Motivazione e Servizio: una riga per voce, titolo a sinistra */
 .raggi-tre { margin: 1rem 0 1.25rem; border-top: 0.5px solid var(--border); }
@@ -639,10 +640,15 @@ h5.raggi-h { margin: 1.25rem 0 0.35rem; font-family: var(--font-sans); font-size
 .raggi-dialogo li { font-size: 16px; margin-bottom: 0.4rem; }
 @media (max-width: 359px) {
   .raggi-tre > div { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+  .result-table th, .result-table td { padding-inline: 0.2rem; font-size: 15px; }
 }
 @media (min-width: 900px) {
-  .raggi-panel > p:not(.page-sub), .test-chiuso p, .raggi-panel .temp-profile p, .raggi-panel .temp-profile li,
-  .raggi-panel .test-result [data-role="detail"] > p:not(.test-scale-note), .test-spareggio > p:not(.test-scale-note) { font-size: 19px; line-height: 1.7; }
+  /* risultati, guide e inviti alla consulenza di tutti i test: vale per il testo
+     senza classe, chi ha una classe propria (note, etichette, stati) tiene la sua misura */
+  .test-result :is(.temp-profile, .temp-profiles, .enn-guide, .tri-guide, .excess-desc, [data-role="detail"]) :is(p, li:not(.raggi-barre li)):not([class]),
+  .test-result :is(.enn-focus, .temp-profile-sub, .tri-guide-lead, .tri-guide-consult),
+  .test-consult p,
+  .raggi-panel > p:not(.page-sub), .test-chiuso p, .test-spareggio > p:not(.test-scale-note) { font-size: 19px; line-height: 1.7; }
   .raggi-dialogo > p:not(.test-scale-note), .raggi-dialogo > ol li { font-size: 19px; line-height: 1.7; }
 }
 .r1 { --rg: var(--r1); --rg-b: var(--r1-b); --rg-t: var(--r1-t); --rg-on: var(--r-on); }
