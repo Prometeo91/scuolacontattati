@@ -275,6 +275,12 @@ sottoinsieme, e hanno un fallback con metriche corrette (`size-adjust`,
   Uno per pagina.
 - **Headline** (Garamond 500, `clamp(28px, 5vw, 42px)`, lh 1.15):
   `.section-title`, il titolo di ogni sezione.
+- **Titolo di blocco** (Garamond 500, `clamp(24px, 3.2vw, 30px)`, lh 1.2):
+  `.blocco-titolo`, il titolo di un blocco dentro una sezione («Le 4 chiavi
+  del risveglio», «Il percorso anno per anno», «Percorso Individuale», «Per
+  gli studenti»). Sta fra Headline e Title. Fino al dicembre 2026 erano
+  occhielli da 14px, più piccoli dei titoli da 20-22px che contenevano, e
+  `#insegnamenti` si leggeva come un blocco solo lungo sei schermate.
 - **Title** (Garamond 500, 20px, ls 0.01em): `.card-title`, titolo di card.
 - **Body** (Inter 400, 16px, lh 1.65): testo corrente. I sottotitoli di
   sezione (`.section-sub`) vanno a 17px con lh 1.75; la misura è la colonna
@@ -357,7 +363,8 @@ siamo», «Le guide», «La Scuola in azione») sono stati tolti nel novembre
 2026, e a dicembre «La pubblicazione», «Domande frequenti», «Siamo qui» e
 «Riflessioni». Vale anche per il sottotitolo (`.section-sub`): se ripete il
 titolo non si mette, e l'aria sotto il titolo la dà la regola
-`.section-title + :is(…)` in `style.css`.
+`.section-title + :is(…)` in `style.css`. Non si usa come titolo: un blocco che
+ne contiene altri ha `.blocco-titolo`.
 
 ## Layout
 
@@ -400,8 +407,26 @@ restassero 1210 e 1492 (la prima è 1215 da dicembre 2026, con lo spazio fra
 la stella e il nome nel logo). Su desktop il testo delle voci è centrato nella
 riga da 44px e la sottolineatura gli sta attaccata.
 
-Non esiste una scala di spaziature in variabili: i valori sono espressi in
-`rem` sul posto. È un debito noto, non una scelta.
+### Le distanze
+
+Tre livelli, dal più largo al più stretto (dicembre 2026):
+
+1. **Fra due sezioni**: `clamp(3rem, 7vw, 5rem)` sopra e sotto ognuna, senza
+   eccezioni (`.section-band` aveva 5rem fissi anche sul telefono).
+2. **Fra due blocchi della stessa sezione**: `--blocco`,
+   `clamp(3rem, 5vw, 4rem)`. Lo usano `.blocco-titolo`, gli Eventi, i gruppi
+   delle FAQ e i tre blocchi di «Chi siamo». Un blocco nuovo usa questa
+   variabile, non un valore suo: prima andavano da 24 a 48px senza criterio.
+3. **Dentro un blocco**: 1–1.75rem, scritti sul posto. Per questi una scala in
+   variabili non c'è ancora.
+
+Sopra un titolo c'è sempre più aria che sotto.
+
+**Tutto parte dal bordo dei titoli**, anche sul telefono: la scheda di Eleonora
+e l'anteprima del libro erano le sole centrate, ora hanno foto e nome in testa
+come i conduttori. Sotto i 480px la data degli eventi va sopra il titolo; dai
+481 in su sta in una colonna fissa di 4.5rem. Restano centrate la card
+dell'oracolo, le foto con didascalia e il footer.
 
 ## Elevation & Depth
 
