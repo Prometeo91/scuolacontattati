@@ -31,8 +31,13 @@ var SC_T = SC_EN ? {
   formAttendiTesto:'Please wait a few seconds and try again.',
   formInviatoTitolo:'Message sent',
   formInviatoTesto:'Thank you, we will reply soon.',
-  formOkTitolo:'✓ Message sent',
-  formOkTesto:'Thank you! We have received your message and will reply as soon as possible.',
+  grazie:'Thank you', grazieTesto:'Your message has arrived and we will reply as soon as possible.',
+  grazieTuo:'Bring a pen and a notebook: it will be your “Know Thyself Notebook”.', altroMessaggio:'Write another message',
+  oggi:'today', domani:'tomorrow', inCorsoFino:'Lesson in progress, until ', comeArrivare:'Get directions',
+  portaOggi:'Bring a pen and your notebook.', strisceOggi:'Blue-line parking in the centre is free today.',
+  porta:'Bring a pen and your “Know Thyself Notebook”.', strisceBlu:'On Sundays the blue-line parking spaces in the centre are free.',
+  puntuali:'We begin at {ora}: arriving a few minutes early leaves time to sign the attendance sheet and pay the fee.',
+  promemoria:'Lesson tomorrow at {ora}', apriLezione:'Open this lesson',
   formErroreTitolo:'Sending error',
   formErroreTesto:'Something went wrong. You can write to us directly:',
   formConnTitolo:'Connection error',
@@ -61,8 +66,13 @@ var SC_T = SC_EN ? {
   formAttendiTesto:'Attendi qualche secondo e riprova.',
   formInviatoTitolo:'Messaggio inviato',
   formInviatoTesto:'Grazie, ti risponderemo presto.',
-  formOkTitolo:'✓ Messaggio inviato',
-  formOkTesto:'Grazie! Abbiamo ricevuto il tuo messaggio e ti risponderemo il prima possibile.',
+  grazie:'Grazie', grazieTesto:'Il tuo messaggio è arrivato e ti risponderemo il prima possibile.',
+  grazieTuo:'Porta una penna e un quaderno: sarà il tuo «Quaderno Conosci Te Stesso».', altroMessaggio:'Scrivi un altro messaggio',
+  oggi:'oggi', domani:'domani', inCorsoFino:'Lezione in corso, fino alle ', comeArrivare:'Come arrivare',
+  portaOggi:'Porta penna e quaderno.', strisceOggi:'Oggi le strisce blu del centro sono gratuite.',
+  porta:'Porta una penna e il tuo «Quaderno Conosci Te Stesso».', strisceBlu:'La domenica le strisce blu del centro sono gratuite.',
+  puntuali:'Si inizia alle {ora}: arrivare qualche minuto prima lascia il tempo di firmare le presenze e versare la quota.',
+  promemoria:'Domani lezione alle {ora}', apriLezione:'Apri questa lezione',
   formErroreTitolo:'Errore nell’invio',
   formErroreTesto:'Qualcosa è andato storto. Puoi scriverci direttamente:',
   formConnTitolo:'Errore di connessione',
@@ -400,16 +410,17 @@ document.addEventListener('DOMContentLoaded', function() {
     /* SPIRALE DEI SETTE ANNI (#spirale, in Insegnamenti): un giro per anno, un
        punto per lezione (pieno se tenuta, col centro se è la prossima di
        quell'anno). Verso il centro è una spirale logaritmica, che ingrandita
-       resta uguale a sé stessa: toccando un anno si scende fino al suo giro. Si
-       muove solo dopo un tocco; con «riduci movimento» cambia di colpo. */
+       resta uguale a sé stessa: toccando un anno si scende fino al suo giro,
+       toccando un punto si legge quale lezione è. Si muove solo dopo un tocco;
+       con «riduci movimento» cambia di colpo. */
     (function(){
       var sp=document.getElementById('spirale'); if(!sp)return;
       var tela=sp.querySelector('canvas'), g=tela.getContext&&tela.getContext('2d'); if(!g)return;
       var K=1.62, TAU=Math.PI*2, calmo=matchMedia('(prefers-reduced-motion: reduce)');
-      var righe=[].slice.call(sp.querySelectorAll('li')), testi=[].slice.call(sp.querySelectorAll('.sp-ciclo, li'));
+      var righe=[].slice.call(sp.querySelectorAll('li')), testi=[].slice.call(sp.querySelectorAll('.sp-nota, .sp-ciclo, li'));
       var anni=[L1,L2,L3,L4,L5,L6,L7].map(function(lista){
         var pross=null, L=lista.map(function(l){
-          var d=l.day&&l.month&&l.year?new Date(l.year,l.month-1,l.day):null, x={fatta:!!d&&stato(l.day,l.month,l.year)==='passata',d:d};
+          var d=l.day&&l.month&&l.year?new Date(l.year,l.month-1,l.day):null, x={l:l,fatta:!!d&&stato(l.day,l.month,l.year)==='passata',d:d};
           if(d&&!x.fatta&&(!pross||d<pross.d))pross=x;
           return x;
         });
@@ -417,6 +428,7 @@ document.addEventListener('DOMContentLoaded', function() {
         return L;
       });
       var toni, INK, CARTA, W=0, H=0, R=1, X=0, Y=0, C=8, u=1, attivo=1, giro=0;
+      var scelta=null, sotto=null, alone=0, cresce=0;  /* lezione scelta, quella sotto il mouse, anello che si apre */
       /* tinta delle scritte e della linea sopra il tono n */
       function sopra(n){return n<3?INK:CARTA;}
       function colori(){
@@ -452,6 +464,10 @@ document.addEventListener('DOMContentLoaded', function() {
           if(u<n){g.beginPath(); traccia(Math.max(n-1,u),n); g.lineWidth=Math.max(0.6,1.2*z); g.globalAlpha=0.6; g.stroke(); g.globalAlpha=1;}
           for(var i=0;i<L.length;i++){
             var p=punto(n-1+(i+0.5)/L.length), r=Math.max(1,R*0.036*z);
+            if(L[i]===scelta){
+              g.beginPath(); g.arc(p[0],p[1],r*(1.35+0.95*alone),0,TAU); g.lineWidth=Math.max(0.6,2*z); g.globalAlpha=alone; g.stroke(); g.globalAlpha=1;
+            }
+            if(L[i]===scelta||L[i]===sotto)r*=1.2;
             g.beginPath(); g.arc(p[0],p[1],L[i].prossima?r*1.35:r,0,TAU);
             g.fillStyle=L[i].fatta?sopra(n-1):toni[n]; g.fill(); g.lineWidth=Math.max(0.6,2*z); g.stroke();
             if(L[i].prossima){g.beginPath(); g.arc(p[0],p[1],r*0.6,0,TAU); g.fillStyle=sopra(n-1); g.fill();}
@@ -467,6 +483,7 @@ document.addEventListener('DOMContentLoaded', function() {
       /* l'altezza va a scatti di 64px: mentre una riga si apre il canvas non si rifà */
       function misura(){
         var largo=innerWidth>=900, w=sp.clientWidth, h=Math.ceil(sp.clientHeight/64)*64; if(!w)return;
+        if(w!==W)righe.forEach(libera);  /* testi più larghi o più stretti: l'altezza riservata non vale più */
         if(w!==W||h!==H){
           var dpr=Math.min(2,window.devicePixelRatio||1);
           W=w; H=h; tela.width=Math.round(w*dpr); tela.height=Math.round(h*dpr);
@@ -477,7 +494,55 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         disegna();
       }
+      /* La lezione di un punto si legge nella riga del suo anno, al posto dello
+         stato; il link porta a quella lezione nel calendario. L'altezza è quella
+         della più lunga dell'anno: passando da un punto all'altro l'elenco sotto
+         sta fermo. */
+      function scrivi(li,x){
+        var det=li.querySelector('.sp-det > div'), a=det.querySelector('a'), box=det.querySelector('.sp-lez');
+        if(!box){
+          if(!x)return;
+          box=document.createElement('div'); box.className='sp-lez';
+          box.innerHTML='<p class="sp-lez-data"></p><p class="sp-lez-titolo"></p>';
+          det.insertBefore(box,a); a.setAttribute('data-anno',a.textContent);
+        }
+        box.hidden=!x; det.firstElementChild.hidden=!!x;
+        var t=x&&loc(x.l).titolo;
+        a.textContent=t?SC_T.apriLezione:a.getAttribute('data-anno');
+        if(!x){a.removeAttribute('data-lezione');return;}
+        if(t)a.setAttribute('data-lezione',x.l.num); else a.removeAttribute('data-lezione');
+        var m=x.d?mesiL[x.l.month-1]:'';
+        box.firstChild.textContent=SC_T.lezione+' '+toRoman(x.l.num)+(x.d?' · '+x.l.day+' '+(SC_EN?m:m.toLowerCase())+' '+x.l.year:'');
+        box.lastChild.textContent=t||''; box.lastChild.hidden=!t;
+      }
+      function libera(li){li.querySelector('.sp-det > div').style.height='';}
+      function scegli(x){
+        if(x===scelta)return;
+        var li=righe[attivo-1], det=li.querySelector('.sp-det > div'), da=det.offsetHeight, a=0;
+        libera(li);
+        if(x){anni[attivo-1].forEach(function(y){scrivi(li,y); a=Math.max(a,det.scrollHeight);}); det.style.height=a+'px';}
+        scrivi(li,x); a=a||det.offsetHeight; scelta=x;
+        if(da&&a!==da&&det.animate&&!calmo.matches)det.animate([{height:da+'px'},{height:a+'px'}],{duration:450,easing:'cubic-bezier(0.23,1,0.32,1)'});
+        cancelAnimationFrame(cresce);
+        if(calmo.matches||!x){alone=1; disegna(); return;}
+        var t0=performance.now(); alone=0;
+        cresce=requestAnimationFrame(function passo(t){
+          var k=Math.min(1,Math.max(0,(t-t0)/250)); alone=1-Math.pow(1-k,3); disegna();
+          if(k<1)cresce=requestAnimationFrame(passo);
+        });
+      }
+      /* il punto sotto il dito: largo sul giro aperto e su quello prima, stretto
+         su quello dopo, dove i punti sono vicini */
+      function lezioneIn(x,y){
+        var m=null;
+        for(var n=Math.max(1,attivo-1);n<=Math.min(7,attivo+1);n++)anni[n-1].forEach(function(l,i,L){
+          var p=punto(n-1+(i+0.5)/L.length), d=Math.hypot(x-p[0],y-p[1]);
+          if(d<(n>attivo?14:24)&&(!m||d<m.d))m={n:n,x:l,d:d};
+        });
+        return m;
+      }
       function vai(n){
+        scegli(null);
         if(n===attivo)return;
         attivo=n; cancelAnimationFrame(giro);
         righe.forEach(function(li,i){
@@ -495,9 +560,18 @@ document.addEventListener('DOMContentLoaded', function() {
       righe.forEach(function(li,i){li.querySelector('button').addEventListener('click',function(){vai(i+1);});});
       /* scorciatoia col dito o col mouse; da tastiera ci sono le righe */
       tela.addEventListener('click',function(e){
-        var q=tela.getBoundingClientRect(), x=e.clientX-q.left, y=e.clientY-q.top;
-        if(Math.hypot(x-X,y-Y)<R*1.1)vai(Math.max(1,tono(x,y)));
+        var q=tela.getBoundingClientRect(), x=e.clientX-q.left, y=e.clientY-q.top, m=lezioneIn(x,y);
+        if(m){if(m.n!==attivo)vai(m.n); scegli(m.x);}
+        else if(Math.hypot(x-X,y-Y)<R*1.1)vai(Math.max(1,tono(x,y)));
       });
+      /* col mouse il punto si ingrandisce prima del clic */
+      function guarda(x){if(x!==sotto){sotto=x; disegna();}}
+      tela.addEventListener('pointermove',function(e){
+        if(e.pointerType!=='mouse')return;
+        var q=tela.getBoundingClientRect(), m=lezioneIn(e.clientX-q.left,e.clientY-q.top);
+        guarda(m?m.x:null);
+      });
+      tela.addEventListener('pointerleave',function(){guarda(null);});
       /* si disegna quando la sezione si avvicina, non al caricamento */
       function parti(){
         colori(); misura();
@@ -560,12 +634,11 @@ document.addEventListener('DOMContentLoaded', function() {
         else if(conData.length&&!propria)el.closest('.pm-year').classList.add('concluso');
       });
 
-      /* «tra 6 giorni», «È domani», «È oggi», accanto alla data nell'hero */
+      /* «tra 6 giorni», «domani», «oggi», accanto a «Prossima lezione» nell'hero */
       function conto(d){
         var mez=new Date(d);mez.setHours(0,0,0,0);
         var n=Math.round((mez-oggi)/86400000);
-        if(n<=0)return SC_EN?'<strong>Today</strong>':'<strong>È oggi</strong>';
-        if(n===1)return SC_EN?'<strong>Tomorrow</strong>':'<strong>È domani</strong>';
+        if(n<=1)return '<strong>'+(n<1?SC_T.oggi:SC_T.domani)+'</strong>';
         return SC_EN?'in <strong>'+n+' days</strong>':'tra <strong>'+n+' giorni</strong>';
       }
 
@@ -596,16 +669,19 @@ document.addEventListener('DOMContentLoaded', function() {
       /* Link a un anno da un'altra parte della pagina (riquadro dell'hero,
          indice degli Insegnamenti): lo apre, senza richiuderlo se è già
          aperto, e ci scorre */
-      function vaiAnno(anno,e){
+      function vaiAnno(anno,e,lezione){
         if(!apri(anno,true))return;
         e.preventDefault(); segnaURL(anno);
         /* scroll animato: prima si disegnano tutte le sezioni (vedi .cv-off) */
         document.documentElement.classList.add('cv-off');
-        document.getElementById('pm-anno-'+anno).scrollIntoView({behavior:'smooth',block:'start'});
+        /* da un punto della spirale si arriva alla lezione, già aperta */
+        var w=lezione&&document.querySelectorAll('#panel-anno-'+anno+' .lesson-wrap')[lezione-1], riga=w&&w.querySelector('.event-row');
+        if(riga){ if(!riga.classList.contains('open'))riga.click(); riga.focus({preventScroll:true}); }
+        (w||document.getElementById('pm-anno-'+anno)).scrollIntoView({behavior:'smooth',block:'start'});
       }
       document.addEventListener('click',function(e){
         var a=e.target.closest&&e.target.closest('a[href^="#anno-"]');
-        if(a)vaiAnno(a.getAttribute('href').slice(6),e);
+        if(a)vaiAnno(a.getAttribute('href').slice(6),e,+a.getAttribute('data-lezione'));
       });
       /* «5° Anno: domenica 10 gennaio», con l'anno solare se diverso */
       function altroAnno(x){
@@ -636,6 +712,7 @@ document.addEventListener('DOMContentLoaded', function() {
            l'ora legale va dall'ultima domenica di marzo all'ultima di ottobre). */
         var hc=document.getElementById('hp-calendario');
         if(hc){
+          var oraInizio=hc.getAttribute('data-inizio').replace(/^0/,'');
           var cy=pross.l.year, cm=pross.l.month-1, cg=pross.l.day;
           var ultimaDom=function(m){var u=new Date(Date.UTC(cy,m+1,0));return u.getUTCDate()-u.getUTCDay();};
           var legale=(cm>2&&cm<9)||(cm===2&&cg>=ultimaDom(2))||(cm===9&&cg<ultimaDom(9));
@@ -647,11 +724,23 @@ document.addEventListener('DOMContentLoaded', function() {
             'DTSTART:'+utc(hc.getAttribute('data-inizio')),'DTEND:'+utc(hc.getAttribute('data-fine')),
             'SUMMARY:'+esc('Scuola ContattaTi · '+ht.textContent),
             'LOCATION:'+esc(hc.getAttribute('data-luogo')),
+            'DESCRIPTION:'+esc([SC_T.porta,SC_T.puntuali.replace('{ora}',oraInizio),SC_T.strisceBlu].join('\n')),
             'URL:https://scuolacontattati.com/'+(SC_EN?'en/':'')+'#anno-'+pross.anno,
-            'END:VEVENT','END:VCALENDAR'].join('\r\n');
+            /* promemoria alle 18 della sera prima, in tempo per il quaderno */
+            'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT15H','DESCRIPTION:'+esc(SC_T.promemoria.replace('{ora}',oraInizio)),'END:VALARM',
+            'END:VEVENT','END:VCALENDAR'].map(function(r){return r.replace(/(.{60})(?=.)/g,'$1\r\n ');}).join('\r\n');
           hc.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
           hc.setAttribute('download',SC_EN?'scuola-contattati-lesson.ics':'lezione-scuola-contattati.ics');
           hc.parentNode.hidden=false;
+          /* Il giorno della lezione chi apre il sito è per strada: il pulsante
+             porta alla mappa e al posto di «Aggiungi al calendario» c'è cosa
+             portare e dove si parcheggia. */
+          var mappa=hp.querySelector('.hp-luogo a');
+          if(hpp&&mappa&&+new Date(pross.d).setHours(0,0,0,0)===+oggi){
+            if(stato(cg,cm+1,cy)==='in-corso')hp.querySelector('.hp-label').textContent=SC_T.inCorsoFino+hc.getAttribute('data-fine');
+            hpp.textContent=SC_T.comeArrivare; hpp.href=mappa.href; hpp.target='_blank'; hpp.rel='noopener'; hpp.removeAttribute('data-oggetto');
+            hc.parentNode.className='hp-oggi'; hc.parentNode.textContent=SC_T.portaOggi+(pross.d.getDay()?'':' '+SC_T.strisceOggi);
+          }
         }
         prossPerAnno.filter(function(x){return x!==pross;}).sort(function(a,b){return a.d-b.d;}).forEach(function(x){
           var p=altroAnno(x); p.className='hp-altri';
@@ -896,6 +985,43 @@ document.addEventListener('DOMContentLoaded', function() {
       ['input','change'].forEach(function(t){ el.addEventListener(t,function(){ if(el.hasAttribute('aria-invalid'))segnaCampo(el); }); });
     });
 
+    /* Messaggio partito: il modulo lascia il posto alla risposta, col nome di chi
+       ha scritto. Chi arriva da «Puoi iniziare da questa lezione» trova sotto la
+       lezione, copiata dalla prima schermata, con cosa portare e il pulsante per
+       il calendario. Nome ed email restano per un secondo messaggio. */
+    function ringrazia(){
+      var campo=function(id){return document.getElementById(id);};
+      var nome=campo('cf-nome').value.trim().replace(/\s+/g,' '), ogg=campo('cf-oggetto').value.trim();
+      if(nome===nome.toLowerCase()||nome===nome.toUpperCase())nome=nome.toLowerCase().replace(/(^|[\s'’-])(\S)/g,function(t,a,b){return a+b.toUpperCase();});
+      var box=document.createElement('div'); box.className='form-grazie';
+      box.innerHTML='<h3 class="fg-titolo" tabindex="-1"></h3><p class="fg-testo"></p>';
+      box.firstChild.textContent=SC_T.grazie+(nome&&nome.length<=40?', '+nome:'')+'.';
+      box.lastChild.textContent=SC_T.grazieTesto;
+      var hp=campo('hero-prossima'), part=campo('hp-partecipa');
+      if(hp&&part&&ogg&&ogg===part.getAttribute('data-oggetto')){
+        var lez=hp.cloneNode(true); lez.className='fg-lezione';
+        lez.querySelectorAll('.hp-partecipa,.hp-altri').forEach(function(e){e.remove();});
+        var nota=document.createElement('p'); nota.className='fg-porta'; nota.textContent=SC_T.grazieTuo;
+        lez.insertBefore(nota,lez.querySelector('.hp-calendario'));
+        [lez].concat([].slice.call(lez.querySelectorAll('[id]'))).forEach(function(e){e.removeAttribute('id');});
+        box.appendChild(lez);
+      }
+      var altro=document.createElement('button'); altro.type='button'; altro.className='btn-ghost fg-altro'; altro.textContent=SC_T.altroMessaggio;
+      box.appendChild(altro);
+      altro.addEventListener('click',function(){
+        box.remove(); cForm.classList.remove('inviato'); campo('cf-oggetto').focus();
+      });
+      cForm.classList.add('esce');
+      setTimeout(function(){
+        ['cf-oggetto','cf-messaggio'].forEach(function(id){campo(id).value='';}); campo('cf-privacy').checked=false;
+        cForm.classList.remove('esce'); cForm.classList.add('inviato'); cForm.appendChild(box);
+        /* sul telefono il pulsante è in fondo al modulo: si rimette in vista l'inizio */
+        var top=cForm.getBoundingClientRect().top, nav=document.querySelector('nav'), min=(nav?nav.offsetHeight:0)+16;
+        if(top<min)window.scrollBy({top:top-min,behavior:'instant'});
+        box.firstChild.focus({preventScroll:true});
+      },180);
+    }
+
     cForm.addEventListener('submit',function(ev){
       ev.preventDefault();
 
@@ -936,8 +1062,8 @@ document.addEventListener('DOMContentLoaded', function() {
         cBtn.classList.remove('is-loading');
         cBtn.disabled=false;
         if(resp.ok){
-          showFeedback('success',SC_T.formOkTitolo,SC_T.formOkTesto);
-          cForm.reset(); pulisciErrori();
+          ringrazia();
+          pulisciErrori();
           cTocco=0; /* il secondo messaggio si cronometra da capo */
         } else {
           resp.json().then(function(json){
