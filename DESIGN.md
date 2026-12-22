@@ -27,21 +27,21 @@ typography:
     letterSpacing: "-0.01em"
   headline:
     fontFamily: "'EB Garamond', 'EBGaramond-fallback', Georgia, serif"
-    fontSize: "clamp(28px, 5vw, 42px)"
+    fontSize: "clamp(32px, 5vw, 42px)"
     fontWeight: 500
     lineHeight: 1.15
     letterSpacing: "0"
   title:
     fontFamily: "'EB Garamond', 'EBGaramond-fallback', Georgia, serif"
-    fontSize: "20px"
+    fontSize: "22px"
     fontWeight: 500
-    letterSpacing: "0.01em"
+    lineHeight: 1.25
+    letterSpacing: "0"
   body:
     fontFamily: "'Inter', 'Inter-fallback', system-ui, sans-serif"
     fontSize: "16px"
     fontWeight: 400
-    lineHeight: 1.65
-    fontFeature: "\"kern\" 1, \"liga\" 1, \"calt\" 1, \"ss01\" 1"
+    lineHeight: 1.7
   label:
     fontFamily: "'Inter', 'Inter-fallback', system-ui, sans-serif"
     fontSize: "14px"
@@ -49,9 +49,10 @@ typography:
     letterSpacing: "0"
   button:
     fontFamily: "'EB Garamond', 'EBGaramond-fallback', Georgia, serif"
-    fontSize: "16px"
+    fontSize: "18px"
     fontWeight: 600
-    letterSpacing: "0.04em"
+    lineHeight: 1.4
+    letterSpacing: "0.01em"
 rounded:
   xs: "4px"
   sm: "6px"
@@ -267,33 +268,56 @@ il 600.
 Entrambe sono self-hosted in `fonts/` come woff2 con `unicode-range` per
 sottoinsieme, e hanno un fallback con metriche corrette (`size-adjust`,
 `ascent-override`) per limitare il layout shift durante il caricamento.
+Dal 22 dicembre 2026 c'è anche il corsivo dell'Inter (400): prima il browser
+inclinava da sé il tondo in ogni `<em>`. Il 700 e il 300 non sono dichiarati:
+`strong` e `b` sono a 600.
+
+**A parità di pixel il Garamond si legge più piccolo.** La sua «x» è alta 0,40
+del corpo, quella dell'Inter 0,55: un Garamond a 20px occupa quanto un Inter a
+15. Prima di dicembre 2026 le domande delle FAQ (Garamond 20) sembravano più
+piccole delle risposte (Inter 19). Ne seguono due regole: un titolo in Garamond
+sta almeno 4px sopra il testo Inter che introduce, e **nessun Garamond scende
+sotto i 18px** (sotto quella misura si usa l'Inter).
 
 ### Hierarchy
 
 - **Display** (Garamond 600, `clamp(54px, 15.5vw, 92px)`, lh 0.98, ls -0.01em):
   `h1` dell'hero, il nome della Scuola su due righe e in un solo colore.
   Uno per pagina.
-- **Headline** (Garamond 500, `clamp(28px, 5vw, 42px)`, lh 1.15):
-  `.section-title`, il titolo di ogni sezione.
-- **Titolo di blocco** (Garamond 500, `clamp(24px, 3.2vw, 30px)`, lh 1.2):
-  `.blocco-titolo`, il titolo di un blocco dentro una sezione («Le 4 chiavi
-  del risveglio», «Il percorso anno per anno», «Percorso Individuale», «Per
-  gli studenti»). Sta fra Headline e Title. Fino al dicembre 2026 erano
-  occhielli da 14px, più piccoli dei titoli da 20-22px che contenevano, e
-  `#insegnamenti` si leggeva come un blocco solo lungo sei schermate.
-- **Title** (Garamond 500, 20px, ls 0.01em): `.card-title`, titolo di card.
-- **Body** (Inter 400, 16px, lh 1.65): testo corrente. I sottotitoli di
-  sezione (`.section-sub`) vanno a 17px con lh 1.75; la misura è la colonna
-  intera (`--measure: var(--col)`, scelta di Fabio: vedi il commento in
+
+I ruoli del Garamond sono variabili in cima a `style.css` (`--fs-*`; `--t-` è
+già dei tempi delle animazioni). `test/test.css` ha le stesse, privacy e 404
+gli stessi valori scritti a mano. Una classe nuova prende un ruolo, non un numero.
+
+| variabile | fino a 899px | da 900px | dove |
+|---|---|---|---|
+| `--fs-sezione` | 32–42 | 42 | **Headline** (500, lh 1.15): `.section-title` |
+| `--fs-blocco` | 26–29 | 29–30 | **Titolo di blocco** (500, lh 1.2): `.blocco-titolo`, gruppi delle FAQ, «Incontri passati», nome dei conduttori, i due titoli di «Chi siamo» |
+| `--fs-titolo` | 22 | 24 | **Title** (500, lh 1.25): `.card-title`, pilastri, domande delle FAQ (sul telefono `--fs-voce`, perché a 22px andavano a capo anche le più corte) |
+| `--fs-voce` | 20 | 21 | **Voce d'elenco** (500): anni e lezioni del calendario, righe dei test, giochi, spirale |
+| `--fs-citazione` | 20 | 22 | **Citazione** (corsivo 400, lh 1.45–1.5): oracolo, frasi delle lezioni, libro. La firma sotto è in Inter |
+| `--fs-pulsante` | 18 | 18 | testo dei pulsanti |
+| `--fs-chiosa` | 18 | 18 | righe brevi in Garamond: è il minimo |
+
+- **Un blocco dentro una sezione ha un titolo, non un occhiello.** Fino al
+  dicembre 2026 erano occhielli da 14px, più piccoli dei titoli che
+  contenevano, e `#insegnamenti` si leggeva come un blocco solo lungo sei
+  schermate. Lo stesso valeva per le pagine Libro e Ispirazioni.
+- **A capo**: i titoli hanno `text-wrap: balance`, i testi `pretty`. Dove una
+  coppia non va divisa («3° piano») si mette `&nbsp;`.
+- **Body** (Inter 400, 16px, lh 1.7): testo corrente. I sottotitoli di
+  sezione (`.section-sub`) vanno a 17px; la misura è la colonna intera
+  (`--measure: var(--col)`, scelta di Fabio: vedi il commento in
   `style.css`).
 - **Misure minime** (novembre 2026): testo da leggere ad almeno 16px, note
-  e didascalie ad almeno 14px, etichette di competenza a 13px. Sotto restano
-  solo contatori e segni grafici. I testi lunghi sono in Inter, non in
-  Garamond: sono le condizioni che aiutano anche chi è dislessico.
+  e didascalie ad almeno 14px, etichette di competenza, badge e contatori a
+  13px. Sotto restano solo i segni grafici e la pastiglia della lingua. I
+  testi lunghi sono in Inter, non in Garamond: sono le condizioni che aiutano
+  anche chi è dislessico.
 - **Da 900px di larghezza** i paragrafi lunghi (`.body-text`, `.card-body`,
-  `.faq-answer`, `.section-sub`…) sono a 19px con interlinea 1,7, i titoli
-  delle card a 22px e le domande delle FAQ a 20px: con la colonna a 900px
-  le righe erano di 80-100 caratteri, ora la media è 72-75.
+  `.faq-answer`, `.section-sub`…) sono a 19px con interlinea 1,7 e i titoli
+  salgono con loro (tabella sopra): con la colonna a 900px le righe erano di
+  80-100 caratteri, ora la media è 72-75.
 - **Label** (Inter 500, 14px, minuscolo, senza spaziatura):
   `.section-eyebrow`, i gruppi della mappa del percorso (`.pm-group`), le
   etichette dei campi, i mesi degli eventi. **Niente maiuscolo spaziato**:
@@ -304,31 +328,25 @@ sottoinsieme, e hanno un fallback con metriche corrette (`size-adjust`,
 
 ### La scala in pixel
 
-I ruoli sopra sono i gradini principali, ma il foglio ne usa altri per i
-componenti. Questi sono **tutti** i valori fissi in `style.css`, contati nel
-dicembre 2026: prima di aggiungerne uno nuovo si usa il gradino più vicino.
+Fuori dai ruoli `--fs-*` restano questi valori fissi in `style.css`, contati il
+22 dicembre 2026: prima di aggiungerne uno nuovo si usa un ruolo, o il gradino
+più vicino.
 
-| px | usi | dove |
-|---|---|---|
-| 46 | 2 | nome della Scuola sugli schermi bassi |
-| 32 | 5 | numero del giorno, conto alla rovescia, comandi del lightbox |
-| 28 | 3 | data della prossima lezione, simboli dei pilastri e dell'oracolo |
-| 24–27 | 9 | titoli intermedi: pilastri, conduttori, contatti, definizioni, footer |
-| 22 | 8 | titoli delle card da 900px in su, numeri degli anni, giorno degli eventi |
-| 20–21 | 19 | ruolo **Title**: logo, titoli di card, domande FAQ da 900px in su |
-| 18–19 | 7 | paragrafi lunghi da 900px in su (19), frase della prima schermata |
-| 17 | 15 | sottotitoli di sezione, testo corrente lungo, domande FAQ |
-| 16 | 46 | ruolo **Body**, pulsanti |
-| 15 | 12 | voci di menu, pulsanti piccoli |
-| 14 | 56 | ruolo **Label**, didascalie, note |
-| 13 | 9 | tag di competenza, contatore del lightbox, conferma «Link copiato!» |
-| 12 | 5 | lingua, triangolino di «Leggi tutto» |
-| 11 | 6 | badge, contatore dell'oracolo, durata del video |
-| 10 | 1 | segno d'elenco dei temi di lezione |
-
-Fuori dalla scala restano **8 e 6px**, che non sono testo ma ornamenti:
-il separatore fra le lingue e il filetto del footer.
-Alcuni titoli usano `clamp()` e stanno fra questi valori.
+| px | dove |
+|---|---|
+| 46 | nome della Scuola sugli schermi bassi |
+| 32 | numero del giorno, conto alla rovescia, comandi del lightbox |
+| 25–29 | data della prossima lezione, anno aperto nella spirale, simboli dei pilastri e dell'oracolo |
+| 22–24 | frase della prima schermata, giorno degli eventi, nome dei conduttori accanto alla foto piccola |
+| 20 | logo, frase della prima schermata sul telefono, simboli dei comandi |
+| 18–19 | paragrafi lunghi da 900px in su (19), prima schermata sui telefoni bassi (18) |
+| 17 | sottotitoli di sezione, `.body-text` |
+| 16 | ruolo **Body** |
+| 15 | voci di menu, pulsanti piccoli |
+| 14 | ruolo **Label**, didascalie, note |
+| 13 | tag di competenza, badge, durata del video, contatori, «Leggi tutto» delle card del libro |
+| 12 | lingua, triangolini di «Leggi tutto» |
+| 8–11 | segni d'elenco e ornamenti, non testo |
 
 ### Misura di lettura
 
@@ -347,9 +365,10 @@ caratteri sul testo renderizzato, non fidarsi dell'unità.
 
 ### Font features
 
-I testi display usano cifre oldstyle e legature discrezionali
-(`"dlig" 1, "onum" 1`); badge, etichette e date usano cifre tabellari
-(`"tnum" 1`) per restare allineate in colonna.
+I file in `fonts/` non contengono `onum`, `dlig` né `ss01`: chiederli non ha
+effetto (erano nel CSS fino al dicembre 2026, senza che cambiasse niente). Le cifre tabellari
+(`font-variant-numeric: tabular-nums`) si usano dove i numeri si incolonnano o
+cambiano sul posto: badge, mesi degli eventi, contatore dell'oracolo.
 
 ### Named Rules
 
@@ -476,8 +495,8 @@ entrambi i bordi e l'ombra.
 
 ### Pulsanti
 
-- **`.btn-primary`**: fondo `--gold` pieno, testo `--bg`, Garamond 600 16px,
-  `letter-spacing: 0.04em`, raggio `sm`, padding `0.8rem 2rem`. Hover: il
+- **`.btn-primary`**: fondo `--gold` pieno, testo `--bg`, Garamond 600 18px,
+  lh 1.4, `letter-spacing: 0.01em`, raggio `sm`, padding `0.8rem 2rem`. Hover: il
   fondo passa a `--gold-light`.
 - **Allineamento**: i pulsanti a fine sezione e quelli che allungano un elenco
   (`.sezione-pagina`, `.gallery-toggle`) stanno a sinistra, sul
@@ -489,7 +508,7 @@ entrambi i bordi e l'ombra.
 
 ### Badge (`.badge`)
 
-11px, peso 500, `letter-spacing: 0.05em`, raggio `pill`, padding `3px 11px`.
+13px, peso 500, senza spaziatura, raggio `pill`, padding `3px 11px`.
 Quattro varianti: `.badge-gold` (fondo oro al 12%), `.badge-muted` («Svolta»,
 date da definire), `.badge-purple` e `.badge-green` (gli stessi colori dei tag
 di competenza). Oggi il sito usa le prime due.

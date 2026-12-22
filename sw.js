@@ -11,12 +11,12 @@
    MANUTENZIONE: i ?v= della lista CORE e VERSION li aggiorna
    node scripts/versione.js (impronta del contenuto di ogni file).
    ═══════════════════════════════════════════════════ */
-var VERSION = 'sc-cache-v155';
+var VERSION = 'sc-cache-v159';
 var CORE = [
   '/',
-  '/style.css?v=ec82b330',
+  '/style.css?v=875a8d27',
   '/passaggio.js?v=1c024a9c',
-  '/app.js?v=662bf16e',
+  '/app.js?v=8367eb40',
   '/lezioni.js?v=0f24d52e',
   '/data/citazioni.js?v=d93b9e6a',
   '/data/eventi.js?v=89a72091',

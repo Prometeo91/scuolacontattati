@@ -14,6 +14,8 @@
   src: url('../fonts/eb-garamond-latin-400-italic.woff2') format('woff2'); }
 @font-face { font-family:'Inter'; font-weight:400; font-style:normal; font-display:swap;
   src: url('../fonts/inter-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family:'Inter'; font-weight:400; font-style:italic; font-display:swap;
+  src: url('../fonts/inter-latin-400-italic.woff2') format('woff2'); }
 @font-face { font-family:'Inter'; font-weight:500; font-style:normal; font-display:swap;
   src: url('../fonts/inter-latin-500-normal.woff2') format('woff2'); }
 @font-face { font-family:'Inter'; font-weight:600; font-style:normal; font-display:swap;
@@ -33,6 +35,14 @@
   --border-hover: rgba(var(--gold-rgb),0.4);
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-display: 'EB Garamond', Georgia, serif;
+  /* I ruoli del Garamond, gli stessi di style.css: a parità di pixel il Garamond
+     si legge come un Inter più piccolo di un quarto, quindi un titolo sta sempre
+     sopra il testo che introduce e nessun Garamond scende sotto i 18px */
+  --fs-blocco: clamp(26px, 3.2vw, 30px);
+  --fs-titolo: 22px;
+  --fs-voce: 20px;
+  --fs-citazione: 20px;
+  --fs-pulsante: 18px;
   --on-gold: #1a1000;
   /* Mappa dell'Enneagramma: energia carica (verde) e scarica (rossa) */
   --ok-rgb: 40,160,80;
@@ -167,6 +177,10 @@ nav.topnav {
 .theme-toggle:hover { border-color: var(--border-hover); color: var(--gold); background: var(--surface); }
 .theme-toggle-icon { display: inline-flex; line-height: 1; }
 
+@media (min-width: 900px) { :root { --fs-titolo: 24px; --fs-voce: 21px; --fs-citazione: 22px; } }
+:is(h1, h2, h3, h4, h5, .sp-domanda, .btn-test, .temp-more summary):not(.scena *) { text-wrap: balance; }
+:is(p, li, legend):not(.scena *) { text-wrap: pretty; }
+
 /* MAIN */
 main {
   max-width: 760px; margin: 0 auto;
@@ -192,8 +206,8 @@ h1.page-title {
 }
 .page-sub {
   font-family: var(--font-display); font-style: italic;
-  font-size: 18px; color: var(--gold-light);
-  margin-bottom: 2.5rem; letter-spacing: 0.01em;
+  font-size: var(--fs-citazione); line-height: 1.45; color: var(--gold-light);
+  margin-bottom: 2.5rem;
 }
 .page-updated {
   font-family: var(--font-sans); font-size: 14px;
@@ -202,17 +216,16 @@ h1.page-title {
 }
 
 h2 {
-  font-family: var(--font-display); font-size: 26px; font-weight: 600;
+  font-family: var(--font-display); font-size: var(--fs-blocco); font-weight: 600;
   color: var(--gold-light); margin-top: 2.75rem; margin-bottom: 1rem;
-  letter-spacing: 0.01em; line-height: 1.3;
+  line-height: 1.25;
   display: flex; align-items: baseline; gap: 0.75rem;
 }
 
 
 h3 {
-  font-family: var(--font-display); font-size: 19px; font-weight: 600;
+  font-family: var(--font-display); font-size: var(--fs-titolo); font-weight: 600; line-height: 1.25;
   color: var(--text); margin-top: 1.5rem; margin-bottom: 0.5rem;
-  letter-spacing: 0.01em;
 }
 
 p {
@@ -258,7 +271,7 @@ ol li::marker { color: var(--gold); font-family: var(--font-display); font-style
 /* «Available in Italian for now» nelle pagine inglesi: è il primo titolo
    sotto l'h1, quindi un h2, con l'aspetto degli h3 */
 .info-card > h2 {
-  display: block; margin: 0 0 0.5rem; font-size: 19px; line-height: inherit;
+  display: block; margin: 0 0 0.5rem; font-size: var(--fs-titolo);
   color: var(--text);
 }
 .info-card p:last-child { margin-bottom: 0; }
@@ -346,10 +359,10 @@ a:focus-visible, button:focus-visible {
 .test-section h2 { margin-top: 0; margin-bottom: 0.25rem; }
 .test-section-sub {
   font-family: var(--font-display); font-style: italic;
-  font-size: 17px; color: var(--gold-light); margin-bottom: 0.25rem;
+  font-size: var(--fs-citazione); line-height: 1.45; color: var(--gold-light); margin-bottom: 0.5rem;
 }
 .test-section-note { font-size: 14px; color: var(--text-muted); margin-bottom: 1rem; }
-.test-center { font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--text); margin: 1.5rem 0 0.5rem; }
+.test-center { font-family: var(--font-display); font-size: var(--fs-titolo); font-weight: 600; line-height: 1.25; color: var(--text); margin: 1.5rem 0 0.5rem; }
 
 /* ogni domanda è una scheda piena, senza bordo: il bordo dorato segna quella
    scelta (frasi da spuntare) o quella ancora da compilare (.missing) */
@@ -423,9 +436,10 @@ h2 .el-glyph { margin-right: 0.1em; }
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
   padding: 0.8rem 2rem; border-radius: var(--radius-sm); border: none; cursor: pointer;
   background: var(--gold); color: var(--on-gold);
-  font-family: var(--font-display); font-size: 16px; font-weight: 600; letter-spacing: 0.04em;
+  font-family: var(--font-display); font-size: var(--fs-pulsante); font-weight: 600; line-height: 1.4; letter-spacing: 0.01em;
   transition: background 0.25s ease, border-color 0.25s ease, transform 0.16s ease;
 }
+@media (max-width: 480px) { .btn-test { padding-inline: 1.25rem; } }
 .btn-test[hidden] { display: none; }
 .btn-test:hover { background: var(--gold-light); }
 .btn-test:active { transform: scale(0.97); }
@@ -450,7 +464,7 @@ h2 .el-glyph { margin-right: 0.1em; }
 .result-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
 .test-closing {
   margin-top: 2rem; text-align: center;
-  font-family: var(--font-display); font-style: italic; font-size: 19px; color: var(--gold-light);
+  font-family: var(--font-display); font-style: italic; font-size: var(--fs-citazione); line-height: 1.5; color: var(--gold-light);
 }
 .test-key p, .test-key li { font-size: 16px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -482,7 +496,7 @@ a.btn-test-ghost:hover { color: var(--gold-light); }
 .el-card { padding: 0.9rem 1.1rem 1rem; border-radius: 14px; border: 0.5px solid var(--border); background: var(--card-soft); }
 .el-card.off { border-color: var(--border-hover); }
 .el-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
-.el-name { display: inline-flex; align-items: center; gap: 0.4em; font-family: var(--font-display); font-size: 21px; font-weight: 600; color: var(--text); }
+.el-name { display: inline-flex; align-items: center; gap: 0.4em; font-family: var(--font-display); font-size: var(--fs-titolo); line-height: 1.25; font-weight: 600; color: var(--text); }
 .el-card.off .el-name { color: var(--gold-light); }
 .el-status { font-size: 14px; color: var(--text-muted); }
 .el-bars { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.5rem 0.65rem; align-items: center; font-size: 14px; color: var(--text-muted); }
@@ -495,20 +509,20 @@ a.btn-test-ghost:hover { color: var(--gold-light); }
 
 /* Profilo temperamentale */
 .temp-profiles { margin-top: 2.5rem; }
-.temp-profiles > h3 { font-size: 24px; line-height: 1.3; color: var(--gold-light); margin-bottom: 0.5rem; }
-h4.temp-group { margin: 1.75rem 0 0.25rem; font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--text); }
+.temp-profiles > h3 { font-size: var(--fs-blocco); line-height: 1.2; color: var(--gold-light); margin-bottom: 0.5rem; }
+h4.temp-group { margin: 1.75rem 0 0.6rem; font-family: var(--font-display); font-size: var(--fs-titolo); line-height: 1.25; font-weight: 600; color: var(--text); }
 .temp-profile { margin: 0.75rem 0 1.5rem; padding: 1.1rem 1.25rem; border-radius: 14px; border: 0.5px solid var(--border); }
 .temp-profile p { font-size: 16px; }
 .temp-profile p:last-child { margin-bottom: 0; }
-h5.temp-profile-title { margin: 0 0 0.25rem; font-family: var(--font-display); font-size: 21px; font-weight: 600; color: var(--gold-light); }
-.temp-profile-sub { font-family: var(--font-display); font-style: italic; color: var(--gold-light); margin-bottom: 0.75rem; }
+h5.temp-profile-title { margin: 0 0 0.35rem; font-family: var(--font-display); font-size: var(--fs-titolo); line-height: 1.25; font-weight: 600; color: var(--gold-light); }
+.temp-profile .temp-profile-sub { font-family: var(--font-display); font-style: italic; font-size: var(--fs-citazione); line-height: 1.45; color: var(--gold-light); margin-bottom: 0.75rem; }
 .temp-work { margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 10px; background: var(--surface); }
 .temp-work .temp-work-label { margin: 0 0 0.35rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--gold); }
 .temp-more { padding: 0; }
 .temp-more summary {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px;
   padding: 0.7rem 1.25rem; cursor: pointer; list-style: none;
-  font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--gold-light);
+  font-family: var(--font-display); font-size: var(--fs-voce); line-height: 1.3; font-weight: 600; color: var(--gold-light);
 }
 .temp-more summary::-webkit-details-marker { display: none; }
 .temp-more summary::after { content: '+'; font-family: var(--font-sans); font-weight: 400; color: var(--gold); }
@@ -578,7 +592,7 @@ h5.temp-profile-title { margin: 0 0 0.25rem; font-family: var(--font-display); f
 .q-text { flex: 1; font-size: 17px; line-height: 1.5; color: var(--text); }
 .q-check:has(input:checked) { border-color: var(--gold); background: rgba(var(--gold-rgb), 0.2); }
 .enn-focus { padding: 0.9rem 1.1rem; border-radius: 14px; border: 0.5px solid var(--border); }
-.enn-focus strong { font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--gold-light); }
+.enn-focus strong { font-family: var(--font-display); font-size: var(--fs-titolo); font-weight: 600; color: var(--gold-light); }
 .temp-more > p { margin-top: 0.25rem; }
 .temp-more-pct { white-space: nowrap; }
 .stato.su, .enn-equilibrio.su { color: var(--ok-text); }
@@ -588,7 +602,7 @@ h5.temp-profile-title { margin: 0 0 0.25rem; font-family: var(--font-display); f
 .tri-guide, .enn-guide { margin-top: 2rem; }
 .tri-guide-lead { color: var(--text); }
 .tri-guide li, .enn-guide li { font-size: 16px; margin-bottom: 0.5rem; }
-.tri-guide h3, .enn-guide h4 { margin: 1.75rem 0 0.4rem; font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--text); letter-spacing: normal; }
+.tri-guide h3, .enn-guide h4 { margin: 1.75rem 0 0.4rem; font-family: var(--font-display); font-size: var(--fs-titolo); line-height: 1.25; font-weight: 600; color: var(--text); }
 /* i titoli della guida stanno direttamente nel riquadro: stesso rientro degli altri figli di .temp-more */
 .enn-guide .temp-more > h4 { margin-left: 1.25rem; margin-right: 1.25rem; }
 .tri-center.low h3 { color: var(--gold-light); }
@@ -597,7 +611,7 @@ h5.temp-profile-title { margin: 0 0 0.25rem; font-family: var(--font-display); f
 
 /* Sette Raggi: due test in una pagina e, in fondo, il dialogo fra i due risultati */
 .raggi-panel, .raggi-dialogo { margin-top: 4rem; padding-top: 0.5rem; border-top: 0.5px solid var(--border); }
-h2.raggi-titolo { font-size: 30px; margin-bottom: 0.25rem; }
+h2.raggi-titolo { font-size: clamp(30px, 4vw, 36px); line-height: 1.2; margin-bottom: 0.25rem; }
 .raggi-panel > .page-sub { margin-bottom: 1.25rem; }
 .raggi-panel > form { margin-top: 2rem; }
 h5.raggi-h { margin: 1.25rem 0 0.35rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--gold); }
@@ -617,17 +631,17 @@ h5.raggi-h { margin: 1.25rem 0 0.35rem; font-family: var(--font-sans); font-size
 /* Percezione, Motivazione e Servizio: una riga per voce, titolo a sinistra */
 .raggi-tre { margin: 1rem 0 1.25rem; border-top: 0.5px solid var(--border); }
 .raggi-tre > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 0.75rem; padding: 0.8rem 0; border-bottom: 0.5px solid var(--border); }
-.raggi-tre h5.raggi-h { margin: 0; font-family: var(--font-display); font-size: 21px; line-height: 1.35; color: var(--rg-t, var(--gold-light)); }
+.raggi-tre h5.raggi-h { margin: 0; font-family: var(--font-display); font-size: var(--fs-voce); line-height: 1.35; color: var(--rg-t, var(--gold-light)); }
 .raggi-tre ul { margin: 0; padding: 0; list-style: none; }
 .raggi-tre li::marker { content: none; }
-.raggi-motto { font-family: var(--font-display); font-style: italic; font-size: 21px !important; line-height: 1.4; color: var(--gold-light); }
+.raggi-motto { font-family: var(--font-display); font-style: italic; font-size: var(--fs-citazione) !important; line-height: 1.45; color: var(--gold-light); }
 /* i due esiti affiancati anche su telefono: è il confronto che conta */
 .raggi-coppia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 1.5rem 0; border: 0.5px solid var(--border-hover); border-radius: 14px; }
 .raggi-coppia .temp-profile { margin: 0; padding: 1.1rem 0.9rem 1.2rem; border: 0; border-radius: 0; }
 .raggi-coppia .temp-profile + .temp-profile { border-left: 0.5px solid var(--border-hover); }
 .raggi-coppia p { font-size: 16px; line-height: 1.55; margin-bottom: 0.4rem; }
 /* domanda di spareggio fra i raggi alla pari (vedi chiedi in test.js) */
-.sp-domanda { font-family: var(--font-display); font-weight: 500; font-size: 22px; line-height: 1.35; color: var(--text); margin: 1.5rem 0 0.5rem; }
+.sp-domanda { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-titolo); line-height: 1.3; color: var(--text); margin: 1.5rem 0 0.5rem; }
 .test-spareggio .result-buttons { margin-bottom: 0.75rem; }
 /* pulsante dell'immagine con i due raggi: nascosto finché manca un esito, e allora non deve lasciare spazio */
 .raggi-coppia + .result-buttons { margin: 0; }
@@ -636,7 +650,7 @@ h5.raggi-h { margin: 1.25rem 0 0.35rem; font-family: var(--font-sans); font-size
 .raggi-esito-num small { font-size: 20px; }
 .raggi-esito + .raggi-esito { margin-top: 1rem; padding-top: 0.5rem; border-top: 0.5px solid var(--border); }
 .raggi-coppia .temp-work-label { margin: 0 0 0.35rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--gold); }
-.raggi-coppia strong { font-family: var(--font-display); font-size: 21px; font-weight: 600; color: var(--gold-light); }
+.raggi-coppia strong { font-family: var(--font-display); font-size: var(--fs-voce); font-weight: 600; color: var(--gold-light); }
 .raggi-dialogo li { font-size: 16px; margin-bottom: 0.4rem; }
 @media (max-width: 359px) {
   .raggi-tre > div { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
@@ -646,7 +660,7 @@ h5.raggi-h { margin: 1.25rem 0 0.35rem; font-family: var(--font-sans); font-size
   /* risultati, guide e inviti alla consulenza di tutti i test: vale per il testo
      senza classe, chi ha una classe propria (note, etichette, stati) tiene la sua misura */
   .test-result :is(.temp-profile, .temp-profiles, .enn-guide, .tri-guide, .excess-desc, [data-role="detail"]) :is(p, li):not([class]),
-  .test-result :is(.enn-focus, .temp-profile-sub, .tri-guide-lead, .tri-guide-consult),
+  .test-result :is(.enn-focus, .tri-guide-lead, .tri-guide-consult),
   .test-consult p,
   .raggi-panel > p:not(.page-sub), .test-chiuso p, .test-spareggio > p:not(.test-scale-note) { font-size: 19px; line-height: 1.7; }
   .raggi-dialogo > p:not(.test-scale-note), .raggi-dialogo > ol li { font-size: 19px; line-height: 1.7; }
