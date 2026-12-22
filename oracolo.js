@@ -213,7 +213,7 @@
   /* ── col dito: le lettere seguono il trascinamento (col mouse no, serve a selezionare) ── */
   var dito=null;
   carta.addEventListener('pointerdown',function(e){
-    if(e.pointerType==='mouse'||!e.isPrimary||viaggio||calmo.matches)return;
+    if(e.pointerType==='mouse'||!e.isPrimary||calmo.matches)return;
     dito={id:e.pointerId,x:e.clientX,y:e.clientY,v:0,ux:e.clientX,ut:e.timeStamp,preso:false};
   });
   carta.addEventListener('pointermove',function(e){
@@ -221,6 +221,8 @@
     var dx=e.clientX-dito.x;
     if(!dito.preso){
       if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(e.clientY-dito.y)*1.2)return;
+      /* le lettere sono già in viaggio: un altro colpo vale come il pulsante */
+      if(viaggio){dito=null; cambia(dx<0); return;}
       dito.preso=true; dito.avanti=dx<0; dito.x=e.clientX; dx=0;
       dito.fermo=!dito.avanti&&pos<1;
       apri(dito.fermo?estrai():dito.avanti?estrai():viste[pos-1]);

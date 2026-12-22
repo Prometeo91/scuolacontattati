@@ -367,7 +367,7 @@
     if(attiva===corrente){ferma('x'); ferma('y'); ferma('s');}
     if(c.n===1&&M.s.p<=1.02)ferma('k'); else M.k.a=corrente;
     gesto={tipo:c.n===2?'pizzico':M.s.p>1.02?'sposta':'attesa', x0:c.x, y0:c.y, d0:c.d,
-      x:M.x.p, y:M.y.p, s:M.s.p, k:M.k.p, da:Math.round(M.k.p), orme:[{t:t,x:c.x,y:c.y}], mosso:gesto?gesto.mosso:false};
+      x:M.x.p, y:M.y.p, s:M.s.p, k:M.k.p, da:corrente, orme:[{t:t,x:c.x,y:c.y}], mosso:gesto?gesto.mosso:false};
   }
   scena.addEventListener('pointerdown',function(e){
     if(fase!=='aperta'||e.button>0||Object.keys(dita).length>1)return;
@@ -433,8 +433,11 @@
     }
     tocco=null; W=15;
     if(g.tipo==='sfoglia'){
-      var k=entro(Math.round(M.k.p-v.x*0.2/V.passo),g.da-1,g.da+1);
-      vai(k); M.k.v=-v.x/V.passo; return;
+      /* un colpo di dito vale sempre una foto, anche se la precedente sta ancora
+         arrivando, e un colpo all'indietro annulla; trascinando piano conta
+         dove ci si ferma */
+      var u=g.orme[g.orme.length-1], o=Math.abs(v.x)<250?M.k.p-g.da:(u.x-g.x0)*v.x>0?-v.x:0;
+      vai(g.da+(Math.abs(o)>0.3?(o>0?1:-1):0)); M.k.v=-v.x/V.passo; return;
     }
     if(g.tipo==='congeda'){
       var dy=y-g.y0, verso=dy<0?-1:1;

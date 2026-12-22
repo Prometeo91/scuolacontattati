@@ -408,7 +408,7 @@ document.addEventListener('DOMContentLoaded', function() {
       var sp=document.getElementById('spirale'); if(!sp)return;
       var tela=sp.querySelector('canvas'), g=tela.getContext&&tela.getContext('2d'); if(!g)return;
       var K=1.62, TAU=Math.PI*2, calmo=matchMedia('(prefers-reduced-motion: reduce)');
-      var righe=[].slice.call(sp.querySelectorAll('li')), testi=[].slice.call(sp.querySelectorAll('.sp-nota, .sp-ciclo, li'));
+      var elenco=sp.querySelector('.sp-elenco'), righe=[].slice.call(sp.querySelectorAll('li')), testi=[].slice.call(sp.querySelectorAll('.sp-nota, .sp-ciclo, li'));
       var anni=[L1,L2,L3,L4,L5,L6,L7].map(function(lista){
         var pross=null, L=lista.map(function(l){
           var d=l.day&&l.month&&l.year?new Date(l.year,l.month-1,l.day):null, x={l:l,fatta:!!d&&stato(l.day,l.month,l.year)==='passata',d:d};
@@ -418,7 +418,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if(pross)pross.prossima=true;
         return L;
       });
-      var toni, INK, CARTA, W=0, H=0, R=1, X=0, Y=0, C=8, u=1, attivo=1, giro=0;
+      var toni, INK, CARTA, W=0, H=0, riservata=0, R=1, X=0, Y=0, C=8, u=1, attivo=1, giro=0;
       var scelta=null, sotto=null, alone=0, cresce=0;  /* lezione scelta, quella sotto il mouse, anello che si apre */
       /* tinta delle scritte e della linea sopra il tono n */
       function sopra(n){return n<3?INK:CARTA;}
@@ -448,6 +448,10 @@ document.addEventListener('DOMContentLoaded', function() {
           if(n<u-2)continue;
           g.beginPath(); traccia(n-1,n); g.closePath(); g.fillStyle=toni[n]; g.fill();
         }
+        /* il corpo è uno solo e i numeri si ingrandiscono con la scala: con un corpo
+           diverso a ogni fotogramma il browser rifà il carattere, e su un telefono
+           lento era il 70% del tempo */
+        g.font='500 100px "EB Garamond", serif'; g.textAlign='center';
         for(n=1;n<=7;n++){
           var z=Math.min(1.15,Math.pow(K,u-n)), L=anni[n-1]; if(n<u-1.2)continue;
           g.strokeStyle=sopra(n-1);
@@ -465,24 +469,41 @@ document.addEventListener('DOMContentLoaded', function() {
           }
           /* il numero sta a metà della fascia del suo giro */
           var s=n-0.885, f=(raggio(s-u+1)+raggio(s-u+2))/2, c=0.42*f, ang=(s-0.25)*TAU;
-          if(c>5){g.font='500 '+c+'px "EB Garamond", serif'; g.textAlign='center'; g.fillStyle=sopra(n); g.fillText(n,X+f*Math.cos(ang),Y+f*Math.sin(ang)+c*0.32);}
+          if(c>5){g.save(); g.translate(X+f*Math.cos(ang),Y+f*Math.sin(ang)); g.scale(c/100,c/100); g.fillStyle=sopra(n); g.fillText(n,0,32); g.restore();}
         }
+        tinge();
+      }
+      /* le scritte dell'elenco prendono il colore che si legge sul tono che hanno sotto */
+      function tinge(){
         var q=sp.getBoundingClientRect();
         testi.map(function(t){var b=t.getBoundingClientRect(); return tono(b.left-q.left+60,b.top-q.top+24)<3;})
           .forEach(function(ink,i){testi[i].classList.toggle('ink',ink); testi[i].classList.toggle('carta',!ink);});
       }
-      /* l'altezza va a scatti di 64px: mentre una riga si apre il canvas non si rifà */
+      /* Il blocco è alto quanto serve all'anno con più testo: aprendo una riga la
+         pagina sotto sta ferma. Prima si spostava di qualche pixel a ogni
+         fotogramma, e su un telefono lento ridisegnarla tutta lasciava alla
+         spirale 8 fotogrammi al secondo. */
+      function riserva(){
+        var su=attivo-1, h=0;
+        elenco.style.minHeight=''; sp.classList.add('sp-misura');
+        function apri(i){righe.forEach(function(li,j){li.classList.toggle('su',i===j);}); return Math.ceil(elenco.getBoundingClientRect().height);}
+        righe.forEach(function(li,i){h=Math.max(h,apri(i));});
+        apri(su); sp.classList.remove('sp-misura'); elenco.style.minHeight=h+'px'; riservata=h;
+      }
+      /* La tela va a scatti di 64px e a parità di larghezza cresce soltanto
+         (l'avanzo è tagliato da .sp). Se resta quella basta ricolorare le scritte
+         che si sono spostate, e mentre si gira ci pensa il fotogramma dopo. */
       function misura(){
-        var largo=innerWidth>=900, w=sp.clientWidth, h=Math.ceil(sp.clientHeight/64)*64; if(!w)return;
-        if(w!==W)righe.forEach(libera);  /* testi più larghi o più stretti: l'altezza riservata non vale più */
-        if(w!==W||h!==H){
-          var dpr=Math.min(2,window.devicePixelRatio||1);
-          W=w; H=h; tela.width=Math.round(w*dpr); tela.height=Math.round(h*dpr);
-          tela.style.width=w+'px'; tela.style.height=h+'px'; g.setTransform(dpr,0,0,dpr,0,0);
-          R=largo?W*0.255:Math.min(W,480)*0.45; X=largo?R:W/2; Y=largo?R*1.3:R+22;
-          /* a mezzo giro la linea già passata è sotto il bordo: non attraversa l'elenco */
-          C=2*(2*Math.log(H*1.15/R)/Math.log(K)-1);
-        }
+        var largo=innerWidth>=900, w=sp.clientWidth, h; if(!w)return;
+        if(w!==W){righe.forEach(libera); riserva();}  /* testi più larghi o più stretti: le altezze riservate non valgono più */
+        h=Math.ceil(sp.clientHeight/64)*64;
+        if(w===W&&h<=H){if(!giro)tinge(); return;}
+        var dpr=Math.min(2,window.devicePixelRatio||1);
+        W=w; H=h; tela.width=Math.round(w*dpr); tela.height=Math.round(h*dpr);
+        tela.style.width=w+'px'; tela.style.height=h+'px'; g.setTransform(dpr,0,0,dpr,0,0);
+        R=largo?W*0.255:Math.min(W,480)*0.45; X=largo?R:W/2; Y=largo?R*1.3:R+22;
+        /* a mezzo giro la linea già passata è sotto il bordo: non attraversa l'elenco */
+        C=2*(2*Math.log(H*1.15/R)/Math.log(K)-1);
         disegna();
       }
       /* La lezione di un punto si legge nella riga del suo anno, al posto dello
@@ -506,12 +527,12 @@ document.addEventListener('DOMContentLoaded', function() {
         box.firstChild.textContent=SC_T.lezione+' '+toRoman(x.l.num)+(x.d?' · '+x.l.day+' '+(SC_EN?m:m.toLowerCase())+' '+x.l.year:'');
         box.lastChild.textContent=t||''; box.lastChild.hidden=!t;
       }
-      function libera(li){li.querySelector('.sp-det > div').style.height='';}
+      function libera(li){li.querySelector('.sp-det > div').style.removeProperty('--alto');}
       function scegli(x){
         if(x===scelta)return;
         var li=righe[attivo-1], det=li.querySelector('.sp-det > div'), da=det.offsetHeight, a=0;
         libera(li);
-        if(x){anni[attivo-1].forEach(function(y){scrivi(li,y); a=Math.max(a,det.scrollHeight);}); det.style.height=a+'px';}
+        if(x){anni[attivo-1].forEach(function(y){scrivi(li,y); a=Math.max(a,det.scrollHeight);}); det.style.setProperty('--alto',a+'px'); elenco.style.height='';}
         scrivi(li,x); a=a||det.offsetHeight; scelta=x;
         if(da&&a!==da&&det.animate&&!calmo.matches)det.animate([{height:da+'px'},{height:a+'px'}],{duration:450,easing:'cubic-bezier(0.23,1,0.32,1)'});
         cancelAnimationFrame(cresce);
@@ -533,19 +554,24 @@ document.addEventListener('DOMContentLoaded', function() {
         return m;
       }
       function vai(n){
-        scegli(null);
-        if(n===attivo)return;
-        attivo=n; cancelAnimationFrame(giro);
+        if(n===attivo){scegli(null); return;}
+        /* la lezione che si leggeva resta scritta finché la sua riga si chiude */
+        var prima=righe[attivo-1];
+        if(!scelta)elenco.style.height=riservata+'px';  /* i titoli che cambiano corpo vanno a capo a metà strada */
+        scelta=null; cancelAnimationFrame(cresce); libera(prima); scrivi(righe[n-1],null);
+        setTimeout(function(){if(!prima.classList.contains('su'))scrivi(prima,null);},calmo.matches?0:500);
+        attivo=n; cancelAnimationFrame(giro); giro=0;
         righe.forEach(function(li,i){
           li.classList.toggle('su',i===n-1);
           li.querySelector('button').setAttribute('aria-expanded',i===n-1?'true':'false');
         });
-        if(calmo.matches){u=n; disegna(); return;}
+        if(calmo.matches){u=n; elenco.style.height=''; disegna(); return;}
         var da=u, t0=performance.now(), T=Math.min(1900,1000+260*(Math.abs(n-da)-1));
         giro=requestAnimationFrame(function passo(t){
           var x=Math.min(1,Math.max(0,(t-t0)/T));
           u=da+(n-da)*(x<0.5?4*x*x*x:1-Math.pow(2-2*x,3)/2);
-          disegna(); if(x<1)giro=requestAnimationFrame(passo);
+          disegna(); giro=x<1?requestAnimationFrame(passo):0;
+          if(!giro)elenco.style.height='';
         });
       }
       righe.forEach(function(li,i){li.querySelector('button').addEventListener('click',function(){vai(i+1);});});
@@ -567,7 +593,10 @@ document.addEventListener('DOMContentLoaded', function() {
       function parti(){
         colori(); misura();
         if(window.ResizeObserver)new ResizeObserver(misura).observe(sp); else addEventListener('resize',misura);
-        if(document.fonts)document.fonts.load('500 40px "EB Garamond"').then(disegna);
+        /* arrivati i caratteri le righe vanno a capo altrove: l'altezza si rimisura */
+        if(document.fonts)Promise.all(['500','600'].map(function(p){return document.fonts.load(p+' 40px "EB Garamond"');})).then(function(){
+          if(!giro&&!scelta&&W)riserva(); disegna();
+        });
         new MutationObserver(function(){colori(); disegna();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
       }
       if(!window.IntersectionObserver){parti();return;}
