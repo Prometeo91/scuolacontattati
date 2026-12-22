@@ -173,7 +173,7 @@ Tema chiaro: `--text: #2a1f08`, `--text-muted: #5a4a3a`,
 ### Neutral — Superfici
 
 - **Notte** (`#0d0b1a`, `--bg`): fondo pagina del tema scuro.
-- **Pergamena** (`--bg-1: #f8f2e6`, `--bg-2: #ede4d0`, `--bg: #f5f0e8`):
+- **Pergamena** (`--bg-1: #f8f2e6`, `--bg-2: #f1e5c9`, `--bg: #f5f0e8`):
   fondo del tema chiaro, costruito come gradiente avorio caldo.
 - **Velo** (`rgba(255,255,255,0.04)`, `--surface`): fondo di pulsanti e
   campi, una trasparenza e non un colore pieno.
@@ -231,7 +231,9 @@ blocco.
   diverso apposta: un rosso che significa «errore» non va usato come colore
   di un archetipo, e viceversa.
 
-Contrasto misurato fra 5:1 e 11,7:1 in entrambi i temi.
+Contrasto misurato sulla scheda in cui stanno (`.book-content-card`): fra 4,9:1 e
+5,9:1 in Pergamena, fra 6:1 e 10,9:1 nello scuro. In Pergamena Urano sta bene solo
+lì: sul fondo pagina scende a 4,46:1 e sulla fascia a 4,05:1.
 
 Il titolo e il sottotitolo sulla copertina del video hanno colori che non
 cambiano col tema (`--on-photo` e bianco all'85%): sotto c'è una foto scura
@@ -264,7 +266,7 @@ bassa opacità su pergamena diventa color fango. Lo stesso per
 
 **Le tinte di base.** I colori che non cambiano col tema (bianco e nero delle
 ombre, i veli sul cielo e sulla copertina del video, i bruni delle ombre e
-dei bordi di Pergamena, il verde di WhatsApp, il rosso del conto alla
+dei bordi di Pergamena, il verde di WhatsApp, la tinta rossa del conto alla
 rovescia) stanno in fondo a `:root`, quasi tutti come canali RGB:
 `rgba(var(--umber-rgb), 0.07)`, `rgba(var(--bronze-rgb), 0.3)`. Quelli che
 servono solo alle regole del tema chiaro (`--gold-ink`, `--bg-3`,
