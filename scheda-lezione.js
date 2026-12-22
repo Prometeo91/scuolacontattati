@@ -17,18 +17,23 @@
    dove si trova e la molla riparte dalla velocità del dito. Con «riduci
    movimento» le molle saltano all'arrivo e resta una dissolvenza.
 
+   Un tema che torna in altri anni (data/fili.js) è in oro: toccandolo la spirale
+   si srotola fino a mostrare i sette anni e un filo unisce le lezioni in cui
+   torna. Scegliendone una si riavvolge su quella. Trascinando in giù si riavvolge
+   insieme al dito.
+
    Ogni lezione ha il suo indirizzo (#anno-5-2). Aprendo una riga si aggiunge una
-   voce alla cronologia: il tasto Indietro del telefono chiude la scheda. Chi
-   arriva da un link la trova già aperta e ferma. */
+   voce alla cronologia: il tasto Indietro del telefono chiude la scheda, e con un
+   filo aperto torna prima alla lezione. Chi arriva da un link la trova già aperta e ferma. */
 document.addEventListener('DOMContentLoaded',function(){
   var cal=window.SC_CAL, tab=document.getElementById('anno-tabs');
   if(!cal||!tab||typeof L1==='undefined'||!window.HTMLDialogElement)return;
   var T=SC_EN?{
     chiudi:'Close', prec:'Previous lesson', succ:'Next lesson', precEsp:'Previous seminar', succEsp:'Next seminar',
-    dove:'Year {a}, lesson {n}', esp:'Experiential seminar', senzaData:'Date to be set', prossima:'Next lesson, {o}', ore:'{o}'
+    dove:'Year {a}, lesson {n}', legenda:'The themes in gold come back in other lessons: the dots show in which of the seven years.', torna:'Back to the lesson', in_:'In {n} lessons, in years {a}', e:' and ', qui:'{d}: you are here', filo:'The thread: {n}. {q}', esp:'Experiential seminar', senzaData:'Date to be set', prossima:'Next lesson, {o}', ore:'{o}'
   }:{
     chiudi:'Chiudi', prec:'Lezione precedente', succ:'Lezione successiva', precEsp:'Seminario precedente', succEsp:'Seminario successivo',
-    dove:'{a}° Anno, lezione {n}', esp:'Seminario esperienziale', senzaData:'Data da definire', prossima:'Prossima lezione, ore {o}', ore:'Ore {o}'
+    dove:'{a}° Anno, lezione {n}', legenda:'I temi in oro tornano in altre lezioni: i puntini dicono in quali dei sette anni.', torna:'Torna alla lezione', in_:'In {n} lezioni, nel {a} anno', e:' e ', qui:'{d}: sei qui', filo:'Il filo: {n}. {q}', esp:'Seminario esperienziale', senzaData:'Data da definire', prossima:'Prossima lezione, ore {o}', ore:'Ore {o}'
   };
   var html=document.documentElement, TAU=Math.PI*2, K=1.62;
   var calmo=matchMedia('(prefers-reduced-motion: reduce)');
@@ -54,6 +59,18 @@ document.addEventListener('DOMContentLoaded',function(){
     if(x.l.titolo){x.riga.removeAttribute('aria-expanded'); x.riga.setAttribute('aria-haspopup','dialog');}
     var p=x.riga.querySelector('.detail-pill'); if(p)p.textContent=SC_T.temi;
   });
+  /* i fili (data/fili.js): per ogni tema quello di cui fa parte, per ogni filo le sue
+     lezioni in ordine, ciascuna con i posti dei temi nel suo elenco */
+  var filoDi={};
+  (window.SC_FILI||[]).forEach(function(f){
+    var t={nome:f[SC_EN?1:0], nodi:[]};
+    corso.forEach(function(x){
+      var k=[]; (x.l.temi||[]).forEach(function(q,i){var id=x.anno+'-'+(x.i+1)+' '+q; if(f[2].indexOf(id)>=0){k.push(i); filoDi[id]=t;}});
+      if(k.length)t.nodi.push({x:x, k:k});
+    });
+    t.anni=t.nodi.map(function(n){return n.x.anno;}).filter(function(a,i,l){return l.indexOf(a)===i;});
+  });
+  function filoDelTema(x,i){return filoDi[x.anno+'-'+(x.i+1)+' '+(x.l.temi||[])[i]];}
   function trova(anno,n){
     return corso.concat(esperienze).filter(function(x){return String(x.anno)===String(anno)&&x.i===n-1;})[0];
   }
@@ -62,21 +79,22 @@ document.addEventListener('DOMContentLoaded',function(){
   function icona(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="'+d+'"/></svg>';}
   var fin=document.createElement('dialog');
   fin.className='sl';
-  fin.innerHTML='<div class="sl-velo"></div><div class="sl-foglio"><canvas class="sl-tela" aria-hidden="true"></canvas><div class="sl-tinta"></div>'+
+  fin.innerHTML='<div class="sl-velo"></div><div class="sl-foglio"><canvas class="sl-tela" aria-hidden="true"></canvas><div class="sl-tinta"></div><div class="sl-fondo"></div>'+
     '<article class="sl-pag"></article><article class="sl-pag"></article><article class="sl-pag"></article>'+
+    '<div class="sl-filo" role="group" tabindex="-1"></div><div class="sl-parole" aria-hidden="true"></div>'+
     '<button class="sl-chiudi" type="button" aria-label="'+T.chiudi+'">'+icona('M6 6l12 12M18 6L6 18')+'</button></div>'+
     '<p class="sl-voce" aria-live="polite"></p>';
   document.body.appendChild(fin);
   function pezzo(c){return fin.querySelector('.sl-'+c);}
-  var velo=pezzo('velo'), foglio=pezzo('foglio'), tela=pezzo('tela'), tinta=pezzo('tinta'), voce=pezzo('voce'), g=tela.getContext('2d');
+  var velo=pezzo('velo'), foglio=pezzo('foglio'), tela=pezzo('tela'), tinta=pezzo('tinta'), voce=pezzo('voce'), fondo_=pezzo('fondo'), pan=pezzo('filo'), strato=pezzo('parole'), g=tela.getContext('2d');
   var pagine=[].map.call(fin.querySelectorAll('.sl-pag'),function(el){return {el:el, x:null};});
 
   /* ── molle: a apre (1) e chiude (0), k è il posto nella fila, y e s spostano e
      rimpiccioliscono la scheda mentre la si trascina via ── */
-  var M={a:{w:11.5},k:{w:13},y:{w:15},s:{w:15}};
+  var M={a:{w:11.5},k:{w:13},y:{w:15},s:{w:15},f:{w:8.5},t:{w:5}};
   function poni(n,p,a){M[n].p=p; M[n].v=0; M[n].a=a===undefined?p:a;}
-  poni('a',0); poni('k',0); poni('y',0); poni('s',1);
-  var FINE={a:0.0015,k:0.0006,y:0.3,s:0.0008};
+  poni('a',0); poni('k',0); poni('y',0); poni('s',1); poni('f',0); poni('t',0);
+  var FINE={a:0.0015,k:0.0006,y:0.3,s:0.0008,f:0.0008,t:0.002};
   var fase='chiusa', raf=0, prima=0, gesto=null, sotto=null;
   function avanza(m,dt){
     var d=m.p-m.a, q=m.v+m.w*d, e=Math.exp(-m.w*dt);
@@ -142,50 +160,153 @@ document.addEventListener('DOMContentLoaded',function(){
     return n<1||n>6?entro(Math.floor(c),0,6):n-1+f*f*(3-2*f);
   }
   function raggio(d){return d>=0?R*Math.pow(K,-d):Math.min(6000,R*Math.pow(K,-d*(1-C*d)));}
-  function punto(s,c){var r=raggio(s-c), a=(s-c-0.25)*TAU; return [X+r*Math.cos(a),Y+r*Math.sin(a)];}
+  /* Seguendo un filo la spirale si srotola: q va da 0, la lezione in cima, a 1,
+     i sette anni interi e larghi uguali come in argomenti/. In mezzo il raggio
+     passa da uno all'altro in proporzione, che è uno zoom, e la spirale gira
+     indietro fino all'inizio dell'anno (m0). */
+  var q=0, m0=0, Ri=1, Pi=1, Xi=0, Yi=0;
+  function intero(s){return Math.max(1,Ri-Pi*s);}
+  function lungo(s,c){var r=raggio(s-c); return q?Math.exp(Math.log(r)*(1-q)+Math.log(intero(s))*q):r;}
+  function giri(s,c){return (s-c-0.25+(c-m0)*q)*TAU;}
+  function cx(){return X+(Xi-X)*q;}
+  function cy(){return Y+(Yi-Y)*q;}
+  function punto(s,c){var r=lungo(s,c), a=giri(s,c); return [cx()+r*Math.cos(a),cy()+r*Math.sin(a)];}
   function traccia(da,a,c){
-    var passi=Math.max(1,Math.ceil((a-da)*entro(raggio(da-c)/2,16,120)));
+    var passi=Math.max(1,Math.ceil((a-da)*(q?entro(lungo((da+a)/2,c)/2.2,48,110):entro(raggio(da-c)/2,16,120))));
     for(var i=0;i<=passi;i++){var p=punto(da+(a-da)*i/passi,c); if(i)g.lineTo(p[0],p[1]); else g.moveTo(p[0],p[1]);}
   }
+  /* Mentre il filo si tende la spirale è ferma: si copia da un canvas a parte
+     invece di ridisegnarla. Quello che è coperto dal foglio non si disegna. */
+  var ferma=document.createElement('canvas'), fermaDi='';
   function ruota(c){
-    g.setTransform(dpr,0,0,dpr,0,0);
-    var spire=fila===corso, e=spire?fondo(c):0, S=Math.max(1,R/175), i, z;
-    g.fillStyle=foglio.style.backgroundColor=rgb(tono(e)); g.fillRect(0,0,LT,HT);
-    if(!spire)return;
-    for(var j=1;c+j<=8;j++){g.beginPath(); traccia(c+j-1,c+j,c); g.closePath(); g.fillStyle=rgb(tono(e+j)); g.fill();}
-    /* la linea: spessa fino alla lezione aperta, sottile da lì in poi */
-    g.beginPath(); traccia(Math.max(0,c-0.6),c,c); g.strokeStyle=rgb(sopra(e)); g.lineWidth=3.5*S; g.stroke();
-    for(i=c;i<7;i=j){
-      j=Math.min(7,Math.floor((i-c)*4+1.001)/4+c); var dentro=e+Math.floor((i+j)/2-c);
-      g.beginPath(); traccia(i,j,c); g.strokeStyle=rgb(misto(sopra(dentro),tono(dentro+1),0.35)); g.lineWidth=Math.max(0.6,1.3*S*raggio(i-c)/R); g.stroke();
+    var chi=filo&&q===1?[m0,Ri,Xi,Yi,LT,HT,filo.f.nome].join():'', alto=filo&&!due?Math.min(HT,filo.da+(filo.a-filo.da)*q+20):HT;
+    if(chi&&chi===fermaDi){
+      g.setTransform(1,0,0,1,0,0); g.globalAlpha=1; g.drawImage(ferma,0,0);
+      g.setTransform(dpr,0,0,dpr,0,0); tendi(c,fondo(c)); return;
     }
-    /* il numero dell'anno, a metà della sua fascia; sparisce quando il giro è
-       passato e dove ci arriva sopra il titolo (sugli schermi più piccoli) */
-    g.textAlign='center'; g.font='500 100px "EB Garamond", serif';   /* un corpo solo e la scala: vedi app.js */
-    for(i=1;i<=7;i++){
-      var s=i-0.885, d=s-c, vivo=entro(1+(d+0.05)/0.12,0,1); if(!vivo)continue;
-      var f=(raggio(d)+raggio(d+1))/2, corpo=0.42*f, ang=(d-0.25)*TAU, ny=Y+f*Math.sin(ang); if(corpo<5)continue;
-      pagine.forEach(function(p){if(p.vede)vivo=Math.min(vivo,1-p.vede*entro((ny+corpo*0.33-p.alto-2)/8,0,1));});
-      if(!vivo)continue;
-      g.globalAlpha=vivo; g.fillStyle=rgb(sopra(e+1+Math.floor(d)));
-      g.save(); g.translate(X+f*Math.cos(ang),ny); g.scale(corpo/100,corpo/100); g.fillText(i,0,32); g.restore();
+    fermaDi='';
+    g.setTransform(dpr,0,0,dpr,0,0);
+    g.save(); g.beginPath(); g.rect(0,0,LT,alto); g.clip();
+    giro(c);
+    g.restore();
+    if(chi){
+      ferma.width=tela.width; ferma.height=Math.ceil(alto*dpr); ferma.getContext('2d').drawImage(tela,0,0); fermaDi=chi;
+      tendi(c,fondo(c));
+    }
+  }
+  function giro(c){
+    var spire=fila===corso, e=spire?fondo(c):0, S=Math.max(1,R/175), i, z, b=c+(m0-c)*q, via=1-q;
+    g.fillStyle=foglio.style.backgroundColor=rgb(tono(e*via)); g.fillRect(0,0,LT,HT);
+    if(!spire)return;
+    /* i giri degli anni passati, che di solito sono fuori dallo schermo */
+    if(q)for(var j=1-m0;j<=0;j++){g.beginPath(); traccia(Math.max(0,b+j-1),b+j,c); g.closePath(); g.fillStyle=rgb(tono(e+j*q)); g.fill();}
+    for(j=1;q?j<=7-m0:c+j<=8;j++){g.beginPath(); traccia(b+j-1,b+j,c); g.closePath(); g.fillStyle=rgb(tono(e+j)); g.fill();}
+    if(q)[[0,3,0],[3,7,7]].forEach(function(t){g.beginPath(); traccia(t[0],t[1],c); g.strokeStyle=rgb(sopra(t[2])); g.globalAlpha=0.4*q; g.lineWidth=1; g.stroke();});
+    /* la linea: spessa fino alla lezione aperta, sottile da lì in poi */
+    g.globalAlpha=q?entro((via-0.4)/0.6,0,1):1;   /* srotolandosi lascia subito il posto a quella sottile */
+    if(via>0.4){
+      g.beginPath(); traccia(Math.max(0,c-0.6),c,c); g.strokeStyle=rgb(sopra(e)); g.lineWidth=3.5*S; g.stroke();
+      for(i=c;i<7;i=j){
+        j=Math.min(7,Math.floor((i-c)*4+1.001)/4+c); var dentro=e+Math.floor((i+j)/2-c);
+        g.beginPath(); traccia(i,j,c); g.strokeStyle=rgb(misto(sopra(dentro),tono(dentro+1),0.35)); g.lineWidth=Math.max(0.6,1.3*S*raggio(i-c)/R); g.stroke();
+      }
     }
     g.globalAlpha=1;
+    if(!filo)numeri(c,e);
     corso.forEach(function(x){
-      var d=x.s-c; if(d<-0.6)return;
+      var d=x.s-c; if(d<-0.6&&!q)return;
+      var n=filo?nodoDi(x):-1; if(n>=0&&q>0.02)return;      /* quelli del filo si disegnano dopo, sopra */
       z=entro(raggio(d)/R,0,1.15);
-      var p=punto(x.s,c), giro=e+Math.floor(d+1e-6), col=rgb(sopra(giro)), vicino=Math.max(0,1-Math.abs(d)*8.5),
-          r=Math.max(1,R*0.04*z)*(1+0.45*vicino)*(x===sotto?1.25:1);
-      g.lineWidth=Math.max(0.6,2*z*S); g.strokeStyle=col;
+      var p=punto(x.s,c), giro=(e+Math.floor(d+1e-6))*via+Math.floor(x.s)*q, col=rgb(sopra(giro)), vicino=Math.max(0,1-Math.abs(d)*8.5)*via,
+          r=(Math.max(1,R*0.04*z)*(1+0.45*vicino)*(x===sotto?1.25:1))*via+2.1*q;
+      g.globalAlpha=1-0.45*q;
+      g.lineWidth=Math.max(0.6,2*z*S)*via+q; g.strokeStyle=col;
       if(vicino){   /* anello intorno alla lezione aperta */
         g.globalAlpha=vicino; g.beginPath(); g.arc(p[0],p[1],r*1.85,0,TAU); g.fillStyle=rgb(tono(e)); g.fill(); g.stroke(); g.globalAlpha=1;
       }
-      g.beginPath(); g.arc(p[0],p[1],r,0,TAU); g.fillStyle=x.st==='passata'?col:rgb(tono(giro+(vicino>0.5?0:1))); g.fill(); g.stroke();
+      g.beginPath(); g.arc(p[0],p[1],r,0,TAU); g.fillStyle=x.st==='passata'||q>0.5?col:rgb(tono(giro+(vicino>0.5?0:1))); g.fill(); g.stroke();
       if(x.prossima||x.st==='in-corso'){g.beginPath(); g.arc(p[0],p[1],r*0.5,0,TAU); g.fillStyle=col; g.fill();}
+    });
+    g.globalAlpha=1;
+    if(filo&&q<1)tendi(c,e);
+  }
+
+  function numeri(c,e){
+    /* il numero dell'anno, a metà della sua fascia; sparisce quando il giro è
+       passato e dove ci arriva sopra il titolo (sugli schermi più piccoli) */
+    g.textAlign='center'; g.font='500 100px "EB Garamond", serif';   /* un corpo solo e la scala: vedi app.js */
+    for(var i=1;i<=7;i++){
+      var s=i-0.885, d=s-c, vivo=Math.max(q,entro(1+(d+0.05)/0.12,0,1)); if(!vivo)continue;
+      var f=(lungo(s,c)+lungo(s+1,c))/2, corpo=(0.42*f)*(1-q)+Math.min(24,Pi*0.84)*q, ang=giri(s,c), ny=cy()+f*Math.sin(ang); if(corpo<5)continue;
+      pagine.forEach(function(p){if(p.vede)vivo=Math.min(vivo,1-p.vede*(1-q)*entro((ny+corpo*0.33-p.alto-2)/8,0,1));});
+      if(!vivo)continue;
+      g.globalAlpha=vivo; g.fillStyle=rgb(sopra((e+1+Math.floor(d))*(1-q)+i*q));
+      g.save(); g.translate(cx()+f*Math.cos(ang),ny); g.scale(corpo/100,corpo/100);
+      if(q>0.5){g.lineJoin='round'; g.lineWidth=34; g.strokeStyle=rgb(tono(i)); g.strokeText(i,0,32);}   /* il filo gli passa dietro */
+      g.fillText(i,0,32); g.restore();
+    }
+    g.globalAlpha=1;
+  }
+
+  /* ── il filo ── va da una lezione all'altra nell'ordine in cui si incontrano.
+     Mentre arriva è lento, poi si tende con qualche oscillazione, come una corda;
+     passando sopra a una riga dell'elenco si pizzica. Cambia da inchiostro a
+     carta dove attraversa i giri scuri. */
+  var filo=null, adesso=0;
+  function nodoDi(x){for(var i=0;i<filo.f.nodi.length;i++)if(filo.f.nodi[i].x===x)return i; return -1;}
+  function fascia(x,y){
+    var a=(Math.atan2(y-Yi,x-Xi)/TAU+1.25)%1, d=Math.hypot(x-Xi,y-Yi), n=0;
+    while(n<7&&intero(n+a)>=d)n++;
+    return n;
+  }
+  function oscilla(k){
+    if(k.parte<1)return k.amp;
+    var t=(adesso-k.t)/1000; return calmo.matches||t>0.9?0:k.amp*Math.exp(-6*t)*Math.cos(26*t);
+  }
+  function vibra(){return !!filo&&!calmo.matches&&filo.corde.some(function(k){return k.t&&adesso-k.t<900;});}
+  function pizzica(i,forza){
+    if(!filo||M.t.p<0.98)return;
+    [i-1,i].forEach(function(j){var k=filo.corde[j]; if(k&&adesso-k.t>250){k.t=performance.now(); k.amp=forza*(j%2?-1:1);}});
+    adesso=performance.now(); avvia();
+  }
+  function tendi(c,e){
+    var N=filo.f.nodi, u=M.t.p*(N.length-1), vivo=entro((q-0.5)/0.35,0,1), P=N.map(function(n){return punto(n.x.s,c);}), larga=Math.min(2.4,Pi*0.11);
+    if(vivo)filo.corde.forEach(function(k,i){
+      k.parte=entro(u-i,0,1); if(k.parte>0.995)k.parte=1; if(!k.parte)return;
+      var a=P[i], b=P[i+1], L=Math.hypot(b[0]-a[0],b[1]-a[1])||1;
+      if(!k.amp)k.amp=Math.min(17,L*0.09)*(i%2?-1:1);
+      if(k.parte===1&&!k.t)k.t=adesso;
+      var o=oscilla(k), nx=-(b[1]-a[1])/L*o, ny=(b[0]-a[0])/L*o, passi=Math.max(6,Math.ceil(L*k.parte/4)), pezzi=[], ora_=null;
+      for(var j=0;j<=passi;j++){
+        var t=j/passi*k.parte, h=4*t*(1-t), x=a[0]+(b[0]-a[0])*t+nx*h, y=a[1]+(b[1]-a[1])*t+ny*h, n=fascia(x,y);
+        if(!ora_||(n<3)!==(ora_.n<3)){if(ora_)ora_.p.push([x,y]); ora_={n:n,p:[]}; pezzi.push(ora_);}
+        ora_.p.push([x,y]); ora_.m=n;
+      }
+      g.lineJoin='round';
+      pezzi.forEach(function(z){
+        g.beginPath(); z.p.forEach(function(v,j){if(j)g.lineTo(v[0],v[1]); else g.moveTo(v[0],v[1]);});
+        g.lineCap='butt'; g.globalAlpha=vivo*0.85; g.strokeStyle=rgb(tono((z.n+z.m)/2)); g.lineWidth=larga+4; g.stroke();
+        g.lineCap='round'; g.globalAlpha=vivo; g.strokeStyle=rgb(sopra(z.n<3?0:7)); g.lineWidth=larga; g.stroke();
+      });
+    });
+    numeri(c,e);
+    N.forEach(function(n,i){
+      var x=n.x, d=x.s-c, p=P[i], z=entro(raggio(d)/R,0,1.15), giro=(e+Math.floor(d+1e-6))*(1-q)+Math.floor(x.s)*q, qui=x===filo.qui,
+          acc=entro((u-i)*6+1,0,1)*vivo, r=Math.max(1,R*0.04*z)*(1-q)+(2.1+(Math.min(6.2,Pi*0.27)-2.1)*acc*(x===sotto?1.3:1))*q, col=rgb(sopra(giro));
+      n.acceso=acc;
+      if(qui||x===sotto){g.globalAlpha=q*acc; g.beginPath(); g.arc(p[0],p[1],r*1.95,0,TAU); g.fillStyle=rgb(tono(giro)); g.fill(); g.strokeStyle=col; g.lineWidth=1.8; g.stroke();}
+      g.globalAlpha=1; g.beginPath(); g.arc(p[0],p[1],r,0,TAU);
+      g.fillStyle=q>0.4||x.st==='passata'?col:rgb(tono(giro+1)); g.fill(); g.strokeStyle=col; g.lineWidth=1.5; g.stroke();
+    });
+    g.globalAlpha=1;
+    filo.righe.forEach(function(r,i){
+      var f=entro(u-i,0,1).toFixed(2), n=(N[i].acceso||0).toFixed(2);
+      if(r.f_!==f)r.style.setProperty('--filo',r.f_=f); if(r.n_!==n)r.style.setProperty('--nodo',r.n_=n);
     });
   }
   function lezioneIn(x,y){
     var m=null, c=rotazione(M.k.p); if(fila===esperienze)return null;
+    if(filo){filo.f.nodi.forEach(function(n){var p=punto(n.x.s,c), d=Math.hypot(x-p[0],y-p[1]); if(d<26&&(!m||d<m.d))m={x:n.x,d:d};}); return m&&m.x;}
     corso.forEach(function(l){
       var p=punto(l.s,c), d=Math.hypot(x-p[0],y-p[1]);
       if(d<(l.s-c>0.9?13:24)&&(!m||d<m.d))m={x:l,d:d};
@@ -209,6 +330,13 @@ document.addEventListener('DOMContentLoaded',function(){
     return (x.prossima?T.prossima:T.ore).replace('{o}',ORARIO);
   }
   function titolo(x){return cal.loc(x.l).titolo||SC_T.locandinaInArrivo;}
+  /* un tema che torna in altri anni si tocca; i sette puntini sono gli anni */
+  function tema(x,t,i){
+    var f=filoDelTema(x,i); if(!f)return '<li>'+t+'</li>';
+    var p='', da=f.anni[0], a=f.anni[f.anni.length-1];
+    for(var n=1;n<=7;n++)p+='<circle cx="'+(n*8-4)+'" cy="5" r="'+(f.anni.indexOf(n)<0?1:2.6)+'"'+(f.anni.indexOf(n)<0?' opacity=".55"':'')+'/>';
+    return '<li><button type="button" class="sl-tema" data-tema="'+i+'">'+t+'<svg viewBox="0 0 56 10" aria-hidden="true" focusable="false"><path d="M'+(da*8-4)+' 5H'+(a*8-4)+'"/>'+p+'</svg></button></li>';
+  }
   function monta(v){
     var p=pagine[((v%3)+3)%3], x=quale(v);
     p.v=v; if(p.x===x)return p;
@@ -224,7 +352,7 @@ document.addEventListener('DOMContentLoaded',function(){
       '<div class="sl-testo">'+
         (c.sottotitolo?'<p class="sl-sotto">'+c.sottotitolo+'</p>':'')+
         (c.desc?'<p class="body-text sl-desc">'+c.desc+'</p>':'')+
-        (c.temi?'<h3 class="sl-capo">'+SC_T.temi+'</h3><ul class="sl-temi">'+c.temi.map(function(q){return '<li>'+q+'</li>';}).join('')+'</ul>':'')+
+        (c.temi?'<h3 class="sl-capo">'+SC_T.temi+'</h3>'+(c.temi.some(function(t,i){return filoDelTema(x,i);})?'<p class="sl-legenda">'+T.legenda+'</p>':'')+'<ul class="sl-temi">'+c.temi.map(function(t,i){return tema(x,t,i);}).join('')+'</ul>':'')+
         (c.citazione?'<blockquote class="sl-cit">'+c.citazione+'<cite>&mdash; '+c.autore+'</cite></blockquote>':'')+
         (dopo?'<button type="button" class="sl-dopo"><span>'+dove(dopo)+'</span><b>'+titolo(dopo)+'</b>'+icona('M5 12h14M13 6l6 6-6 6')+'</button>':'')+
       '</div></div></div>';
@@ -323,6 +451,8 @@ document.addEventListener('DOMContentLoaded',function(){
       var e=1-entro((a-0.1*i/L.length)/0.9,0,1);
       w.el.style.transform=e?'translate('+px(w.x*e)+','+px(w.y*e)+') scale('+(1+(volo.z-1)*e).toFixed(4)+')':'none';
     });
+    q=filo?entro(M.f.p,0,1):0;
+    if(filo)srotola();
     ruota(rotazione(M.k.p)-via*0.45);
     if(P&&via){
       foglio.style.clipPath='inset('+px(P.t*via)+' '+px(P.r*via)+' '+px(P.b*via)+' '+px(P.l*via)+' round '+px(P.raggio*Math.min(1,via*6))+')';
@@ -333,13 +463,35 @@ document.addEventListener('DOMContentLoaded',function(){
     velo.style.opacity=(a*entro(1-Math.abs(M.y.p)/H*0.9,0,1)).toFixed(3);
     pezzo('chiudi').style.opacity=entro((a-0.6)/0.35,0,1).toFixed(3);
   }
+  /* il foglio dei temi diventa quello del filo: stesso colore, cambia l'altezza.
+     Il nome del filo esce dalle parole del tema toccato */
+  function srotola(){
+    var p=pagina(), v=entro(1-q*3.4,0,1), w=entro((q-0.45)/0.4,0,1);
+    fondo_.style.transform=due?'none':'translate3d(0,'+px(filo.da+(filo.a-filo.da)*q)+',0)';
+    p.dentro.style.opacity=v.toFixed(3); p.testa.style.opacity=v.toFixed(3);
+    if(!v)p.testa.style.visibility=p.dentro.style.visibility='hidden'; else{
+      p.testa.style.visibility=p.dentro.style.visibility='';
+      p.testa.style.clipPath=!due&&filo.da<HT-1?'inset(0 0 '+px(HT-filo.da)+' 0)':'';
+    }
+    /* il testo del filo resta dentro il foglio anche mentre il foglio si abbassa */
+    p.dentro.style.clipPath=!due&&v?'inset('+px(filo.su+(filo.a-filo.da)*q)+' 0 0)':'';
+    pan.style.opacity=w.toFixed(3); pan.style.clipPath=!due&&filo.da>filo.a&&q<1?'inset('+px((filo.da-filo.a)*(1-q))+' 0 0)':'';
+    var vola=filo.parole.length>0, e=entro(q*1.06,0,1); e=e*e*(3-2*e);
+    filo.parole.forEach(function(w){
+      w.el.style.transform='translate('+px(w.x0+(w.x1-w.x0)*e)+','+px(w.y0+(w.y1-w.y0)*e)+') scale('+(w.z+(1-w.z)*e).toFixed(4)+')';
+      w.el.style.color=rgb(misto(filo.oro,filo.testo,e)); w.el.style.opacity=entro(q*14,0,1).toFixed(2);
+    });
+    strato.style.visibility=vola&&q<0.999?'visible':'hidden';
+    filo.nome.forEach(function(n){n.el.style.opacity=n.vola&&q<0.999?0:'';});
+  }
   function avvia(){
     if(raf||fase==='chiusa')return;
     prima=0; fin.classList.add('in-moto'); raf=requestAnimationFrame(passo);
   }
   function passo(t){
     var dt=Math.min(0.05,prima?(t-prima)/1000:1/60), ferme=true;
-    prima=t; raf=0;
+    prima=t; raf=0; adesso=t;
+    if(filo&&M.f.a===1&&M.f.p>0.62)M.t.a=1;
     for(var n in M){
       var m=M[n];
       if(calmo.matches){m.p=m.a; m.v=0; continue;}
@@ -348,19 +500,32 @@ document.addEventListener('DOMContentLoaded',function(){
     }
     if(volo&&fase==='aperta'&&M.a.p===1)lasciaVolo();
     disegna();
+    if(vibra())ferme=false;
+    if(filo&&M.f.a===1&&!M.t.a)ferme=false;
     if(!ferme){raf=requestAnimationFrame(passo); return;}
     if(fase==='via')finisci();
+    else if(filo&&!M.f.a&&!M.f.p&&!gesto){togliFilo(); disegna(); fin.classList.remove('in-moto'); riordina();}
     else if(!gesto){fin.classList.remove('in-moto'); togliCopia(); riordina();}
   }
   /* ferma: la fila torna quella vera e le pagine accanto si preparano */
+  /* Alcuni temi hanno lettere greche o segni come «ṅ», in due file di caratteri a
+     parte. Arrivando durante un movimento fanno rifare tutta la pagina e lo fermano:
+     si chiedono a scheda appena aperta e ferma */
+  var lettere=false;
+  function chiediLettere(){
+    if(lettere||!document.fonts||!document.fonts.load)return;
+    lettere=true; document.fonts.load('500 20px "EB Garamond"','\u03c0\u1e45').catch(function(){});
+  }
   function riordina(){
+    chiediLettere();
+    if(filo){attive(); return;}
     var c=ora; mappa={}; mappa[vk]=c; M.k.w=13;
     for(var v=vk-1;v<=vk+1;v++)monta(v);
     attive();
   }
   function attive(){
     pagine.forEach(function(p){
-      p.el.inert=p.x!==ora;
+      p.el.inert=p.x!==ora||!!filo;
       if(p.x===ora){var h=p.el.querySelector('.sl-titolo'); fin.setAttribute('aria-label',dove(ora)+': '+(volo&&volo.h===h?volo.t:h.textContent));}
     });
   }
@@ -368,13 +533,17 @@ document.addEventListener('DOMContentLoaded',function(){
 
   /* ── indirizzo e cronologia ── */
   function indirizzo(x){return '#anno-'+x.anno+'-'+(x.i+1);}
-  function stato(aperta){
+  function stato(aperta,col){
     var st={}, h=history.state; if(h&&typeof h==='object')for(var k in h)st[k]=h[k];
     if(aperta)st.scScheda=1; else delete st.scScheda;
+    if(col)st.scFilo=1; else delete st.scFilo;
     return st;
   }
-  function scrivi(come,aperta,dove){try{history[come](stato(aperta),'',dove);}catch(e){}}
+  function scrivi(come,aperta,dove,col){try{history[come](stato(aperta,col),'',dove);}catch(e){}}
   function spinta(){return !!(history.state&&history.state.scScheda);}
+  function sulFilo(){return !!(history.state&&history.state.scFilo);}
+  /* Indietro ha portato dal filo alla sua lezione, aperta dal calendario o da un link diretto */
+  function dalFilo(){return fase==='aperta'&&!!filo&&!sulFilo()&&(spinta()||location.hash===indirizzo(filo.qui));}
   function lasciaIndirizzo(){scrivi('replaceState',false,'#anno-'+ora.anno);}
 
   /* ── aprire ── */
@@ -387,7 +556,7 @@ document.addEventListener('DOMContentLoaded',function(){
     fin.classList.toggle('esp',fila===esperienze);
     fin.showModal(); html.classList.add('sl-aperta');
     fase='aperta'; W=foglio.clientWidth; due=colonne.matches;
-    poni('k',0); poni('y',0); poni('s',1); monta(0); vista(); pagine.forEach(function(p){if(p.x)p.el.classList.toggle('chiara',scura(p.x));});
+    poni('k',0); poni('y',0); poni('s',1); poni('f',0); poni('t',0); togliFilo(); monta(0); vista(); pagine.forEach(function(p){if(p.x)p.el.classList.toggle('chiara',scura(p.x));});
     if(fermo||calmo.matches||!o){
       P=null; poni('a',1); disegna(); riordina();
       if(!fermo&&fin.animate)fin.animate([{opacity:0},{opacity:1}],{duration:180,easing:'ease'});
@@ -424,6 +593,8 @@ document.addEventListener('DOMContentLoaded',function(){
      Indietro restano in ordine; la chiusura vera parte da popstate */
   var attesa=0;
   function esci(){
+    if(filo&&M.f.a&&fase==='aperta'){lasciaFilo(); return;}
+    if(rientro){poi=true; return;}   /* la voce del filo sta ancora uscendo dalla cronologia */
     if(fase==='via'){finisci(); return;}
     if(fase!=='aperta'||attesa)return;
     if(!spinta()){lasciaIndirizzo(); chiudi(); return;}
@@ -433,6 +604,7 @@ document.addEventListener('DOMContentLoaded',function(){
   function chiudi(){
     clearTimeout(attesa); attesa=0;
     if(fase!=='aperta')return;
+    if(filo){poni('f',0); togliFilo();}
     fase='via'; gesto=null;
     vk=Math.round(M.k.a); M.k.a=vk;
     var o=allinea(); origine=o;
@@ -462,6 +634,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
   /* ── cambiare lezione ── */
   function vai(v,fuoco){
+    if(filo){if(M.f.a)return; smetti();}
     var x=quale(v); if(!x||fase!=='aperta')return;
     if(x!==ora){
       mappa[vk]=ora; mappa[v]=x; ora=x; vk=v;
@@ -487,13 +660,119 @@ document.addEventListener('DOMContentLoaded',function(){
     vai(v);
   }
 
+  /* ── seguire un filo ── */
+  function anni(f){
+    var a=f.anni.map(function(n){return SC_EN?n:n+'°';}), u=a.pop();
+    return T.in_.replace('{n}',f.nodi.length).replace('{a}',(a.length?a.join(', ')+T.e:'')+u);
+  }
+  function temaDi(x,k){return pagina().el.querySelector('.sl-tema[data-tema="'+k+'"]');}
+  function rett(el){var o=foglio.getBoundingClientRect(), r=el.getBoundingClientRect(); return {x:r.left-o.left, y:r.top-o.top, w:r.width, h:r.height};}
+  /* le parole che il nome del filo ha in comune con il tema passano da uno all'altro */
+  function accoppia(b){
+    strato.textContent=''; filo.parole=[]; filo.nome.forEach(function(n){n.vola=false;});
+    if(!b||calmo.matches)return;
+    var o=foglio.getBoundingClientRect(), t=b.firstChild.data.match(/\S+/g), r=parole(b), z=parseFloat(getComputedStyle(b).fontSize)/parseFloat(getComputedStyle(filo.h).fontSize), prese={};
+    var pulita=function(w){return w.toLowerCase().replace(/[^\wà-ü]/g,'');}, vista_=b.closest('.sl-testo').getBoundingClientRect();
+    filo.nome.forEach(function(n){
+      for(var i=0;i<t.length;i++)if(!prese[i]&&pulita(t[i])===pulita(n.el.textContent)&&r[i].top>o.top&&r[i].bottom<o.top+H){
+        prese[i]=1; n.vola=true;
+        var c=document.createElement('span'), q1=parole(n.el)[0]; c.textContent=n.el.textContent; strato.appendChild(c);
+        filo.parole.push({el:c, z:z, x0:r[i].left-o.left, y0:r[i].top-o.top, x1:q1.left-o.left, y1:q1.top-o.top}); break;
+      }
+    });
+  }
+  function misuraFilo(){
+    var alto=due?0:Math.min(pan.firstChild.offsetHeight+pan.lastChild.scrollHeight,Math.round(H*(H<700?0.6:0.56)));
+    pan.style.top=due?'0':px(H-alto); pan.style.height=due?'100%':px(alto);
+    filo.a=due?0:H-alto;
+    var w=due?LT:W, h=due?H:H-alto, m=due?34:20;
+    Ri=Math.min(w/2-m,h/2-m*0.72,300); Pi=(Ri-Math.max(9,Ri*0.09))/7; Xi=w/2; Yi=h/2+Pi*0.1+(due?0:3);
+  }
+  /* da dove parte il foglio (da), e quanto della pagina gli è già passato sopra (su) */
+  function parti(p){filo.da=entro(rett(p.carta).y,0,H); filo.su=filo.da-rett(p.dentro).y;}
+  function segui(f,b){
+    if(fase!=='aperta'||!f||filo&&M.f.a)return;
+    if(filo)smetti();
+    if(M.k.p!==vk)poni('k',vk);
+    var p=pagina();
+    filo={f:f, qui:ora, k:+b.dataset.tema, corde:f.nodi.slice(1).map(function(){return {t:0,amp:0,parte:0};}), parole:[]}; parti(p);
+    f.nodi.forEach(function(n){n.acceso=0;});
+    pan.innerHTML='<div class="sl-barra"><button type="button" class="sl-tasto sl-torna" aria-label="'+T.torna+'">'+icona('M14.5 5.5L8 12l6.5 6.5')+'</button><p>'+dove(ora)+'</p></div>'+
+      '<div class="sl-testo"><h2 class="sl-nome">'+f.nome.split(' ').map(function(w){return '<span>'+w+'</span>';}).join(' ')+'</h2><p class="sl-sotto">'+anni(f)+'</p>'+
+      '<ol class="sl-nodi">'+f.nodi.map(function(n){
+        var c=cal.loc(n.x.l).temi, t=n.k.map(function(i){return '<b>'+c[i]+'</b>';}).join(''), d=dove(n.x);
+        return '<li>'+(n.x===ora?'<div class="sl-nodo">'+t+'<span>'+T.qui.replace('{d}',d)+'</span></div>':'<button type="button" class="sl-nodo">'+t+'<span>'+d+'</span></button>')+'</li>';
+      }).join('')+'</ol></div>';
+    fin.classList.add('in-filo'); pan.setAttribute('aria-label',f.nome); pan.scrollTop=0;
+    filo.h=pan.querySelector('.sl-nome'); filo.righe=[].slice.call(pan.querySelectorAll('.sl-nodi li'));
+    filo.nome=[].map.call(filo.h.children,function(el){return {el:el};});
+    filo.oro=canali(getComputedStyle(b).color); filo.testo=canali(getComputedStyle(filo.h).color);
+    m0=Math.floor(ora.s); misuraFilo(); accoppia(b);
+    M.f.w=8.5; M.f.a=1; poni('t',0,calmo.matches?1:0); sotto=null;
+    pezzo('chiudi').setAttribute('aria-label',T.torna);
+    voce.textContent=T.filo.replace('{n}',f.nome).replace('{q}',anni(f));
+    if(!rientro)scrivi('pushState',spinta(),indirizzo(ora),true);
+    attive(); pan.focus({preventScroll:true});
+    if(calmo.matches)[tela,pan].forEach(function(e){if(e.animate)e.animate([{opacity:0},{opacity:1}],{duration:200});});
+    avvia();
+  }
+  /* La spirale si riavvolge, sulla lezione di prima o su quella scelta. Il filo ha
+     una voce sua nella cronologia: si toglie tornando indietro, e quando il
+     browser ci è arrivato (popstate) l'indirizzo diventa quello della lezione */
+  var rientro=false, poi=false;
+  function lasciaFilo(x){
+    if(!filo||!M.f.a)return;
+    if(sulFilo()&&!rientro){rientro=true; history.back();}
+    var n=filo.f.nodi[nodoDi(x||filo.qui)], k=x&&x!==filo.qui?n.k[0]:filo.k;
+    if(x&&x!==ora){
+      ora=x; mappa={}; mappa[vk]=x; pagine.forEach(function(p){p.x=null;}); monta(vk); m0=Math.floor(x.s);
+      if(!rientro)scrivi('replaceState',spinta(),indirizzo(x)); voce.textContent=dove(x)+': '+titolo(x);
+    }
+    var b=temaDi(ora,k), p=pagina();
+    [].forEach.call(p.el.querySelectorAll('.sl-temi .qui'),function(l){l.classList.remove('qui');});
+    if(b){
+      b.parentNode.classList.add('qui');
+      if(x&&due){var r=rett(b); p.carta.scrollTop+=r.y-H*0.38;}
+    }
+    parti(p); filo.torna=b; if(x)accoppia(b);
+    M.f.w=7.5; M.f.a=0; avvia();
+  }
+  /* a metà del ritorno: un altro gesto lo conclude subito */
+  function smetti(){poni('f',0); poni('t',0); togliFilo(); riordina(); disegna();}
+  function togliFilo(){
+    if(!filo)return;
+    var b=filo.torna; filo=null; q=0; sotto=null; fin.classList.remove('in-filo');
+    pan.textContent=strato.textContent=''; fondo_.style.transform='';
+    pagine.forEach(function(p){if(!p.x)return; p.dentro.style.opacity=p.testa.style.opacity=p.testa.style.clipPath=p.dentro.style.clipPath=p.dentro.style.visibility=p.testa.style.visibility='';});
+    pezzo('chiudi').setAttribute('aria-label',T.chiudi); attive();
+    if(b&&b.isConnected)b.focus({preventScroll:true});
+  }
+  pan.addEventListener('pointerover',function(e){
+    if(!filo||e.pointerType!=='mouse')return;
+    var l=e.target.closest('li'), i=l?filo.righe.indexOf(l):-1, x=i<0?null:filo.f.nodi[i].x;
+    if(x!==sotto){sotto=x; if(x)pizzica(i,5); disegna();}
+  });
+  pan.addEventListener('pointerleave',function(){if(filo&&sotto){sotto=null; disegna();}});
+  pan.addEventListener('focusin',function(e){
+    var l=filo&&e.target.closest('li'); if(!l||!e.target.matches(':focus-visible'))return;
+    sotto=filo.f.nodi[filo.righe.indexOf(l)].x; pizzica(filo.righe.indexOf(l),5); disegna();
+  });
+
   fin.addEventListener('click',function(e){
     var b=e.target.closest('button');
     if(b){
+      if(b.matches('.sl-tema')){segui(filoDelTema(ora,+b.dataset.tema),b); return;}
+      if(b.matches('.sl-torna')){lasciaFilo(); return;}
+      if(b.matches('.sl-nodo')){lasciaFilo(filo.f.nodi[filo.righe.indexOf(b.parentNode)].x); return;}
       if(b.matches('.sl-chiudi'))esci();
       else if(b.matches('.sl-prec'))vai(vk-1,'.sl-prec');
       else if(b.matches('.sl-succ'))vai(vk+1,'.sl-succ');
       else if(b.matches('.sl-dopo'))vai(vk+1);
+      return;
+    }
+    if(filo){
+      var o=foglio.getBoundingClientRect(), s=!e.target.closest('.sl-filo')&&lezioneIn(e.clientX-o.left,e.clientY-o.top);
+      if(s)lasciaFilo(s);
       return;
     }
     if(e.target.closest('.sl-testa')&&!e.target.closest('a')){
@@ -503,6 +782,12 @@ document.addEventListener('DOMContentLoaded',function(){
   });
   fin.addEventListener('pointermove',function(e){
     if(e.pointerType!=='mouse'||fase!=='aperta')return;
+    if(filo){
+      if(e.target.closest('.sl-filo'))return;
+      var o=foglio.getBoundingClientRect(), s=lezioneIn(e.clientX-o.left,e.clientY-o.top); foglio.style.cursor=s?'pointer':'';
+      if(s!==sotto){sotto=s; if(s)pizzica(nodoDi(s),5); disegna(); filo.righe.forEach(function(r,i){r.classList.toggle('sotto',filo.f.nodi[i].x===s);});}
+      return;
+    }
     var t=e.target.closest('.sl-testa'), x=t&&!e.target.closest('a')?lezioneIn(e.clientX,e.clientY):null;
     if(t)t.style.cursor=x&&x!==ora?'pointer':'';
     if(x!==sotto){sotto=x; disegna();}
@@ -515,6 +800,14 @@ document.addEventListener('DOMContentLoaded',function(){
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault(); vai(vk+(e.key==='ArrowRight'?1:-1));}
   });
   window.addEventListener('popstate',function(){
+    if(rientro){
+      rientro=false; if(fase==='aperta')scrivi('replaceState',spinta(),indirizzo(ora));
+      if(poi){poi=false; esci();}
+      return;
+    }
+    if(fase==='aperta'&&attesa&&spinta()){history.back(); return;}   /* una voce del filo rimasta indietro */
+    if(dalFilo()){lasciaFilo(); return;}
+    if(fase==='aperta'&&!filo&&sulFilo())scrivi('replaceState',true,indirizzo(ora));   /* avanti, su un filo già chiuso */
     if(fase==='aperta'&&!spinta())chiudi();
     else if(fase==='chiusa'&&spinta())daIndirizzo();
   });
@@ -532,11 +825,28 @@ document.addEventListener('DOMContentLoaded',function(){
     if(fase!=='aperta')return;
     if(e.touches.length>1){if(gesto&&gesto.tipo)lascia(e); gesto=null; return;}
     var t=e.touches[0];
+    if(filo&&!M.f.a){if(q>0.3)return; smetti();}
+    if(filo){gesto={tipo:'', filo:true, x0:t.clientX, y0:t.clientY, f:M.f.p, orme:[]}; salvaOrma(gesto,t,e); return;}
     gesto={tipo:'', x0:t.clientX, y0:t.clientY, k:M.k.p, y:M.y.p, da:vk, orme:[]}; salvaOrma(gesto,t,e);
   },{passive:true});
   foglio.addEventListener('touchmove',function(e){
     var g=gesto; if(!g||fase!=='aperta'||g.tipo==='scorri')return;
     var t=e.touches[0], dx=t.clientX-g.x0, dy=t.clientY-g.y0; salvaOrma(g,t,e);
+    if(g.filo){   /* trascinando in giù la spirale si riavvolge insieme al dito */
+      if(!filo)return;
+      if(!g.tipo){
+        if(Math.hypot(dx,dy)<6)return;
+        var l=pan.contains(e.target)&&pan.scrollHeight>pan.clientHeight+1;
+        g.tipo=dy>0&&Math.abs(dy)>Math.abs(dx)&&!(l&&pan.scrollTop>0)?'riavvolgi':l?'scorri':'fermo';
+        if(g.tipo==='scorri'||!e.cancelable){g.tipo='scorri'; return;}
+        g.y0=t.clientY; dy=0; g.f=M.f.p;
+        if(g.tipo==='riavvolgi'){parti(pagina()); filo.torna=temaDi(ora,filo.k);}
+      }
+      if(e.cancelable)e.preventDefault();
+      if(g.tipo==='riavvolgi'){poni('f',entro(g.f-dy/(H*0.5),0.001,1));   /* mai 0: è il segno che si sta già riavvolgendo */
+        avvia();}
+      return;
+    }
     if(!g.tipo){
       if(Math.hypot(dx,dy)<6)return;
       var p=pagina(), s=p&&p.scorre;
@@ -561,6 +871,10 @@ document.addEventListener('DOMContentLoaded',function(){
     var g=gesto; if(!g)return; gesto=null;
     if(fase!=='aperta')return;
     var v=velocita(g,e.timeStamp);
+    if(g.filo){
+      if(g.tipo==='riavvolgi'){if(e.type!=='touchcancel'&&(M.f.p<0.7&&v.y>-200||v.y>550))lasciaFilo(); else{M.f.w=11; M.f.a=1;} M.f.v=-v.y/(H*0.5); avvia();}
+      return;
+    }
     if(g.tipo==='sfoglia'){
       /* un colpo di dito vale sempre una lezione, anche se la precedente sta
          ancora arrivando, e un colpo all'indietro annulla; trascinando piano
@@ -580,7 +894,7 @@ document.addEventListener('DOMContentLoaded',function(){
      pagina dietro resta ferma */
   var pausa=0;
   fin.addEventListener('wheel',function(e){
-    if(e.ctrlKey)return;
+    if(e.ctrlKey||filo)return;
     var p=pagina(), s=p&&p.scorre; if(fase!=='aperta'||!s){e.preventDefault(); return;}
     if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){
       e.preventDefault();
@@ -596,7 +910,7 @@ document.addEventListener('DOMContentLoaded',function(){
     if(fase==='via'){finisci(); return;}
     var era=due; W=foglio.clientWidth; due=colonne.matches;
     if(era!==due)pagine.forEach(function(p){if(p.x)p.scorre=due?p.carta:p.el;});
-    vista(); P=null; M.a.p=M.a.a=1; lasciaVolo(); togliCopia(); poni('k',vk);
+    vista(); if(filo){misuraFilo(); parti(pagina()); filo.parole=[]; strato.textContent=''; filo.nome.forEach(function(n){n.vola=false;});} P=null; M.a.p=M.a.a=1; lasciaVolo(); togliCopia(); poni('k',vk);
     pagine.forEach(function(p){if(p.x)p.el.classList.toggle('chiara',scura(p.x));});
     disegna();
   });
@@ -614,7 +928,9 @@ document.addEventListener('DOMContentLoaded',function(){
     daSpirale:function(anno,n,li){
       var t=li.querySelector('.sp-lez-titolo');
       apri(trova(anno,n),{box:li, titolo:t, fuoco:li.querySelector('.sp-det a'), x:trova(anno,n)});
-    }
+    },
+    dalFilo:function(){return rientro||dalFilo();}   /* lo chiede RITORNO in app.js */
   };
+  if(sulFilo())scrivi('replaceState',spinta(),location.hash);   /* ricaricando, il filo non si riapre */
   daIndirizzo();
 });

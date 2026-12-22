@@ -1341,6 +1341,9 @@ document.addEventListener('DOMContentLoaded', function() {
     html.style.scrollBehavior = sb;
   }
   window.addEventListener('popstate', function(){
+    /* dal filo di un tema alla sua lezione: la scheda resta aperta, e ridisegnare
+       la home che c'è sotto fermava il movimento per mezzo secondo */
+    if (window.SC_SCHEDA && SC_SCHEDA.dalFilo()) return;
     document.documentElement.classList.add('cv-off');
     rimetti();
   });
