@@ -206,7 +206,7 @@ document.addEventListener('DOMContentLoaded', function() {
         :'<span class="theme-toggle-icon">'+lunaSvg+'</span> <span class="lbl">'+SC_T.temaScuro+'</span>';
     }
     updThemeBtn();
-    themeBtn.addEventListener('click',function(){
+    function cambiaTema(){
       isDark=!isDark;
       if(isDark){
         document.documentElement.removeAttribute('data-theme');
@@ -227,6 +227,10 @@ document.addEventListener('DOMContentLoaded', function() {
         nt.innerHTML='☰';
         nt.setAttribute('aria-label',SC_T.apriMenu);
       }
+    }
+    /* il tramonto e l'alba sono in tramonto.js */
+    themeBtn.addEventListener('click',function(){
+      if(window.SC_TRAMONTO)window.SC_TRAMONTO(!isDark,cambiaTema); else cambiaTema();
     });
   }
 
