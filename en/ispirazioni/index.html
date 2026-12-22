@@ -94,8 +94,8 @@
   <meta name="twitter:image" content="https://scuolacontattati.com/og-image.jpg?v=2"/>
 
  <!-- TYPOGRAPHY — EB Garamond (serif display) + Inter (sans body) — self-hosted, zero dipendenze esterne -->
-  <script src="../../passaggio.js?v=d9af1d62"></script>
-  <link rel="stylesheet" href="../../style.css?v=b17fcd9e"/>
+  <script src="../../passaggio.js?v=1c024a9c"></script>
+  <link rel="stylesheet" href="../../style.css?v=97a3d680"/>
 
 </head>
 <body id="top">
@@ -351,6 +351,18 @@
   var btn=document.getElementById('quoteBtn');
   if(!textEl||!btn)return;
   var seen=[],current=-1;
+  /* chi ricarica o torna indietro ritrova la stessa citazione: una più lunga o
+     più corta sposterebbe tutto quello che sta sotto (vedi RITORNO in app.js) */
+  function segna(){
+    try{var s={},st=history.state;if(st&&typeof st==='object')for(var k in st)s[k]=st[k];s.scCit=seen;history.replaceState(s,'');}catch(e){}
+  }
+  function viste(){
+    try{
+      var nv=performance.getEntriesByType('navigation')[0],c=history.state&&history.state.scCit;
+      if(nv&&/^(back_forward|reload)$/.test(nv.type)&&Array.isArray(c)&&c.length&&c.every(function(i){return !!quotes[i];}))return c.slice();
+    }catch(e){}
+    return null;
+  }
   function scrivi(idx){
     textEl.textContent='\u201C'+quotes[idx].t+'\u201D';
     authorEl.textContent='\u2014 '+quotes[idx].a;
@@ -372,12 +384,14 @@
     var idx;
     do{idx=Math.floor(Math.random()*quotes.length);}while(seen.indexOf(idx)!==-1);
     seen.push(idx);
+    segna();
     show(idx,subito);
   }
   /* la freccia gira di mezzo giro a ogni nuova citazione, quando arriva davvero */
   var ico=btn.querySelector('svg'),giri=0;
   btn.addEventListener('click',function(){next();if(ico){giri++;ico.style.transform='rotate('+giri*180+'deg)';}});
-  next(true);
+  var prima=viste();
+  if(prima){seen=prima;show(seen[seen.length-1],true);}else next(true);
 })();
 </script>
 <script src="../../app.js?v=662bf16e" defer></script>

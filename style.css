@@ -708,12 +708,15 @@ section { padding: clamp(3rem, 7vw, 5rem) 2rem; max-width: 900px; margin: 0 auto
    non si avvicinano allo schermo: sul telefono il main thread resta bloccato
    800ms invece di 1350ms al caricamento. «auto» nella misura fa ricordare al
    browser l'altezza vera dopo la prima volta, così la barra di scorrimento
-   non salta. I link interni (#calendario, #anno-3) funzionano uguale. */
-main > section:not(#chi-siamo) { content-visibility: auto; contain-intrinsic-size: auto 1200px; }
+   non salta. I link interni (#calendario, #anno-3) funzionano uguale.
+   :only-of-type esclude le pagine con una sezione sola (libro, ispirazioni,
+   giochi, argomenti): lì non si risparmia niente, e ricaricando a metà
+   pagina il browser si fermava ai 1200px stimati. */
+main > section:not(#chi-siamo):not(:only-of-type) { content-visibility: auto; contain-intrinsic-size: auto 1200px; }
 /* .cv-off: la aggiunge app.js al primo clic su un link interno, e lo script
    del tema in <head> quando si arriva con un #ancora (vedi i commenti lì).
-   Lo stesso :not(#chi-siamo) serve per la specificità: senza, l'id vince. */
-html.cv-off main > section:not(#chi-siamo) { content-visibility: visible; }
+   Gli stessi :not() servono per la specificità: senza, l'id vince. */
+html.cv-off main > section:not(#chi-siamo):not(:only-of-type) { content-visibility: visible; }
 /* Fasce di ritmo — fondo alternato a piena larghezza (full-bleed via box-shadow+clip) */
 section#insegnamenti, section#seminario, section#faq {
   background: var(--band);

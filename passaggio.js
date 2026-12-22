@@ -13,6 +13,17 @@
    salva niente: quello che serve all'arrivo lo si legge dalla transizione.
    ═══════════════════════════════════════════════════ */
 (function () {
+  /* Vale per tutti i browser: chi ricarica o torna indietro ritrova subito il
+     suo punto. Con scroll-behavior: smooth il browser ci arrivava scorrendo
+     dall'alto per quasi un secondo. */
+  try {
+    var nav = performance.getEntriesByType('navigation')[0], radice = document.documentElement;
+    if (nav && /^(back_forward|reload)$/.test(nav.type)) {
+      radice.style.scrollBehavior = 'auto';
+      addEventListener('load', function () { setTimeout(function () { radice.style.scrollBehavior = ''; }, 500); });
+    }
+  } catch (e) {}
+
   if (!('onpagereveal' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var CURVA = 'cubic-bezier(0.23, 1, 0.32, 1)';
   document.head.insertAdjacentHTML('beforeend', '<style>' +
