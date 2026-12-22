@@ -317,11 +317,14 @@ document.addEventListener('DOMContentLoaded', function() {
   /* ANNO 1 */
   var list1=document.getElementById('calendar-list');
   if(list1){
-    var prossimaTrovata=false;
+    var prossimaTrovata=false,adessoTrovato=false;
     L1.forEach(function(l){
       var st=stato(l.day,l.month,l.year);
       var isPr=st==='futura'&&!prossimaTrovata;
       if(st==='futura')prossimaTrovata=true;
+      /* in oro pieno una riga sola: la lezione di oggi, se no la prossima */
+      var ad=(st==='in-corso'||isPr)&&!adessoTrovato;
+      if(ad)adessoTrovato=true;
       var bc,bt;
       if(st==='in-corso'){bc='badge badge-green';bt=SC_T.inCorso;}
       else if(st==='passata'){bc='badge badge-muted';bt=SC_T.svolta;}
@@ -329,7 +332,7 @@ document.addEventListener('DOMContentLoaded', function() {
       else{bc='badge badge-purple';bt=mesiL[l.month-1]+' '+l.year;}
       var sfx=st==='in-corso'?SC_T.inCorsoOra:isPr?SC_T.prossima:'';
       var w=document.createElement('div');w.className='lesson-wrap';
-      w.innerHTML='<div class="event-row has-detail '+st+'" role="button" tabindex="0" aria-expanded="false"><div class="event-date"><p class="event-day ev-num">'+toRoman(l.num)+'</p><p class="event-month">'+SC_T.anno+' 1</p></div><div class="event-vline"></div><div class="event-info"><p class="event-title">'+SC_T.lezione+' '+toRoman(l.num)+sfx+'</p><p class="event-sub">'+loc(l).titolo+'</p><p style="font-size:14px;color:var(--text-muted);margin-top:2px;">'+l.day+' '+mesiL[l.month-1]+' '+l.year+'</p></div><span class="'+bc+'">'+bt+'</span><span class="detail-pill">'+SC_T.temi+' ▾</span></div>'+panelHTML(l);
+      w.innerHTML='<div class="event-row has-detail '+st+(ad?' adesso':'')+'" role="button" tabindex="0" aria-expanded="false"><div class="event-date"><p class="event-day ev-num">'+toRoman(l.num)+'</p><p class="event-month">'+SC_T.anno+' 1</p></div><div class="event-vline"></div><div class="event-info"><p class="event-title">'+SC_T.lezione+' '+toRoman(l.num)+sfx+'</p><p class="event-sub">'+loc(l).titolo+'</p><p style="font-size:14px;color:var(--text-muted);margin-top:2px;">'+l.day+' '+mesiL[l.month-1]+' '+l.year+'</p></div><span class="'+bc+'">'+bt+'</span><span class="detail-pill">'+SC_T.temi+' ▾</span></div>'+panelHTML(l);
       list1.appendChild(w);
       var row=w.querySelector('.event-row'),panel=w.querySelector('.lesson-panel');
       row.addEventListener('click',function(){toggle(row,panel);});
@@ -339,28 +342,31 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function renderAnno(lista,listId,label){
     var el=document.getElementById(listId);if(!el)return;
-    var prossimaTrovata=false;
+    var prossimaTrovata=false,adessoTrovato=false;
     lista.forEach(function(l){
       var w=document.createElement('div');w.className='lesson-wrap';
       var hasDate=l.day&&l.month&&l.year;
       var st=hasDate?stato(l.day,l.month,l.year):null;
       var isPr=st==='futura'&&!prossimaTrovata;
       if(st==='futura')prossimaTrovata=true;
+      /* in oro pieno una riga sola: la lezione di oggi, se no la prossima */
+      var ad=(st==='in-corso'||isPr)&&!adessoTrovato;
+      if(ad)adessoTrovato=true;
       var bc,bt;
       if(st==='in-corso'){bc='badge badge-green';bt=SC_T.inCorso;}
       else if(st==='passata'){bc='badge badge-muted';bt=SC_T.svolta;}
       else if(isPr){bc='badge badge-gold';bt=SC_T.iscriviti;}
       else if(st==='futura'){bc='badge badge-purple';bt=mesiL[l.month-1]+' '+l.year;}
       else{bc='';bt='';}
+      var sfx=st==='in-corso'?SC_T.inCorsoOra:isPr?SC_T.prossima:'';
       if(!l.titolo){
         var dataBadge=hasDate?'<span class="'+bc+'">'+bt+'</span>':'<span class="badge badge-muted">'+SC_T.inArrivo+'</span>';
-        w.innerHTML='<div class="event-row tbd'+(st?' '+st:'')+'"><div class="event-date"><p class="event-day ev-num">'+toRoman(l.num)+'</p><p class="event-month">'+label+'</p></div><div class="event-vline"></div><div class="event-info"><p class="event-title">'+SC_T.lezione+' '+toRoman(l.num)+'</p>'+(hasDate?'<p class="event-sub">'+l.day+' '+mesiL[l.month-1]+' '+l.year+'</p>':'<p class="event-sub">'+SC_T.locandinaInArrivo+'</p>')+'</div>'+dataBadge+'</div>';
+        w.innerHTML='<div class="event-row tbd'+(st?' '+st:'')+(ad?' adesso':'')+'"><div class="event-date"><p class="event-day ev-num">'+toRoman(l.num)+'</p><p class="event-month">'+label+'</p></div><div class="event-vline"></div><div class="event-info"><p class="event-title">'+SC_T.lezione+' '+toRoman(l.num)+sfx+'</p>'+(hasDate?'<p class="event-sub">'+l.day+' '+mesiL[l.month-1]+' '+l.year+'</p>':'<p class="event-sub">'+SC_T.locandinaInArrivo+'</p>')+'</div>'+dataBadge+'</div>';
         el.appendChild(w);
         return;
       }
       var badgeHTML=hasDate?'<span class="'+bc+'">'+bt+'</span>':'';
-      var sfx=st==='in-corso'?SC_T.inCorsoOra:isPr?SC_T.prossima:'';
-      w.innerHTML='<div class="event-row has-detail'+(st?' '+st:'')+'" role="button" tabindex="0" aria-expanded="false"><div class="event-date"><p class="event-day ev-num">'+toRoman(l.num)+'</p><p class="event-month">'+label+'</p></div><div class="event-vline"></div><div class="event-info"><p class="event-title">'+SC_T.lezione+' '+toRoman(l.num)+sfx+'</p><p class="event-sub">'+loc(l).titolo+'</p>'+(hasDate?'<p style="font-size:14px;color:var(--text-muted);margin-top:2px;">'+l.day+' '+mesiL[l.month-1]+' '+l.year+'</p>':'')+'</div>'+badgeHTML+'<span class="detail-pill">'+SC_T.temi+' ▾</span></div>'+panelHTML(l);
+      w.innerHTML='<div class="event-row has-detail'+(st?' '+st:'')+(ad?' adesso':'')+'" role="button" tabindex="0" aria-expanded="false"><div class="event-date"><p class="event-day ev-num">'+toRoman(l.num)+'</p><p class="event-month">'+label+'</p></div><div class="event-vline"></div><div class="event-info"><p class="event-title">'+SC_T.lezione+' '+toRoman(l.num)+sfx+'</p><p class="event-sub">'+loc(l).titolo+'</p>'+(hasDate?'<p style="font-size:14px;color:var(--text-muted);margin-top:2px;">'+l.day+' '+mesiL[l.month-1]+' '+l.year+'</p>':'')+'</div>'+badgeHTML+'<span class="detail-pill">'+SC_T.temi+' ▾</span></div>'+panelHTML(l);
       el.appendChild(w);
       var row=w.querySelector('.event-row'),panel=w.querySelector('.lesson-panel');
       row.addEventListener('click',function(){toggle(row,panel);});

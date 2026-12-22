@@ -44,6 +44,9 @@
   --fs-citazione: 20px;
   --fs-pulsante: 18px;
   --on-gold: #1a1000;
+  /* pulsante principale e oro pieno (lingua attiva), come in style.css */
+  --btn-bg: var(--gold); --btn-bg-hover: var(--gold-light); --btn-ink: var(--on-gold);
+  --oro: #c49847; --s-ink: #1a1000;
   /* Mappa dell'Enneagramma: energia carica (verde) e scarica (rossa) */
   --ok-rgb: 40,160,80;
   --ok-text: #7de0a0;
@@ -85,6 +88,8 @@
   --border: rgba(120,90,30,0.30);
   --border-hover: rgba(120,90,30,0.55);
   --on-gold: #f8f2e6;
+  --btn-bg: var(--text); --btn-bg-hover: #473009; --btn-ink: #f8f2e6;
+  --oro: #e0bb69;
   --gold-deep: #6b4f18;
   --ok-rgb: 30,120,60;
   --ok-text: #14542c;
@@ -92,7 +97,7 @@
   --ko-text: #8f2020;
   --r1: #a3362a; --r2: #2f4f8f; --r3: #35713f; --r4: #a87d10; --r5: #a94e18; --r6: #a8456f; --r7: #6b4a9a;
   --r1-t: #a3362a; --r2-t: #2f4f8f; --r3-t: #2f6a3a; --r4-t: #755808; --r5-t: #9c4612; --r6-t: #a03d68; --r7-t: #6b4a9a;
-  --card: #ede2ca;
+  --card: #f3e5c5;
   --nav-bg: rgba(245,240,232,0.92);
   --bar-bg: rgba(245,240,232,0.94);
   --footer-bg: rgba(30,25,18,0.92);  /* nel chiaro il footer resta scuro */
@@ -329,7 +334,7 @@ a:focus-visible, button:focus-visible {
   /* Language switcher pill */
   .lang-pill{display:inline-flex;align-items:center;gap:0;border:0.5px solid var(--border);border-radius:999px;padding:2px;margin-right:0.25rem;font-family:var(--font-sans);font-size:12px;font-weight:600;letter-spacing:0.06em}
   .lang-pill a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:32px;padding:4px 10px;border-radius:999px;text-decoration:none;transition:color .2s,background .2s;line-height:1}
-  .lang-pill a.lang-active{background:var(--gold);color:var(--on-gold)}
+  .lang-pill a.lang-active{background:var(--oro);color:var(--s-ink)}
   .lang-pill a:not(.lang-active){color:var(--text-muted)}
   .lang-pill a:not(.lang-active):hover{color:var(--gold-light)}
   .lang-pill .lang-dot{color:var(--border);font-size:8px;padding:0 1px;user-select:none}
@@ -435,13 +440,13 @@ h2 .el-glyph { margin-right: 0.1em; }
   /* come .btn-primary e .btn-ghost del sito */
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
   padding: 0.8rem 2rem; border-radius: var(--radius-sm); border: none; cursor: pointer;
-  background: var(--gold); color: var(--on-gold);
+  background: var(--btn-bg); color: var(--btn-ink);
   font-family: var(--font-display); font-size: var(--fs-pulsante); font-weight: 600; line-height: 1.4; letter-spacing: 0.01em;
   transition: background 0.25s ease, border-color 0.25s ease, transform 0.16s ease;
 }
 @media (max-width: 480px) { .btn-test { padding-inline: 1.25rem; } }
 .btn-test[hidden] { display: none; }
-.btn-test:hover { background: var(--gold-light); }
+.btn-test:hover { background: var(--btn-bg-hover); }
 .btn-test:active { transform: scale(0.97); }
 .btn-test-ghost {
   background: none; border: 1px solid var(--border-hover); color: var(--gold-light);
@@ -480,7 +485,7 @@ h2 .el-glyph { margin-right: 0.1em; }
 .test-consult p { margin-bottom: 0.75rem; }
 .test-consult-flag { color: var(--text); font-weight: 500; }
 a.btn-test { text-decoration: none; }
-a.btn-test:hover { color: var(--on-gold); }
+a.btn-test:hover { color: var(--btn-ink); }
 a.btn-test-ghost:hover { color: var(--gold-light); }
 .excess-desc {
   margin: 1rem 0 1.5rem; padding: 1rem 1.25rem; border-radius: 14px;
