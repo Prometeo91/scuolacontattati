@@ -641,6 +641,14 @@ Quando l'invio fallisce, il messaggio offre WhatsApp e email come **link
 veri** (`.form-feedback-links`), non come numero scritto nel testo: da
 telefono un numero scritto non si tocca.
 
+Quando il messaggio parte, i campi lasciano il posto a `.form-grazie`: il nome di
+chi ha scritto nel ruolo `--fs-sezione`, una riga di testo e, se il messaggio
+riguarda la prossima lezione, `.fg-lezione`, la lezione in oro pieno (è attuale,
+quindi rientra nella regola dell'«Oro pieno»). Il blocco copia `#hero-prossima`
+e ne usa le classi `.hp-*`; le variabili si cambiano sul contenitore. Il fuoco
+va sul titolo e, se l'inizio del riquadro è sopra lo schermo, lo si riporta in
+vista senza animazione. Il riquadro verde resta solo per il caso dei bot.
+
 ### Calendario
 
 La lezione di oggi, o la prossima dell'anno, è una riga in oro pieno (`.adesso`).
@@ -693,6 +701,16 @@ arriva fin lì e la figura si ingrandisce, da 1 a 1,9 secondi secondo la distanz
 oro in otto toni, `--s0`…`--s7`, con il testo in `--s-ink` sui primi tre e in
 `--s-carta` dal quarto. Sul telefono il blocco va da bordo a bordo, dai 900px sta
 nella colonna.
+
+Toccando un punto l'anello gli si apre intorno in 250ms e la riga dell'anno si
+allunga in 0,45s per il titolo della lezione; l'altezza è quella del titolo più
+lungo dell'anno, così passando da un punto all'altro l'elenco sotto sta fermo. Il
+punto si prende entro 24px (14 sul giro più interno). `.sp-nota` dice che i punti
+sono lezioni.
+
+**Messaggio partito**: i campi sfumano in 180ms, poi l'oro della lezione si stende
+da sinistra a destra in `--t-giro`, una volta sola. Con «riduci movimento» compare
+fermo.
 
 **Passaggio fra le pagine** (`passaggio.js`, dicembre 2026). Risponde a un tocco
 su un link interno: la figura toccata si sposta al suo posto in 0,45s, una riga

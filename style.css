@@ -673,6 +673,8 @@ strong, b { font-weight: 600; }
 .hp-calendario a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; color: var(--gold-light); text-decoration: underline; text-decoration-color: rgba(var(--gold-light-rgb),0.45); text-underline-offset: 3px; }
 .hp-calendario a:hover { text-decoration-color: var(--gold-light); }
 .hp-calendario svg { width: 16px; height: 16px; flex: none; }
+/* il giorno della lezione, al posto di «Aggiungi al calendario» */
+.hp-oggi { margin: 0.75rem 0 0.75rem; font-family: var(--font-sans); font-size: 16px; line-height: 1.5; color: var(--text); text-wrap: pretty; }
 .hp-altri { margin: 0.4rem 0 0; padding-top: 0.6rem; border-top: 0.5px solid var(--border); font-family: var(--font-sans); font-size: 14px; color: var(--text-muted); }
 .hp-altri a { color: var(--gold-light); text-underline-offset: 3px; }
 /* Da 900px: presentazione a sinistra, prossima lezione a destra, allineate in basso */
@@ -857,6 +859,8 @@ section#insegnamenti, section#seminario, section#galleria, section#libro, sectio
 .sp-elenco :is(button, a) { pointer-events: auto; }
 .sp-vuoto { height: calc(min(100vw, 480px) * 0.86); }
 .sp .ink { color: var(--s-ink); } .sp .carta { color: var(--s-carta); }
+/* cosa sono i punti: sul telefono sotto il disegno, dai 900px in basso a sinistra */
+.sp-nota { margin: 1.25rem 0 0; font-family: var(--font-sans); font-size: 15px; line-height: 1.45; }
 .sp-ciclo { margin: 0.9rem 0 0.15rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; }
 .sp-anni { list-style: none; margin: 0; padding: 0; }
 .sp-riga { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: baseline; width: 100%; min-height: 44px; padding: 0.45rem 0; border: 0; background: none; color: inherit; font: 500 var(--fs-voce)/1.25 var(--font-display); text-align: left; cursor: pointer; transition: font-size var(--t-move); }
@@ -868,11 +872,13 @@ section#insegnamenti, section#seminario, section#galleria, section#libro, sectio
 .sp-det > div { overflow: hidden; }
 .su > .sp-det { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows var(--t-giro); }
 .su > .sp-det > div { min-height: 5.8rem; }
+.sp-lez-titolo { margin-top: 0.2rem; font-family: var(--font-display); font-size: var(--fs-voce); font-weight: 500; line-height: 1.25; text-wrap: balance; }
 .sp-det a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 @media (min-width: 900px) {
   .sp { margin-inline: 0; border-radius: 14px; }
   .sp-vuoto { display: none; }
   .sp-elenco { margin-left: 53%; padding: 1.25rem 1.75rem 1.5rem 0; }
+  .sp-nota { position: absolute; right: calc(100% + 2rem); bottom: 1.6rem; width: calc(100% * 53 / 47 - 3.75rem); margin: 0; }
   .su > .sp-riga { font-size: 29px; }
 }
 @media (prefers-reduced-motion: reduce) { .sp-riga, .sp .sp-det { transition: none; } }
@@ -1468,6 +1474,30 @@ picture > source { display: none; }  /* se no conta nel gap delle righe flex */
    da essere toccati da telefono. Ereditano il colore del messaggio. */
 .form-feedback-links { display: flex; flex-wrap: wrap; column-gap: 1.5rem; margin-top: 0.15rem; }
 .form-feedback-links a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+/* Messaggio partito (app.js, ringrazia): nel riquadro del modulo restano il
+   ringraziamento e, per chi ha scritto di una lezione, la lezione in oro pieno.
+   L'oro si stende da sinistra a destra, una volta. */
+.contact-form.esce > * { opacity: 0; transition: opacity var(--t-fast); }
+.contact-form.inviato > :not(.form-grazie) { display: none; }
+.form-grazie { animation: fgEntra var(--t-base) backwards; }
+.contact-form .fg-titolo { margin: 0 0 0.4rem; font-family: var(--font-display); font-size: var(--fs-sezione); font-weight: 500; line-height: 1.15; color: var(--text); overflow-wrap: anywhere; }
+.fg-titolo:focus { outline: none; }
+.fg-testo { margin: 0; font-size: 17px; line-height: 1.6; color: var(--text-reading); }
+.fg-altro { margin-top: 1.5rem; }
+.fg-lezione {
+  margin-top: 1.5rem; padding: 1.35rem 1.4rem 0.9rem; border-radius: var(--radius-md); background: var(--oro);
+  --text: var(--s-ink); --text-muted: var(--oro-nota); --gold-light: var(--s-ink); --gold-light-rgb: var(--s-ink-rgb);
+  color: var(--s-ink); animation: fgOro var(--t-giro) 0.15s backwards;
+}
+.fg-lezione .hp-label { padding: 0; background: none; color: var(--oro-nota); }
+@media (max-width: 480px) {
+  .fg-lezione { margin-inline: -0.75rem; padding-inline: 1.1rem; }
+  .fg-lezione .hp-data { font-size: 26px; }
+}
+.fg-porta { margin: 0.9rem 0 0; padding-top: 0.8rem; border-top: 1px solid rgba(var(--s-ink-rgb),0.3); font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+@keyframes fgEntra { from { opacity: 0; } }
+@keyframes fgOro { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) { .fg-lezione { animation: none; } }
 @keyframes feedbackFadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 
 /* Loading spinner inside submit button */
