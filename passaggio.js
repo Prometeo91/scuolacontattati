@@ -26,7 +26,8 @@
     }
   } catch (e) {}
 
-  function strada(u) { try { u = new URL(u, location.href); return u.origin === location.origin ? u.pathname.replace(/index\.html$/, '') : null; } catch (e) { return null; } }
+  /* Cloudflare apre /en/index.html come /en/ e /privacy.html come /privacy */
+  function strada(u) { try { u = new URL(u, location.href); return u.origin === location.origin ? u.pathname.replace(/(index)?\.html$/, '') : null; } catch (e) { return null; } }
 
   /* IT / EN: il passaggio lo fa lingua.js, che si carica solo quando ci si avvicina al
      pulsante o si arriva da lì. Le pagine tradotte lo indicano con <link id="sc-lingua">;
