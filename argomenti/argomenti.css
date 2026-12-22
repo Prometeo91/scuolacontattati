@@ -1,18 +1,58 @@
 /* Pagina «Argomenti delle lezioni». Solo variabili di style.css: nessun colore scritto qui. */
 
-.arg-cerca { margin: 0 0 1.5rem; }
-.arg-label { display: block; font-family: var(--font-display); font-size: var(--fs-voce); font-weight: 500; color: var(--text); margin-bottom: 0.5rem; }
+/* ── Ricerca e spirale ── un riquadro solo in oro pieno (stessi toni della
+   spirale in home). Sul telefono va da bordo a bordo: campo, disegno, tema
+   scelto; dai 900px il disegno sta a sinistra e il resto accanto. */
+.arg-mappa { display: grid; margin: 0 calc(50% - 50vw) 2.5rem; padding: 1.25rem 0 1.5rem; background: var(--s0); color: var(--s-ink); }
+.arg-cerca, .arg-lato { padding: 0 2rem; }
+.arg-label { display: block; font-family: var(--font-display); font-size: var(--fs-voce); font-weight: 500; margin-bottom: 0.4rem; }
 .arg-campo { position: relative; }
-.arg-lente { position: absolute; left: 0.9rem; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--gold); pointer-events: none; }
+.arg-lente { position: absolute; left: 0.8rem; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); pointer-events: none; }
 .arg-campo input {
-  width: 100%; min-height: 48px; padding: 0.7rem 1rem 0.7rem 2.75rem;
-  font-family: var(--font-sans); font-size: 17px; color: var(--text);
-  background: var(--surface); border: 1px solid var(--border-hover); border-radius: var(--radius-md);
-  -webkit-appearance: none; appearance: none;
+  width: 100%; min-height: 48px; padding: 0.7rem 2.9rem 0.7rem 2.6rem;
+  font-family: var(--font-sans); font-size: 17px; color: var(--s-ink); caret-color: var(--s-ink);
+  background: rgba(var(--ivory-rgb), 0.55); border: 1px solid rgba(var(--s-ink-rgb), 0.45); border-radius: var(--radius-md);
+  -webkit-appearance: none; appearance: none; color-scheme: light;
 }
-.arg-campo input::placeholder { color: var(--text-muted); opacity: 0.8; }
-.arg-campo input:focus { outline: 2px solid var(--gold); outline-offset: 2px; border-color: var(--gold); }
-.arg-conto { margin: 0.6rem 0 0; font-size: 14px; color: var(--text-muted); }
+.arg-campo input::-webkit-search-cancel-button { display: none; }
+.arg-campo input::placeholder { color: var(--oro-nota); opacity: 0.85; }
+.arg-mappa .arg-campo input:focus { outline: 2px solid var(--s-ink); outline-offset: 2px; border-color: var(--s-ink); }
+.arg-togli { position: absolute; right: 0; top: 0; width: 48px; height: 100%; display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--s-ink); cursor: pointer; }
+.arg-togli[hidden] { display: none; }
+.arg-togli svg { width: 20px; height: 20px; }
+.arg-conto { margin: 0.6rem 0 0; font-size: 15px; line-height: 1.45; color: var(--s-ink); min-height: 2.9em; }
+.arg-spirale { position: relative; width: 100%; height: min(100vw, 480px); }
+.arg-spirale canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: manipulation; }
+.arg-lato { margin-top: 1rem; min-height: 15rem; }
+/* se spirale.js non arriva restano la ricerca e l'elenco */
+.senza-spirale .arg-spirale, .senza-spirale .arg-lato { display: none; }
+/* sul telefono i pulsanti fissi stanno sul bordo destro */
+@media (max-width: 768px) { .arg-scelto { padding-right: 2rem; } }
+.arg-spiega { margin: 0 0 0.5rem; font-size: 15px; line-height: 1.5; }
+.arg-parole { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 1.5rem; }
+.arg-parole button { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; width: 100%; min-height: 44px; padding: 0.45rem 0; border: 0; background: none; color: inherit; font: 500 var(--fs-voce)/1.3 var(--font-display); text-align: left; cursor: pointer; }
+.arg-parole span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.arg-parole small { font: 400 14px/1.3 var(--font-sans); color: var(--oro-nota); white-space: nowrap; }
+.arg-s-dove { margin: 0 0 0.3rem; font-size: 15px; font-weight: 600; }
+.arg-s-tema { margin: 0 0 0.3rem; font: 600 25px/1.18 var(--font-display); text-wrap: balance; overflow-wrap: break-word; }
+.arg-s-lezione { display: inline-block; padding: 0.35rem 0 0.6rem; color: inherit; font-size: 16px; line-height: 1.45; }
+.arg-mappa a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.arg-s-passi { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.25rem; }
+.arg-s-passi button { width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(var(--s-ink-rgb), 0.45); border-radius: var(--radius-sm); background: none; color: inherit; cursor: pointer; transition: transform var(--t-press); }
+.arg-s-passi button:active { transform: scale(0.97); }
+.arg-s-passi button:disabled { opacity: 0.35; cursor: default; transform: none; }
+.arg-s-passi svg { width: 22px; height: 22px; }
+.arg-s-elenco { display: inline-flex; align-items: center; min-height: 44px; margin-left: 0.4rem; font-size: 15px; font-weight: 600; }
+.arg-mappa :is(button, a):focus-visible { outline: 2px solid var(--s-ink); outline-offset: 2px; border-radius: var(--radius-sm); }
+@media (min-width: 900px) {
+  .arg-mappa { grid-template: auto 1fr / minmax(0, 1fr) 17rem; column-gap: 1.25rem; margin-inline: 0; padding: 0; border-radius: var(--radius-lg); overflow: hidden; }
+  .arg-spirale { grid-area: 1 / 1 / 3 / 2; height: auto; aspect-ratio: 1; }
+  .arg-cerca { grid-area: 1 / 2; padding: 1.75rem 1.75rem 0 0; }
+  .arg-lato { grid-area: 2 / 2; margin-top: 1.25rem; padding: 0 1.75rem 1.5rem 0; }
+  .arg-parole { columns: 1; }
+  .arg-parole button { justify-content: space-between; }
+  .senza-spirale .arg-cerca { grid-column: 1 / -1; padding: 1.75rem; }
+}
 /* Prima che argomenti.js scriva il conteggio la riga tiene già la sua altezza,
    e nota e footer aspettano l'elenco (classe .arg-attesa, script in <head>):
    senza, la pagina saltava a ogni apertura (0,50). */

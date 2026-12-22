@@ -102,7 +102,7 @@
  <!-- TYPOGRAPHY — EB Garamond (serif display) + Inter (sans body) — self-hosted, zero dipendenze esterne -->
   <script src="../../passaggio.js?v=1c024a9c"></script>
   <link rel="stylesheet" href="../../style.css?v=fae32ab4"/>
-  <link rel="stylesheet" href="../../argomenti/argomenti.css?v=f925cf1e"/>
+  <link rel="stylesheet" href="../../argomenti/argomenti.css?v=6e6e3f34"/>
 
 </head>
 <body id="top">
@@ -143,15 +143,37 @@
 <section id="argomenti">
   <div class="section-eyebrow"><span>For students</span></div>
   <h1 class="section-title">Lesson topics</h1>
-  <p class="section-sub">Every topic from the lessons, in alphabetical order. Next to each topic you’ll find the year and the lesson where it was taught.</p>
+  <p class="section-sub">Type a word and see which years it comes back in. Below is the full A to Z list, with the year and the lesson of each topic.</p>
 
-  <div class="arg-cerca" role="search">
-    <label for="arg-q" class="arg-label">Search for a topic</label>
-    <div class="arg-campo">
-      <svg class="arg-lente" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="15.3" y1="15.3" x2="20.5" y2="20.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <input type="search" id="arg-q" placeholder="E.g. Holy Spirit, Forgiveness" autocomplete="off" spellcheck="false" enterkeyhint="search"/>
+  <div class="arg-mappa" id="arg-mappa">
+    <div class="arg-cerca" role="search">
+      <label for="arg-q" class="arg-label">Search for a topic</label>
+      <div class="arg-campo">
+        <svg class="arg-lente" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="15.3" y1="15.3" x2="20.5" y2="20.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input type="search" id="arg-q" placeholder="E.g. Holy Spirit" autocomplete="off" spellcheck="false" enterkeyhint="search"/>
+        <button type="button" class="arg-togli" id="arg-togli" aria-label="Clear the search" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      </div>
+      <p class="arg-conto" id="arg-conto" role="status" aria-live="polite"></p>
     </div>
-    <p class="arg-conto" id="arg-conto" role="status" aria-live="polite"></p>
+    <div class="arg-spirale" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
+    <div class="arg-lato">
+      <div id="arg-ritorni">
+        <p class="arg-spiega">Each dot is a topic, each turn a year. These words come back in several years:</p>
+        <ul class="arg-parole" id="arg-parole" data-parole="Law, Life, Work, Consciousness, Spirit, Magic"></ul>
+      </div>
+      <div class="arg-scelto" id="arg-scelto" hidden>
+        <div class="arg-s-testo">
+          <p class="arg-s-dove"></p>
+          <p class="arg-s-tema"></p>
+        </div>
+        <a class="arg-s-lezione" href="#"></a>
+        <div class="arg-s-passi">
+          <button type="button" data-passo="-1" aria-label="Previous topic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" data-passo="1" aria-label="Next topic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <a href="#arg-lista" class="arg-s-elenco">Go to the list</a>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="arg-lettere" id="arg-lettere" role="navigation" aria-label="Letters of the alphabet"></div>
@@ -227,8 +249,9 @@
   </div>
 </div>
 <script src="../../lezioni.js?v=0f24d52e" defer></script>
-<script src="../../argomenti/argomenti.js?v=1596e0b6" defer></script>
-<script src="../../app.js?v=d6b06b26" defer></script>
+<script src="../../argomenti/spirale.js?v=e8d69c23" defer></script>
+<script src="../../argomenti/argomenti.js?v=b2fcc996" defer></script>
+<script src="../../app.js?v=0700648c" defer></script>
 <script>
 /* GAME SEALS — show ✦ on completed game cards */
 (function(){

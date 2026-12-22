@@ -708,6 +708,16 @@ lungo dell'anno, così passando da un punto all'altro l'elenco sotto sta fermo. 
 punto si prende entro 24px (14 sul giro più interno). `.sp-nota` dice che i punti
 sono lezioni.
 
+**Spirale dei temi** (`argomenti/spirale.js`): sette giri uguali negli stessi toni
+`--s0`…`--s7`, un punto per tema. Scrivendo una parola il filo parte dal primo tema
+trovato e arriva all'ultimo in 0,35–1,5 secondi secondo la distanza; ogni nome si
+scrive in 0,42s quando il filo passa dal suo punto. I nomi sono in Garamond a 18px,
+sopra la linea nella metà alta e dentro il giro in quella bassa, così restano
+diritti; dove non c'è posto resta il punto. Il tema scelto sta su un nastro pieno
+(inchiostro sui toni chiari, carta sugli scuri) e il punto grande lo raggiunge in 0,42s
+con le frecce. Ogni cambio parte da dove si trova il disegno: si può scrivere
+senza aspettare. All'apertura è fermo, con «riduci movimento» cambia di colpo.
+
 **Messaggio partito**: i campi sfumano in 180ms, poi l'oro della lezione si stende
 da sinistra a destra in `--t-giro`, una volta sola. Con «riduci movimento» compare
 fermo.
