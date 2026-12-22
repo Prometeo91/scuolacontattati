@@ -73,6 +73,8 @@
       src: url('fonts/eb-garamond-latin-400-italic.woff2') format('woff2'); }
     @font-face { font-family:'Inter'; font-weight:400; font-style:normal; font-display:swap;
       src: url('fonts/inter-latin-400-normal.woff2') format('woff2'); }
+    @font-face { font-family:'Inter'; font-weight:400; font-style:italic; font-display:swap;
+      src: url('fonts/inter-latin-400-italic.woff2') format('woff2'); }
     @font-face { font-family:'Inter'; font-weight:500; font-style:normal; font-display:swap;
       src: url('fonts/inter-latin-500-normal.woff2') format('woff2'); }
     @font-face { font-family:'Inter'; font-weight:600; font-style:normal; font-display:swap;
@@ -211,8 +213,8 @@
     }
     .page-sub {
       font-family: var(--font-display); font-style: italic;
-      font-size: 18px; color: var(--gold-light);
-      margin-bottom: 2.5rem; letter-spacing: 0.01em;
+      font-size: 20px; line-height: 1.45; color: var(--gold-light);
+      margin-bottom: 2.5rem;
     }
     .page-updated {
       font-family: var(--font-sans); font-size: 14px;
@@ -221,9 +223,9 @@
     }
 
     h2 {
-      font-family: var(--font-display); font-size: 26px; font-weight: 600;
+      font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 30px); font-weight: 600;
       color: var(--gold-light); margin-top: 2.75rem; margin-bottom: 1rem;
-      letter-spacing: 0.01em; line-height: 1.3;
+      line-height: 1.25; text-wrap: balance;
       display: flex; align-items: baseline; gap: 0.75rem;
     }
     h2::before {
@@ -235,14 +237,14 @@
     h2 { counter-increment: section; }
 
     h3 {
-      font-family: var(--font-display); font-size: 19px; font-weight: 600;
+      font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 1.25;
       color: var(--text); margin-top: 1.5rem; margin-bottom: 0.5rem;
-      letter-spacing: 0.01em;
+      text-wrap: balance;
     }
 
     p {
       font-size: 16px; color: var(--text-muted);
-      line-height: 1.78; margin-bottom: 1rem;
+      line-height: 1.78; margin-bottom: 1rem; text-wrap: pretty;
     }
     p strong { color: var(--text); font-weight: 600; }
     a { color: var(--gold-light); text-decoration: underline; text-underline-offset: 2px; transition: color 0.2s; }
@@ -422,7 +424,7 @@
   .lang-pill .lang-dot{color:var(--border);font-size:8px;padding:0 1px;user-select:none}
     /* su schermi larghi le righe arrivavano a 82-90 caratteri: testo più grande,
      come nel resto del sito */
-    @media (min-width: 900px) { main p, main li { font-size: 19px; line-height: 1.7; } }
+    @media (min-width: 900px) { main p, main li { font-size: 19px; line-height: 1.7; } h3 { font-size: 24px; } }
   </style>
 </head>
 <body>
@@ -603,7 +605,7 @@
 
   <div class="epigraphic-rule" aria-hidden="true"><span class="glyph">◆ &nbsp; ◆ &nbsp; ◆</span></div>
 
-  <p style="text-align:center; font-family:var(--font-display); font-style:italic; color:var(--gold-light); font-size:17px; margin-top:1.5rem;">"Siamo trasparenti perché crediamo che la Verità sia parte del cammino."</p>
+  <p style="text-align:center; font-family:var(--font-display); font-style:italic; color:var(--gold-light); font-size:20px; line-height:1.5; margin-top:1.5rem;">"Siamo trasparenti perché crediamo che la Verità sia parte del cammino."</p>
 </main>
 
 <footer>

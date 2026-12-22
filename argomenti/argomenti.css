@@ -1,7 +1,7 @@
 /* Pagina «Argomenti delle lezioni». Solo variabili di style.css: nessun colore scritto qui. */
 
 .arg-cerca { margin: 0 0 1.5rem; }
-.arg-label { display: block; font-family: var(--font-display); font-size: 19px; font-weight: 500; color: var(--gold-light); margin-bottom: 0.5rem; }
+.arg-label { display: block; font-family: var(--font-display); font-size: var(--fs-voce); font-weight: 500; color: var(--gold-light); margin-bottom: 0.5rem; }
 .arg-campo { position: relative; }
 .arg-lente { position: absolute; left: 0.9rem; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--gold); pointer-events: none; }
 .arg-campo input {
@@ -23,7 +23,7 @@
 .arg-lettere[hidden] { display: none; }
 .arg-lettere a, .arg-lettere span {
   display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px;
-  font-family: var(--font-display); font-size: 19px; font-weight: 500; text-decoration: none; border-radius: var(--radius-sm);
+  font-family: var(--font-display); font-size: var(--fs-voce); font-weight: 500; text-decoration: none; border-radius: var(--radius-sm);
 }
 .arg-lettere a { color: var(--gold-light); }
 .arg-lettere a:hover, .arg-lettere a:focus-visible { background: var(--surface-hover); }
