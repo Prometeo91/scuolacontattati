@@ -242,6 +242,13 @@ document.addEventListener('DOMContentLoaded', function() {
   var mesiL=SC_T.mesiL;
   function stato(d,m,y){var n=new Date(),s=new Date(y,m-1,d,9,0),e=new Date(y,m-1,d,13,30);if(n>=s&&n<=e)return 'in-corso';if(n>e)return 'passata';return 'futura';}
   function toggle(row,panel){var o=panel.classList.contains('open');document.querySelectorAll('.lesson-panel.open').forEach(function(p){p.classList.remove('open');var r=p.closest('.lesson-wrap').querySelector('.event-row');r.classList.remove('open');r.setAttribute('aria-expanded','false');});if(!o){panel.classList.add('open');row.classList.add('open');row.setAttribute('aria-expanded','true');}}
+  /* Una lezione si apre a tutto schermo (scheda-lezione.js). Se quel file non
+     c'è, o il browser non conosce <dialog>, si apre il pannello sotto la riga. */
+  function alTocco(row,panel){
+    function apri(){if(window.SC_SCHEDA)SC_SCHEDA.daRiga(row);else toggle(row,panel);}
+    row.addEventListener('click',apri);
+    row.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();apri();}});
+  }
   /* Vista localizzata di una lezione: sulla pagina inglese usa il campo .en
      aggiunto in fondo a lezioni.js, altrimenti i campi italiani. Se una
      traduzione manca si ricade sull'italiano invece di mostrare un buco. */
@@ -249,6 +256,13 @@ document.addEventListener('DOMContentLoaded', function() {
   function temiHTML(t){return '<ul class="lesson-topics">'+t.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';}
   /* il titolo della lezione sta già nella riga sopra: nel pannello resta il sottotitolo */
   function panelHTML(l){var c=loc(l);return '<div class="lesson-panel"><div class="lesson-panel-inner">'+(c.sottotitolo?'<p class="lesson-panel-title">'+c.sottotitolo+'</p>':'')+(c.desc?'<p class="body-text-sm mb-1 lesson-desc">'+c.desc+'</p>':'')+temiHTML(c.temi)+(c.citazione?'<div class="lesson-quote">'+c.citazione+'<cite>&mdash; '+c.autore+'</cite></div>':'')+'</div></div>';}
+
+  /* per scheda-lezione.js. Gli orari si leggono qui perché il giorno della
+     lezione «Aggiungi al calendario», che li porta, sparisce dalla pagina */
+  var hpCal=document.getElementById('hp-calendario');
+  window.SC_CAL={stato:stato,loc:loc,romano:toRoman,
+    inizio:hpCal?hpCal.getAttribute('data-inizio').replace(/^0/,''):'',
+    fine:hpCal?hpCal.getAttribute('data-fine'):''};
 
   /* INCONTRI ED EVENTI in #galleria — render da data/eventi.js (file unico
      IT+EN). Aperti e in vista: conoscere la Scuola prima di iscriversi è parte
@@ -324,32 +338,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
-  /* ANNO 1 */
-  var list1=document.getElementById('calendar-list');
-  if(list1){
-    var prossimaTrovata=false,adessoTrovato=false;
-    L1.forEach(function(l){
-      var st=stato(l.day,l.month,l.year);
-      var isPr=st==='futura'&&!prossimaTrovata;
-      if(st==='futura')prossimaTrovata=true;
-      /* in oro pieno una riga sola: la lezione di oggi, se no la prossima */
-      var ad=(st==='in-corso'||isPr)&&!adessoTrovato;
-      if(ad)adessoTrovato=true;
-      var bc,bt;
-      if(st==='in-corso'){bc='badge badge-green';bt=SC_T.inCorso;}
-      else if(st==='passata'){bc='badge badge-muted';bt=SC_T.svolta;}
-      else if(isPr){bc='badge badge-gold';bt=SC_T.iscriviti;}
-      else{bc='badge badge-purple';bt=mesiL[l.month-1]+' '+l.year;}
-      var sfx=st==='in-corso'?SC_T.inCorsoOra:isPr?SC_T.prossima:'';
-      var w=document.createElement('div');w.className='lesson-wrap';
-      w.innerHTML='<div class="event-row has-detail '+st+(ad?' adesso':'')+'" role="button" tabindex="0" aria-expanded="false"><div class="event-date"><p class="event-day ev-num">'+toRoman(l.num)+'</p><p class="event-month">'+SC_T.anno+' 1</p></div><div class="event-vline"></div><div class="event-info"><p class="event-title">'+SC_T.lezione+' '+toRoman(l.num)+sfx+'</p><p class="event-sub">'+loc(l).titolo+'</p><p style="font-size:14px;color:var(--text-muted);margin-top:2px;">'+l.day+' '+mesiL[l.month-1]+' '+l.year+'</p></div><span class="'+bc+'">'+bt+'</span><span class="detail-pill">'+SC_T.temi+' ▾</span></div>'+panelHTML(l);
-      list1.appendChild(w);
-      var row=w.querySelector('.event-row'),panel=w.querySelector('.lesson-panel');
-      row.addEventListener('click',function(){toggle(row,panel);});
-      row.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(row,panel);}});
-    });
-  }
-
   function renderAnno(lista,listId,label){
     var el=document.getElementById(listId);if(!el)return;
     var prossimaTrovata=false,adessoTrovato=false;
@@ -379,8 +367,7 @@ document.addEventListener('DOMContentLoaded', function() {
       w.innerHTML='<div class="event-row has-detail'+(st?' '+st:'')+(ad?' adesso':'')+'" role="button" tabindex="0" aria-expanded="false"><div class="event-date"><p class="event-day ev-num">'+toRoman(l.num)+'</p><p class="event-month">'+label+'</p></div><div class="event-vline"></div><div class="event-info"><p class="event-title">'+SC_T.lezione+' '+toRoman(l.num)+sfx+'</p><p class="event-sub">'+loc(l).titolo+'</p>'+(hasDate?'<p style="font-size:14px;color:var(--text-muted);margin-top:2px;">'+l.day+' '+mesiL[l.month-1]+' '+l.year+'</p>':'')+'</div>'+badgeHTML+'<span class="detail-pill">'+SC_T.temi+' ▾</span></div>'+panelHTML(l);
       el.appendChild(w);
       var row=w.querySelector('.event-row'),panel=w.querySelector('.lesson-panel');
-      row.addEventListener('click',function(){toggle(row,panel);});
-      row.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(row,panel);}});
+      alTocco(row,panel);
     });
   }
 
@@ -391,14 +378,14 @@ document.addEventListener('DOMContentLoaded', function() {
       w.innerHTML='<div class="event-row event-row-esp has-detail" role="button" tabindex="0" aria-expanded="false"><div class="event-date event-date-esp"><p class="ev-num-esp">✦</p></div><div class="event-vline event-vline-esp"></div><div class="event-info"><p class="event-sub">'+loc(l).titolo+'</p></div><span class="detail-pill detail-pill-esp">'+SC_T.temi+' ▾</span></div>'+panelHTML(l);
       el.appendChild(w);
       var row=w.querySelector('.event-row'),panel=w.querySelector('.lesson-panel');
-      row.addEventListener('click',function(){toggle(row,panel);});
-      row.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(row,panel);}});
+      alTocco(row,panel);
     });
   }
 
   /* Calendario e banner della prossima lezione: solo dove c'è lezioni.js
      (la home). Le pagine Libro, Ispirazioni e Giochi non lo caricano. */
   if(typeof L2!=='undefined'){
+    renderAnno(L1,'calendar-list',SC_T.anno+' 1');
     renderAnno(L2,'calendar-list-anno2',SC_T.anno+' 2');
     renderAnno(L3,'calendar-list-anno3',SC_T.anno+' 3');
     renderAnno(L4,'calendar-list-anno4',SC_T.anno+' 4');
@@ -670,6 +657,8 @@ document.addEventListener('DOMContentLoaded', function() {
          indice degli Insegnamenti): lo apre, senza richiuderlo se è già
          aperto, e ci scorre */
       function vaiAnno(anno,e,lezione){
+        /* da un punto della spirale la lezione si apre lì dove si è */
+        if(lezione&&window.SC_SCHEDA){e.preventDefault(); SC_SCHEDA.daSpirale(anno,lezione,e.target.closest('li')); return;}
         if(!apri(anno,true))return;
         e.preventDefault(); segnaURL(anno);
         /* scroll animato: prima si disegnano tutte le sezioni (vedi .cv-off) */
@@ -763,9 +752,10 @@ document.addEventListener('DOMContentLoaded', function() {
            solo, e chi apre il link resterebbe in cima alla pagina. */
         window.addEventListener('load',function(){
           var w=daURL[2]&&document.querySelectorAll('#panel-anno-'+annoSel+' .lesson-wrap')[daURL[2]-1], riga=w&&w.querySelector('.event-row');
-          if(riga&&!riga.classList.contains('open'))riga.click();
+          if(riga&&!window.SC_SCHEDA&&!riga.classList.contains('open'))riga.click();
           var r=w||document.getElementById('pm-anno-'+annoSel);
-          if(r)r.scrollIntoView();
+          /* la lezione è già aperta a tutto schermo: la pagina dietro ci va di colpo */
+          if(r)r.scrollIntoView({behavior:w&&window.SC_SCHEDA?'instant':'auto'});
         });
       }
     })();

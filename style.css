@@ -159,6 +159,8 @@
   --fs-voce: 20px;        /* riga di un elenco: anno, lezione, test, gioco */
   --fs-citazione: 20px;   /* citazione breve, in corsivo */
   --fs-pulsante: 18px;
+  --fs-scheda: clamp(34px, 9.6vw, 46px);        /* titolo di una lezione a tutto schermo */
+  --fs-scheda-lunga: clamp(28px, 7.7vw, 38px);  /* lo stesso, oltre i 58 caratteri */
   --fs-chiosa: 18px;      /* il minimo in Garamond: unità, motti, sottotitoli */
   /* Timings di transizione — voce cinetica unificata */
   --t-fast: 0.18s ease;   /* color, opacity */
@@ -1321,6 +1323,99 @@ picture > source { display: none; }  /* se no conta nel gap delle righe flex */
   opacity: 0.7;
 }
 .lesson-quote cite { display: block; font-family: var(--font-sans); font-size: 14px; color: var(--text-muted); margin-top: 0.3rem; font-style: normal; }
+
+/* SCHEDA DELLA LEZIONE (scheda-lezione.js) — una lezione a tutto schermo.
+   Posizioni, ritaglio e trasparenze li scrive lo script a ogni fotogramma; qui
+   stanno misure e colori. L'oro è quello della spirale (--s0…--s7), che lo
+   script disegna su .sl-tela: titolo e data ci stanno sopra in --s-ink, o in
+   --s-carta dove il giro è scuro (.chiara). I temi sono su un foglio del colore
+   della pagina: sul telefono scorre sopra l'oro, da 760px gli sta accanto. */
+.sl { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: var(--text); overflow: hidden; }
+.sl::backdrop { background: none; }
+.sl:focus, .sl:focus-visible { outline: none; }
+.sl-velo { position: absolute; inset: 0; background: rgba(var(--veil-rgb),0.5); opacity: 0; }
+.sl-foglio { position: absolute; inset: 0; overflow: hidden; background: var(--s0); transform-origin: 50% 0; }
+.sl.in-moto .sl-foglio { will-change: transform, clip-path; }
+.sl-tela { position: absolute; left: 0; top: 0; }
+.sl-tinta { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.sl-pag { position: absolute; inset: 0; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: none; }
+.sl-pag.vuota { visibility: hidden; }
+.sl-testa { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; height: calc(100% - 7.25rem); padding: 0 1.5rem 1.75rem; color: var(--s-ink); -webkit-tap-highlight-color: transparent; }
+.chiara .sl-testa { color: var(--s-carta); }
+.sl-titolo { margin: 0; font-family: var(--font-display); font-size: var(--fs-scheda); font-weight: 600; line-height: 1.06; letter-spacing: -0.005em; color: inherit; text-wrap: balance; overflow-wrap: break-word; }
+.sl-titolo.lungo { font-size: var(--fs-scheda-lunga); line-height: 1.1; }
+.sl-titolo span { display: inline-block; transform-origin: 0 0; will-change: transform; }
+.sl-data { margin: 0.85rem 0 0; font-family: var(--font-display); font-size: var(--fs-titolo); font-weight: 500; line-height: 1.2; font-variant-numeric: lining-nums; }
+.sl-nota { margin: 0.3rem 0 0; font-size: 16px; line-height: 1.45; }
+.sl-invito { display: block; width: 100%; margin-top: 1.1rem; padding: 0.8rem 1rem; border-radius: var(--radius-sm); background: var(--s-ink); color: var(--s-carta); font-family: var(--font-display); font-size: clamp(16px, 4.7vw, var(--fs-pulsante)); font-weight: 600; line-height: 1.4; letter-spacing: 0.01em; text-align: center; text-decoration: none; transition: background var(--t-base), transform var(--t-press); }
+.sl-invito:active { transform: scale(0.97); }
+.chiara .sl-invito { background: var(--s-carta); color: var(--s-ink); }
+@media (hover: hover) { .sl-invito:hover { background: var(--s5); } .chiara .sl-invito:hover { background: var(--white); } }
+.sl-carta { position: relative; min-height: calc(100% - 0.75rem); border-radius: 18px 18px 0 0; background: var(--bg); }
+.sl-carta:focus { outline: none; }
+.sl-barra { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; min-height: 60px; padding: 0 4.25rem 0 0.75rem; border-radius: 18px 18px 0 0; background: var(--bg); }
+.sl-barra p { margin: 0; padding: 0 0.15rem; font-size: min(16px, 4.5vw); font-weight: 600; line-height: 1.3; white-space: nowrap; }
+.sl-tasto { display: flex; align-items: center; justify-content: center; flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--gold-light); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: background var(--t-base), transform var(--t-press); }
+.sl-tasto svg { width: 24px; height: 24px; }
+.sl-tasto:active { transform: scale(0.94); }
+.sl-tasto:disabled { color: var(--text-muted); opacity: 0.35; cursor: default; }
+@media (hover: hover) { .sl-tasto:not(:disabled):hover { background: rgba(var(--gold-rgb),0.14); } }
+.sl-testo { padding: 0.35rem 1.5rem 3.5rem; }
+.sl-sotto { margin: 0 0 1.5rem; font-size: 16px; line-height: 1.5; color: var(--text-muted); text-wrap: pretty; }
+.sl-desc { margin-bottom: 2rem; }
+.sl-capo { margin: 0 0 0.35rem; font-family: var(--font-display); font-size: var(--fs-blocco); font-weight: 500; line-height: 1.2; }
+.sl-temi { list-style: none; margin: 0 0 2.5rem; padding: 0; }
+.sl-temi li { padding: 0.62rem 0; border-bottom: 1px solid var(--border); font-family: var(--font-display); font-size: var(--fs-voce); font-weight: 500; line-height: 1.3; text-wrap: pretty; }
+.sl-cit { margin: 0 0 2.75rem; padding: 0; border: 0; font-family: var(--font-display); font-size: calc(var(--fs-citazione) + 3px); font-style: italic; line-height: 1.38; color: var(--text); text-wrap: pretty; }
+.sl-cit cite { display: block; margin-top: 0.75rem; font-family: var(--font-sans); font-size: 14px; font-style: normal; line-height: 1.5; color: var(--text-muted); }
+.sl-dopo { display: grid; grid-template-columns: 1fr 24px; gap: 0.15rem 1.25rem; align-items: center; width: 100%; padding: 1.1rem 0 1.2rem; border: 0; border-block: 1px solid var(--border-hover); background: none; color: var(--text); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sl-dopo span { font: 400 15px/1.4 var(--font-sans); color: var(--text-muted); }
+.sl-dopo b { grid-row: 2; font: 500 var(--fs-voce)/1.25 var(--font-display); color: var(--gold-light); }
+.sl-dopo svg { grid-area: 1 / 2 / 3 / 3; width: 24px; height: 24px; color: var(--gold-light); transition: transform var(--t-move); }
+@media (hover: hover) { .sl-dopo:hover svg { transform: translateX(4px); } }
+.sl-chiudi { position: absolute; z-index: 3; top: calc(0.5rem + env(safe-area-inset-top,0px)); right: calc(0.5rem + env(safe-area-inset-right,0px)); display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--s-ink); color: var(--s-carta); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background var(--t-base), transform var(--t-press); }
+.sl-chiudi svg { width: 24px; height: 24px; }
+.sl-chiudi:active { transform: scale(0.94); }
+@media (hover: hover) { .sl-chiudi:hover { background: var(--s5); } }
+.sl :is(.sl-tasto, .sl-dopo, .sl-invito, .sl-chiudi):focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.sl :is(.sl-chiudi, .sl-invito):focus-visible { outline-color: var(--s-ink); box-shadow: 0 0 0 2px var(--s-carta); }
+.sl-voce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* la riga del calendario che si allarga: una copia, che sfuma subito */
+.sl .sl-copia { position: absolute; display: block; padding: 0; pointer-events: none; }
+.sl .sl-copia::before { content: none; }
+.sl-copia .event-row, .sl-copia .event-row.adesso { width: 100%; height: 100%; box-shadow: none; background: none; }
+/* senza spirale (seminari esperienziali) il titolo sale e il foglio lo segue */
+.esp .sl-testa { height: auto; min-height: 14rem; padding-top: 5rem; }
+/* i pulsanti fissi sono sotto la finestra, ma tornando alla riga le starebbero sopra */
+.sl-aperta .wa-sticky, .sl-aperta .share-site-btn, .sl-aperta .back-to-top { opacity: 0; visibility: hidden; pointer-events: none; }
+/* la grana del fondo si fonde con tutto quello che ha sotto, a ogni fotogramma:
+   qui dietro non si vede, e senza la scheda si apre a 60 fotogrammi al secondo */
+html.sl-aperta body::after { display: none; }
+@media (min-width: 760px), (max-height: 520px) and (orientation: landscape) {
+  .sl-pag { overflow: hidden; }
+  .sl-testa { position: absolute; left: 0; top: 0; bottom: 0; width: 46%; height: auto; padding: 0 clamp(2rem, 4vw, 4rem) clamp(2rem, 6vh, 3.5rem); }
+  .esp .sl-testa { min-height: 0; padding-top: 0; }
+  .sl-invito { width: auto; padding-inline: 1.5rem; font-size: var(--fs-pulsante); }
+  .sl-carta { position: absolute; right: 0; top: 0; bottom: 0; left: 46%; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; border-radius: 0; scrollbar-width: thin; scrollbar-color: rgba(var(--gold-rgb),0.45) transparent; }
+  .sl-dentro { max-width: 47rem; padding: 0 clamp(1.5rem, 4vw, 4rem); }
+  .sl-barra { min-height: 76px; margin-left: -0.75rem; padding: 0 3rem 0 0; border-radius: 0; }
+  .sl-testo { padding: 1rem 0 4rem; }
+  .sl-chiudi { top: 14px; right: 1.25rem; background: var(--btn-bg); color: var(--btn-ink); }
+  .sl-chiudi:hover { background: var(--btn-bg-hover); }
+  .sl .sl-chiudi:focus-visible { outline-color: var(--gold-light); box-shadow: none; }
+}
+/* telefono di traverso: la colonna è bassa, il titolo si riduce */
+@media (max-height: 520px) and (orientation: landscape) {
+  .sl-titolo { font-size: 28px; }
+  .sl-titolo.lungo { font-size: 23px; }
+  .sl-testa { padding: 0 1.5rem 1.1rem; }
+  .sl-data { margin-top: 0.5rem; }
+  .sl-invito { width: 100%; margin-top: 0.7rem; padding: 0.5rem 0.5rem; font-size: 18px; line-height: 1.25; }
+  .sl-barra { min-height: 60px; }
+  .sl-chiudi { top: 6px; }
+}
+/* con la barra del browser restano 300px: il pulsante è già nella prima schermata */
+@media (max-height: 350px) and (orientation: landscape) { .sl-invito { display: none; } }
 
 
 /* PENSIERI & ISPIRAZIONI — see oracle styles below */

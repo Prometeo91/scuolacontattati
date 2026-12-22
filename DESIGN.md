@@ -328,6 +328,7 @@ gli stessi valori scritti a mano. Una classe nuova prende un ruolo, non un numer
 | variabile | fino a 899px | da 900px | dove |
 |---|---|---|---|
 | `--fs-sezione` | 32–42 | 42 | **Headline** (500, lh 1.15): `.section-title` |
+| `--fs-scheda`, `--fs-scheda-lunga` | 34–46, 28–38 | 46, 38 | titolo di una lezione a tutto schermo (600, lh 1.06–1.1); la seconda misura è per i titoli oltre 58 caratteri. Solo in `scheda-lezione.js` |
 | `--fs-blocco` | 26–29 | 29–30 | **Titolo di blocco** (500, lh 1.2): `.blocco-titolo`, gruppi delle FAQ, «Incontri passati», nome dei conduttori, i due titoli di «Chi siamo» |
 | `--fs-titolo` | 22 | 24 | **Title** (500, lh 1.25): `.card-title`, pilastri, domande delle FAQ (sul telefono `--fs-voce`, perché a 22px andavano a capo anche le più corte) |
 | `--fs-voce` | 20 | 21 | **Voce d'elenco** (500): anni e lezioni del calendario, righe dei test, giochi, spirale |
@@ -736,6 +737,18 @@ il movimento riparte dalla velocità del dito. Il fondo è `--foto-fondo` (la no
 scuro, `--s7` nel chiaro) e si dirada trascinando per chiudere. Lo spazio riservato alla
 foto è `.foto-area`: margini diversi si danno solo lì. Con «riduci movimento» restano il
 trascinamento e una dissolvenza di 0,18s.
+
+**Lezione a tutto schermo** (`scheda-lezione.js`, righe di `#calendario`): la riga
+toccata si allarga fino ai bordi in circa mezzo secondo e le parole del titolo vanno
+dal loro posto a quello grande; il foglio con i temi sale dal basso (telefono) o entra
+da destra (due colonne: da 760px, e sul telefono di traverso). Il fondo è il tono
+dell'anno nella spirale, da `--s0` (primo anno) a `--s6` (settimo), con titolo e data in
+`--s-ink` nei primi tre anni e in `--s-carta` dal quarto: tutte le coppie stanno sopra
+4,5:1 nei due temi. La lezione aperta è sempre in cima alla spirale; passando alla
+successiva la spirale gira insieme al dito. Stesse molle delle foto. Si cambia lezione
+oltre il 30% della larghezza o con un gesto veloce, si chiude trascinando in giù per il
+13% dell'altezza. Con «riduci movimento» la scheda compare in 0,18s e le lezioni si
+cambiano di colpo.
 
 **Messaggio partito**: i campi sfumano in 180ms, poi l'oro della lezione si stende
 da sinistra a destra in `--t-giro`, una volta sola. Con «riduci movimento» compare
