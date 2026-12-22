@@ -168,9 +168,9 @@ Fino al novembre 2026 la home aveva una ventina di emblemi generati
 occupavano il posto delle persone. Sono stati tolti dalle 4 chiavi, dai due
 pilastri di `#insegnamenti`, dalla mappa del percorso e dalla copertina del
 video; in «Chi siamo» ci sono due foto di lezione. Restano incisioni scure
-solo in «Due percorsi che si completano» (`pilastro-cerchio`,
-`pilastro-viandante`), nella carrozza di Gurdjieff e nelle pagine del libro
-(`libro-*`): nel tema chiaro hanno una cornice più definita e un'ombra che
+solo nella carrozza di Gurdjieff e nelle pagine del libro (`libro-*`; il
+confronto fra Scuola e Percorso Individuale, che ne aveva altre due, è stato
+tolto nel dicembre 2026): nel tema chiaro hanno una cornice più definita e un'ombra che
 le stacca dal fondo. **Non aggiungere nuove illustrazioni generate**: dove
 serve un'immagine si usa una foto della Scuola.
 
@@ -313,15 +313,15 @@ dicembre 2026: prima di aggiungerne uno nuovo si usa il gradino più vicino.
 | 18–19 | 7 | paragrafi lunghi da 900px in su (19), frase della prima schermata |
 | 17 | 15 | sottotitoli di sezione, testo corrente lungo, domande FAQ |
 | 16 | 46 | ruolo **Body**, pulsanti |
-| 15 | 13 | voci di menu, pulsanti piccoli |
-| 14 | 59 | ruolo **Label**, didascalie, note |
+| 15 | 12 | voci di menu, pulsanti piccoli |
+| 14 | 56 | ruolo **Label**, didascalie, note |
 | 13 | 9 | tag di competenza, contatore del lightbox, conferma «Link copiato!» |
 | 12 | 5 | lingua, triangolino di «Leggi tutto» |
 | 11 | 6 | badge, contatore dell'oracolo, durata del video |
 | 10 | 1 | segno d'elenco dei temi di lezione |
 
-Fuori dalla scala restano **8, 6 e 5px**, che non sono testo ma ornamenti:
-il separatore fra le lingue, il filetto del footer, il glifo dell'epigrafe.
+Fuori dalla scala restano **8 e 6px**, che non sono testo ma ornamenti:
+il separatore fra le lingue e il filetto del footer.
 Alcuni titoli usano `clamp()` e stanno fra questi valori.
 
 ### Misura di lettura
@@ -354,7 +354,10 @@ Fa parte del sistema, ma si mette solo quando aggiunge un'informazione che
 il titolo non dà («Programma didattico», «Ciclo base · 3 anni»): quelli che
 ripetevano il titolo con altre parole («La nostra visione» sopra «Chi
 siamo», «Le guide», «La Scuola in azione») sono stati tolti nel novembre
-2026.
+2026, e a dicembre «La pubblicazione», «Domande frequenti», «Siamo qui» e
+«Riflessioni». Vale anche per il sottotitolo (`.section-sub`): se ripete il
+titolo non si mette, e l'aria sotto il titolo la dà la regola
+`.section-title + :is(…)` in `style.css`.
 
 ## Layout
 
@@ -364,8 +367,9 @@ il respiro verticale cresce con la viewport.
 
 Il ritmo verticale è dato dall'alternanza tra sezioni normali e sezioni con
 la fascia `--band` a piena larghezza (nel tema chiaro una sì e una no: chi
-aggiunge una sezione rimette in fila l'alternanza), più il filetto epigrafico
-(`.epigraphic-rule`) che separa i blocchi con un glifo al centro.
+aggiunge una sezione rimette in fila l'alternanza). I tre filetti con il rombo
+al centro (`.epigraphic-rule`) che separavano solo alcune sezioni sono stati
+tolti nel dicembre 2026: il cambio di tono basta.
 
 I breakpoint in uso sono **1024px** (navigazione), **768px** e **700px**
 e **640px** (griglie a due colonne che collassano a una) e **480px** (card che
@@ -451,7 +455,7 @@ entrambi i bordi e l'ombra.
   `letter-spacing: 0.04em`, raggio `sm`, padding `0.8rem 2rem`. Hover: il
   fondo passa a `--gold-light`.
 - **Allineamento**: i pulsanti a fine sezione e quelli che allungano un elenco
-  (`.sezione-pagina`, `.pi-more`, `.gallery-toggle`) stanno a sinistra, sul
+  (`.sezione-pagina`, `.gallery-toggle`) stanno a sinistra, sul
   bordo dei titoli. Resta centrato «Un'altra ispirazione», che è il comando
   della card dell'oracolo, centrata anche lei.
 - **`.btn-ghost`**: trasparente, bordo `1px --border-hover`, testo
