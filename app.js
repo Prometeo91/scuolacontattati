@@ -855,13 +855,17 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
-  /* Pulsanti fissi del telefono nascosti finché si vedono i pulsanti
-     dell'hero (vedi .hero-cta-in-vista in style.css) */
-  var heroCta=document.querySelector('.hero-ctas');
-  if(heroCta&&'IntersectionObserver' in window){
-    new IntersectionObserver(function(en){
-      document.documentElement.classList.toggle('hero-cta-in-vista',en[0].isIntersecting);
-    }).observe(heroCta);
+  /* Pulsanti fissi del telefono nascosti finché si vede il pulsante pieno
+     dell'hero o i link sotto (vedi .hero-cta-in-vista in style.css). Servono
+     tutti e due: su molti telefoni all'apertura i link sono ancora sotto il
+     bordo, e i pulsanti fissi coprivano la fine di «scrivici» */
+  var heroCta=[].slice.call(document.querySelectorAll('#hp-partecipa, .hero-ctas'));
+  if(heroCta.length&&'IntersectionObserver' in window){
+    var ctaViste=[], ctaOss=new IntersectionObserver(function(en){
+      en.forEach(function(e){ctaViste[heroCta.indexOf(e.target)]=e.isIntersecting;});
+      document.documentElement.classList.toggle('hero-cta-in-vista',ctaViste.some(Boolean));
+    });
+    heroCta.forEach(function(e){ctaOss.observe(e);});
   }
 
   /* Pulsanti che portano al form con un oggetto già scritto (data-oggetto,

@@ -2101,8 +2101,9 @@ input[type="radio"]:focus-visible {
   }
 }
 /* Sul telefono WhatsApp e Condividi coprivano il riquadro della prossima
-   lezione e i pulsanti dell'hero: compaiono quando i pulsanti dell'hero, che
-   portano già ai contatti, escono dallo schermo (classe messa da app.js) */
+   lezione e i pulsanti dell'hero: compaiono quando il pulsante pieno e i link
+   sotto, che portano già ai contatti, sono usciti dallo schermo (classe messa
+   da app.js) */
 @media (max-width:768px) {
   .wa-sticky, .share-site-btn { transition:opacity var(--t-base), visibility 0s, transform var(--t-move), box-shadow var(--t-base), background var(--t-base), border-color var(--t-base); }
   .hero-cta-in-vista .wa-sticky, .hero-cta-in-vista .share-site-btn { opacity:0; visibility:hidden; pointer-events:none; transition:opacity 0.25s ease, visibility 0s linear 0.25s; }
