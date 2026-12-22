@@ -14,7 +14,7 @@
     nessuno:function(q){return 'No topic contains «'+q+'».';},
     inProgramma:'upcoming', anche:'Also mentioned in the description of these lessons',
     mesi:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
-    home:'../../index.html'
+    home:'../index.html'
   }:{
     anno:function(n){return n+'° Anno';}, lez:'lezione', esp:'Seminari esperienziali',
     voci:function(n){return n+' argomenti';},
