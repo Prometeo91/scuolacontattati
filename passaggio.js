@@ -5,12 +5,14 @@
      nella pagina di arrivo;
    · le righe e i pulsanti si aprono fino a diventare la pagina, e col tasto
      Indietro la pagina si richiude sulla riga;
-   · tutto il resto sfuma.
+   · tutto il resto sfuma;
+   · con IT / EN si resta nello stesso punto e cambia il testo (lingua.js).
    Usa le View Transitions fra documenti: il browser che non le conosce, e chi
    ha chiesto meno movimento, aprono le pagine come sempre. Si carica in <head>
    senza defer, perché deve esistere prima che la pagina si disegni; dove
    arriva una figura, <link rel="expect"> fa aspettare che la figura ci sia. Non
-   salva niente: quello che serve all'arrivo lo si legge dalla transizione.
+   salva niente: quello che serve all'arrivo lo si legge dalla transizione, tranne
+   per la lingua (vedi sotto).
    ═══════════════════════════════════════════════════ */
 (function () {
   /* Vale per tutti i browser: chi ricarica o torna indietro ritrova subito il
@@ -23,6 +25,47 @@
       addEventListener('load', function () { setTimeout(function () { radice.style.scrollBehavior = ''; }, 500); });
     }
   } catch (e) {}
+
+  function strada(u) { try { u = new URL(u, location.href); return u.origin === location.origin ? u.pathname.replace(/index\.html$/, '') : null; } catch (e) { return null; } }
+
+  /* IT / EN: il passaggio lo fa lingua.js, che si carica solo quando ci si avvicina al
+     pulsante o si arriva da lì. Le pagine tradotte lo indicano con <link id="sc-lingua">;
+     dove il link manca (i test solo in italiano) la lingua cambia come ogni altra pagina. */
+  var pillola = '.lang-pill a:not(.lang-active)', motore = null;
+  function lingua(a) { return a && a.closest('.lang-pill') && document.getElementById('sc-lingua'); }
+  function carica() {
+    var l = document.getElementById('sc-lingua'); if (motore || !l) return;
+    motore = document.createElement('script'); motore.src = l.href;
+    motore.onload = motore.onerror = function () { var a = motore.poi; motore = 'pronto'; if (a) a.click(); };
+    document.head.appendChild(motore);
+  }
+  try {
+    var L = JSON.parse(sessionStorage.getItem('sc-lingua')), l = document.getElementById('sc-lingua');
+    sessionStorage.removeItem('sc-lingua');
+    if (L && l && strada(L.verso) === strada(location.href) && Date.now() - L.ora < 15000) {
+      window.SC_LINGUA = L; motore = 'pronto';
+      document.documentElement.classList.add('cv-off');
+      /* la pagina si mostra quando è tutta letta: deve aprirsi già nel punto in cui si era.
+         L'id non esiste apposta, così il browser aspetta la fine del documento. */
+      document.write('<link rel="expect" href="#sc-fine" blocking="render"><script src="' + l.href + '"><\/script>');
+    }
+  } catch (e) {}
+  ['pointerover', 'touchstart', 'focusin'].forEach(function (t) {
+    document.addEventListener(t, function (e) {
+      var p = e.target.closest && e.target.closest('.lang-pill, .nav-toggle'); if (!p) return;
+      carica();
+      /* l'altra pagina si scarica quando il dito o il mouse è già sul pulsante */
+      var a = p.className === 'lang-pill' && motore && p.querySelector(pillola); if (!a || a.dataset.presa) return;
+      a.dataset.presa = 1;
+      var f = document.createElement('link'); f.rel = 'prefetch'; f.href = a.href; document.head.appendChild(f);
+    }, { passive: true });
+  });
+  /* toccato prima che lingua.js sia arrivato: si aspetta quello, poi si parte */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest(pillola);
+    if (!lingua(a) || motore === 'pronto' || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); e.stopPropagation(); carica(); motore.poi = a;
+  }, true);
 
   if (!('onpagereveal' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var CURVA = 'cubic-bezier(0.23, 1, 0.32, 1)';
@@ -49,7 +92,6 @@
     tocco = a && !a.target ? a : null;
   }, true);
 
-  function strada(u) { try { u = new URL(u, location.href); return u.origin === location.origin ? u.pathname.replace(/index\.html$/, '') : null; } catch (e) { return null; } }
   /* visibile: dentro lo schermo almeno per metà, sotto la barra */
   function visibile(el) {
     if (el.checkVisibility && !el.checkVisibility()) return false;
@@ -96,7 +138,7 @@
   function riga(a) { return a && a.closest('main') && a.offsetWidth > 150 && !a.querySelector('img') ? a : null; }
 
   addEventListener('pageswap', function (e) {
-    if (!e.viewTransition) return;
+    if (!e.viewTransition || lingua(tocco)) return;
     var att = e.activation, altra = null;
     if (att && att.entry && att.entry.url) altra = strada(att.entry.url);
     else if (tocco) altra = strada(tocco.href);
@@ -112,7 +154,7 @@
 
   addEventListener('pagereveal', function (e) {
     pulisci(); tocco = null;
-    if (!e.viewTransition) return;
+    if (!e.viewTransition || window.SC_LINGUA) return;
     var att = window.navigation && navigation.activation;
     var indietro = !!att && att.navigationType === 'traverse', da = strada(att && att.from && att.from.url || document.referrer || '');
     if (!da) return;

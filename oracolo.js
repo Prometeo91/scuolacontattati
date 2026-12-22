@@ -48,8 +48,8 @@
   }
   function salvate(){
     try{
-      var nv=performance.getEntriesByType('navigation')[0],c=history.state&&history.state.scCit;
-      if(nv&&/^(back_forward|reload)$/.test(nv.type)&&Array.isArray(c)&&c.length&&c.every(function(i){return !!citazioni[i];}))return c.slice();
+      var nv=performance.getEntriesByType('navigation')[0],altra=window.SC_LINGUA&&SC_LINGUA.cit,c=altra||history.state&&history.state.scCit;
+      if((altra||nv&&/^(back_forward|reload)$/.test(nv.type))&&Array.isArray(c)&&c.length&&c.every(function(i){return !!citazioni[i];}))return c.slice();
     }catch(e){}
     return null;
   }
@@ -253,7 +253,7 @@
   var prima=salvate();
   viste=prima||[estrai()]; estratta=-1; pos=viste.length-1;
   testo.textContent=frase(viste[pos]); autore.textContent=firma(viste[pos]);
-  if(!prima)segna();
+  if(!prima||window.SC_LINGUA)segna();
   comandi();
   /* il corpo si calcola quando la sezione viene disegnata, e di nuovo se cambia larghezza */
   function rifai(){

@@ -575,6 +575,13 @@ document.addEventListener('DOMContentLoaded', function() {
         });
       }
       righe.forEach(function(li,i){li.querySelector('button').addEventListener('click',function(){vai(i+1);});});
+      /* dall'altra lingua si arriva con lo stesso anno e la stessa lezione */
+      var G=window.SC_LINGUA&&SC_LINGUA.giro;
+      if(G&&anni[G[0]-1]){
+        attivo=u=G[0]; scelta=G[1]&&anni[attivo-1][G[1]-1]||null; alone=1;
+        righe.forEach(function(li,i){li.classList.toggle('su',i===attivo-1); li.querySelector('button').setAttribute('aria-expanded',i===attivo-1?'true':'false');});
+        scrivi(righe[attivo-1],scelta);
+      }
       /* scorciatoia col dito o col mouse; da tastiera ci sono le righe */
       tela.addEventListener('click',function(e){
         var q=tela.getBoundingClientRect(), x=e.clientX-q.left, y=e.clientY-q.top, m=lezioneIn(x,y);
@@ -780,7 +787,7 @@ document.addEventListener('DOMContentLoaded', function() {
          lezione. */
       var daURL=(location.hash||'').match(/^#anno-(\d|esp)(?:-(\d))?$/);
       var annoSel=daURL?daURL[1]:(pross?String(pross.anno):null);
-      if(annoSel&&apri(annoSel,true)&&daURL&&!SC_RITORNO){
+      if(annoSel&&apri(annoSel,true)&&daURL&&!SC_RITORNO&&!window.SC_LINGUA){
         /* #anno-3 non è l'id di nessun elemento: il browser non scrolla da
            solo, e chi apre il link resterebbe in cima alla pagina. */
         window.addEventListener('load',function(){
@@ -1272,7 +1279,7 @@ document.addEventListener('DOMContentLoaded', function() {
    (oracolo citazioni, carosello), spostando la sezione dopo lo scroll.
    Ri-scrolliamo all'ancora a caricamento completo. */
 (function(){
-  if(!location.hash || SC_RITORNO) return;
+  if(!location.hash || SC_RITORNO || window.SC_LINGUA) return;
   var id = location.hash.slice(1);
   function rescroll(){
     var el = document.getElementById(id);

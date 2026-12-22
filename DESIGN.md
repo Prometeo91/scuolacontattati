@@ -778,6 +778,14 @@ o un pulsante si apre fino a diventare la pagina in 0,48s e con Indietro si
 richiude in 0,42s, il resto sfuma in 0,22s. La barra in alto resta ferma. Niente
 altro si muove: testi, colori e disposizione delle pagine sono quelli di sempre.
 
+**Cambio di lingua** (`lingua.js`, IT e EN nella barra): da 1,3 a 1,55 secondi secondo
+l'altezza dello schermo. Ogni frase si trasforma nella sua traduzione: le lettere in comune
+vanno al posto nuovo, le altre svaniscono, quelle che mancano compaiono in `--oro-segno` e
+diventano inchiostro. Si comincia dalla riga più in alto e si scende; riquadri e filetti si
+spostano insieme alle righe alla loro altezza, foto e spirale non si deformano. La pagina
+resta dov'era. Un tocco, un tasto o uno scorrimento a metà strada mostrano subito la pagina
+finita. Con «riduci movimento» cambia il testo e basta, nello stesso punto.
+
 Con `prefers-reduced-motion: reduce` spariscono spostamenti, ingrandimenti e
 animazioni; restano le dissolvenze di colore e opacità, che aiutano a capire
 un cambio di stato.
