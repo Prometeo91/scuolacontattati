@@ -763,7 +763,8 @@ chiaro è l'alba, da sinistra, più rapida all'inizio. Il disco ha il bordo nett
 alone. Il cielo (blu notte, stelle, fascia ambrata in basso) si vede solo in quel mezzo
 secondo e non va usato come fondo altrove. Premendo di nuovo a metà strada il sole torna
 indietro. I colori sono in cima al file, perché vale per cinque fogli di stile diversi. Con
-«riduci movimento» il tema cambia di colpo.
+«riduci movimento» il sole non c'è: la pagina nuova compare sopra la vecchia con una
+dissolvenza di 0,3 secondi, ferma al suo posto.
 
 **Passaggio fra le pagine** (`passaggio.js`, dicembre 2026). Risponde a un tocco
 su un link interno: la figura toccata si sposta al suo posto in 0,45s, una riga

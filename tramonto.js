@@ -8,12 +8,14 @@
    privacy) passa qui la funzione che lo fa: SC_TRAMONTO(versoNotte, cambia).
    La funzione viene richiamata una seconda volta se si preme di nuovo a metà
    strada: il sole torna indietro e il tema resta quello di prima, quindi deve
-   sapersi disfare da sola. Usa le View Transitions nella stessa pagina: dove
-   non ci sono, e per chi ha chiesto meno movimento, il tema cambia di colpo.
+   sapersi disfare da sola. Chi ha chiesto meno movimento vede una dissolvenza
+   breve, senza niente che si sposta. Usa le View Transitions nella stessa
+   pagina: dove non ci sono il tema cambia di colpo.
    Si carica con defer in ogni pagina che ha il pulsante del tema.
    ═══════════════════════════════════════════════════ */
 (function () {
-  var html = document.documentElement, DURATA = 950, PASSI = 48;
+  var html = document.documentElement, DURATA = 950, DISSOLVENZA = 300, PASSI = 48;
+  var calmo = matchMedia('(prefers-reduced-motion: reduce)');
   /* I colori stanno qui e non in style.css perché test, giochi e privacy hanno
      fogli di stile propri. ORO è --s0 del tema chiaro, il fondo della prima
      schermata; vicino all'orizzonte il disco diventa TRAMONTO. */
@@ -81,18 +83,13 @@
   var ripensa = null;
   window.SC_TRAMONTO = function (versoNotte, cambia) {
     if (ripensa) { ripensa(); return; }
-    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { cambia(); return; }
-    stelle();
-    var anim = [], indietro = false;
-    function nome(notte) { html.style.viewTransitionName = notte ? 'sc-notte' : 'sc-giorno'; }
-    html.classList.add('sc-tema');
-    nome(!versoNotte);
-    ripensa = function () { indietro = !indietro; anim.forEach(function (a) { a.reverse(); }); };
-
-    var vt = document.startViewTransition(function () { cambia(); nome(versoNotte); });
-    vt.ready.then(function () {
-      /* premuto due volte prima che il disegno partisse */
-      if (indietro) { cambia(); vt.skipTransition(); return; }
+    if (!document.startViewTransition) { cambia(); return; }
+    var anim = [], indietro = false, sfuma = calmo.matches;
+    if (!sfuma) stelle();
+    /* nella dissolvenza la pagina tiene il suo nome, root: la nuova sta sopra la vecchia */
+    function nome(notte) { if (!sfuma) html.style.viewTransitionName = notte ? 'sc-notte' : 'sc-giorno'; }
+    function muovi(quadri, strato) { anim.push(html.animate(quadri, { duration: sfuma ? DISSOLVENZA : DURATA, fill: 'both', pseudoElement: '::view-transition-' + strato })); }
+    function tramonta() {
       /* la transizione copre anche la barra degli indirizzi: le misure sono le sue */
       var g = getComputedStyle(html, '::view-transition-group(sc-giorno)');
       var W = parseFloat(g.width) || innerWidth, H = parseFloat(g.height) || innerHeight, taglio = [], oro = [], luce = [], buio = [];
@@ -104,11 +101,21 @@
         /* la maschera è alta cinque schermi e finisce al 52%, cioè a 2,6 */
         buio.push({ maskPosition: '0 ' + ((2.6 - p.orlo) * 25).toFixed(2) + '%' });
       }
-      function muovi(quadri, strato) { anim.push(html.animate(quadri, { duration: DURATA, fill: 'both', pseudoElement: '::view-transition-' + strato })); }
       muovi(taglio, 'group(sc-giorno)');
       muovi(oro, 'group(sc-giorno)');
       muovi(luce, (versoNotte ? 'old' : 'new') + '(sc-giorno)');
       muovi(buio, (versoNotte ? 'new' : 'old') + '(sc-notte)');
+    }
+    html.classList.add('sc-tema');
+    nome(!versoNotte);
+    ripensa = function () { indietro = !indietro; anim.forEach(function (a) { a.reverse(); }); };
+
+    var vt = document.startViewTransition(function () { cambia(); nome(versoNotte); });
+    vt.ready.then(function () {
+      /* premuto due volte prima che il disegno partisse */
+      if (indietro) { cambia(); vt.skipTransition(); return; }
+      if (sfuma) muovi([{ opacity: 0 }, { opacity: 1 }], 'new(root)');
+      else tramonta();
       /* tornato al punto di partenza: sotto il disegno il tema è già l'altro, si rimette */
       anim[0].onfinish = function () { if (indietro) cambia(); };
     }).catch(function () {});
@@ -118,7 +125,7 @@
 
   if (document.startViewTransition) ['pointerover', 'pointerdown', 'focusin'].forEach(function (e) {
     document.addEventListener(e, function (ev) {
-      if (ev.target.closest && ev.target.closest('#themeToggle, .nav-toggle')) stelle();
+      if (!calmo.matches && ev.target.closest && ev.target.closest('#themeToggle, .nav-toggle')) stelle();
     }, { passive: true });
   });
 })();
