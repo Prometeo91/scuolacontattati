@@ -58,11 +58,12 @@
   if(typeof LESP!=='undefined') LESP.forEach(function(l){ lezioni.push({l:l,anno:'esp'}); });
 
   var voci={}, elenco=[];
-  lezioni.forEach(function(x){
-    (loc(x.l).temi||[]).forEach(function(t){
+  lezioni.forEach(function(x,n){
+    (loc(x.l).temi||[]).forEach(function(t,i){
       t=t.trim(); var id=piano(t);
-      if(!voci[id]){ voci[id]={t:t,k:chiave(t),p:id,rif:[]}; elenco.push(voci[id]); }
+      if(!voci[id]){ voci[id]={t:t,k:chiave(t),p:id,rif:[],posti:[]}; elenco.push(voci[id]); }
       if(voci[id].rif.indexOf(x)<0) voci[id].rif.push(x);
+      voci[id].posti.push(n+'-'+i);  /* lo stesso nelle due lingue: serve a lingua.js, perché l'alfabeto cambia l'ordine */
     });
   });
   elenco.sort(function(a,b){ return a.k.localeCompare(b.k,EN?'en':'it',{numeric:true,sensitivity:'base'}); });
@@ -156,7 +157,7 @@
         h.textContent=corrente; frag.appendChild(h);
         ul=document.createElement('ul'); ul.className='arg-voci'; frag.appendChild(ul);
       }
-      var li=document.createElement('li');
+      var li=document.createElement('li'); li.setAttribute('data-chiave',v.posti.join(' '));
       li.innerHTML='<span class="arg-tema">'+evidenzia(v.t,parole)+'</span>';
       var r=document.createElement('span'); r.className='arg-rifs';
       v.rif.forEach(function(x){ r.appendChild(rimando(x)); });
@@ -197,21 +198,49 @@
     }
   }
 
+  /* Cambiando lingua la ricerca resta: «legge» diventa «law». La traduzione viene dai
+     temi stessi: fra quelli trovati nell'altra lingua, la parola (o le due parole di
+     seguito) che qui ritrova gli stessi temi e pochi altri. Se la scelta è incerta, come
+     quando il tema è uno solo, si riparte dall'elenco intero. */
+  function traduci(testo){
+    var parole=piano(testo).split(/\s+/).filter(Boolean), qui=[], di={}, n=0;
+    lezioni.forEach(function(x){
+      var altri=(EN?x.l:x.l.en||x.l).temi||[];
+      (loc(x.l).temi||[]).forEach(function(t,i){
+        var c=tutte(piano(altri[i]||''),parole), p=piano(t); qui.push([p,c]); if(!c)return; n++;
+        var w=p.split(/[^a-z0-9']+/).filter(function(s){return s.length>1;}), viste={};
+        w.concat(w.slice(1).map(function(s,j){return w[j]+' '+s;})).forEach(function(s){if(!viste[s]){viste[s]=1; di[s]=(di[s]||0)+1;}});
+      });
+    });
+    if(qui.some(function(t){return t[1]&&tutte(t[0],parole);}))return testo;  /* karma, chakra… */
+    var S=Object.keys(di).sort(function(a,b){return di[b]-di[a];}).slice(0,60).map(function(s){
+      var P=s.split(' '), giuste=0, tante=0;
+      qui.forEach(function(t){if(tutte(t[0],P)){tante++; if(t[1])giuste++;}});
+      return {s:s,v:2*giuste/(n+tante)};
+    }).sort(function(a,b){return b.v-a.v;});
+    /* a pari merito: una parola sola, o le due che stanno insieme («holy spirit») */
+    S=S.filter(function(x){return x.v>0.5&&x.v===S[0].v;}).map(function(x){return x.s;});
+    var sole=S.filter(function(s){return s.indexOf(' ')<0;});
+    return sole.length===1?sole[0]:sole.length===2&&S.filter(function(s){return s===sole.join(' ')||s===sole[1]+' '+sole[0];})[0]||'';
+  }
+
   /* ?q=spirito+santo nell'URL: la ricerca si può mandare a qualcuno */
   var iniziale='';
   try{ iniziale=new URLSearchParams(location.search).get('q')||''; }catch(e){}
+  if(window.SC_LINGUA&&SC_LINGUA.q) iniziale=traduci(SC_LINGUA.q);
   q.value=iniziale;
   mostra(iniziale,true);
   document.documentElement.classList.remove('arg-attesa');  /* vedi lo script in <head> */
   var timer;
-  function aggiorna(){
-    clearTimeout(timer); mostra(q.value);
+  function indirizzo(){
     try{
       var u=new URL(location.href);
       if(q.value.trim())u.searchParams.set('q',q.value.trim()); else u.searchParams.delete('q');
       history.replaceState(history.state,'',u.pathname+u.search);
     }catch(e){}
   }
+  function aggiorna(){ clearTimeout(timer); mostra(q.value); indirizzo(); }
+  if(window.SC_LINGUA)indirizzo();
   q.addEventListener('input',function(){clearTimeout(timer); timer=setTimeout(aggiorna,120);});
   /* Invio chiude la tastiera del telefono: sotto c'è la spirale */
   q.addEventListener('keydown',function(e){if(e.key==='Enter'&&matchMedia('(pointer: coarse)').matches)q.blur();});

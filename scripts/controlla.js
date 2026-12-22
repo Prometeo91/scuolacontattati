@@ -243,6 +243,36 @@ for (const css of ['style.css', 'test/test.css', 'argomenti/argomenti.css', 'gio
   if (prof > 0) errore('css', `${css}: ${prof} graffe aperte e mai chiuse`);
 }
 
+/* ── 10. Le due lingue hanno gli stessi elementi nello stesso ordine ─────────
+   Toccando IT o EN il testo si trasforma sul posto (lingua.js): le due pagine
+   si riconoscono blocco per blocco dalla posizione, quindi un elemento aggiunto
+   in una lingua sola sfasa quelli che seguono. Nei test il confronto si ferma
+   al risultato, che nella pagina inglese non ha il riquadro «Ricalcola». */
+{
+  const scheletro = f => {
+    const t = leggi(f);
+    const corpo = t.slice(t.indexOf('<body')).split('data-role="result"')[0]
+      .replace(/<!--[\s\S]*?-->|<(script|style|svg|noscript)\b[\s\S]*?<\/\1>/g, m => m.replace(/[^\n]/g, ' '));
+    let riga = t.slice(0, t.indexOf('<body')).split('\n').length, da = 0;
+    return [...corpo.matchAll(/<([a-z][a-z0-9]*)\b(?:[^>"]|"[^"]*")*>/g)].map(m => {
+      riga += corpo.slice(da, m.index).split('\n').length - 1; da = m.index;
+      const id = (m[0].match(/\sid="([^"]+)"/) || [])[1];
+      return { nome: m[1] + (id ? '#' + id : ''), riga };
+    });
+  };
+  for (const f of pagineDaControllare) {
+    if (f.startsWith('en/') || !leggi(f).includes('id="sc-lingua"')) continue;
+    const en = 'en/' + f;
+    if (!esiste(en) || !leggi(en).includes('id="sc-lingua"')) { errore('lingue', `${f} carica lingua.js, ${en} no: il passaggio di lingua vuole tutte e due`); continue; }
+    const A = scheletro(f), B = scheletro(en);
+    const i = A.findIndex((a, n) => !B[n] || a.nome !== B[n].nome);
+    if (i >= 0 || A.length !== B.length) {
+      const a = A[i < 0 ? B.length - 1 : i], b = B[i < 0 ? A.length - 1 : i];
+      errore('lingue', `${f} e ${en} non hanno gli stessi elementi: la prima differenza è <${a ? a.nome : '…'}> (riga ${a ? a.riga : '?'}) contro <${b ? b.nome : '…'}> (riga ${b ? b.riga : '?'})`);
+    }
+  }
+}
+
 /* ── Esito ─────────────────────────────────────────────────────────────── */
 for (const a of avvisi) console.log('avviso  ' + a);
 for (const e of errori) console.log('ERRORE  ' + e);
