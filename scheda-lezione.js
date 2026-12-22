@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded',function(){
     W=foglio.clientWidth; H=foglio.clientHeight; due=colonne.matches;
     var testa=pagine[0].el.querySelector('.sl-testa')||pagine[1].el.querySelector('.sl-testa');
     LT=due?Math.round(W*0.46):W; HT=due?H:testa?testa.offsetHeight:H;
-    var basso=H<=520, testo=basso?220:due?Math.min(250,H*0.42):235, alto=basso?30:due?56:42, spazio=HT-testo-alto;
+    var basso=H<=520, testo=basso?220:due?Math.min(292,H*0.46):235, alto=basso?30:due?56:42, spazio=HT-testo-alto;
     R=entro(spazio/1.786,basso?52:due?70:88,Math.min(LT*0.43,330));
     X=due?Math.round(LT*0.5):W/2; Y=alto+R+Math.max(0,spazio-1.786*R)*0.45;
     /* la linea già percorsa esce dal bordo sinistro sopra l'angolo in basso: non
