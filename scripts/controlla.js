@@ -246,12 +246,11 @@ for (const css of ['style.css', 'test/test.css', 'argomenti/argomenti.css', 'gio
 /* ── 10. Le due lingue hanno gli stessi elementi nello stesso ordine ─────────
    Toccando IT o EN il testo si trasforma sul posto (lingua.js): le due pagine
    si riconoscono blocco per blocco dalla posizione, quindi un elemento aggiunto
-   in una lingua sola sfasa quelli che seguono. Nei test il confronto si ferma
-   al risultato, che nella pagina inglese non ha il riquadro «Ricalcola». */
+   in una lingua sola sfasa quelli che seguono. */
 {
   const scheletro = f => {
     const t = leggi(f);
-    const corpo = t.slice(t.indexOf('<body')).split('data-role="result"')[0]
+    const corpo = t.slice(t.indexOf('<body'))
       .replace(/<!--[\s\S]*?-->|<(script|style|svg|noscript)\b[\s\S]*?<\/\1>/g, m => m.replace(/[^\n]/g, ' '));
     let riga = t.slice(0, t.indexOf('<body')).split('\n').length, da = 0;
     return [...corpo.matchAll(/<([a-z][a-z0-9]*)\b(?:[^>"]|"[^"]*")*>/g)].map(m => {
