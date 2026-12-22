@@ -758,6 +758,18 @@ passare da una all'altra: oltre il 30% della larghezza o con un colpo di dito. S
 13% dell'altezza. Con «riduci movimento» la scheda compare in 0,18s e le lezioni si
 cambiano di colpo.
 
+**Il filo di un tema** (`scheda-lezione.js`, `data/fili.js`): in una lezione i temi che
+tornano in altri anni sono in `--gold-light`, perché si toccano, con sette puntini a fine
+riga, uno per anno, pieni dove il tema c'è. Toccandone uno la spirale si srotola in circa
+un secondo: da quella che si stringe verso il centro a sette giri larghi uguali, tutti
+nello schermo. Il filo si tende da una lezione all'altra nell'ordine degli anni, oscilla
+un poco e si ferma; è scuro sui primi giri e chiaro sugli ultimi, come i numeri. Nel
+foglio il nome del tema va al suo posto grande e sotto c'è l'elenco delle lezioni, con lo
+stesso filo di fianco. Scegliendo una lezione la spirale si riavvolge su quella e il tema
+resta evidenziato nell'elenco; trascinando in giù si riavvolge insieme al dito. Il filo
+non prende un colore per tema: resta nell'oro e nell'inchiostro della spirale. Con
+«riduci movimento» compare già teso.
+
 **Messaggio partito**: i campi sfumano in 180ms, poi l'oro della lezione si stende
 da sinistra a destra in `--t-giro`, una volta sola. Con «riduci movimento» compare
 fermo.

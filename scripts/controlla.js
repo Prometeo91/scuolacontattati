@@ -272,6 +272,27 @@ for (const css of ['style.css', 'test/test.css', 'argomenti/argomenti.css', 'gio
   }
 }
 
+/* ── 11. I fili (data/fili.js) uniscono temi che esistono ────────────────────
+   Un tema corretto in lezioni.js e non qui uscirebbe dal suo filo in silenzio. */
+try {
+  const ctx = { window: {} };
+  vm.createContext(ctx);
+  vm.runInContext(leggi('lezioni.js') + '\n' + leggi('data/fili.js') + '\n;this.__anni=[L1,L2,L3,L4,L5,L6,L7];', ctx);
+  const temi = new Set(ctx.__anni.flatMap((L, a) => L.flatMap((l, i) => (l.temi || []).map(t => `${a + 1}-${i + 1} ${t}`))));
+  const visti = {};
+  for (const [it, en, elenco] of ctx.window.SC_FILI) {
+    if (!it || !en) errore('fili', `«${it || en}» ha il nome in una lingua sola`);
+    for (const t of elenco) {
+      if (!temi.has(t)) errore('fili', `«${it}» cita «${t}», che in lezioni.js non c'è: il testo deve essere identico`);
+      if (visti[t]) errore('fili', `«${t}» sta in due fili, «${visti[t]}» e «${it}»: deve stare in uno solo`);
+      visti[t] = it;
+    }
+    if (new Set(elenco.map(t => t[0])).size < 2) errore('fili', `«${it}» non esce da un anno solo`);
+  }
+} catch (e) {
+  errore('fili', `data/fili.js non si esegue: ${e.message}`);
+}
+
 /* ── Esito ─────────────────────────────────────────────────────────────── */
 for (const a of avvisi) console.log('avviso  ' + a);
 for (const e of errori) console.log('ERRORE  ' + e);

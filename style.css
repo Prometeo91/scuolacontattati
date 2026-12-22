@@ -1380,13 +1380,46 @@ picture > source { display: none; }  /* se no conta nel gap delle righe flex */
 .sl-chiudi svg { width: 24px; height: 24px; }
 .sl-chiudi:active { transform: scale(0.94); }
 @media (hover: hover) { .sl-chiudi:hover { background: var(--s5); } }
-.sl :is(.sl-tasto, .sl-dopo, .sl-invito, .sl-chiudi):focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.sl :is(.sl-tasto, .sl-dopo, .sl-invito, .sl-chiudi, .sl-tema, .sl-nodo):focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
 .sl :is(.sl-chiudi, .sl-invito):focus-visible { outline-color: var(--s-ink); box-shadow: 0 0 0 2px var(--s-carta); }
 .sl-voce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* la riga del calendario che si allarga: una copia, che sfuma subito */
 .sl .sl-copia { position: absolute; display: block; padding: 0; pointer-events: none; }
 .sl .sl-copia::before { content: none; }
 .sl-copia .event-row, .sl-copia .event-row.adesso { width: 100%; height: 100%; box-shadow: none; background: none; }
+/* i temi che tornano in altri anni: in oro perché si toccano, con i sette anni in
+   fondo alla riga. Toccandone uno la spirale si srotola e il foglio diventa .sl-filo */
+.sl-legenda { margin: 0.25rem 0 0.6rem; font-size: 16px; line-height: 1.5; color: var(--text-muted); text-wrap: pretty; }
+.sl-temi li:has(> .sl-tema) { padding: 0; }
+.sl-tema { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 48px; padding: 0.62rem 0; border: 0; background: none; font: inherit; color: var(--gold-light); text-align: left; text-wrap: pretty; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sl-tema svg { flex: none; width: 56px; height: 10px; fill: currentColor; }
+.sl-tema path { stroke: currentColor; stroke-width: 1; opacity: 0.6; }
+.sl-temi li.qui { background: linear-gradient(rgba(var(--gold-rgb),0.16),rgba(var(--gold-rgb),0.16)) center / calc(100% + 1.5rem) 100% no-repeat; box-shadow: -0.75rem 0 rgba(var(--gold-rgb),0.16), 0.75rem 0 rgba(var(--gold-rgb),0.16); }
+@media (hover: hover) { .sl-tema:hover, .sl-nodo:is(button):hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; } }
+.sl-fondo { position: absolute; inset: 0; display: none; border-radius: 18px 18px 0 0; background: var(--bg); }
+.sl-filo { position: absolute; z-index: 2; left: 0; right: 0; display: none; overflow: hidden auto; overscroll-behavior: contain; opacity: 0; scrollbar-width: none; }
+.sl-filo:focus { outline: none; }
+.in-filo :is(.sl-fondo, .sl-filo) { display: block; }
+.in-filo.in-moto .sl-fondo { will-change: transform; }
+.in-filo.in-moto :is(.sl-filo, .sl-pag:not(.vuota) .sl-dentro) { will-change: opacity; }
+.in-filo.in-moto .sl-parole span { will-change: transform; }
+.in-filo .sl-carta { background: none; }
+.sl-parole { position: absolute; inset: 0; z-index: 3; visibility: hidden; pointer-events: none; font: 500 var(--fs-blocco)/1.15 var(--font-display); }
+.sl-parole span { position: absolute; left: 0; top: 0; transform-origin: 0 0; white-space: nowrap; line-height: normal; }
+.sl-nome { margin: 0 0 0.3rem; font: 500 var(--fs-blocco)/1.15 var(--font-display); text-wrap: balance; }
+.sl-filo .sl-testo { padding-bottom: 1.25rem; }
+.sl-filo .sl-sotto { margin-bottom: 0.7rem; }
+.sl-nodi { list-style: none; margin: 0; padding: 0; }
+.sl-nodi li { position: relative; padding-left: 1.75rem; }
+/* lo stesso filo, di fianco all'elenco: si riempie insieme a quello sulla spirale */
+.sl-nodi li::before { content: ''; position: absolute; left: 1px; top: 1.05rem; width: 10px; height: 10px; border-radius: 50%; background: var(--gold-light); transform: scale(calc(0.4 + 0.6 * var(--nodo, 0))); }
+.sl-nodi li:not(:last-child)::after { content: ''; position: absolute; left: 5px; top: calc(1.05rem + 5px); bottom: calc(-1.05rem - 5px); width: 2px; background: var(--gold-light); transform: scaleY(var(--filo, 0)); transform-origin: 0 0; }
+.sl-nodo { display: block; width: 100%; padding: 0.55rem 0; border: 0; background: none; color: var(--text); text-align: left; -webkit-tap-highlight-color: transparent; }
+.sl-nodo b { display: block; font: 500 var(--fs-voce)/1.3 var(--font-display); text-wrap: pretty; }
+.sl-nodo span { display: block; margin-top: 0.1rem; font: 400 15px/1.45 var(--font-sans); color: var(--text-muted); }
+button.sl-nodo { cursor: pointer; }
+button.sl-nodo b { color: var(--gold-light); }
+.sl-nodi li.sotto b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 /* senza spirale (seminari esperienziali) il titolo sale e il foglio lo segue */
 .esp .sl-testa { height: auto; min-height: 14rem; padding-top: 5rem; }
 /* i pulsanti fissi sono sotto la finestra, ma tornando alla riga le starebbero sopra */
@@ -1401,6 +1434,10 @@ html.sl-aperta body::after { display: none; }
   .sl-invito { width: auto; padding-inline: 1.5rem; font-size: var(--fs-pulsante); }
   .sl-carta { position: absolute; right: 0; top: 0; bottom: 0; left: 46%; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; border-radius: 0; scrollbar-width: thin; scrollbar-color: rgba(var(--gold-rgb),0.45) transparent; }
   .sl-dentro { max-width: 47rem; padding: 0 clamp(1.5rem, 4vw, 4rem); }
+  .sl-fondo, .sl-filo { left: 46%; border-radius: 0; }
+  .sl-filo > * { max-width: 47rem; margin-right: auto; }
+  .sl-filo { padding: 0 clamp(1.5rem, 4vw, 4rem); }
+  .sl-filo .sl-sotto { margin-bottom: 1.5rem; }
   .sl-barra { min-height: 76px; margin-left: -0.75rem; padding: 0 3rem 0 0; border-radius: 0; }
   .sl-testo { padding: 1rem 0 4rem; }
   .sl-chiudi { top: 14px; right: 1.25rem; background: var(--btn-bg); color: var(--btn-ink); }
