@@ -1,7 +1,7 @@
 /* Pagina «Argomenti delle lezioni». Solo variabili di style.css: nessun colore scritto qui. */
 
 .arg-cerca { margin: 0 0 1.5rem; }
-.arg-label { display: block; font-family: var(--font-display); font-size: var(--fs-voce); font-weight: 500; color: var(--gold-light); margin-bottom: 0.5rem; }
+.arg-label { display: block; font-family: var(--font-display); font-size: var(--fs-voce); font-weight: 500; color: var(--text); margin-bottom: 0.5rem; }
 .arg-campo { position: relative; }
 .arg-lente { position: absolute; left: 0.9rem; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--gold); pointer-events: none; }
 .arg-campo input {
@@ -29,8 +29,8 @@
 .arg-lettere a:hover, .arg-lettere a:focus-visible { background: var(--surface-hover); }
 .arg-lettere span { color: var(--text-muted); opacity: 0.35; }
 
-.arg-gruppo { font-family: var(--font-display); font-size: 30px; font-weight: 600; color: var(--gold-light); margin: 2rem 0 0.25rem; line-height: 1.2; }
-.arg-gruppo-desc { font-size: 22px; font-weight: 500; }
+.arg-gruppo { font-family: var(--font-display); font-size: 30px; font-weight: 600; color: var(--oro-segno); margin: 2rem 0 0.25rem; line-height: 1.2; }
+.arg-gruppo-desc { font-size: 22px; font-weight: 500; color: var(--text); }
 .arg-voci { list-style: none; margin: 0; padding: 0; border-top: 0.5px solid var(--border); }
 .arg-voci li { padding: 0.8rem 0.25rem; border-bottom: 0.5px solid var(--border); }
 .arg-tema { display: block; font-size: 17px; color: var(--text); line-height: 1.45; }

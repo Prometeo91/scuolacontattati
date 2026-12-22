@@ -12,7 +12,10 @@ colors:
   surface-hover: "rgba(255,255,255,0.07)"
   border: "rgba(201,151,58,0.18)"
   border-hover: "rgba(201,151,58,0.4)"
-  band: "rgba(201,151,58,0.035)"
+  band: "rgba(201,151,58,0.05)"
+  oro: "#c49847"
+  oro-nota: "#332105"
+  oro-segno: "#c9973a"
   on-gold: "#1a1000"
   tag-olistica: "#b49fe0"
   tag-coaching: "#7de0a0"
@@ -83,7 +86,7 @@ components:
     padding: "1.85rem"
   badge:
     backgroundColor: "rgba(201,151,58,0.12)"
-    textColor: "{colors.gold-light}"
+    textColor: "{colors.text}"
     rounded: "{rounded.pill}"
     padding: "3px 11px"
 ---
@@ -123,15 +126,39 @@ variabili CSS: nessun colore va scritto a mano in una regola singola.
 
 ### Primary — Oro
 
-- **Oro Fucina** (`#c9973a`, `--gold`): bordi attivi, icone, numeri di
-  sequenza, occhielli di sezione, fondo della CTA piena.
-- **Oro Chiaro** (`#e8c97a`, `--gold-light`): testo degli accenti, link,
-  italici, titoli di richiamo, stato hover della CTA piena.
+- **Oro Fucina** (`#c9973a`, `--gold`): bordi attivi, icone, frecce, segni
+  d'elenco, fondo della CTA piena nel tema scuro.
+- **Oro Chiaro** (`#e8c97a`, `--gold-light`): testo di ciò che si tocca (link,
+  «Leggi tutto», domande delle FAQ, pulsanti fantasma).
 
 Nel tema chiaro la coppia si scurisce per superare il contrasto AA su fondo
 avorio: `--gold: #816018`, `--gold-light: #7d5b1c`, più `--gold-deep: #6b4f18`
 per i casi ad alto contrasto. Il tema chiaro ha quindi **tre** livelli d'oro,
 lo scuro due.
+
+### Oro pieno
+
+Dal 22 dicembre 2026 (`/impeccable colorize`, variante A scelta da Fabio su
+mockup). Scurito quanto basta per leggersi come testo, l'oro del tema chiaro
+sembra marrone: l'oro vero si vede solo come **fondo**, con l'inchiostro sopra.
+È lo stesso della spirale.
+
+- `--oro` (= `--s0`: `#c49847` scuro, `#e0bb69` chiaro): il fondo. Ci si scrive
+  in `--s-ink`; righe secondarie in `--oro-nota` (`#332105` / `#473009`).
+- `--oro-segno` (`#c9973a` / `#a47927`): segni grandi, da 24px in su, e bordi
+  dell'oro pieno (numeri delle 4 chiavi, lettere dell'indice degli argomenti).
+  Nel chiaro sta fra 3 e 4:1, quindi non va bene per un testo.
+
+**Dove si usa: ciò che è attuale.** La prossima lezione nel calendario (o quella
+di oggi: `.adesso`, una riga sola per anno, la mette `app.js`), il numero degli
+anni in corso (`.pm-year.corso .pm-num`), l'etichetta «Prossima lezione» nella
+prima schermata scura, la lingua attiva. Nel tema chiaro è in oro pieno **tutta
+la prima schermata**. Accanto c'è sempre anche la parola («Prossima», «In
+corso»): il colore non è l'unico segno. Non si usa per decorare.
+
+Sopra un'area in oro pieno l'oro scuro dei link si confonde col fondo: si
+cambiano le variabili sul contenitore (vedi `[data-theme="light"] .hero` e
+`.event-row.adesso`), non le singole regole.
 
 ### Neutral — Testi
 
@@ -158,9 +185,10 @@ Tema chiaro: `--text: #2a1f08`, `--text-muted: #5a4a3a`,
 - **Filetto** (`rgba(201,151,58,0.18)`, `--border`): bordo di default, oro a
   bassissima opacità. Hover: `rgba(201,151,58,0.4)`.
 - **Fascia** (`--band`): fondo a piena larghezza che scandisce il ritmo
-  verticale. Nel tema scuro è una velatura (`rgba(201,151,58,0.035)`) su
-  Insegnamenti, FAQ e, quando c'è, il seminario; nel tema chiaro è un secondo tono pieno di pergamena (`#ede2ca`) e
-  le sezioni si alternano una sì e una no, dalla prima schermata ai contatti.
+  verticale. Nel tema scuro è una velatura (`rgba(201,151,58,0.05)`), nel
+  chiaro un secondo tono pieno di pergamena (`#f3e5c5`). Dal 22 dicembre 2026
+  l'alternanza è la stessa nei due temi, una sì e una no: Insegnamenti, Eventi,
+  Libro, Contatti e, quando c'è, il seminario.
 
 ### Foto vere al posto degli emblemi
 
@@ -215,8 +243,8 @@ colore di marca di terze parti, non una scelta di palette.
 ### Testo sopra un fondo oro
 
 `--on-gold` (`#1a1000` scuro, `#f8f2e6` chiaro) è il colore del testo e dei
-glifi quando il fondo è oro pieno: skip-link, `.btn-portale:hover`, la pill
-della lingua attiva, il triangolo del play. **La coppia si inverte rispetto a
+glifi quando il fondo è `--gold`: skip-link, `.btn-portale:hover`, il triangolo
+del play. Sopra `--oro` si usa invece `--s-ink`, uguale nei due temi. **La coppia si inverte rispetto a
 tutte le altre**, perché nel tema chiaro l'oro è scuro. Attenzione alla
 specificità quando si usa dentro la nav: `.nav-links a:hover` è più specifico
 di una regola di componente e vince sul colore senza vincere sul fondo.
@@ -247,6 +275,14 @@ nella coppia scuro/chiaro se deve cambiare col tema. Lo stesso vale per i
 fogli di stile propri dei test (`test/test.css`), dei giochi
 (`giochi/styles.css`) e dei cinque giochi d'avventura
 (`il-cammino-alchimista/rpg.css`), ognuno con le sue variabili in cima.
+
+**L'oro nel testo vuol dire che si tocca.** Link, «Leggi tutto», domande,
+pulsanti. Titoli di scheda, ruoli, prezzi, citazioni, date, etichette e occhielli
+sono in `--text` o `--text-muted`. Prima del 22 dicembre 2026 su 112 testi in oro
+della home 48 non si toccavano. Fanno eccezione i segni grandi (`--oro-segno`), i
+numeri d'elenco del libro e i tag di competenza dei conduttori, dove il colore è
+la categoria. Nei test, nella privacy, nella 404 e nei giochi i titoli in oro
+sono rimasti.
 
 **La regola dell'oro unico.** L'oro è l'unica famiglia d'accento. Un secondo
 colore va introdotto solo se porta un'informazione che l'oro non può portare.
@@ -373,7 +409,7 @@ cambiano sul posto: badge, mesi degli eventi, contatore dell'oracolo.
 ### Named Rules
 
 **La regola dell'occhiello.** `.section-eyebrow` è il piccolo testo in
-minuscolo dorato sopra un titolo di sezione, allineato al titolo, con un
+minuscolo sopra un titolo di sezione (dorato fino al 22 dicembre 2026), allineato al titolo, con un
 filetto sfumato solo a destra (quello a sinistra lo faceva rientrare di 48px).
 Fa parte del sistema, ma si mette solo quando aggiunge un'informazione che
 il titolo non dà («Programma didattico», «Ciclo base · 3 anni»): quelli che
@@ -392,7 +428,7 @@ padding `clamp(3rem, 7vw, 5rem) 2rem`: la misura di lettura resta stretta e
 il respiro verticale cresce con la viewport.
 
 Il ritmo verticale è dato dall'alternanza tra sezioni normali e sezioni con
-la fascia `--band` a piena larghezza (nel tema chiaro una sì e una no: chi
+la fascia `--band` a piena larghezza (una sì e una no, nei due temi: chi
 aggiunge una sezione rimette in fila l'alternanza). I tre filetti con il rombo
 al centro (`.epigraphic-rule`) che separavano solo alcune sezioni sono stati
 tolti nel dicembre 2026: il cambio di tono basta.
@@ -495,9 +531,12 @@ entrambi i bordi e l'ombra.
 
 ### Pulsanti
 
-- **`.btn-primary`**: fondo `--gold` pieno, testo `--bg`, Garamond 600 18px,
-  lh 1.4, `letter-spacing: 0.01em`, raggio `sm`, padding `0.8rem 2rem`. Hover: il
-  fondo passa a `--gold-light`.
+- **`.btn-primary`**: fondo `--btn-bg`, testo `--btn-ink`, Garamond 600 18px,
+  lh 1.4, `letter-spacing: 0.01em`, raggio `sm`, padding `0.8rem 2rem`. Hover:
+  `--btn-bg-hover`. Nel tema scuro è oro; nel chiaro è inchiostro (`--text`), che
+  si stacca sia dalla pergamena sia dall'oro pieno: prima era marrone. Le stesse
+  variabili valgono per «Invia messaggio», «Accetto» del banner e, nei loro fogli
+  di stile, per i pulsanti dei test e della privacy.
 - **Allineamento**: i pulsanti a fine sezione e quelli che allungano un elenco
   (`.sezione-pagina`, `.gallery-toggle`) stanno a sinistra, sul
   bordo dei titoli. Resta centrato «Un'altra ispirazione», che è il comando
@@ -559,7 +598,8 @@ due pulsanti hanno la classe `.js-share` e ognuno mostra il proprio toast.
 La prima schermata è stata rifatta nel novembre 2026: il nome della Scuola
 in grande a sinistra, sotto il motto («Γνῶθι σεαυτόν. Conosci te stesso.») e
 la frase di presentazione (`.hero-lead`); accanto, la prossima lezione
-(`#hero-prossima`) senza riquadro, sotto un filetto scuro. Tutto allineato a
+(`#hero-prossima`) senza riquadro, sotto un filetto. Nel tema chiaro il fondo è in
+oro pieno (vedi «Oro pieno»), nello scuro resta il cielo. Tutto allineato a
 sinistra, sulla stessa colonna del testo delle sezioni. Prima era una colonna
 centrata di sei elementi, col nome in due colori.
 
@@ -603,8 +643,8 @@ telefono un numero scritto non si tocca.
 
 ### Calendario
 
-Il giorno con evento si evidenzia in oro. Nessun colore semaforico
-(verde/rosso/giallo) per gli stati.
+La lezione di oggi, o la prossima dell'anno, è una riga in oro pieno (`.adesso`).
+Nessun colore semaforico (verde/rosso/giallo) per gli stati.
 
 Ogni riga di lezione porta la classe del suo stato (`futura`, `passata`,
 `in-corso`), assegnata da `app.js`:

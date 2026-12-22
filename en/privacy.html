@@ -92,6 +92,7 @@
       --font-sans: 'Inter', system-ui, sans-serif;
       --font-display: 'EB Garamond', Georgia, serif;
       --on-gold: #1a1000;
+      --btn-bg: var(--gold); --btn-ink: var(--on-gold); --oro: #c49847; --s-ink: #1a1000;
       /* Tinte e coppie al posto dei colori scritti nelle regole (dicembre
          2026), come in style.css e test/test.css */
       --gold-rgb: 201,151,58;
@@ -113,6 +114,7 @@
       --border: rgba(120,90,30,0.30);
       --border-hover: rgba(120,90,30,0.55);
       --on-gold: #f8f2e6;
+      --btn-bg: var(--text); --btn-ink: #f8f2e6; --oro: #e0bb69;
       --gold-rgb: 184,138,46;   /* oro medio per le trasparenze, come in style.css */
       --nav-bg: rgba(245,240,232,0.92);
       --card-soft: rgba(255,255,255,0.6);
@@ -370,14 +372,14 @@
     .manage-cookies-btn {
       display: inline-block; margin-top: 0.5rem;
       padding: 0.7rem 1.5rem;
-      background: var(--gold);
+      background: var(--btn-bg);
       border: none; border-radius: 999px;
-      color: var(--on-gold); font-family: var(--font-sans);
+      color: var(--btn-ink); font-family: var(--font-sans);
       font-size: 14px; font-weight: 500;  
       cursor: pointer; text-decoration: none;
       transition: opacity 0.2s, transform 0.2s;
     }
-    .manage-cookies-btn:hover { opacity: 0.88; transform: translateY(-1px); color: var(--on-gold); }
+    .manage-cookies-btn:hover { opacity: 0.88; transform: translateY(-1px); color: var(--btn-ink); }
 
     /* FOOTER */
     footer {
@@ -418,7 +420,7 @@
   /* Language switcher pill */
   .lang-pill{display:inline-flex;align-items:center;gap:0;border:0.5px solid var(--border);border-radius:999px;padding:2px;margin-right:0.25rem;font-family:var(--font-sans);font-size:12px;font-weight:600;letter-spacing:0.06em}
   .lang-pill a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:32px;padding:4px 10px;border-radius:999px;text-decoration:none;transition:color .2s,background .2s;line-height:1}
-  .lang-pill a.lang-active{background:var(--gold);color:var(--on-gold)}
+  .lang-pill a.lang-active{background:var(--oro);color:var(--s-ink)}
   .lang-pill a:not(.lang-active){color:var(--text-muted)}
   .lang-pill a:not(.lang-active):hover{color:var(--gold-light)}
   .lang-pill .lang-dot{color:var(--border);font-size:8px;padding:0 1px;user-select:none}
