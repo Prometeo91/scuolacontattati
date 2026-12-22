@@ -37,30 +37,25 @@
     'html.sc-tema::view-transition-old(sc-notte), html.sc-tema::view-transition-new(sc-notte) { mask: linear-gradient(#000 45%, transparent 52%) 0 0 / 100% 500% no-repeat; }';
   document.head.appendChild(stile);
 
-  /* Le stelle si disegnano alla risoluzione dello schermo: poche grandi, molte
-     piccole, sempre le stesse. L'immagine del cielo della prima schermata,
-     ingrandita su un telefono in verticale, veniva sgranata. Si preparano
-     quando il puntatore arriva sul pulsante o si apre il menu. */
-  var misura = '', indirizzo = '';
+  /* Le stelle: poche grandi, molte piccole, sempre le stesse. L'immagine del
+     cielo della prima schermata, ingrandita su un telefono in verticale, veniva
+     sgranata. Sono un SVG e non un canvas: Mullvad, Tor e Firefox con la
+     protezione dall'impronta riempiono di rumore i canvas che si rileggono, e
+     al posto del cielo si vedevano righe verdi. Si preparano quando il puntatore
+     arriva sul pulsante o si apre il menu. */
+  var misura = '';
   function stelle() {
-    var W = innerWidth, H = innerHeight, D = Math.min(devicePixelRatio || 1, 2);
+    var W = innerWidth, H = innerHeight, seme = 7, punti = '';
     if (misura === W + 'x' + H) return;
     misura = W + 'x' + H;
-    var tela = document.createElement('canvas'), x = tela.getContext('2d'), seme = 7;
     function caso() { seme = seme * 16807 % 2147483647; return seme / 2147483647; }
-    tela.width = W * D; tela.height = H * D; x.scale(D, D);
     for (var i = Math.round(Math.sqrt(W * H) * 0.5); i > 0; i--) {
-      var m = Math.pow(caso(), 5), px = caso() * W, py = Math.pow(caso(), 1.25) * H;
-      x.globalAlpha = 0.35 + 0.65 * Math.min(1, m * 2 + caso() * 0.5);
-      x.fillStyle = STELLE[caso() < 0.55 ? 0 : 1];
-      x.beginPath(); x.arc(px, py, 0.5 + 1.3 * m, 0, 7); x.fill();
+      var m = Math.pow(caso(), 5), x = caso() * W, y = Math.pow(caso(), 1.25) * H;
+      var luce = 0.35 + 0.65 * Math.min(1, m * 2 + caso() * 0.5);
+      punti += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (0.5 + 1.3 * m).toFixed(2) + '" fill="' + STELLE[caso() < 0.55 ? 0 : 1] + '" opacity="' + luce.toFixed(2) + '"/>';
     }
-    tela.toBlob(function (b) {
-      if (!b) return;
-      if (indirizzo) URL.revokeObjectURL(indirizzo);
-      indirizzo = URL.createObjectURL(b);
-      html.style.setProperty('--sc-stelle', 'url("' + indirizzo + '")');
-    });
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' + punti + '</svg>';
+    html.style.setProperty('--sc-stelle', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
   }
 
   function tratto(t, a, b) { return Math.min(1, Math.max(0, (t - a) / (b - a))); }
