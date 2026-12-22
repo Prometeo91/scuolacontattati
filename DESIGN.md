@@ -331,7 +331,7 @@ gli stessi valori scritti a mano. Una classe nuova prende un ruolo, non un numer
 | `--fs-blocco` | 26–29 | 29–30 | **Titolo di blocco** (500, lh 1.2): `.blocco-titolo`, gruppi delle FAQ, «Incontri passati», nome dei conduttori, i due titoli di «Chi siamo» |
 | `--fs-titolo` | 22 | 24 | **Title** (500, lh 1.25): `.card-title`, pilastri, domande delle FAQ (sul telefono `--fs-voce`, perché a 22px andavano a capo anche le più corte) |
 | `--fs-voce` | 20 | 21 | **Voce d'elenco** (500): anni e lezioni del calendario, righe dei test, giochi, spirale |
-| `--fs-citazione` | 20 | 22 | **Citazione** (corsivo 400, lh 1.45–1.5): oracolo, frasi delle lezioni, libro. La firma sotto è in Inter |
+| `--fs-citazione` | 20 | 22 | **Citazione** (corsivo 400, lh 1.45–1.5): frasi delle lezioni, libro. La firma sotto è in Inter. Fa eccezione l'oracolo, dove il corpo si adatta alla lunghezza (18–34 sul telefono, 28–40 su desktop) perché la scheda resti della stessa altezza |
 | `--fs-pulsante` | 18 | 18 | testo dei pulsanti |
 | `--fs-chiosa` | 18 | 18 | righe brevi in Garamond: è il minimo |
 
@@ -717,6 +717,16 @@ diritti; dove non c'è posto resta il punto. Il tema scelto sta su un nastro pie
 (inchiostro sui toni chiari, carta sugli scuri) e il punto grande lo raggiunge in 0,42s
 con le frecce. Ogni cambio parte da dove si trova il disegno: si può scrivere
 senza aspettare. All'apertura è fermo, con «riduci movimento» cambia di colpo.
+
+**Citazioni** (`oracolo.js`, home e `ispirazioni/`): le lettere della citazione letta
+compongono la successiva in 0,9–1,5 secondi secondo la lunghezza. Partono in ordine di
+lettura, curvano tutte dallo stesso lato e in volo passano per `--oro-segno`; ferme
+sono sempre in inchiostro. La firma sfuma e ricompare nello stesso tempo. Col dito il
+passaggio segue il trascinamento e si completa oltre il 40% o con un gesto veloce,
+altrimenti torna indietro. Un tocco a metà strada riparte da dove sono le lettere. Con
+«riduci movimento» c'è una dissolvenza di 0,2s. La scheda è alta 350px (430 fino a
+640px di larghezza, 470 sotto i 360) per tutte le citazioni: pulsante e pagina
+stanno fermi. «Torna alla precedente» compare dopo la prima, nello spazio già riservato.
 
 **Messaggio partito**: i campi sfumano in 180ms, poi l'oro della lezione si stende
 da sinistra a destra in `--t-giro`, una volta sola. Con «riduci movimento» compare
