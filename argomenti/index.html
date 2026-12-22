@@ -102,7 +102,7 @@
  <!-- TYPOGRAPHY — EB Garamond (serif display) + Inter (sans body) — self-hosted, zero dipendenze esterne -->
   <script src="../passaggio.js?v=1c024a9c"></script>
   <link rel="stylesheet" href="../style.css?v=fae32ab4"/>
-  <link rel="stylesheet" href="argomenti.css?v=f925cf1e"/>
+  <link rel="stylesheet" href="argomenti.css?v=6e6e3f34"/>
 
 </head>
 <body id="top">
@@ -143,15 +143,37 @@
 <section id="argomenti">
   <div class="section-eyebrow"><span>Per gli studenti</span></div>
   <h1 class="section-title">Argomenti delle lezioni</h1>
-  <p class="section-sub">Tutti i temi delle lezioni, in ordine alfabetico. Accanto a ogni tema trovi l’anno e la lezione in cui è stato spiegato.</p>
+  <p class="section-sub">Scrivi una parola e vedi in quali anni torna. Sotto c’è l’elenco completo dalla A alla Z, con l’anno e la lezione di ogni tema.</p>
 
-  <div class="arg-cerca" role="search">
-    <label for="arg-q" class="arg-label">Cerca un argomento</label>
-    <div class="arg-campo">
-      <svg class="arg-lente" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="15.3" y1="15.3" x2="20.5" y2="20.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <input type="search" id="arg-q" placeholder="Es. Spirito Santo, Perdono" autocomplete="off" spellcheck="false" enterkeyhint="search"/>
+  <div class="arg-mappa" id="arg-mappa">
+    <div class="arg-cerca" role="search">
+      <label for="arg-q" class="arg-label">Cerca un argomento</label>
+      <div class="arg-campo">
+        <svg class="arg-lente" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="15.3" y1="15.3" x2="20.5" y2="20.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input type="search" id="arg-q" placeholder="Es. Spirito Santo" autocomplete="off" spellcheck="false" enterkeyhint="search"/>
+        <button type="button" class="arg-togli" id="arg-togli" aria-label="Togli la ricerca" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      </div>
+      <p class="arg-conto" id="arg-conto" role="status" aria-live="polite"></p>
     </div>
-    <p class="arg-conto" id="arg-conto" role="status" aria-live="polite"></p>
+    <div class="arg-spirale" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
+    <div class="arg-lato">
+      <div id="arg-ritorni">
+        <p class="arg-spiega">Ogni punto è un tema, ogni giro un anno. Queste parole tornano in più anni:</p>
+        <ul class="arg-parole" id="arg-parole" data-parole="Legge, Vita, Coscienza, Creazione, Lavoro, Magia"></ul>
+      </div>
+      <div class="arg-scelto" id="arg-scelto" hidden>
+        <div class="arg-s-testo">
+          <p class="arg-s-dove"></p>
+          <p class="arg-s-tema"></p>
+        </div>
+        <a class="arg-s-lezione" href="#"></a>
+        <div class="arg-s-passi">
+          <button type="button" data-passo="-1" aria-label="Tema precedente"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" data-passo="1" aria-label="Tema seguente"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <a href="#arg-lista" class="arg-s-elenco">Vai all’elenco</a>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="arg-lettere" id="arg-lettere" role="navigation" aria-label="Lettere dell’alfabeto"></div>
@@ -227,7 +249,8 @@
   </div>
 </div>
 <script src="../lezioni.js?v=0f24d52e" defer></script>
-<script src="argomenti.js?v=1596e0b6" defer></script>
-<script src="../app.js?v=d6b06b26" defer></script>
+<script src="spirale.js?v=e8d69c23" defer></script>
+<script src="argomenti.js?v=b2fcc996" defer></script>
+<script src="../app.js?v=0700648c" defer></script>
 </body>
 </html>

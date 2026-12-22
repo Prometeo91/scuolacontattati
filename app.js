@@ -753,14 +753,18 @@ document.addEventListener('DOMContentLoaded', function() {
       document.documentElement.classList.remove('hp-attesa');
 
       /* Quale anno si apre all'arrivo: quello scritto nell'URL (#anno-3,
-         #anno-esp), altrimenti quello della prossima lezione. */
-      var daURL=(location.hash||'').match(/^#anno-(\d|esp)$/);
+         #anno-esp, o #anno-3-2 per la seconda lezione, che si apre anche lei:
+         ci arrivano i link di argomenti/), altrimenti quello della prossima
+         lezione. */
+      var daURL=(location.hash||'').match(/^#anno-(\d|esp)(?:-(\d))?$/);
       var annoSel=daURL?daURL[1]:(pross?String(pross.anno):null);
       if(annoSel&&apri(annoSel,true)&&daURL&&!SC_RITORNO){
         /* #anno-3 non è l'id di nessun elemento: il browser non scrolla da
            solo, e chi apre il link resterebbe in cima alla pagina. */
         window.addEventListener('load',function(){
-          var r=document.getElementById('pm-anno-'+annoSel);
+          var w=daURL[2]&&document.querySelectorAll('#panel-anno-'+annoSel+' .lesson-wrap')[daURL[2]-1], riga=w&&w.querySelector('.event-row');
+          if(riga&&!riga.classList.contains('open'))riga.click();
+          var r=w||document.getElementById('pm-anno-'+annoSel);
           if(r)r.scrollIntoView();
         });
       }

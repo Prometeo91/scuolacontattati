@@ -10,6 +10,7 @@
     anno:function(n){return 'Year '+n;}, lez:'lesson', esp:'Experiential seminars',
     voci:function(n){return n+' topics';},
     trovati:function(n,q){return n===1?'1 topic for «'+q+'»':n+' topics for «'+q+'»';},
+    anni:function(n){return n===7?', in\u00a0all\u00a07\u00a0years':n===1?', in\u00a0one\u00a0year\u00a0only':', in\u00a0'+n+'\u00a0years\u00a0out\u00a0of\u00a07';}, nAnni:function(n){return n+' years';},
     nessuno:function(q){return 'No topic contains «'+q+'».';},
     inProgramma:'upcoming', anche:'Also mentioned in the description of these lessons',
     mesi:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
@@ -18,6 +19,7 @@
     anno:function(n){return n+'° Anno';}, lez:'lezione', esp:'Seminari esperienziali',
     voci:function(n){return n+' argomenti';},
     trovati:function(n,q){return n===1?'1 argomento per «'+q+'»':n+' argomenti per «'+q+'»';},
+    anni:function(n){return n===7?', in tutti e\u00a07\u00a0gli\u00a0anni':n===1?', in\u00a0un\u00a0anno\u00a0solo':', in\u00a0'+n+'\u00a0anni\u00a0su\u00a07';}, nAnni:function(n){return n+' anni';},
     nessuno:function(q){return 'Nessun tema contiene «'+q+'».';},
     inProgramma:'in programma', anche:'Se ne parla anche nella descrizione di queste lezioni',
     mesi:['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],
@@ -33,6 +35,7 @@
     return out;
   }
   function contiene(p,w){ return posizioni(p,w).length>0; }
+  function tutte(p,parole){ return parole.every(function(w){return contiene(p,w);}); }
   function esc(s){ return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
 
   /* Chiave d'ordine: senza articolo iniziale e senza il numero che lo segue
@@ -65,10 +68,12 @@
   elenco.sort(function(a,b){ return a.k.localeCompare(b.k,EN?'en':'it',{numeric:true,sensitivity:'base'}); });
   elenco.forEach(function(v){ var c=v.k.charAt(0).toUpperCase(); v.lettera=/[A-Z]/.test(c)?c:'#'; });
 
+  /* la lezione nel calendario della home, già aperta: #anno-3-2 */
+  function casa(x){ return T.home+'#anno-'+x.anno+(x.anno==='esp'?'':'-'+x.l.num); }
   function rimando(x){
     var l=x.l, a=document.createElement('a');
     a.className='arg-rif';
-    a.href=T.home+'#anno-'+x.anno;
+    a.href=casa(x);
     var dove=x.anno==='esp'?T.esp:T.anno(x.anno)+', '+T.lez+' '+l.num;
     var futura=l.day&&new Date(l.year,l.month-1,l.day)>oggi;
     a.innerHTML='<span class="arg-dove">'+esc(dove)+(futura?' · '+l.day+' '+T.mesi[l.month-1]+' '+l.year:'')+'</span>'
@@ -97,9 +102,52 @@
   var conto=document.getElementById('arg-conto'), descBox=document.getElementById('arg-desc');
   var q=document.getElementById('arg-q');
 
-  function mostra(testo){
+  /* La spirale (spirale.js): una ricerca di almeno due lettere accende i temi
+     trovati; accanto si legge il tema scelto, o le parole da cui cominciare */
+  var letto=document.querySelector('.arg-s-testo'), ritorni=document.getElementById('arg-ritorni'), scheda=document.getElementById('arg-scelto'), togli=document.getElementById('arg-togli');
+  /* una ricerca breve non va a capo a metà nel conteggio */
+  function intera(t){t=t.trim();return t.length<24?t.replace(/ /g,'\u00a0'):t;}
+  function anniDi(parole){
+    var a={}; elenco.forEach(function(v){if(tutte(v.p,parole))v.rif.forEach(function(x){if(x.anno!=='esp')a[x.anno]=1;});});
+    return Object.keys(a).length;
+  }
+  function scrivi(q){
+    ritorni.hidden=!!q; scheda.hidden=!q; if(!q)return;
+    var l=q.x.l, a=scheda.querySelector('.arg-s-lezione');
+    scheda.querySelector('.arg-s-dove').textContent=T.anno(q.x.anno)+', '+T.lez+' '+l.num;
+    scheda.querySelector('.arg-s-tema').textContent=q.t;
+    a.textContent=loc(l).titolo; a.href=casa(q.x);
+    scheda.querySelectorAll('button').forEach(function(b){b.disabled=!spirale.vicino(+b.dataset.passo);});
+  }
+  var spirale=window.scSpiraleTemi&&scSpiraleTemi(lezioni.filter(function(x){return x.anno!=='esp';}),{
+    temi:function(x){return (loc(x.l).temi||[]).map(function(t){return t.trim();});}, scelto:scrivi
+  });
+  if(spirale){
+    scheda.addEventListener('click',function(e){
+      var b=e.target.closest('button'), n=b&&spirale.vicino(+b.dataset.passo); if(!n)return;
+      /* il lettore di schermo legge il tema solo quando lo si cambia da qui:
+         durante la ricerca parla già il conteggio */
+      letto.setAttribute('aria-live','polite'); spirale.scegli(n);
+      if(b.disabled)scheda.querySelector('button:not(:disabled)').focus();
+    });
+    var ul=document.getElementById('arg-parole');
+    ul.getAttribute('data-parole').split(/,\s*/).map(function(p){return {p:p,n:anniDi([piano(p)])};})
+      .sort(function(a,b){return b.n-a.n;}).forEach(function(x){
+        var li=document.createElement('li');
+        li.innerHTML='<button type="button"><span>'+esc(x.p)+'</span> <small>'+T.nAnni(x.n)+'</small></button>';
+        li.firstChild.addEventListener('click',function(){q.value=x.p.toLowerCase(); aggiorna(); scheda.querySelector('button:not(:disabled)').focus({preventScroll:true});});
+        ul.appendChild(li);
+      });
+  } else document.getElementById('arg-mappa').classList.add('senza-spirale');
+  function mostra(testo,subito){
     var parole=piano(testo).split(/\s+/).filter(Boolean);
-    var trovate=parole.length?elenco.filter(function(v){ return parole.every(function(w){return contiene(v.p,w);}); }):elenco;
+    if(spirale){
+      letto.removeAttribute('aria-live');
+      var accesi=spirale.cerca(parole.join('').length>1?function(t){return tutte(piano(t),parole);}:null,subito);
+      scrivi(accesi.indexOf(spirale.ora())>=0?spirale.ora():accesi[0]||null);
+    }
+    togli.hidden=!testo;
+    var trovate=parole.length?elenco.filter(function(v){ return tutte(v.p,parole); }):elenco;
     var frag=document.createDocumentFragment(), corrente=null, ul=null, presenti={};
     trovate.forEach(function(v){
       if(v.lettera!==corrente){
@@ -128,7 +176,7 @@
       });
     }
 
-    conto.textContent=parole.length?(trovate.length?T.trovati(trovate.length,testo.trim()):T.nessuno(testo.trim())):T.voci(elenco.length);
+    conto.textContent=parole.length?(trovate.length?T.trovati(trovate.length,intera(testo))+(anniDi(parole)?T.anni(anniDi(parole)):''):T.nessuno(intera(testo))):T.voci(elenco.length);
 
     /* Lezioni che ne parlano nella descrizione o nel titolo, senza averlo
        fra i temi: un secondo elenco, più breve */
@@ -138,7 +186,7 @@
       var altre=lezioni.filter(function(x){
         if(gia.indexOf(x)>=0)return false;
         var L=loc(x.l), s=piano((L.titolo||'')+' '+(L.sottotitolo||'')+' '+(L.desc||'').replace(/<[^>]+>/g,''));
-        return parole.every(function(w){return contiene(s,w);});
+        return tutte(s,parole);
       });
       if(altre.length){
         var h=document.createElement('h2'); h.className='arg-gruppo arg-gruppo-desc'; h.textContent=T.anche;
@@ -153,18 +201,19 @@
   var iniziale='';
   try{ iniziale=new URLSearchParams(location.search).get('q')||''; }catch(e){}
   q.value=iniziale;
-  mostra(iniziale);
+  mostra(iniziale,true);
   document.documentElement.classList.remove('arg-attesa');  /* vedi lo script in <head> */
   var timer;
-  q.addEventListener('input',function(){
-    clearTimeout(timer);
-    timer=setTimeout(function(){
-      mostra(q.value);
-      try{
-        var u=new URL(location.href);
-        if(q.value.trim())u.searchParams.set('q',q.value.trim()); else u.searchParams.delete('q');
-        history.replaceState(history.state,'',u.pathname+u.search);
-      }catch(e){}
-    },120);
-  });
+  function aggiorna(){
+    clearTimeout(timer); mostra(q.value);
+    try{
+      var u=new URL(location.href);
+      if(q.value.trim())u.searchParams.set('q',q.value.trim()); else u.searchParams.delete('q');
+      history.replaceState(history.state,'',u.pathname+u.search);
+    }catch(e){}
+  }
+  q.addEventListener('input',function(){clearTimeout(timer); timer=setTimeout(aggiorna,120);});
+  /* Invio chiude la tastiera del telefono: sotto c'è la spirale */
+  q.addEventListener('keydown',function(e){if(e.key==='Enter'&&matchMedia('(pointer: coarse)').matches)q.blur();});
+  togli.addEventListener('click',function(){q.value=''; aggiorna(); q.focus();});
 })();
