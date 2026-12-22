@@ -378,7 +378,7 @@
 
  <!-- TYPOGRAPHY — EB Garamond (serif display) + Inter (sans body) — self-hosted, zero dipendenze esterne -->
   <script src="passaggio.js?v=1c024a9c"></script>
-  <link rel="stylesheet" href="style.css?v=f23e03f0"/>
+  <link rel="stylesheet" href="style.css?v=ec82b330"/>
 
 </head>
 <body id="top">
@@ -477,7 +477,7 @@
       <p class="body-text mt-125">Ciò che all'inizio sembra solo un allenamento a contrasto della meccanicità, a un certo punto diviene un'attitudine naturale: quel seme ha attecchito ed è diventato pianta vivente in noi. La Scuola esiste per questo: mettere in mano a ciascuno gli strumenti con cui trovare le proprie risposte.</p>
     </details>
   </div>
-  <div class="about-grid" style="margin-top:2rem;">
+  <div class="about-grid">
     <div class="about-item">
       <div class="pillar-emblem"><picture><source media="(max-width:480px)" srcset="images/nico-anna-carla-720.webp" width="720" height="886"><img src="images/nico-anna-carla.webp" alt="Nicolaos e Anna Carla davanti alla lavagna a fogli durante una lezione" width="800" height="985" loading="lazy" decoding="async" style="object-position:50% 18%"/></picture></div>
       <h3 class="card-title">Antichi Insegnamenti</h3>
@@ -492,7 +492,7 @@
   </div>
 
   <!-- VIDEO CONOSCITIVO -->
-  <div class="mt-2">
+  <div class="chi-video">
     <div class="video-facade" data-video-id="PGRpvB_6_rU" role="button" tabindex="0" aria-label="Uno sguardo sulla Scuola, conosci il nostro cammino, 13:14. Riproduci il video">
       <div class="video-facade-bg" aria-hidden="true"></div>
       <div class="video-facade-overlay" aria-hidden="true"></div>
@@ -550,16 +550,9 @@
     </div>
   </div>
 
-  <!-- IL METODO: EVOLUZIONE A SPIRALE E LE 3 CHIAVI -->
-  <div class="mt-2">
-    <div class="quote-block">
-      <p>Il cammino della Scuola è a spirale: ogni giro ci riporta sugli stessi nodi da un livello più profondo. Ciò che era invisibile diventa osservabile; ciò che era osservabile diventa trasformabile.</p>
-      <cite>Il metodo della Scuola</cite>
-    </div>
-
-    <h3 class="section-eyebrow" style="margin-top:2rem; margin-bottom:1rem;">
-      <span>Le 4 chiavi del risveglio</span>
-    </h3>
+  <!-- LE 4 CHIAVI -->
+  <div>
+    <h3 class="blocco-titolo">Le 4 chiavi del risveglio</h3>
     <div class="chiavi-list">
       <div class="chiave-item">
         <div class="chiave-side" aria-hidden="true"><span class="chiave-num">1</span></div>
@@ -614,8 +607,12 @@
 
   
   <!-- PERCORSO SETTENNALE -->
-  <h3 class="section-eyebrow" style="margin-top:2.5rem; margin-bottom:1rem;"><span>Il percorso anno per anno</span></h3>
+  <h3 class="blocco-titolo">Il percorso anno per anno</h3>
   <p class="section-sub">Sette anni di lavoro su di sé. I primi tre formano un ciclo completo; i successivi quattro approfondiscono la pratica operativa.</p>
+  <div class="quote-block">
+    <p>Il cammino della Scuola è a spirale: ogni giro ci riporta sugli stessi nodi da un livello più profondo. Ciò che era invisibile diventa osservabile; ciò che era osservabile diventa trasformabile.</p>
+    <cite>Il metodo della Scuola</cite>
+  </div>
 
   <!-- I SETTE ANNI SULLA SPIRALE: un giro per anno, disegnato sul canvas da app.js
        (blocco SPIRALE) con un punto per lezione. L'elenco è il contenuto vero:
@@ -647,13 +644,13 @@
     </div>
   </div>
 
-  <h3 class="section-eyebrow" style="margin-top:2.5rem; margin-bottom:1rem;"><span>Percorso Individuale di Alchimia Trasmutativa</span></h3>
+  <h3 class="blocco-titolo">Percorso Individuale di Alchimia Trasmutativa</h3>
   <p class="body-text">Un viaggio personalizzato, costruito sull'obiettivo evolutivo specifico di chi lo intraprende. Può nascere da un momento di crisi, da un passaggio delicato o dalla spinta ad accelerare una trasformazione già in atto.</p>
   <p class="body-text mt-125">Nella Scuola lavori insieme agli altri: studi le Leggi, ti alleni con gli esercizi, e il gruppo fa da specchio. Nel Percorso Individuale lavori su un nodo specifico, tuo, con l'ascolto mirato di un conduttore. Chi frequenta la Scuola e incontra un nodo profondo può scioglierlo nel percorso individuale; chi inizia dall'individuale spesso sente il bisogno di una cornice più ampia. Per questo funzionano bene insieme.</p>
   <p class="pind-cta"><a class="btn-ghost" href="#contatti" data-oggetto="Percorso individuale">Chiedi un primo colloquio</a></p>
 
   <div>
-    <h3 class="section-eyebrow" style="margin-top:2.5rem; margin-bottom:1rem;"><span>Per gli studenti</span></h3>
+    <h3 class="blocco-titolo">Per gli studenti</h3>
     <!-- l'indice degli argomenti, poi un test per riga, gli stessi della tendina «Test» del menu: chi ne aggiunge uno lo aggiunge anche qui -->
     <ul class="test-lista">
       <li><a href="argomenti/"><span class="tl-testo"><span class="tl-nome">Argomenti delle lezioni</span><span class="tl-desc">Tutti i temi delle lezioni dalla A alla Z, con la ricerca. Accanto a ogni tema, l’anno e la lezione in cui è stato spiegato.</span></span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
@@ -752,7 +749,7 @@
     <div class="collab-info">
       <h3 class="teacher-name">Eleonora Digregorio</h3>
       <p class="teacher-role">Collaboratrice · lezioni e seminari esperienziali</p>
-      <p class="teacher-bio" style="margin-top:0.75rem; font-size:14px;"><em>Ambula ab intra</em> — cammina dall'interno. Eleonora affianca i conduttori nelle lezioni e nei seminari esperienziali, portando la propria pratica quotidiana e una sensibilità maturata nel cammino della Scuola.</p>
+      <p class="teacher-bio"><em>Ambula ab intra</em> — cammina dall'interno. Eleonora affianca i conduttori nelle lezioni e nei seminari esperienziali, portando la propria pratica quotidiana e una sensibilità maturata nel cammino della Scuola.</p>
     </div>
   </div>
 
@@ -783,7 +780,7 @@
   </div>
 
   <div class="gallery-event">
-    <p class="gallery-event-title">I 7 Chakra — Amare Sé Stessi</p>
+    <h3 class="gallery-event-title">I 7 Chakra — Amare Sé Stessi</h3>
     <p class="gallery-event-sub">8 Luglio 2023 · Masseria Chinunno, Cassano (BA)</p>
 
     <div class="gallery-grid" id="galleryGrid">
@@ -810,7 +807,7 @@
   </div>
 
   <div class="gallery-event">
-    <p class="gallery-event-title">La Scuola dal vivo</p>
+    <h3 class="gallery-event-title">La Scuola dal vivo</h3>
     <p class="gallery-event-sub">Momenti di lezione, cerchi in natura e incontri</p>
 
     <div class="gallery-grid">
@@ -970,7 +967,7 @@
   <h2 class="section-title">Il libro</h2>
 
   <!-- Layout editoriale -->
-  <div class="book-editorial">
+  <div class="book-editorial book-anteprima">
     <div class="book-cover-wrap">
       <a class="book-cover-link" href="libro/"><img src="images/libro-copertina-hq.jpg" height="416" alt="Copertina del libro Ricchezza, Abbondanza e Mission" class="book-cover-editorial" width="280" loading="lazy" decoding="async"/></a>
     </div>
@@ -1224,7 +1221,7 @@
     </div>
 
     <hr class="footer-divider"/>
-    <p><a href="tel:+393349991888" aria-label="Chiama Nicolaos al 334 999 1888">334 999 1888</a> &nbsp;·&nbsp; <span id="email-footer"></span></p>
+    <p><a href="tel:+393349991888" aria-label="Chiama Nicolaos al 334 999 1888">334 999 1888</a> <span class="footer-punto">&nbsp;·&nbsp;</span> <span id="email-footer"></span></p>
     <p class="serif-footer serif-footer-quote">"Il lavoro su di sé è ricordare chi si è già."</p>
     <p class="footer-copyright">© 2026 Scuola ContattaTi · Anna Carla Digregorio & Nicolaos Anifantis (P.IVA&nbsp;08713530726)</p>
   </div>
