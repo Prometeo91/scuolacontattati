@@ -683,7 +683,7 @@ I timing stanno in variabili, che sono la voce cinetica del sito:
 
 Le durate non si scrivono a mano: si usa una di queste variabili.
 
-Si muove solo ciò che risponde a un gesto: tendina «Test», lightbox e
+Si muove solo ciò che risponde a un gesto: tendina «Test», locandine e
 risposte delle FAQ entrano in 180-200ms con `@starting-style`, i pulsanti
 reagiscono alla pressione. Non c'è movimento che parte da solo: la
 dissolvenza d'ingresso dei blocchi (`.sr`) e lo sfondo che si muoveva
@@ -727,6 +727,15 @@ altrimenti torna indietro. Un tocco a metà strada riparte da dove sono le lette
 «riduci movimento» c'è una dissolvenza di 0,2s. La scheda è alta 350px (430 fino a
 640px di larghezza, 470 sotto i 360) per tutte le citazioni: pulsante e pagina
 stanno fermi. «Torna alla precedente» compare dopo la prima, nello spazio già riservato.
+
+**Foto degli eventi** (`foto.js`, `#galleria`): la foto toccata esce dal suo riquadro e
+riempie lo schermo in circa 0,4 secondi, mentre il ritaglio 4:3 si apre fino ai bordi
+veri; chiudendo fa la strada inversa e il riquadro, intanto, resta vuoto. Sono molle a
+smorzamento critico, senza rimbalzo: un gesto prende la foto dove si trova e, lasciandola,
+il movimento riparte dalla velocità del dito. Il fondo è `--foto-fondo` (la notte nello
+scuro, `--s7` nel chiaro) e si dirada trascinando per chiudere. Lo spazio riservato alla
+foto è `.foto-area`: margini diversi si danno solo lì. Con «riduci movimento» restano il
+trascinamento e una dissolvenza di 0,18s.
 
 **Messaggio partito**: i campi sfumano in 180ms, poi l'oro della lezione si stende
 da sinistra a destra in `--t-giro`, una volta sola. Con «riduci movimento» compare

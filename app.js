@@ -44,7 +44,7 @@ var SC_T = SC_EN ? {
   formConnTesto:'Unable to send the message. Check your connection and try again, or write to us directly:',
   mostraMeno:'Show less ▴', mostraTutte:'Show all photos ▾',
   mostraRiflessioni:'Show all reflections ▾', menoRiflessioni:'Show less ▴',
-  foto:'Photo', fotoPrec:'Previous photo', fotoSucc:'Next photo', chiudi:'Close'
+  chiudi:'Close'
 } : {
   temaChiaro:'Tema chiaro', temaScuro:'Tema scuro',
   apriMenu:'Apri menu', chiudiMenu:'Chiudi menu',
@@ -79,7 +79,7 @@ var SC_T = SC_EN ? {
   formConnTesto:'Impossibile inviare il messaggio. Verifica la tua connessione e riprova, oppure scrivici direttamente:',
   mostraMeno:'Mostra meno ▴', mostraTutte:'Mostra tutte le foto ▾',
   mostraRiflessioni:'Mostra tutte le riflessioni ▾', menoRiflessioni:'Mostra meno ▴',
-  foto:'Foto', fotoPrec:'Foto precedente', fotoSucc:'Foto successiva', chiudi:'Chiudi'
+  chiudi:'Chiudi'
 };
 
 /* ── STORAGE SICURO — localStorage può lanciare SecurityError se l'utente
@@ -1089,7 +1089,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 });
 
-/* ── GALLERY TOGGLE + LIGHTBOX ── */
+/* ── GALLERY TOGGLE ── (le foto a tutto schermo sono in foto.js) */
 (function(){
   /* Gallery toggle */
   var tog=document.getElementById('galleryToggle');
@@ -1114,90 +1114,6 @@ document.addEventListener('DOMContentLoaded', function() {
       rtog.textContent=rExp?SC_T.menoRiflessioni:SC_T.mostraRiflessioni;
     });
   }
-
-  /* Lightbox — il markup storico è andato perso in un vecchio upload:
-     se manca lo ricostruiamo qui, riusando le classi .lightbox-* già nel CSS */
-  var lb=document.getElementById('lightbox');
-  if(!lb && document.querySelector('.gallery-item')){
-    lb=document.createElement('div');
-    lb.id='lightbox';
-    lb.className='lightbox-overlay';
-    lb.innerHTML='<button class="lightbox-close" aria-label="'+SC_T.chiudi+'">\u00d7</button>'+
-      '<button class="lightbox-nav lightbox-prev" aria-label="'+SC_T.fotoPrec+'">\u2039</button>'+
-      '<img src="" alt=""/>'+
-      '<button class="lightbox-nav lightbox-next" aria-label="'+SC_T.fotoSucc+'">\u203a</button>'+
-      '<div class="lightbox-counter" aria-hidden="true"></div>';
-    document.body.appendChild(lb);
-  }
-  if(!lb)return;
-  var lbImg=lb.querySelector('img');
-  var lbCounter=lb.querySelector('.lightbox-counter');
-  var items=document.querySelectorAll('.gallery-item');
-  var srcs=[];
-  items.forEach(function(it){srcs.push(it.getAttribute('data-src'));});
-  var cur=0;
-
-  function show(i){
-    cur=(i+srcs.length)%srcs.length;
-    lbImg.src=srcs[cur];
-    lbImg.alt=SC_T.foto+' '+(cur+1)+' '+SC_T.di+' '+srcs.length;
-    lbCounter.textContent=(cur+1)+' / '+srcs.length;
-  }
-
-  /* Accessibilità: dialog + focus management */
-  lb.setAttribute('role','dialog');
-  lb.setAttribute('aria-modal','true');
-  lb.setAttribute('aria-label',SC_T.foto);
-  var lbClose=lb.querySelector('.lightbox-close');
-  var lastFocus=null;
-  function openAt(i,origin){
-    lastFocus=origin||document.activeElement;
-    show(i);
-    lb.classList.add('active');
-    document.body.style.overflow='hidden';
-    if(lbClose)lbClose.focus();
-  }
-
-  items.forEach(function(it,i){
-    /* da tastiera: i div diventano bottoni */
-    it.setAttribute('tabindex','0');
-    it.setAttribute('role','button');
-    var im=it.querySelector('img');
-    if(im&&im.alt)it.setAttribute('aria-label',im.alt);
-    it.addEventListener('click',function(){openAt(i,it);});
-    it.addEventListener('keydown',function(e){
-      if(e.key==='Enter'||e.key===' '){e.preventDefault();openAt(i,it);}
-    });
-  });
-
-  function close(){
-    lb.classList.remove('active');
-    document.body.style.overflow='';
-    if(lastFocus&&lastFocus.focus)lastFocus.focus();
-  }
-  lbClose.addEventListener('click',close);
-  lb.querySelector('.lightbox-prev').addEventListener('click',function(e){e.stopPropagation();show(cur-1);});
-  lb.querySelector('.lightbox-next').addEventListener('click',function(e){e.stopPropagation();show(cur+1);});
-  lb.addEventListener('click',function(e){if(e.target===lb)close();});
-  document.addEventListener('keydown',function(e){
-    if(!lb.classList.contains('active'))return;
-    if(e.key==='Escape')close();
-    if(e.key==='ArrowLeft')show(cur-1);
-    if(e.key==='ArrowRight')show(cur+1);
-    if(e.key==='Tab'){
-      var f=lb.querySelectorAll('button');
-      if(!f.length)return;
-      var first=f[0],last=f[f.length-1];
-      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
-      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
-      else if(!lb.contains(document.activeElement)){e.preventDefault();first.focus();}
-    }
-  });
-
-  /* Touch/swipe in lightbox */
-  var tx=0,moving=false;
-  lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;moving=true;},{passive:true});
-  lb.addEventListener('touchend',function(e){if(!moving)return;moving=false;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50){dx<0?show(cur+1):show(cur-1);}});
 })();
 
 /* ── SCROLL PROGRESS + SCROLL-SPY ── */
