@@ -758,6 +758,17 @@ passare da una all'altra: oltre il 30% della larghezza o con un colpo di dito. S
 13% dell'altezza. Con «riduci movimento» la scheda compare in 0,18s e le lezioni si
 cambiano di colpo.
 
+**Il libro da sfogliare** (`libro/sfoglia.js`, `libro/libro.css`): la copertina lascia
+la pagina, si gira e si apre; il foglio segue il dito e si piega. Le pagine sono avorio
+nei due temi, con testi in Inter a 16px e titoli in Garamond. Ogni parte si apre con una
+tavola piena: blu notte con scritte in oro in Pergamena, oro pieno con scritte in
+inchiostro in Officina. Dentro il libro l'oro nel testo vuol dire che si tocca, come nel
+resto del sito, tranne sulle tavole, dove è il colore dei titoli. I colori sono due
+blocchi di variabili in cima a `libro.css`. Il pulsante «Sfoglia il libro» è un
+`.btn-primary`: accanto alla copertina sul computer, sotto la copertina sul telefono,
+sempre dentro la prima schermata. Con «riduci movimento» il libro compare aperto e le
+pagine cambiano in dissolvenza.
+
 **Il filo di un tema** (`scheda-lezione.js`, `data/fili.js`): in una lezione i temi che
 tornano in altri anni sono in `--gold-light`, perché si toccano, con sette puntini a fine
 riga, uno per anno, pieni dove il tema c'è. Toccandone uno la spirale si srotola in circa
