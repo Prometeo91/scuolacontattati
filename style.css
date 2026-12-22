@@ -1736,7 +1736,6 @@ input[type="radio"]:focus-visible {
   padding: 1.25rem 1.4rem;
   box-shadow: 0 12px 40px rgba(var(--black-rgb),0.45), 0 0 0 1px rgba(var(--gold-rgb),0.08);
   font-family: var(--font-sans);
-  animation: cookieSlideUp 0.4s ease;
 }
 .cookie-banner::before {
   content: ''; position: absolute;
@@ -1780,10 +1779,6 @@ input[type="radio"]:focus-visible {
   color: var(--gold-light);
 }
 .cookie-btn-reject:hover { background: rgba(var(--gold-rgb),0.08); }
-@keyframes cookieSlideUp {
-  from { opacity: 0; transform: translate(-50%, -20px); }
-  to { opacity: 1; transform: translate(-50%, 0); }
-}
 /* tema chiaro */
 [data-theme="light"] .cookie-banner {
   background: rgba(var(--parchment-rgb),0.97);
@@ -1800,9 +1795,6 @@ input[type="radio"]:focus-visible {
   .cookie-banner p { font-size: 14px; line-height: 1.45; margin-bottom: 0.7rem; }
   .cookie-actions { gap: 0.5rem; }
   .cookie-btn { min-width: 0; padding: 0.6rem 0.75rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cookie-banner { animation: none; }
 }
 
 /* PULSANTI FISSI — sul telefono, dal basso: WhatsApp, Condividi, «torna
