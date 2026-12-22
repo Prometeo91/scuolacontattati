@@ -168,9 +168,9 @@ Fino al novembre 2026 la home aveva una ventina di emblemi generati
 occupavano il posto delle persone. Sono stati tolti dalle 4 chiavi, dai due
 pilastri di `#insegnamenti`, dalla mappa del percorso e dalla copertina del
 video; in «Chi siamo» ci sono due foto di lezione. Restano incisioni scure
-solo in «Due percorsi che si completano» (`pilastro-cerchio`,
-`pilastro-viandante`), nella carrozza di Gurdjieff e nelle pagine del libro
-(`libro-*`): nel tema chiaro hanno una cornice più definita e un'ombra che
+solo nella carrozza di Gurdjieff e nelle pagine del libro (`libro-*`; il
+confronto fra Scuola e Percorso Individuale, che ne aveva altre due, è stato
+tolto nel dicembre 2026): nel tema chiaro hanno una cornice più definita e un'ombra che
 le stacca dal fondo. **Non aggiungere nuove illustrazioni generate**: dove
 serve un'immagine si usa una foto della Scuola.
 
@@ -275,6 +275,12 @@ sottoinsieme, e hanno un fallback con metriche corrette (`size-adjust`,
   Uno per pagina.
 - **Headline** (Garamond 500, `clamp(28px, 5vw, 42px)`, lh 1.15):
   `.section-title`, il titolo di ogni sezione.
+- **Titolo di blocco** (Garamond 500, `clamp(24px, 3.2vw, 30px)`, lh 1.2):
+  `.blocco-titolo`, il titolo di un blocco dentro una sezione («Le 4 chiavi
+  del risveglio», «Il percorso anno per anno», «Percorso Individuale», «Per
+  gli studenti»). Sta fra Headline e Title. Fino al dicembre 2026 erano
+  occhielli da 14px, più piccoli dei titoli da 20-22px che contenevano, e
+  `#insegnamenti` si leggeva come un blocco solo lungo sei schermate.
 - **Title** (Garamond 500, 20px, ls 0.01em): `.card-title`, titolo di card.
 - **Body** (Inter 400, 16px, lh 1.65): testo corrente. I sottotitoli di
   sezione (`.section-sub`) vanno a 17px con lh 1.75; la misura è la colonna
@@ -313,15 +319,15 @@ dicembre 2026: prima di aggiungerne uno nuovo si usa il gradino più vicino.
 | 18–19 | 7 | paragrafi lunghi da 900px in su (19), frase della prima schermata |
 | 17 | 15 | sottotitoli di sezione, testo corrente lungo, domande FAQ |
 | 16 | 46 | ruolo **Body**, pulsanti |
-| 15 | 13 | voci di menu, pulsanti piccoli |
-| 14 | 59 | ruolo **Label**, didascalie, note |
+| 15 | 12 | voci di menu, pulsanti piccoli |
+| 14 | 56 | ruolo **Label**, didascalie, note |
 | 13 | 9 | tag di competenza, contatore del lightbox, conferma «Link copiato!» |
 | 12 | 5 | lingua, triangolino di «Leggi tutto» |
 | 11 | 6 | badge, contatore dell'oracolo, durata del video |
 | 10 | 1 | segno d'elenco dei temi di lezione |
 
-Fuori dalla scala restano **8, 6 e 5px**, che non sono testo ma ornamenti:
-il separatore fra le lingue, il filetto del footer, il glifo dell'epigrafe.
+Fuori dalla scala restano **8 e 6px**, che non sono testo ma ornamenti:
+il separatore fra le lingue e il filetto del footer.
 Alcuni titoli usano `clamp()` e stanno fra questi valori.
 
 ### Misura di lettura
@@ -354,7 +360,11 @@ Fa parte del sistema, ma si mette solo quando aggiunge un'informazione che
 il titolo non dà («Programma didattico», «Ciclo base · 3 anni»): quelli che
 ripetevano il titolo con altre parole («La nostra visione» sopra «Chi
 siamo», «Le guide», «La Scuola in azione») sono stati tolti nel novembre
-2026.
+2026, e a dicembre «La pubblicazione», «Domande frequenti», «Siamo qui» e
+«Riflessioni». Vale anche per il sottotitolo (`.section-sub`): se ripete il
+titolo non si mette, e l'aria sotto il titolo la dà la regola
+`.section-title + :is(…)` in `style.css`. Non si usa come titolo: un blocco che
+ne contiene altri ha `.blocco-titolo`.
 
 ## Layout
 
@@ -364,8 +374,9 @@ il respiro verticale cresce con la viewport.
 
 Il ritmo verticale è dato dall'alternanza tra sezioni normali e sezioni con
 la fascia `--band` a piena larghezza (nel tema chiaro una sì e una no: chi
-aggiunge una sezione rimette in fila l'alternanza), più il filetto epigrafico
-(`.epigraphic-rule`) che separa i blocchi con un glifo al centro.
+aggiunge una sezione rimette in fila l'alternanza). I tre filetti con il rombo
+al centro (`.epigraphic-rule`) che separavano solo alcune sezioni sono stati
+tolti nel dicembre 2026: il cambio di tono basta.
 
 I breakpoint in uso sono **1024px** (navigazione), **768px** e **700px**
 e **640px** (griglie a due colonne che collassano a una) e **480px** (card che
@@ -396,8 +407,26 @@ restassero 1210 e 1492 (la prima è 1215 da dicembre 2026, con lo spazio fra
 la stella e il nome nel logo). Su desktop il testo delle voci è centrato nella
 riga da 44px e la sottolineatura gli sta attaccata.
 
-Non esiste una scala di spaziature in variabili: i valori sono espressi in
-`rem` sul posto. È un debito noto, non una scelta.
+### Le distanze
+
+Tre livelli, dal più largo al più stretto (dicembre 2026):
+
+1. **Fra due sezioni**: `clamp(3rem, 7vw, 5rem)` sopra e sotto ognuna, senza
+   eccezioni (`.section-band` aveva 5rem fissi anche sul telefono).
+2. **Fra due blocchi della stessa sezione**: `--blocco`,
+   `clamp(3rem, 5vw, 4rem)`. Lo usano `.blocco-titolo`, gli Eventi, i gruppi
+   delle FAQ e i tre blocchi di «Chi siamo». Un blocco nuovo usa questa
+   variabile, non un valore suo: prima andavano da 24 a 48px senza criterio.
+3. **Dentro un blocco**: 1–1.75rem, scritti sul posto. Per questi una scala in
+   variabili non c'è ancora.
+
+Sopra un titolo c'è sempre più aria che sotto.
+
+**Tutto parte dal bordo dei titoli**, anche sul telefono: la scheda di Eleonora
+e l'anteprima del libro erano le sole centrate, ora hanno foto e nome in testa
+come i conduttori. Sotto i 480px la data degli eventi va sopra il titolo; dai
+481 in su sta in una colonna fissa di 4.5rem. Restano centrate la card
+dell'oracolo, le foto con didascalia e il footer.
 
 ## Elevation & Depth
 
@@ -451,7 +480,7 @@ entrambi i bordi e l'ombra.
   `letter-spacing: 0.04em`, raggio `sm`, padding `0.8rem 2rem`. Hover: il
   fondo passa a `--gold-light`.
 - **Allineamento**: i pulsanti a fine sezione e quelli che allungano un elenco
-  (`.sezione-pagina`, `.pi-more`, `.gallery-toggle`) stanno a sinistra, sul
+  (`.sezione-pagina`, `.gallery-toggle`) stanno a sinistra, sul
   bordo dei titoli. Resta centrato «Un'altra ispirazione», che è il comando
   della card dell'oracolo, centrata anche lei.
 - **`.btn-ghost`**: trasparente, bordo `1px --border-hover`, testo

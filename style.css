@@ -115,6 +115,10 @@
      900px e' gia' la misura scelta. Se un giorno si volesse stringere, si
      cambia solo qui — ma 1ch vale 1,37 caratteri reali, non uno. */
   --measure: var(--col);
+  /* Distanza fra i blocchi di una sezione (un titolo di secondo livello e ciò
+     che gli appartiene). Sta sempre sotto l'aria fra due sezioni, che è il
+     doppio di clamp(3rem, 7vw, 5rem), e sopra quella dentro un blocco. */
+  --blocco: clamp(3rem, 5vw, 4rem);
   /* Larghezza della colonna di contenuto. La fascia a piena larghezza la
      ricrea sui figli diretti, e il testo deve allinearsi al suo bordo. */
   --col: 900px;
@@ -204,7 +208,7 @@
 
 /* ── FONT FEATURE SHORTCUTS ── */
 /* Applica font-features display a tutti gli elementi con font-display */
-.section-title, .section-sub, .section-blockquote, .chiave-quote, .hero h1, .hero-motto, .hero-lead, .nav-logo, .card-title, .pillar-title, .teacher-name, .quote-block p, .quote-oracle-text, .lesson-panel-title, .lesson-quote, .video-facade-title, .video-facade-sub, .contact-info h3, .footer-logo, .serif-footer, .serif-heading-sm, .chiave-num, .event-day, .event-sub, .pm-title {
+.section-title, .blocco-titolo, .section-sub, .section-blockquote, .chiave-quote, .hero h1, .hero-motto, .hero-lead, .nav-logo, .card-title, .pillar-title, .teacher-name, .quote-block p, .quote-oracle-text, .lesson-panel-title, .lesson-quote, .video-facade-title, .video-facade-sub, .contact-info h3, .footer-logo, .serif-footer, .serif-heading-sm, .chiave-num, .event-day, .event-sub, .pm-title {
   font-feature-settings: "kern" 1, "liga" 1, "dlig" 1, "onum" 1, "calt" 1;
   font-variant-numeric: oldstyle-nums;
 }
@@ -752,31 +756,17 @@ section#insegnamenti, section#seminario, section#faq {
   background: linear-gradient(90deg, rgba(var(--gold-rgb),0.4) 0%, transparent 100%);
 }
 
-/* Filetto epigrafico — separatore tra sezioni con glifo centrale */
-.epigraphic-rule {
-  display: flex; align-items: center; justify-content: center;
-  gap: 1.25rem; max-width: 700px; margin: 0 auto; padding: 2rem;
-}
-.epigraphic-rule::before,
-.epigraphic-rule::after {
-  content: ''; flex: 1; height: 0.5px;
-  background: linear-gradient(90deg, transparent 0%, rgba(var(--gold-rgb),0.08) 15%, rgba(var(--gold-rgb),0.45) 50%, rgba(var(--gold-rgb),0.08) 85%, transparent 100%);
-}
-.epigraphic-rule .glyph {
-  color: var(--gold); font-size: 14px; flex-shrink: 0;
-  display: inline-flex; align-items: center; gap: 0.9rem;
-  letter-spacing: 0.3em;
-}
-.epigraphic-rule .glyph::before,
-.epigraphic-rule .glyph::after {
-  content: '◆'; font-size: 5px; color: var(--gold); opacity: 0.55;
-  transform: translateY(-3px);
-}
-
 /* Capolettera — drop cap editoriale (rimosso: non funziona bene su fondo scuro) */
 
 .section-title { font-family: var(--font-display); font-size: clamp(28px,5vw,42px); font-weight: 500; color: var(--text); margin-bottom: 0.75rem; line-height: 1.15; letter-spacing: 0; }
 .section-sub { font-size: 17px; color: var(--text-reading); max-width: var(--measure); line-height: 1.75; margin-bottom: 2.5rem; letter-spacing: 0; }
+/* Titolo di un blocco dentro una sezione («Le 4 chiavi del risveglio», «Per gli
+   studenti»). Fino al dicembre 2026 erano occhielli da 14px, più piccoli dei
+   titoli da 20-22px che contenevano. */
+.blocco-titolo { font-family: var(--font-display); font-size: clamp(24px, 3.2vw, 30px); font-weight: 500; line-height: 1.2; color: var(--text); margin: var(--blocco) 0 1rem; }
+.blocco-titolo + .section-sub { margin-bottom: 1.75rem; }
+/* titoli senza sottotitolo: l'aria sotto che dava quella riga */
+.section-title + :is(.faq-breve, .eventi-prossimi, .book-editorial) { margin-top: 1.75rem; }
 
 /* GLASS CARD — stile "pergamena": doppio filetto interno + angoli ornamentali */
 .glass-card {
@@ -815,8 +805,8 @@ section#insegnamenti, section#seminario, section#faq {
   border-radius: 50%;
   flex-shrink: 0;
 }
-/* quote-block: coerente con section-blockquote */
-.quote-block { position: relative; padding: 1.5rem 0 0 0; margin: 2.8rem 0 2.6rem; }
+/* quote-block: la frase sulla spirale, fra il testo e la figura */
+.quote-block { position: relative; padding: 1.25rem 0 0; margin: 0 0 1.75rem; }
 .quote-block::before {
   content: ''; position: absolute; top: 0; left: 0;
   width: 58px; height: 1.5px;
@@ -830,16 +820,15 @@ section#insegnamenti, section#seminario, section#faq {
 /* Indice dei sette anni negli Insegnamenti: numero e titolo per riga, ogni
    riga apre quell'anno nella mappa del calendario */
 .pi-arrow { font-family: var(--font-sans); font-size: 15px; color: var(--gold); }
-.pi-more { margin-top: 1.5rem; }
 
 /* ── I sette anni sulla spirale ──
    Il canvas sta sotto l'elenco e riempie il riquadro; i colori sono un solo oro
    che si scurisce scendendo (--s0…--s7). app.js mette .ink o .carta a ogni voce
    secondo il tono che ha sotto. Sul telefono il blocco va da bordo a bordo, dai
    900px sta nella colonna. */
-.sp { position: relative; overflow: hidden; margin: 1.5rem calc(50% - 50vw) 0; background: var(--s0); color: var(--s-ink); }
+.sp { position: relative; overflow: hidden; margin: 0 calc(50% - 50vw); background: var(--s0); color: var(--s-ink); }
 .sp-tela { position: absolute; left: 0; top: 0; cursor: pointer; }
-.sp-elenco { position: relative; padding: 0 1.5rem 1.25rem; pointer-events: none; }
+.sp-elenco { position: relative; padding: 0 2rem 1.25rem; pointer-events: none; }
 .sp-elenco :is(button, a) { pointer-events: auto; }
 .sp-vuoto { height: calc(min(100vw, 480px) * 0.86); }
 .sp .ink { color: var(--s-ink); } .sp .carta { color: var(--s-carta); }
@@ -867,15 +856,12 @@ section#insegnamenti, section#seminario, section#faq {
    l'indice dei sette anni */
 .test-lista { list-style: none; margin: 0; padding: 0; border-top: 0.5px solid var(--border); }
 .test-lista li { border-bottom: 0.5px solid var(--border); }
-.test-lista a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 1rem; min-height: 44px; padding: 0.85rem 0.25rem; text-decoration: none; }
+.test-lista a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 1rem; min-height: 44px; padding: 0.85rem 0; text-decoration: none; }
 .tl-nome { display: block; font-family: var(--font-display); font-size: 20px; line-height: 1.3; color: var(--text); transition: color var(--t-fast); }
 .tl-desc { display: block; margin-top: 0.2rem; font-size: 14px; line-height: 1.55; color: var(--text-muted); }
 @media (hover: hover) { .test-lista a:hover .tl-nome { color: var(--gold-light); } }
 /* «Chiedi un primo colloquio» sotto il paragrafo del Percorso Individuale */
-.pind-cta { margin-top: 1.25rem; }
-@media (max-width: 640px) {
-  .pi-more .btn-ghost { width: 100%; text-align: center; }
-}
+.pind-cta { margin-top: 1.5rem; }
 
 /* CARROZZA DI GURDJIEFF — card illustrata in #insegnamenti */
 .carrozza-quote { font-family: var(--font-display); font-style: italic; font-size: 16px; line-height: 1.55; color: var(--gold-light); position: relative; padding-top: 0.9rem; margin-top: 1rem; }
@@ -890,8 +876,6 @@ section#insegnamenti, section#seminario, section#faq {
    a sé ripeteva la metafora per la terza volta. */
 .chiave-figura { margin: 1rem 0 0.5rem; }
 .chiave-figura img { display: block; width: 100%; max-width: 360px; height: auto; border-radius: var(--radius-md); border: 0.5px solid var(--border); }
-/* Confronto Scuola / Percorso Individuale chiuso sotto il paragrafo che lo riassume */
-.confronto > .two-col { text-align: left; margin-top: 1rem; }
 
 /* EMBLEMI CHI-SIAMO — tavole in testa alle card Antichi Insegnamenti / Struttura e accesso */
 /* <picture> serve solo a dare al telefono un file più piccolo: per il layout
@@ -912,7 +896,8 @@ picture > source { display: none; }  /* se no conta nel gap delle righe flex */
 
 /* GRIDS */
 /* Le due colonne di «Chi siamo»: foto, titolo e testo, senza card intorno */
-.about-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 2.5rem; }
+.about-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 2.5rem; margin-top: 2.5rem; }
+.chi-video { margin-top: var(--blocco); }
 @media (max-width: 640px) { .about-grid { grid-template-columns: minmax(0,1fr); } }
 /* Le 4 chiavi sono righe separate da un filo, col numero accanto al titolo:
    erano quattro card con un emblema ciascuna, uguali a tutte le altre card. */
@@ -923,8 +908,7 @@ picture > source { display: none; }  /* se no conta nel gap delle righe flex */
 .chiave-side { flex-shrink: 0; }
 
 /* Riquadri immagine nel tema chiaro: filetto bruno e ombra li staccano dalla
-   pergamena. In «Chi siamo» sono foto; in «Due percorsi» e nel libro sono
-   ancora incisioni scure. */
+   pergamena. In «Chi siamo» sono foto; nel libro sono ancora incisioni scure. */
 [data-theme="light"] .pillar-emblem,
 [data-theme="light"] .book-content-emblem {
   border-color: rgba(var(--bronze-rgb),0.55);
@@ -1045,6 +1029,17 @@ picture > source { display: none; }  /* se no conta nel gap delle righe flex */
   .book-cover-wrap::before { display: none; }
   .book-contents-grid { grid-template-columns: 1fr; }
   .book-quote-editorial { text-align: left; }
+  /* In home: copertina e titolo affiancati, il resto sotto, tutto sul bordo dei
+     titoli. La copertina grande e centrata resta in libro/. */
+  .book-anteprima { grid-template-columns: 132px minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; gap: 0 1.25rem; text-align: left; margin-bottom: 2rem; }
+  .book-anteprima .book-text-editorial { display: contents; }
+  .book-anteprima .book-cover-wrap { grid-row: 1 / span 4; max-width: none; margin: 0 0 1.5rem; }
+  .book-anteprima .book-publisher-tag { margin: 0; }
+  .book-anteprima .book-title-editorial { font-size: 26px; }
+  .book-anteprima .book-subtitle-editorial { margin-bottom: 0.5rem; line-height: 1.35; }
+  .book-anteprima .book-authors-editorial { font-size: 14px; margin: 0 0 1.5rem; }
+  .book-anteprima :is(.book-desc-editorial, .book-where-editorial) { grid-column: 1 / -1; margin: 0; }
+  .book-anteprima .book-where-editorial { margin-top: 1.25rem; }
 }
 [data-theme="light"] .book-cover-editorial { box-shadow: 12px 12px 30px rgba(var(--umber-rgb),0.2), 4px 4px 10px rgba(var(--umber-rgb),0.12); }
 [data-theme="light"] .book-content-card { background: var(--card); box-shadow: 0 2px 14px rgba(var(--umber-rgb),0.07); }
@@ -1136,15 +1131,22 @@ picture > source { display: none; }  /* se no conta nel gap delle righe flex */
 }
 @media (max-width: 640px) {
   .conductor-card { padding: 1.15rem; }
+  .shared-story { padding: 1.5rem; }
   .conductor-head { gap: 1rem; }
   .conductor-photo-lg { width: 96px; height: 96px; }
   .conductor-name { font-size: 24px; }
-  .collab-card { flex-direction: column; text-align: center; }
+  /* come le schede dei conduttori: foto e nome in testa, testo sotto a tutta larghezza */
+  .collab-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 1rem; padding: 1.15rem; }
+  .collab-info { display: contents; }
+  .collab-photo { grid-row: 1 / span 2; }
+  .collab-info .teacher-name { align-self: end; }
+  .collab-info .teacher-role { align-self: start; }
+  .collab-info .teacher-bio { grid-column: 1 / -1; margin-top: 1.1rem; }
 }
 [data-theme="light"] .shared-story { background: var(--card); box-shadow: 0 2px 14px rgba(var(--umber-rgb),0.07); }
 [data-theme="light"] .collab-card { background: var(--card); box-shadow: 0 2px 14px rgba(var(--umber-rgb),0.07); }
 .collab-group-photo {
-  text-align: center; margin: 2.5rem auto 2rem; max-width: 520px;
+  text-align: center; margin: 2.5rem auto 0; max-width: 520px;
 }
 .collab-group-photo img {
   width: 100%; height: auto; border-radius: var(--radius-lg);
@@ -1157,7 +1159,7 @@ picture > source { display: none; }  /* se no conta nel gap delle righe flex */
 }
 /* Foto dei diplomati del 7° Anno, in fondo a #chi-siamo. La didascalia era
    a 13px, sotto il minimo di 14px per note e didascalie. */
-.foto-diplomati { margin: 3rem auto 0; max-width: 900px; text-align: center; }
+.foto-diplomati { margin: var(--blocco) auto 0; max-width: 900px; text-align: center; }
 .foto-diplomati img { width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--border); }
 .foto-diplomati figcaption { margin-top: 0.75rem; font-size: 14px; color: var(--text-muted); font-style: italic; }
 .teacher-name { font-family: var(--font-display); font-size: 20px; font-weight: 500; color: var(--text); margin-bottom: 0.3rem; letter-spacing: 0.01em; }
@@ -1536,7 +1538,7 @@ input[type="radio"]:focus-visible {
 
 /* UTILITY CLASSES (extracted from inline styles) */
 .evento-card { background:var(--card); border:0.5px solid var(--border); border-radius: var(--radius-lg); padding:0.9rem 1.25rem; display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
-.evento-data { text-align:center; min-width:38px; }
+.evento-data { text-align:center; width:4.5rem; flex-shrink:0; } /* fissa: a larghezza libera i titoli partivano da punti diversi, secondo il mese */
 .evento-giorno { font-family:var(--font-display); font-size:22px; font-weight:500; color:var(--gold-light); line-height:1; font-variant-numeric: lining-nums tabular-nums; font-feature-settings: "kern" 1, "lnum" 1, "tnum" 1; }
 .evento-mese { font-size: 14px; color:var(--text-muted); }
 .evento-vline { width:0.5px; height:32px; background:var(--border); flex-shrink:0; }
@@ -1546,19 +1548,25 @@ input[type="radio"]:focus-visible {
    colonna del titolo metà della larghezza. */
 .evento-badge { margin-top: 0.45rem; }
 .evento-badge .badge { display: inline-block; }
+/* Telefono: la data va sopra il titolo. Di fianco lasciava al testo 190px, e
+   una riga di dettaglio diventava di sei. */
+@media (max-width: 480px) {
+  .evento-card { flex-direction: column; align-items: stretch; gap: 0.35rem; }
+  .evento-card > .flex-1 { flex: none; }
+  .evento-data { display: flex; align-items: baseline; gap: 0.35rem; width: auto; }
+  .evento-vline { display: none; }
+}
 
 /* Body text reusable */
 .body-text { font-size: 17px; color:var(--text-reading); line-height:1.8; max-width: var(--measure); }
 .body-text + .body-text, .body-text.mt-125 { margin-top: 1.5rem; }
 .body-text-sm { font-size: 16px; color:var(--text-reading); line-height:1.75; }
 .body-text-xxs { font-size: 14px; color:var(--text-muted); }
-.text-center { text-align:center; }
 .text-gold { color:var(--gold); }
 .text-gold-light { color:var(--gold-light); }
 .mb-1 { margin-bottom:1rem; }
 .mt-1 { margin-top:1rem; }
 .mt-125 { margin-top:1.25rem; }
-.mt-2 { margin-top:2rem; }
 
 /* Serif display heading (used inline in Libro, Conduttori, Footer) */
 .serif-heading-sm { font-family:var(--font-display); font-size:16px; font-weight:600; color:var(--text); margin-bottom:0.2rem; }
@@ -1574,10 +1582,7 @@ input[type="radio"]:focus-visible {
 .em-plutone, .archetype-symbol-plutone { color: var(--arch-plutone); }
 
 /* Conduttori: bio card layout */
-.teacher-bio { font-size: 16px; color:var(--text-reading); line-height:1.8; margin-bottom:0.75rem; }
-
-/* Bio detail card */
-.bio-divider { height:0.5px; background:linear-gradient(90deg,transparent,rgba(var(--gold-rgb),0.3),transparent); margin:1rem 0; }
+.teacher-bio { font-size: 16px; color:var(--text-reading); line-height:1.7; margin-top:0.75rem; }
 
 /* Esperienziali banner */
 .esp-video-block { margin-bottom: 1.5rem; text-align: center; }
@@ -1617,24 +1622,13 @@ input[type="radio"]:focus-visible {
 [data-theme="light"] .eventi-avvisa a,
 [data-theme="light"] .contact-wa,
 [data-theme="light"] .book-where-pill { color: var(--gold-deep); }
-.eventi-pubblici { margin-top:2.5rem; }
-.eventi-pubblici + .gallery-event { margin-top:3rem; }
+.eventi-pubblici { margin-top: var(--blocco); }
 
-/* Chi siamo: separatore ornamentale sotto il titolo */
-#chi-siamo .section-sub {
-  position: relative;
-  padding-bottom: 1.75rem;
-  margin-bottom: 0.25rem;
-}
-#chi-siamo .section-sub::after {
-  content: '';
-  display: block;
-  position: absolute;
-  bottom: 0; left: 0;
-  width: 52px; height: 1.5px;
-  background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
-  opacity: 0.55;
-}
+/* Chi siamo: il sottotitolo e il primo paragrafo sono un testo solo. Il filetto
+   che stava fra i due (tolto nel dicembre 2026) toccava la riga sotto. */
+#chi-siamo .section-sub { margin-bottom: 1.5rem; }
+/* «Leggi tutto» sta col testo che continua, non a metà fra citazione e foto */
+.section-blockquote:has(+ .read-more) { margin-bottom: 0.5rem; }
 
 /* Citazione di sezione (Chi siamo): a sinistra come il testo, con un filetto
    sopra e il nome di chi l'ha detta sotto. Prima era centrata fra due filetti
@@ -1702,7 +1696,7 @@ input[type="radio"]:focus-visible {
 /* SECTION VISUAL VARIATION — full-width bands */
 .section-band {
   position:relative; width:100%; /* main è già largo quanto la pagina: 100vw includeva la barra di scorrimento e sporgeva */
-  padding:5rem 2rem; max-width:none;
+  padding: clamp(3rem, 7vw, 5rem) 2rem; max-width:none; /* come le altre sezioni */
 }
 .section-band::before {
   content:''; position:absolute; inset:0;
@@ -1980,7 +1974,7 @@ footer a:hover { color: var(--gold-light); }
   box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px rgba(var(--gold-rgb),0.18);
 }
 
-/* Footer rule — versione sottile dell'epigraphic-rule */
+/* Footer rule — filetto sottile con i rombi */
 .footer-rule {
   display: flex; align-items: center; gap: 0.85rem;
   margin: 1.5rem auto;
@@ -1996,6 +1990,10 @@ footer a:hover { color: var(--gold-light); }
   flex-shrink: 0;
 }
 .footer-divider { display: none; }
+.footer-divider + p { margin-top: 1rem; }
+#email-footer { display: inline-block; white-space: nowrap; }
+/* sul telefono il numero e l'email stanno su due righe: il punto resterebbe appeso alla prima */
+@media (max-width: 480px) { .footer-punto { display: none; } #email-footer { display: block; } }
 
 /* Greek motto (Γνῶθι Σεαυτόν) */
 [lang="el"] {
@@ -2012,23 +2010,6 @@ strong[lang="el"], [lang="el"] strong { font-weight: 600; }
 
 /* Sezione "Insegnamenti" — pull-quote centrale, nessuna decorazione di sfondo */
 /* Aggiungo un bloccone centrale prima dei pillar */
-
-/* Sezione "Libro" — fascia più calda, con riga oro doppia */
-section#libro {
-  position: relative;
-}
-section#libro::before,
-section#libro::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(640px, 80%);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(var(--gold-rgb),0.5), transparent);
-}
-section#libro::before { top: 2rem; }
-section#libro::after { bottom: 2rem; }
 
 /* Sezione "Conduttori" — sfondo leggero caldo */
 section#conduttori {
@@ -2291,9 +2272,6 @@ section#ispirazioni > * { position: relative; z-index: 1; }
 
 /* ── ARMONIZZAZIONE GLOBALE ── */
 
-/* Etichetta sopra un blocco dentro una sezione (il video di presentazione) */
-.section-label-small { margin-bottom: 0.75rem; font-size: 15px; font-weight: 500; color: var(--gold); }
-
 /* card-body: leggero upgrade per leggibilità */
 .card-body { font-size: 16px; color: var(--text-reading); line-height: 1.78; letter-spacing: 0; }
 
@@ -2432,7 +2410,7 @@ html[data-theme="light"]::before {
   .gallery-grid{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px !important}
   @media(max-width:768px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
   @media(max-width:480px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:6px !important}}
-  .gallery-event{margin-top:1.5rem}
+  .gallery-event{margin-top:var(--blocco)}
   .gallery-event-title{font-family:var(--font-display);font-size:22px;font-weight:600;color:var(--gold-light);margin-bottom:.25rem}
   .gallery-event-sub{font-size:14px;color:var(--text-muted);margin-bottom:1.25rem}
   .gallery-item{overflow:hidden !important;border-radius: var(--radius-md);cursor:pointer;aspect-ratio:4/3}
@@ -2495,7 +2473,7 @@ html[data-theme="light"]::before {
   /* FAQ */
   .faq-list{display:flex;flex-direction:column;gap:0.5rem}
   /* «In breve» e i due gruppi di domande */
-  .faq-gruppo{font-family:var(--font-display);font-size:22px;font-weight:500;color:var(--text);margin:2.25rem 0 0.85rem}
+  .faq-gruppo{font-family:var(--font-display);font-size:22px;font-weight:500;color:var(--text);margin:var(--blocco) 0 0.85rem}
   .faq-breve{padding:1.1rem 1.4rem 0.35rem;border:0.5px solid var(--border-hover);border-radius: var(--radius-lg);background:var(--card)}
   .faq-breve .faq-gruppo{margin:0 0 0.25rem;color:var(--gold-light)}
   .faq-breve dl{margin:0}
@@ -2538,7 +2516,6 @@ html[data-theme="light"]::before {
   .contributo-was{font-size:15px;color:var(--text-muted);text-decoration:line-through;opacity:0.85;margin-left:0.3rem;font-family:var(--font-sans)}
   .contributo-note{font-size:14px;color:var(--text-muted);margin-top:0.45rem;line-height:1.55}
   .contributo-divider{width:0.5px;background:var(--border);align-self:stretch}
-  .contributo-trust{font-size: 14px;color:var(--text-muted);letter-spacing:0.03em;margin-top:1.25rem;padding-top:1.1rem;border-top:0.5px solid var(--border);text-align:center}
 
 /* Riga in fondo al calendario che rimanda alle FAQ per le domande pratiche */
 .calendario-faq { margin-top: 2.5rem; font-size: 16px; color: var(--text-muted); }
@@ -2567,7 +2544,6 @@ html[data-theme="light"]::before {
 @media (hover: hover) { .pm-head:hover .pm-title { color: var(--gold-light); } }
 .pm-body { margin: 0.5rem 0 1.75rem; }
 .pm-desc { max-width: 62ch; margin-bottom: 1.25rem; font-size: 16px; line-height: 1.65; color: var(--text-reading); }
-.pm-nota { margin-top: 2rem; font-size: 14px; line-height: 1.65; color: var(--text-muted); }
 @media (max-width: 640px) {
   .pm-title { font-size: 17px; }
 }
