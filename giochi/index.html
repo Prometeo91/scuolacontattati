@@ -94,7 +94,9 @@
   <meta name="twitter:image" content="https://scuolacontattati.com/og-image.jpg?v=2"/>
 
  <!-- TYPOGRAPHY — EB Garamond (serif display) + Inter (sans body) — self-hosted, zero dipendenze esterne -->
-  <link rel="stylesheet" href="../style.css?v=c00f4903"/>
+  <link rel="expect" href="#elenco-giochi" blocking="render">
+  <script src="../passaggio.js?v=d9af1d62"></script>
+  <link rel="stylesheet" href="../style.css?v=b17fcd9e"/>
 
 </head>
 <body id="top">
@@ -137,7 +139,7 @@
   <div class="section-eyebrow"><span>Prove iniziatiche</span></div>
   <h1 class="section-title">Imparare giocando</h1>
   <p class="section-sub" style="margin-bottom:1.5rem">Quiz, scenari e memoria · partite da 5 minuti · consigliamo di iniziare da <em>Il Risveglio</em></p>
-  <div class="giochi-grid">
+  <div class="giochi-grid" id="elenco-giochi">
     <a class="glass-card gioco-card" href="../il-risveglio/?lang=it" onclick="try{localStorage.setItem('sc-lang','it')}catch(e){}">
       <img src="../images/gioco-risveglio-144.webp" class="gioco-emblema" alt="" width="144" height="144" loading="lazy" decoding="async">
       <span><strong class="gioco-title">Il Risveglio</strong><br><span class="gioco-sub">Sonno, presenza e ricordo di sé</span></span>

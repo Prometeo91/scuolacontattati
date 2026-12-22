@@ -606,6 +606,12 @@ oro in otto toni, `--s0`…`--s7`, con il testo in `--s-ink` sui primi tre e in
 `--s-carta` dal quarto. Sul telefono il blocco va da bordo a bordo, dai 900px sta
 nella colonna.
 
+**Passaggio fra le pagine** (`passaggio.js`, dicembre 2026). Risponde a un tocco
+su un link interno: la figura toccata si sposta al suo posto in 0,45s, una riga
+o un pulsante si apre fino a diventare la pagina in 0,48s e con Indietro si
+richiude in 0,42s, il resto sfuma in 0,22s. La barra in alto resta ferma. Niente
+altro si muove: testi, colori e disposizione delle pagine sono quelli di sempre.
+
 Con `prefers-reduced-motion: reduce` spariscono spostamenti, ingrandimenti e
 animazioni; restano le dissolvenze di colore e opacità, che aiutano a capire
 un cambio di stato.

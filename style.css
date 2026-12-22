@@ -983,6 +983,8 @@ picture > source { display: none; }  /* se no conta nel gap delle righe flex */
   gap: 3rem; align-items: start; margin-bottom: 2.5rem;
 }
 .book-cover-wrap { position: sticky; top: 6rem; perspective: 800px; }
+.book-cover-link { display: block; transform-style: preserve-3d; }
+.book-cover-link .book-cover-editorial { display: block; }
 .book-cover-editorial {
   width: 100%; height: auto; aspect-ratio: 280 / 416; border-radius: var(--radius-xs);
   box-shadow: 12px 12px 30px rgba(var(--black-rgb),0.5), 4px 4px 10px rgba(var(--black-rgb),0.3), inset -2px 0 4px rgba(var(--white-rgb),0.05);

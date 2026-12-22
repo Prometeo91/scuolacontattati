@@ -86,7 +86,9 @@ window.GameCore=function(I){
         updateChrome();
         firstRender();
       }
-      if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+      /* I motori chiamano init come ultima istruzione, in fondo alla pagina: si parte
+         subito, così l'emblema c'è già quando la pagina compare (passaggio.js) */
+      if(document.readyState==="loading"&&!document.getElementById("app"))document.addEventListener("DOMContentLoaded",boot);else boot();
     }
   };
   return core;
