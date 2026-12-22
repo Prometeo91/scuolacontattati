@@ -391,6 +391,119 @@ document.addEventListener('DOMContentLoaded', function() {
     renderAnno(L7,'calendar-list-anno7',SC_T.anno+' 7');
     renderEsp(LESP,'calendar-list-esp');
 
+    /* SPIRALE DEI SETTE ANNI (#spirale, in Insegnamenti): un giro per anno, un
+       punto per lezione (pieno se tenuta, col centro se è la prossima di
+       quell'anno). Verso il centro è una spirale logaritmica, che ingrandita
+       resta uguale a sé stessa: toccando un anno si scende fino al suo giro. Si
+       muove solo dopo un tocco; con «riduci movimento» cambia di colpo. */
+    (function(){
+      var sp=document.getElementById('spirale'); if(!sp)return;
+      var tela=sp.querySelector('canvas'), g=tela.getContext&&tela.getContext('2d'); if(!g)return;
+      var K=1.62, TAU=Math.PI*2, calmo=matchMedia('(prefers-reduced-motion: reduce)');
+      var righe=[].slice.call(sp.querySelectorAll('li')), testi=[].slice.call(sp.querySelectorAll('.sp-ciclo, li'));
+      var anni=[L1,L2,L3,L4,L5,L6,L7].map(function(lista){
+        var pross=null, L=lista.map(function(l){
+          var d=l.day&&l.month&&l.year?new Date(l.year,l.month-1,l.day):null, x={fatta:!!d&&stato(l.day,l.month,l.year)==='passata',d:d};
+          if(d&&!x.fatta&&(!pross||d<pross.d))pross=x;
+          return x;
+        });
+        if(pross)pross.prossima=true;
+        return L;
+      });
+      var toni, INK, CARTA, W=0, H=0, R=1, X=0, Y=0, C=8, u=1, attivo=1, giro=0;
+      /* tinta delle scritte e della linea sopra il tono n */
+      function sopra(n){return n<3?INK:CARTA;}
+      function colori(){
+        var v=getComputedStyle(document.documentElement), t=function(n){return v.getPropertyValue(n).trim();};
+        toni=[0,1,2,3,4,5,6,7].map(function(n){return t('--s'+n);}); INK=t('--s-ink'); CARTA=t('--s-carta');
+      }
+      /* raggio alla profondità d, in anni, sotto quello guardato (u). Sopra
+         (d<0) la linea si apre molto più in fretta: i giri passati escono dal
+         riquadro e fanno da fondo. */
+      function raggio(d){return d>=0?R*Math.pow(K,-d):Math.min(6000,R*Math.pow(K,-d*(1-C*d)));}
+      function punto(s){var r=raggio(s-u+1), a=(s-0.25)*TAU; return [X+r*Math.cos(a),Y+r*Math.sin(a)];}
+      function traccia(da,a){
+        var n=Math.max(12,Math.min(120,Math.ceil(raggio(da-u+1)/2))), passi=Math.max(1,Math.ceil((a-da)*n));
+        for(var i=0;i<=passi;i++){var p=punto(da+(a-da)*i/passi); if(i)g.lineTo(p[0],p[1]); else g.moveTo(p[0],p[1]);}
+      }
+      /* quale tono c'è in un punto del riquadro: 0 fuori, n dentro l'n-esimo giro */
+      function tono(x,y){
+        var a=(Math.atan2(y-Y,x-X)/TAU+1.25)%1, d=Math.hypot(x-X,y-Y), n=0;
+        while(n<7&&raggio(n+a-u+1)>=d)n++;
+        return n;
+      }
+      function disegna(){
+        if(!W)return;
+        g.fillStyle=toni[0]; g.fillRect(0,0,W,H);
+        for(var n=1;n<=7;n++){
+          if(n<u-2)continue;
+          g.beginPath(); traccia(n-1,n); g.closePath(); g.fillStyle=toni[n]; g.fill();
+        }
+        for(n=1;n<=7;n++){
+          var z=Math.min(1.15,Math.pow(K,u-n)), L=anni[n-1]; if(n<u-1.2)continue;
+          g.strokeStyle=sopra(n-1);
+          if(u>n-1){g.beginPath(); traccia(n-1,Math.min(n,u)); g.lineWidth=3.5*z; g.stroke();}
+          if(u<n){g.beginPath(); traccia(Math.max(n-1,u),n); g.lineWidth=Math.max(0.6,1.2*z); g.globalAlpha=0.6; g.stroke(); g.globalAlpha=1;}
+          for(var i=0;i<L.length;i++){
+            var p=punto(n-1+(i+0.5)/L.length), r=Math.max(1,R*0.036*z);
+            g.beginPath(); g.arc(p[0],p[1],L[i].prossima?r*1.35:r,0,TAU);
+            g.fillStyle=L[i].fatta?sopra(n-1):toni[n]; g.fill(); g.lineWidth=Math.max(0.6,2*z); g.stroke();
+            if(L[i].prossima){g.beginPath(); g.arc(p[0],p[1],r*0.6,0,TAU); g.fillStyle=sopra(n-1); g.fill();}
+          }
+          /* il numero sta a metà della fascia del suo giro */
+          var s=n-0.885, f=(raggio(s-u+1)+raggio(s-u+2))/2, c=0.42*f, ang=(s-0.25)*TAU;
+          if(c>5){g.font='500 '+c+'px "EB Garamond", serif'; g.textAlign='center'; g.fillStyle=sopra(n); g.fillText(n,X+f*Math.cos(ang),Y+f*Math.sin(ang)+c*0.32);}
+        }
+        var q=sp.getBoundingClientRect();
+        testi.map(function(t){var b=t.getBoundingClientRect(); return tono(b.left-q.left+60,b.top-q.top+24)<3;})
+          .forEach(function(ink,i){testi[i].classList.toggle('ink',ink); testi[i].classList.toggle('carta',!ink);});
+      }
+      /* l'altezza va a scatti di 64px: mentre una riga si apre il canvas non si rifà */
+      function misura(){
+        var largo=innerWidth>=900, w=sp.clientWidth, h=Math.ceil(sp.clientHeight/64)*64; if(!w)return;
+        if(w!==W||h!==H){
+          var dpr=Math.min(2,window.devicePixelRatio||1);
+          W=w; H=h; tela.width=Math.round(w*dpr); tela.height=Math.round(h*dpr);
+          tela.style.width=w+'px'; tela.style.height=h+'px'; g.setTransform(dpr,0,0,dpr,0,0);
+          R=largo?W*0.255:Math.min(W,480)*0.45; X=largo?R:W/2; Y=largo?R*1.3:R+22;
+          /* a mezzo giro la linea già passata è sotto il bordo: non attraversa l'elenco */
+          C=2*(2*Math.log(H*1.15/R)/Math.log(K)-1);
+        }
+        disegna();
+      }
+      function vai(n){
+        if(n===attivo)return;
+        attivo=n; cancelAnimationFrame(giro);
+        righe.forEach(function(li,i){
+          li.classList.toggle('su',i===n-1);
+          li.querySelector('button').setAttribute('aria-expanded',i===n-1?'true':'false');
+        });
+        if(calmo.matches){u=n; disegna(); return;}
+        var da=u, t0=performance.now(), T=Math.min(1900,1000+260*(Math.abs(n-da)-1));
+        giro=requestAnimationFrame(function passo(t){
+          var x=Math.min(1,Math.max(0,(t-t0)/T));
+          u=da+(n-da)*(x<0.5?4*x*x*x:1-Math.pow(2-2*x,3)/2);
+          disegna(); if(x<1)giro=requestAnimationFrame(passo);
+        });
+      }
+      righe.forEach(function(li,i){li.querySelector('button').addEventListener('click',function(){vai(i+1);});});
+      /* scorciatoia col dito o col mouse; da tastiera ci sono le righe */
+      tela.addEventListener('click',function(e){
+        var q=tela.getBoundingClientRect(), x=e.clientX-q.left, y=e.clientY-q.top;
+        if(Math.hypot(x-X,y-Y)<R*1.1)vai(Math.max(1,tono(x,y)));
+      });
+      /* si disegna quando la sezione si avvicina, non al caricamento */
+      function parti(){
+        colori(); misura();
+        if(window.ResizeObserver)new ResizeObserver(misura).observe(sp); else addEventListener('resize',misura);
+        if(document.fonts)document.fonts.load('500 40px "EB Garamond"').then(disegna);
+        new MutationObserver(function(){colori(); disegna();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+      }
+      if(!window.IntersectionObserver){parti();return;}
+      var oss=new IntersectionObserver(function(v){if(v[v.length-1].isIntersecting){oss.disconnect();parti();}},{rootMargin:'600px'});
+      oss.observe(sp);
+    })();
+
     /* PROSSIMA LEZIONE E MAPPA DEL PERCORSO — tutto calcolato da lezioni.js,
        niente scritto a mano nel markup. Riempie il riquadro dell'hero, scrive
        lo stato di ogni anno nella mappa (concluso, in corso con la prossima
@@ -434,6 +547,9 @@ document.addEventListener('DOMContentLoaded', function() {
           }
         }
         el.textContent=testo;
+        /* lo stesso stato sotto l'anno aperto della spirale */
+        var sp=document.getElementById('sp-stato-'+(i+1));
+        if(sp)sp.textContent=conData.length?testo:SC_T.dateDaDefinire.charAt(0).toUpperCase()+SC_T.dateDaDefinire.slice(1);
         if(cls)el.closest('.pm-year').classList.add(cls);
         else if(conData.length&&!propria)el.closest('.pm-year').classList.add('concluso');
       });

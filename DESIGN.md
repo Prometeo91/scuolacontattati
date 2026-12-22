@@ -599,6 +599,13 @@ a tutto schermo nel colore dell'esito, con un'animazione di circa tre secondi
 pagina usa questo trattamento; `--notte` e `--notte-1`…`--notte-4` servono
 soltanto lì.
 
+**Spirale dei sette anni** (`#spirale`, nella home): toccando un anno la linea
+arriva fin lì e la figura si ingrandisce, da 1 a 1,9 secondi secondo la distanza
+(`T` in `app.js`); le righe si aprono in `--t-giro` (0.45s). Il colore è un solo
+oro in otto toni, `--s0`…`--s7`, con il testo in `--s-ink` sui primi tre e in
+`--s-carta` dal quarto. Sul telefono il blocco va da bordo a bordo, dai 900px sta
+nella colonna.
+
 Con `prefers-reduced-motion: reduce` spariscono spostamenti, ingrandimenti e
 animazioni; restano le dissolvenze di colore e opacità, che aiutano a capire
 un cambio di stato.

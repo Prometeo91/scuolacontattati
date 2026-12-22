@@ -377,7 +377,7 @@
     </script>
 
  <!-- TYPOGRAPHY — EB Garamond (serif display) + Inter (sans body) — self-hosted, zero dipendenze esterne -->
-  <link rel="stylesheet" href="style.css?v=76a24a6c"/>
+  <link rel="stylesheet" href="style.css?v=c00f4903"/>
 
 </head>
 <body id="top">
@@ -618,24 +618,36 @@
   <h3 class="section-eyebrow" style="margin-top:2.5rem; margin-bottom:1rem;"><span>Il percorso anno per anno</span></h3>
   <p class="section-sub">Sette anni di lavoro su di sé. I primi tre formano un ciclo completo; i successivi quattro approfondiscono la pratica operativa.</p>
 
-  <!-- INDICE DEI SETTE ANNI — numero e titolo; ogni riga apre quell'anno nella
-       mappa del calendario (app.js). Emblemi e descrizioni stanno solo lì. -->
-  <div class="pi">
-    <p class="pi-group">Ciclo base · 3 anni · 7 lezioni l’anno</p>
-    <ol class="pi-list">
-      <li><a href="#anno-1"><span class="pi-num">1</span><span class="pi-title">Alchimia Trasmutativa e Quarta Via</span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="#anno-2"><span class="pi-num">2</span><span class="pi-title">Enneagramma e Numerologia</span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="#anno-3"><span class="pi-num">3</span><span class="pi-title">Cabala e Insegnamento Cristico</span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
+  <!-- I SETTE ANNI SULLA SPIRALE: un giro per anno, disegnato sul canvas da app.js
+       (blocco SPIRALE) con un punto per lezione. L'elenco è il contenuto vero:
+       ogni riga apre stato e link al calendario. Gli stati li scrive app.js. -->
+  <div class="sp" id="spirale">
+    <noscript><style>.sp-vuoto { display:none; } .sp-det { grid-template-rows:1fr; visibility:visible; }</style></noscript>
+    <canvas class="sp-tela" aria-hidden="true"></canvas>
+    <div class="sp-elenco"><div class="sp-vuoto"></div>
+    <p class="sp-ciclo">Ciclo base · 3 anni · 7 lezioni l’anno</p>
+    <ol class="sp-anni">
+      <li class="su"><button type="button" class="sp-riga" aria-expanded="true" aria-controls="sp-det-1"><b>1</b><span>Alchimia Trasmutativa e Quarta Via</span></button>
+        <div class="sp-det" id="sp-det-1"><div><p id="sp-stato-1"></p><a href="#anno-1">Vedi le lezioni dell’anno 1</a></div></div></li>
+      <li><button type="button" class="sp-riga" aria-expanded="false" aria-controls="sp-det-2"><b>2</b><span>Enneagramma e Numerologia</span></button>
+        <div class="sp-det" id="sp-det-2"><div><p id="sp-stato-2"></p><a href="#anno-2">Vedi le lezioni dell’anno 2</a></div></div></li>
+      <li><button type="button" class="sp-riga" aria-expanded="false" aria-controls="sp-det-3"><b>3</b><span>Cabala e Insegnamento Cristico</span></button>
+        <div class="sp-det" id="sp-det-3"><div><p id="sp-stato-3"></p><a href="#anno-3">Vedi le lezioni dell’anno 3</a></div></div></li>
     </ol>
-    <p class="pi-group">Ciclo avanzato · 4 anni · 3 lezioni l’anno</p>
-    <ol class="pi-list" start="4">
-      <li><a href="#anno-4"><span class="pi-num">4</span><span class="pi-title">Teosofia e Antroposofia</span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="#anno-5"><span class="pi-num">5</span><span class="pi-title">Filosofia Ermetica e i 7 Principi</span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="#anno-6"><span class="pi-num">6</span><span class="pi-title">Tavole di Smeraldo e Magia Archetipica</span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="#anno-7"><span class="pi-num">7</span><span class="pi-title">Magia Operativa e Sciamanesimo</span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
+    <p class="sp-ciclo">Ciclo avanzato · 4 anni · 3 lezioni l’anno</p>
+    <ol class="sp-anni" start="4">
+      <li><button type="button" class="sp-riga" aria-expanded="false" aria-controls="sp-det-4"><b>4</b><span>Teosofia e Antroposofia</span></button>
+        <div class="sp-det" id="sp-det-4"><div><p id="sp-stato-4"></p><a href="#anno-4">Vedi le lezioni dell’anno 4</a></div></div></li>
+      <li><button type="button" class="sp-riga" aria-expanded="false" aria-controls="sp-det-5"><b>5</b><span>Filosofia Ermetica e i 7 Principi</span></button>
+        <div class="sp-det" id="sp-det-5"><div><p id="sp-stato-5"></p><a href="#anno-5">Vedi le lezioni dell’anno 5</a></div></div></li>
+      <li><button type="button" class="sp-riga" aria-expanded="false" aria-controls="sp-det-6"><b>6</b><span>Tavole di Smeraldo e Magia Archetipica</span></button>
+        <div class="sp-det" id="sp-det-6"><div><p id="sp-stato-6"></p><a href="#anno-6">Vedi le lezioni dell’anno 6</a></div></div></li>
+      <li><button type="button" class="sp-riga" aria-expanded="false" aria-controls="sp-det-7"><b>7</b><span>Magia Operativa e Sciamanesimo</span></button>
+        <div class="sp-det" id="sp-det-7"><div><p id="sp-stato-7"></p><a href="#anno-7">Vedi le lezioni dell’anno 7</a></div></div></li>
     </ol>
-    <p class="pi-more"><a class="btn-ghost" href="#calendario">Descrizioni, lezioni e date nel calendario</a></p>
+    </div>
   </div>
+  <p class="pi-more"><a class="btn-ghost" href="#calendario">Descrizioni, lezioni e date nel calendario</a></p>
 
   <h3 class="section-eyebrow" style="margin-top:2.5rem; margin-bottom:1rem;"><span>Percorso Individuale di Alchimia Trasmutativa</span></h3>
   <p class="section-sub">Un viaggio personalizzato, costruito sull'obiettivo evolutivo specifico di chi lo intraprende. Può nascere da un momento di crisi, da un passaggio delicato o dalla spinta ad accelerare una trasformazione già in atto.</p>
@@ -1360,7 +1372,7 @@
 })();
 </script>
 <script src="data/eventi.js?v=89a72091" defer></script>
-<script src="app.js?v=e5d4334d" defer></script>
+<script src="app.js?v=662bf16e" defer></script>
 <script>
 /* SIGILLI GIOCHI — mostra ✦ sulle card dei giochi completati */
 (function(){

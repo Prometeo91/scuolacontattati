@@ -379,7 +379,7 @@
     </script>
 
  <!-- TYPOGRAPHY — EB Garamond (serif display) + Inter (sans body) — self-hosted, zero dipendenze esterne -->
-  <link rel="stylesheet" href="../style.css?v=76a24a6c"/>
+  <link rel="stylesheet" href="../style.css?v=c00f4903"/>
 
 </head>
 <body id="top">
@@ -617,23 +617,36 @@
   <h3 class="section-eyebrow" style="margin-top:2.5rem; margin-bottom:1rem;"><span>The path year by year</span></h3>
   <p class="section-sub">Seven years of inner work. The first three form a complete cycle; the following four deepen the operative practice.</p>
 
-  <!-- INDEX OF THE SEVEN YEARS — see index.html -->
-  <div class="pi">
-    <p class="pi-group">Foundation cycle · 3 years · 7 lessons a year</p>
-    <ol class="pi-list">
-      <li><a href="#anno-1"><span class="pi-num">1</span><span class="pi-title">Transmutative Alchemy & the Fourth Way</span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="#anno-2"><span class="pi-num">2</span><span class="pi-title">Enneagram & Numerology</span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="#anno-3"><span class="pi-num">3</span><span class="pi-title">Kabbalah & Christic Teaching</span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
+  <!-- I SETTE ANNI SULLA SPIRALE: un giro per anno, disegnato sul canvas da app.js
+       (blocco SPIRALE) con un punto per lezione. L'elenco è il contenuto vero:
+       ogni riga apre stato e link al calendario. Gli stati li scrive app.js. -->
+  <div class="sp" id="spirale">
+    <noscript><style>.sp-vuoto { display:none; } .sp-det { grid-template-rows:1fr; visibility:visible; }</style></noscript>
+    <canvas class="sp-tela" aria-hidden="true"></canvas>
+    <div class="sp-elenco"><div class="sp-vuoto"></div>
+    <p class="sp-ciclo">Foundation cycle · 3 years · 7 lessons a year</p>
+    <ol class="sp-anni">
+      <li class="su"><button type="button" class="sp-riga" aria-expanded="true" aria-controls="sp-det-1"><b>1</b><span>Transmutative Alchemy & the Fourth Way</span></button>
+        <div class="sp-det" id="sp-det-1"><div><p id="sp-stato-1"></p><a href="#anno-1">See the Year 1 lessons</a></div></div></li>
+      <li><button type="button" class="sp-riga" aria-expanded="false" aria-controls="sp-det-2"><b>2</b><span>Enneagram & Numerology</span></button>
+        <div class="sp-det" id="sp-det-2"><div><p id="sp-stato-2"></p><a href="#anno-2">See the Year 2 lessons</a></div></div></li>
+      <li><button type="button" class="sp-riga" aria-expanded="false" aria-controls="sp-det-3"><b>3</b><span>Kabbalah & Christic Teaching</span></button>
+        <div class="sp-det" id="sp-det-3"><div><p id="sp-stato-3"></p><a href="#anno-3">See the Year 3 lessons</a></div></div></li>
     </ol>
-    <p class="pi-group">Advanced cycle · 4 years · 3 lessons a year</p>
-    <ol class="pi-list" start="4">
-      <li><a href="#anno-4"><span class="pi-num">4</span><span class="pi-title">Theosophy & Anthroposophy</span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="#anno-5"><span class="pi-num">5</span><span class="pi-title">Hermetic Philosophy & the 7 Principles</span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="#anno-6"><span class="pi-num">6</span><span class="pi-title">Emerald Tablets & Archetypal Magic</span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="#anno-7"><span class="pi-num">7</span><span class="pi-title">Operative Magic & Shamanism</span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
+    <p class="sp-ciclo">Advanced cycle · 4 years · 3 lessons a year</p>
+    <ol class="sp-anni" start="4">
+      <li><button type="button" class="sp-riga" aria-expanded="false" aria-controls="sp-det-4"><b>4</b><span>Theosophy & Anthroposophy</span></button>
+        <div class="sp-det" id="sp-det-4"><div><p id="sp-stato-4"></p><a href="#anno-4">See the Year 4 lessons</a></div></div></li>
+      <li><button type="button" class="sp-riga" aria-expanded="false" aria-controls="sp-det-5"><b>5</b><span>Hermetic Philosophy & the 7 Principles</span></button>
+        <div class="sp-det" id="sp-det-5"><div><p id="sp-stato-5"></p><a href="#anno-5">See the Year 5 lessons</a></div></div></li>
+      <li><button type="button" class="sp-riga" aria-expanded="false" aria-controls="sp-det-6"><b>6</b><span>Emerald Tablets & Archetypal Magic</span></button>
+        <div class="sp-det" id="sp-det-6"><div><p id="sp-stato-6"></p><a href="#anno-6">See the Year 6 lessons</a></div></div></li>
+      <li><button type="button" class="sp-riga" aria-expanded="false" aria-controls="sp-det-7"><b>7</b><span>Operative Magic & Shamanism</span></button>
+        <div class="sp-det" id="sp-det-7"><div><p id="sp-stato-7"></p><a href="#anno-7">See the Year 7 lessons</a></div></div></li>
     </ol>
-    <p class="pi-more"><a class="btn-ghost" href="#calendario">Descriptions, lessons and dates in the calendar</a></p>
+    </div>
   </div>
+  <p class="pi-more"><a class="btn-ghost" href="#calendario">Descriptions, lessons and dates in the calendar</a></p>
 
   <h3 class="section-eyebrow" style="margin-top:2.5rem; margin-bottom:1rem;"><span>Individual Transmutative Alchemy Path</span></h3>
   <p class="section-sub">A personalised journey, built around the specific evolutionary goal of the person undertaking it. It may arise from a moment of crisis, a delicate transition, or the drive to accelerate a transformation already underway.</p>
@@ -1358,7 +1371,7 @@
 })();
 </script>
 <script src="../data/eventi.js?v=89a72091" defer></script>
-<script src="../app.js?v=e5d4334d" defer></script>
+<script src="../app.js?v=662bf16e" defer></script>
 <script>
 /* GAME SEALS — show ✦ on completed game cards */
 (function(){

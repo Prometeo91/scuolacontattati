@@ -193,6 +193,13 @@
   --whatsapp: #25d366;            /* verde di marca: vedi DESIGN.md, «Le eccezioni all'oro» */
   /* fondo della copertina del video prima che arrivi l'immagine */
   --media-bg: #0f0b1e;
+  /* i sette giri della spirale (#spirale), dal fondo del primo anno all'interno
+     del settimo; i primi tre toni nello scuro sono abbassati, qui, e nel chiaro
+     pieni. Su --s0…--s2 si scrive in --s-ink, dal quarto in giù in --s-carta */
+  --s0: #c49847; --s1: #b58936; --s2: #a47927;
+  --s3: #7a5510; --s4: #60420c; --s5: #473009; --s6: #301f07; --s7: #1c1204;
+  --s-ink: #1a1000; --s-carta: #f8f2e6;
+  --t-giro: 0.45s var(--ease-out);
 }
 
 /* ── FONT FEATURE SHORTCUTS ── */
@@ -256,6 +263,7 @@
   --input-text: #1a1520;
   --tag-studio-text: #4a4055;
   --media-bg: #f0eadd;
+  --s0: #e0bb69; --s1: #cf9f42; --s2: #bb8528;
 }
 /* Pergamena: gradient warm centro-alto → bordi */
 [data-theme="light"] body {
@@ -818,17 +826,40 @@ section#insegnamenti, section#seminario, section#faq {
 /* PERCORSO SETTENNALE */
 /* Indice dei sette anni negli Insegnamenti: numero e titolo per riga, ogni
    riga apre quell'anno nella mappa del calendario */
-.pi { margin-top: 0.5rem; }
-.pi-group { margin: 1.75rem 0 0.4rem; font-family: var(--font-sans); font-size: 14px; font-weight: 600; color: var(--gold); }
-.pi-group:first-child { margin-top: 0; }
-.pi-list { list-style: none; margin: 0; padding: 0; border-top: 0.5px solid var(--border); }
-.pi-list li { border-bottom: 0.5px solid var(--border); }
-.pi-list a { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; align-items: baseline; column-gap: 0.75rem; min-height: 44px; padding: 0.7rem 0.25rem; text-decoration: none; color: var(--text); }
-.pi-num { font-family: var(--font-display); font-size: 22px; font-weight: 500; line-height: 1; color: var(--gold); }
-.pi-title { font-family: var(--font-display); font-size: 20px; line-height: 1.3; transition: color var(--t-fast); }
 .pi-arrow { font-family: var(--font-sans); font-size: 15px; color: var(--gold); }
-@media (hover: hover) { .pi-list a:hover .pi-title { color: var(--gold-light); } }
 .pi-more { margin-top: 1.5rem; }
+
+/* ── I sette anni sulla spirale ──
+   Il canvas sta sotto l'elenco e riempie il riquadro; i colori sono un solo oro
+   che si scurisce scendendo (--s0…--s7). app.js mette .ink o .carta a ogni voce
+   secondo il tono che ha sotto. Sul telefono il blocco va da bordo a bordo, dai
+   900px sta nella colonna. */
+.sp { position: relative; overflow: hidden; margin: 1.5rem calc(50% - 50vw) 0; background: var(--s0); color: var(--s-ink); }
+.sp-tela { position: absolute; left: 0; top: 0; cursor: pointer; }
+.sp-elenco { position: relative; padding: 0 1.5rem 1.25rem; pointer-events: none; }
+.sp-elenco :is(button, a) { pointer-events: auto; }
+.sp-vuoto { height: calc(min(100vw, 480px) * 0.86); }
+.sp .ink { color: var(--s-ink); } .sp .carta { color: var(--s-carta); }
+.sp-ciclo { margin: 0.9rem 0 0.15rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; }
+.sp-anni { list-style: none; margin: 0; padding: 0; }
+.sp-riga { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: baseline; width: 100%; min-height: 44px; padding: 0.45rem 0; border: 0; background: none; color: inherit; font: 500 20px/1.25 var(--font-display); text-align: left; cursor: pointer; transition: font-size var(--t-move); }
+.sp-riga b { font-weight: 500; font-variant-numeric: lining-nums; }
+.su > .sp-riga { font-size: 27px; font-weight: 600; line-height: 1.12; }
+.sp :is(.sp-riga, .sp-det a):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 6px; }
+@media (hover: hover) { .sp-riga:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } }
+.sp-det { display: grid; grid-template-rows: 0fr; visibility: hidden; padding-left: 2rem; font-size: 16px; line-height: 1.45; transition: grid-template-rows var(--t-giro), visibility 0s 0.45s; }
+.sp-det > div { overflow: hidden; }
+.su > .sp-det { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows var(--t-giro); }
+.su > .sp-det > div { min-height: 5.8rem; }
+.sp-det a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+@media (min-width: 900px) {
+  .sp { margin-inline: 0; border-radius: 14px; }
+  .sp-vuoto { display: none; }
+  .sp-elenco { margin-left: 53%; padding: 1.25rem 1.75rem 1.5rem 0; }
+  .sp-riga { font-size: 21px; }
+  .su > .sp-riga { font-size: 29px; }
+}
+@media (prefers-reduced-motion: reduce) { .sp-riga, .sp .sp-det { transition: none; } }
 /* «Per gli studenti»: un test per riga, nome e cosa restituisce, come
    l'indice dei sette anni */
 .test-lista { list-style: none; margin: 0; padding: 0; border-top: 0.5px solid var(--border); }
@@ -840,7 +871,6 @@ section#insegnamenti, section#seminario, section#faq {
 /* «Chiedi un primo colloquio» sotto il paragrafo del Percorso Individuale */
 .pind-cta { margin-top: 1.25rem; }
 @media (max-width: 640px) {
-  .pi-title { font-size: 17px; }
   .pi-more .btn-ghost { width: 100%; text-align: center; }
 }
 
