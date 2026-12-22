@@ -231,7 +231,7 @@ for (const [home, pre] of [['index.html', ''], ['en/index.html', 'en/']]) {
 /* Una graffa di chiusura in più non dà errore da nessuna parte: il browser
    scarta in silenzio la regola che viene dopo. Nel novembre 2026, tolta
    un'animazione, ne è rimasta una e il fondo del tema chiaro è sparito. */
-for (const css of ['style.css', 'test/test.css', 'argomenti/argomenti.css', 'giochi/styles.css', 'il-cammino-alchimista/rpg.css']) {
+for (const css of ['style.css', 'test/test.css', 'argomenti/argomenti.css', 'libro/libro.css', 'giochi/styles.css', 'il-cammino-alchimista/rpg.css']) {
   if (!esiste(css)) continue;
   const t = leggi(css).replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' ')).replace(/"[^"\n]*"|'[^'\n]*'/g, '""');
   let prof = 0, riga = 1;
@@ -291,6 +291,32 @@ try {
   }
 } catch (e) {
   errore('fili', `data/fili.js non si esegue: ${e.message}`);
+}
+
+/* ── 12. Il libro da sfogliare ha ogni testo nelle due lingue ────────────────
+   In libro/testi.js l'inglese sta accanto all'italiano: se ne manca uno, la
+   pagina inglese scriverebbe «undefined» o mostrerebbe l'italiano. */
+try {
+  const frasi = lang => {
+    const ctx = { window: {}, document: { documentElement: { lang } } }, out = [];
+    vm.createContext(ctx);
+    vm.runInContext(leggi('libro/testi.js'), ctx);
+    (function giro(v, dove) {
+      if (typeof v === 'string') v.split(/<[^>]+>/).filter(x => x.trim()).forEach(x => out.push({ dove, testo: x.trim() }));
+      else if (v && typeof v === 'object') for (const k of Object.keys(v)) giro(v[k], dove ? `${dove}.${k}` : k);
+      else if (v === undefined) out.push({ dove, testo: 'undefined' });
+    })(ctx.window.SC_LIBRO, '');
+    return out;
+  };
+  const it = frasi('it'), en = frasi('en');
+  if (it.length !== en.length) errore('libro', `libro/testi.js ha ${it.length} frasi in italiano e ${en.length} in inglese`);
+  it.forEach((x, i) => {
+    const y = en[i];
+    if (x.testo === 'undefined' || (y && y.testo === 'undefined')) errore('libro', `libro/testi.js, ${x.dove}: un testo manca in una lingua (vicino a «${x.testo.slice(0, 50)}»)`);
+    else if (y && x.dove.startsWith('capitoli') && x.testo === y.testo && x.testo.split(' ').length > 3) errore('libro', `libro/testi.js, ${x.dove}: «${x.testo.slice(0, 50)}» è uguale nelle due lingue`);
+  });
+} catch (e) {
+  errore('libro', `libro/testi.js non si esegue: ${e.message}`);
 }
 
 /* ── Esito ─────────────────────────────────────────────────────────────── */
