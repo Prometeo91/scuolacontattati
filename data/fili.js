@@ -19,7 +19,8 @@
      la Legge del Compenso con lo Scambio Magico; gli Arcani Evolutivi con i 22
      Sentieri Arcani;
    - separati: lo Studio a Spirale dalla Spirale Aurea; la Legge di Compensazione
-     dalla Legge del Compenso.
+     dalla Legge del Compenso; la Legge del Compenso dai temi sul Sacrificio, che
+     da soli stanno tutti nel quarto anno e quindi non fanno un filo.
    ═══════════════════════════════════════════════════ */
 window.SC_FILI=[
   ['Il Ricordo di Sé', 'Self-Remembering', [
@@ -220,10 +221,8 @@ window.SC_FILI=[
     '5-3 15 Elementi nella Magia Ermetica',
     '7-1 Magia Ermetica e Sciamanesimo: un Percorso di Trasformazione'
   ]],
-  ['Lo Scambio Magico e il Sacrificio', 'Magical Exchange and Sacrifice', [
+  ['Lo Scambio Magico', 'Magical Exchange', [
     '3-3 La Legge dello Scambio Magico, i Sacrifici e i Re Magi',
-    '4-1 Sofferenza e Sacrificio',
-    '4-3 Legge del Sacrificio e Sacrum Facere',
     '5-2 Legge del Compenso o del Prezzo'
   ]],
   ['Gli Arcani', 'The Arcana', [
