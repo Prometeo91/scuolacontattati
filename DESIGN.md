@@ -196,19 +196,18 @@ Fino al novembre 2026 la home aveva una ventina di emblemi generati
 (incisioni in oro su carta blu notte): erano tutti dello stesso stile e
 occupavano il posto delle persone. Sono stati tolti dalle 4 chiavi, dai due
 pilastri di `#insegnamenti`, dalla mappa del percorso e dalla copertina del
-video; in «Chi siamo» ci sono due foto di lezione. Restano incisioni scure
-solo nella carrozza di Gurdjieff e nelle pagine del libro (`libro-*`; il
-confronto fra Scuola e Percorso Individuale, che ne aveva altre due, è stato
-tolto nel dicembre 2026): nel tema chiaro hanno una cornice più definita e un'ombra che
-le stacca dal fondo. **Non aggiungere nuove illustrazioni generate**: dove
+video; in «Chi siamo» ci sono due foto di lezione. Nel dicembre 2026 sono
+usciti anche il confronto fra Scuola e Percorso Individuale e i tre emblemi
+delle pagine del libro. Resta un'incisione scura sola, la carrozza di
+Gurdjieff: nel tema chiaro ha una cornice più definita e un'ombra che
+la stacca dal fondo. **Non aggiungere nuove illustrazioni generate**: dove
 serve un'immagine si usa una foto della Scuola.
 
 ### Le eccezioni all'oro
 
 Fuori dalla famiglia oro vivono poche tinte, e solo per distinguere
 categorie dove l'oro non può portare la distinzione perché è già il colore
-di tutto il resto: i tag di competenza dei conduttori e i tre archetipi
-planetari del libro.
+di tutto il resto: i tag di competenza dei conduttori.
 
 - **Viola** (`--tag-olistica`: `#b49fe0` scuro, `#4a3a66` chiaro): formazione
   olistica e counseling. È anche il colore di `.badge-purple`.
@@ -217,23 +216,6 @@ planetari del libro.
 
 I valori del tema chiaro sono scuriti apposta: le versioni del tema scuro su
 fondo pergamena scendevano a 1.28:1 e 1.78:1.
-
-**I tre archetipi planetari del libro** (sezione Libro, «3 Archetipi
-Planetari») hanno un colore ciascuno, per lo stesso motivo dei tag: sono tre
-categorie affiancate che l'oro da solo non distingue. Il colore sta sul
-simbolo (♅ ♆ ♇) e sulla citazione in fondo al pannello, e non esce da quel
-blocco.
-
-- **Urano** (`--arch-urano`): l'oro chiaro, `#e8c97a` / `#8a6a10`.
-- **Nettuno** (`--arch-nettuno`): il viola dei tag, `#b49fe0` / `#6b5a9e`.
-- **Plutone** (`--arch-plutone`): rosso, `#e07d7d` / `#a84040`. È l'unico
-  rosso della palette oltre agli errori del form (`--ko-*`), e ha un tono
-  diverso apposta: un rosso che significa «errore» non va usato come colore
-  di un archetipo, e viceversa.
-
-Contrasto misurato sulla scheda in cui stanno (`.book-content-card`): fra 4,9:1 e
-5,9:1 in Pergamena, fra 6:1 e 10,9:1 nello scuro. In Pergamena Urano sta bene solo
-lì: sul fondo pagina scende a 4,46:1 e sulla fascia a 4,05:1.
 
 Il titolo e il sottotitolo sulla copertina del video hanno colori che non
 cambiano col tema (`--on-photo` e bianco all'85%): sotto c'è una foto scura
@@ -282,15 +264,14 @@ fogli di stile propri dei test (`test/test.css`), dei giochi
 pulsanti. Titoli di scheda, ruoli, prezzi, citazioni, date, etichette e occhielli
 sono in `--text` o `--text-muted`. Prima del 22 dicembre 2026 su 112 testi in oro
 della home 48 non si toccavano. Fanno eccezione i segni grandi (`--oro-segno`), i
-numeri d'elenco del libro e i tag di competenza dei conduttori, dove il colore è
-la categoria. Nei test, nella privacy, nella 404 e nei giochi i titoli in oro
+titoli sulle tavole blu notte del libro e i tag di competenza dei conduttori, dove il
+colore è la categoria. Nei test, nella privacy, nella 404 e nei giochi i titoli in oro
 sono rimasti.
 
 **La regola dell'oro unico.** L'oro è l'unica famiglia d'accento. Un secondo
 colore va introdotto solo se porta un'informazione che l'oro non può portare.
-Le eccezioni in essere sono il viola e il verde dei tag di competenza e i
-tre colori degli archetipi planetari, descritti sopra: non se ne aggiungono
-altre senza deciderlo qui prima.
+Le eccezioni in essere sono il viola e il verde dei tag di competenza,
+descritti sopra: non se ne aggiungono altre senza deciderlo qui prima.
 
 **Niente bianco puro.** `#ffffff` non è un fondo ammesso nel tema chiaro.
 
@@ -383,7 +364,7 @@ più vicino.
 | 16 | ruolo **Body** |
 | 15 | voci di menu, pulsanti piccoli |
 | 14 | ruolo **Label**, didascalie, note |
-| 13 | tag di competenza, badge, durata del video, contatori, «Leggi tutto» delle card del libro |
+| 13 | tag di competenza, badge, durata del video, contatori |
 | 12 | lingua, triangolini di «Leggi tutto» |
 | 8–11 | segni d'elenco e ornamenti, non testo |
 
@@ -769,6 +750,24 @@ blocchi di variabili in cima a `libro.css`. Il pulsante «Sfoglia il libro» è 
 sempre dentro la prima schermata. Con «riduci movimento» il libro compare aperto e le
 pagine cambiano in dissolvenza.
 
+**La pagina del libro** (`libro/`, stili in testa a `libro/libro.css`): dopo la prima
+schermata una sezione per parola del titolo, Ricchezza, Abbondanza e Mission. Ognuna si
+apre con la definizione e finisce con un link al suo capitolo del libro da sfogliare.
+Gli elenchi sono righe con filetti, non card. Tre cose rispondono al tocco, in solo CSS
+(`:has()`; dove manca restano leggibili e ferme):
+
+- *Le 8 forme*: la grandezza del titolo è la priorità, dal più grande al più piccolo
+  secondo i Veda; «Oggi» rovescia le misure e lascia le righe al loro posto.
+- *Da cosa dipende*: 22 voci in due colonne, una sotto l'altra sul telefono, che si
+  aprono sul posto.
+- *Le 3 chiavi*: una tavola come quelle del libro da sfogliare, blu notte in Pergamena e
+  oro pieno in Officina (`--tav`, `--tav-ink`, `--tav-nota`, `--tav-filo`). Toccando
+  cerchio, semicerchio o croce si accende quel segno nei tre glifi e gli altri si
+  attenuano.
+
+I disegni (spirali della quinta legge, piramide della sesta, glifi dei pianeti) sono SVG
+nell'HTML e prendono il colore del testo.
+
 **Il filo di un tema** (`scheda-lezione.js`, `data/fili.js`): in una lezione i temi che
 tornano in altri anni sono in `--gold-light`, perché si toccano, con sette puntini a fine
 riga, uno per anno, pieni dove il tema c'è. Toccandone uno la spirale si srotola in circa
@@ -821,13 +820,12 @@ sistema: `color-scheme: dark` sulla radice, `light` sul tema chiaro.
 ### Le etichette per aprire e chiudere
 
 Sono due famiglie, e non se ne aggiungono altre. Il testo sta nell'HTML,
-mai nel `content` del CSS, che è lo stesso per le due lingue (le card del
-libro lo leggono da `data-more` e `data-less`).
+mai nel `content` del CSS, che è lo stesso per le due lingue.
 
 | Cosa fa | Italiano | Inglese |
 |---|---|---|
 | Continua un testo (tutti i `<details>` di prosa) | Leggi tutto | Read more |
-| Allunga un elenco | Mostra tutte le foto / le riflessioni / le 8 forme | Show all photos / reflections / the 8 forms |
+| Allunga un elenco | Mostra tutte le foto / le riflessioni | Show all photos / reflections |
 | Chiude, in entrambi i casi | Mostra meno | Show less |
 
 Restava fuori «Leggi l'informativa» nel consenso privacy, che apre un testo

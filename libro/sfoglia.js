@@ -298,11 +298,13 @@
   }
 
   /* ── aprire e chiudere ── */
-  /* da: il punto salvato nella cronologia, quando si ricarica o si va avanti */
-  function apri(da){
+  /* da: il punto salvato nella cronologia, quando si ricarica o si va avanti.
+     nuovo: si apre da un link della pagina, direttamente a quel capitolo */
+  var origine=link;
+  function apri(da,nuovo){
     if(fase!=='chiusa')return;
     fase='attesa';
-    if(!da)scrivi('pushState',{k:0,n:1});
+    if(!da||nuovo)scrivi('pushState',da||{k:0,n:1});
     if(pronti){comincia(da); return;}
     var via=function(){if(fase==='attesa')comincia(da);}; carica().then(via); setTimeout(via,1500);
   }
@@ -333,12 +335,13 @@
     if(fase==='chiusa'||fase==='via')return;
     presa=null; giu=null; fin.classList.remove('presa');
     V.da=foto.getBoundingClientRect();
-    if(calmo.matches){fase='via'; fin.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'}).onfinish=function(){this.cancel(); if(fase==='via')finisci();}; return;}
+    /* la copertina è fuori dallo schermo (il libro si è aperto da un capitolo): sfuma sul posto */
+    if(calmo.matches||V.da.bottom<0||V.da.top>innerHeight){fase='via'; fin.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'}).onfinish=function(){this.cancel(); if(fase==='via')finisci();}; return;}
     fase='via'; if(cur)vai(0); avvia();
   }
   function finisci(){
     cancelAnimationFrame(raf); raf=0; fase='chiusa'; tempi.forEach(clearTimeout); tempi=[];
-    html.classList.remove('lb-aperto'); cop.classList.remove('fuori'); if(fin.open)fin.close(); libro.textContent=''; fogli={}; link.focus({preventScroll:true});
+    html.classList.remove('lb-aperto'); cop.classList.remove('fuori'); if(fin.open)fin.close(); libro.textContent=''; fogli={}; origine.focus({preventScroll:true}); origine=link;
     if(dopo){var v=dopo; dopo=null; apri(v);}
   }
   addEventListener('popstate',function(){
@@ -349,6 +352,12 @@
   link.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return; e.preventDefault(); apri();});
   link.addEventListener('keydown',function(e){if(e.key===' '){e.preventDefault(); apri();}});
   foto.addEventListener('click',function(){apri();});
+  /* «Sfoglia il capitolo …» in fondo ai blocchi della pagina */
+  [].forEach.call(document.querySelectorAll('[data-capitolo]'),function(a){
+    a.setAttribute('aria-haspopup','dialog');
+    a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return; e.preventDefault(); origine=a; apri({c:a.getAttribute('data-capitolo'),q:0},true);});
+    a.addEventListener('pointerdown',prepara);
+  });
   /* le pagine si preparano quando la copertina è sotto gli occhi o sotto il dito, così il libro parte subito */
   function prepara(){carica().then(function(){if(fase==='chiusa'){misura(); impagina();}});}
   [link,foto].forEach(function(x){x.addEventListener('pointerdown',prepara);}); link.addEventListener('focus',prepara);

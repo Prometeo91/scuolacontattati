@@ -381,6 +381,7 @@
     if (arrivo && Math.abs(arrivo.y - scrollY) < 2) P.a = arrivo.a;   /* chi torna subito all'altra lingua ritrova lo stesso pixel */
     /* ciò che si è aperto o scelto */
     P.aperti = tutti('main details[open]', chiave);
+    P.scelti = tutti('.forme-scala input:checked, .glifi-segni input:checked', function (e) { return e.id; });   /* nella pagina del libro */
     P.espansi = tutti('main .expanded[id]', function (e) { return e.id; });
     P.anni = tutti('.pm-head[aria-expanded="true"]', function (e) { return e.id; });
     if (giro) P.giro = [[].indexOf.call(document.querySelectorAll('#spirale li'), giro) + 1, +giro.querySelector('a').getAttribute('data-lezione')];
@@ -429,6 +430,7 @@
   function torna(dy) {
     html.classList.add('cv-off');
     P.aperti.forEach(function (k) { var d = trova(k); if (d && d.tagName === 'DETAILS') d.open = true; });
+    (P.scelti || []).forEach(function (id) { var i = document.getElementById(id); if (i) i.checked = true; });
     if (P.cta) html.classList.add('hero-cta-in-vista');
     var su = document.getElementById('backToTop'); if (su && P.su) su.classList.add('visible');
     var el = P.a && trova(P.a.k);
