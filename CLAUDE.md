@@ -18,6 +18,7 @@ Sito della **Scuola ContattaTi** (Scuola di Consapevolezza ed Alchimia, Bari), g
 - Sviluppo su branch di lavoro (es. `claude/school-website-redesign-qtpjfr`), poi merge su `main` e push: `main` = produzione, la modifica è live appena pushata.
 - Fabio spesso chiede "pushalo direttamente" = merge su `main` e push. In assenza di indicazioni, chiedere o pushare solo sul branch di lavoro.
 - Messaggi di commit in italiano, descrittivi.
+- Nel container il clone è parziale e il `main` locale può essere vecchio: il merge risponde «refusing to merge unrelated histories» (successo il 23 dicembre 2026). Non forzare: `git fetch origin main`, controllare che il branch di lavoro contenga `origin/main` (`git merge-base --is-ancestor origin/main HEAD`) e pubblicare con `git push origin <branch>:main`.
 
 ## File chiave
 
@@ -204,7 +205,16 @@ Cose viste e non fatte, da riprendere solo se le chiede Fabio:
 
 - **Una X per chiudere il banner dei cookie**: da decidere con chi segue la Scuola per la privacy.
 - **Regole senza usi** nei due fogli dei giochi (`giochi/styles.css`, `il-cammino-alchimista/rpg.css`).
-- **Prove su un telefono vero**: i due video con YouTube, i pulsanti fissi, «Aggiungi al calendario».
+- **Prove su un telefono vero**: i due video con YouTube, i pulsanti fissi, «Aggiungi al calendario», la figura di `enneagramma/`.
+- **La figura dell'Enneagramma nel design system in Claude**: la pagina è online dal 23 dicembre 2026, il componente non c'è ancora.
+- **«Le fasi di un progetto, dal 9 al 9»**: Anna Carla ne ha parlato nello stesso incontro; tenuto fuori dalla pagina `enneagramma/`, si può aggiungere. Serve di nuovo la trascrizione, che ha Fabio.
+
+Da chiedere ad Anna Carla e Nicolaos, prima di toccare i testi:
+
+- **Vizio dell'enneatipo 7** in `enneagramma/`: «gola» viene dal test della Mappa, nell'incontro non è detto.
+- **3ª lezione del 2° anno** (13 dicembre 2026): la locandina su Facebook ha 14 temi e una citazione di Sri Aurobindo, `lezioni.js` ne ha 11 e una dal Vangelo di Tommaso. Serve la locandina.
+- **Firma di due citazioni**: «Quando incontri qualcuno ricordati che è un incontro sacro» (`data/citazioni.js`, firmata Scuola ContattaTi) risulta da *Un corso in miracoli*; «Destino e carattere sono due nomi del medesimo concetto» (2ª lezione del 2° anno, firmata Hesse) è di Novalis, citato da Hesse in *Demian*.
+- **Post della pagina Facebook da cui prendere testi**: la spiegazione di Anna Carla su a cosa servono i test, quello sulla Legge del 3 e del 7, quello sul significato del nome della Scuola. Servono gli originali: le sintesi fatte dall'estensione di Chrome non sono parole dei conduttori e non si pubblicano.
 
 ## Comunicazione con Fabio
 
