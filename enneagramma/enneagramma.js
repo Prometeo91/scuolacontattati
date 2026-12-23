@@ -7,6 +7,10 @@
   if (!mappa) return;
   var via = mappa.querySelector('.en-via'), NS = 'http://www.w3.org/2000/svg';
   var KARMA = [[1, 4, 2, 8, 5, 7], [9, 6, 3]];
+  /* a che punto del primo tratto sta la freccia, partendo da ogni numero verso il
+     karma: dove è più lontana dagli incroci e dagli altri numeri. Nel dharma il
+     tratto è lo stesso, contato dall'altro capo */
+  var PUNTA = { 1: 0.45, 2: 0.4, 3: 0.5, 4: 0.72, 5: 0.72, 6: 0.5, 7: 0.4, 8: 0.45, 9: 0.5 };
   var fermo = matchMedia('(prefers-reduced-motion: reduce)');
   var verso = 'dharma', corsa = 0;
 
@@ -61,9 +65,9 @@
       p.e.setAttribute('x1', p.p[0]); p.e.setAttribute('y1', p.p[1]);
       via.appendChild(p.e);
     });
-    /* la punta sul primo tratto: il verso si capisce anche da fermo. Prima di metà, dove
-       la linea fra il 4 e il 2 passa più vicina al 3 */
-    var m = dove(primo * 0.38), ang = Math.atan2(P[1][1] - P[0][1], P[1][0] - P[0][0]) * 180 / Math.PI;
+    /* la punta: il verso si capisce anche da fermo */
+    var qui = primo * (verso === 'karma' ? PUNTA[n] : 1 - PUNTA[g[1]]);
+    var m = dove(qui), ang = Math.atan2(P[1][1] - P[0][1], P[1][0] - P[0][0]) * 180 / Math.PI;
     var punta = el('path', { d: 'M-9 -10L3 0L-9 10', 'stroke-width': 4, transform: 'translate(' + m + ') rotate(' + ang + ')' });
     via.appendChild(punta);
     var passo = el('circle', { r: 7, 'class': 'en-passo' });
@@ -75,7 +79,7 @@
         p.e.setAttribute('x2', c[0]); p.e.setAttribute('y2', c[1]);
         p.e.style.visibility = s > p.da ? '' : 'hidden';
       });
-      punta.style.visibility = s > primo * 0.38 ? '' : 'hidden';
+      punta.style.visibility = s > qui ? '' : 'hidden';
       var q = dove(s); passo.setAttribute('cx', q[0]); passo.setAttribute('cy', q[1]);
     }
     if (!muovi || fermo.matches) { passo.remove(); fino(tot); return; }
