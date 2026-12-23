@@ -1739,6 +1739,7 @@ html.sl-aperta body::after { display: none; }
 .fg-lezione .presa .hc-prima { position: absolute; white-space: nowrap; }
 .fg-lezione .presa .hc-detto { position: static; height: auto; min-height: 44px; margin-left: 46px; white-space: normal; }
 .fg-porta { margin: 0.9rem 0 0; padding-top: 0.8rem; border-top: 1px solid rgba(var(--s-ink-rgb),0.3); font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+.fg-porta:last-child { margin-bottom: 0.45rem; }   /* il giorno della lezione, senza il link sotto */
 @keyframes fgEntra { from { opacity: 0; } }
 @keyframes fgOro { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @media (prefers-reduced-motion: reduce) { .fg-lezione { animation: none; } }

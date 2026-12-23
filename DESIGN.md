@@ -676,7 +676,9 @@ Quando il messaggio parte, i campi lasciano il posto a `.form-grazie`: il nome d
 chi ha scritto nel ruolo `--fs-sezione`, una riga di testo e, se il messaggio
 riguarda la prossima lezione, `.fg-lezione`, la lezione in oro pieno (è attuale,
 quindi rientra nella regola dell'«Oro pieno»). Il blocco copia `#hero-prossima`
-e ne usa le classi `.hp-*`; le variabili si cambiano sul contenitore. Il fuoco
+e ne usa le classi `.hp-*`; le variabili si cambiano sul contenitore. Il giorno
+della lezione al posto di «Aggiungi al calendario» ci sono cosa portare e il
+parcheggio, come nella prima schermata; a lezione finita il blocco si toglie. Il fuoco
 va sul titolo e, se l'inizio del riquadro è sopra lo schermo, lo si riporta in
 vista senza animazione. Il riquadro verde resta solo per il caso dei bot.
 

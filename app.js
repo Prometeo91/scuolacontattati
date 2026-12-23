@@ -987,6 +987,7 @@ document.addEventListener('DOMContentLoaded', function() {
         var sez=[].filter.call(document.querySelectorAll('main > section'),function(s){return s.getBoundingClientRect().top<=alta;}).pop();
         var y=sez?sez.getBoundingClientRect().top:0, fuoco=document.activeElement;
         righeAnni(); conta(); if(hp){daCapo(); riempi();} if(rifaiSpirale)rifaiSpirale();
+        var lez=document.querySelector('.fg-lezione'); if(lez)copiaLezione(lez);
         if(sez)window.scrollBy({top:sez.getBoundingClientRect().top-y,behavior:'instant'});
         if(fuoco!==document.activeElement&&fuoco.isConnected)fuoco.focus({preventScroll:true});   /* il pulsante è uscito un momento dalla pagina */
       }
@@ -1109,6 +1110,29 @@ document.addEventListener('DOMContentLoaded', function() {
   },true);
   window.addEventListener('hashchange',cvOff);
 
+  /* La lezione nel ringraziamento è una copia del riquadro della prima schermata.
+     Quando quello cambia (riguarda) si ricopia, nello stesso elemento perché l'oro
+     non si stenda di nuovo; se è passato a un'altra lezione, quella di cui si è
+     scritto è finita e resta solo il grazie. */
+  function copiaLezione(lez){
+    var c=document.getElementById('hero-prossima').cloneNode(true);
+    var quale=function(e){return [].map.call(e.querySelectorAll('.hp-data,.hp-titolo'),function(x){return x.textContent;}).join();};
+    if(lez.firstChild&&quale(lez)!==quale(c)){lez.remove();return;}
+    c.querySelectorAll('.hp-partecipa,.hp-altri').forEach(function(e){e.remove();});
+    /* il giorno della lezione cosa portare lo dice già il riquadro, col parcheggio */
+    var nota=c.querySelector('.hp-oggi');
+    if(!nota){
+      nota=document.createElement('p'); nota.textContent=SC_T.grazieTuo;
+      c.insertBefore(nota,c.querySelector('.hp-calendario'));
+    }
+    nota.className='fg-porta';
+    /* se la data era già stata presa dalla prima schermata, qui il link riparte com'era */
+    var presa=c.querySelector('.presa');
+    if(presa){presa.classList.remove('presa'); presa.innerHTML=presa.querySelector('.hc-prima').innerHTML; presa.parentNode.lastChild.remove();}
+    c.querySelectorAll('[id]').forEach(function(e){e.removeAttribute('id');});
+    lez.textContent=''; while(c.firstChild)lez.appendChild(c.firstChild);
+  }
+
   /* CONTACT FORM — AJAX submission with feedback */
   var cForm=document.getElementById('contact-form');
   if(cForm){
@@ -1190,15 +1214,8 @@ document.addEventListener('DOMContentLoaded', function() {
       box.lastChild.textContent=SC_T.grazieTesto;
       var hp=campo('hero-prossima'), part=campo('hp-partecipa');
       if(hp&&part&&ogg&&ogg===part.getAttribute('data-oggetto')){
-        var lez=hp.cloneNode(true); lez.className='fg-lezione';
-        lez.querySelectorAll('.hp-partecipa,.hp-altri').forEach(function(e){e.remove();});
-        var nota=document.createElement('p'); nota.className='fg-porta'; nota.textContent=SC_T.grazieTuo;
-        lez.insertBefore(nota,lez.querySelector('.hp-calendario'));
-        /* se la data era già stata presa dalla prima schermata, qui il link riparte com'era */
-        var presa=lez.querySelector('.presa');
-        if(presa){presa.classList.remove('presa'); presa.innerHTML=presa.querySelector('.hc-prima').innerHTML; presa.parentNode.lastChild.remove();}
-        [lez].concat([].slice.call(lez.querySelectorAll('[id]'))).forEach(function(e){e.removeAttribute('id');});
-        box.appendChild(lez);
+        var lez=document.createElement('div'); lez.className='fg-lezione';
+        copiaLezione(lez); box.appendChild(lez);
       }
       var altro=document.createElement('button'); altro.type='button'; altro.className='btn-ghost fg-altro'; altro.textContent=SC_T.altroMessaggio;
       box.appendChild(altro);
