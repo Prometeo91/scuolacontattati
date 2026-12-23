@@ -116,15 +116,15 @@
    scroll-padding-bottom chi va avanti col tasto Tab arrivava su risposte
    nascoste dietro la barra. */
 html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; scroll-padding-bottom: 8.5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 /* il campo vero è un punto di 1px dentro la scheda: il margine fa entrare
    nello schermo tutta la scheda, non solo quel punto */
 .test-panel input { scroll-margin-block: 3.5rem; }
 @media (max-width: 768px) {
   html { scroll-padding-top: 4.5rem; }
 }
-/* qui il nome nella barra va su due righe, e le schede sono più alte */
+/* qui le schede sono più alte */
 @media (max-width: 359px) {
-  html { scroll-padding-top: 5.5rem; }
   .test-panel input { scroll-margin-block: 6rem; }
 }
 body {
@@ -173,6 +173,8 @@ nav.topnav {
   .theme-toggle { padding: 5px 10px; }
   .nav-logo { font-size: 18px; }
 }
+/* il nome va su due righe strette, così la barra non si alza */
+@media (max-width: 359px) { .nav-logo { line-height: 1.1; } }
 .nav-right { display: flex; align-items: center; gap: 1rem; }
 .theme-toggle {
   background: none; border: 0.5px solid var(--border);

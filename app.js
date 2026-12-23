@@ -111,6 +111,7 @@ function allunga(btn,lista,nascosti,piu){
   var banner = document.getElementById('cookie-banner');
   var choice = lsGet(KEY);
   if(!choice){ banner.hidden = false; }
+  if(choice === 'reject'){ togliCookieGA(); }   // chi aveva rifiutato quando il sito non li cancellava
 
   // Cross-page: se l'utente arriva da privacy.html dopo aver rimosso sc-cookie,
   // il banner potrebbe non apparire subito (race condition con scroll restore).
@@ -134,6 +135,20 @@ function allunga(btn,lista,nascosti,piu){
     }
   }
 
+  // Chi rifiuta dopo avere accettato ha ancora nel browser i cookie _ga: durano due
+  // anni e Google non li toglie. Li scrive sul dominio più alto che può, quindi si
+  // cancellano su ogni livello del dominio.
+  function togliCookieGA(){
+    var pezzi = location.hostname.split('.');
+    document.cookie.split(';').forEach(function(c){
+      var nome = c.split('=')[0].trim();
+      if(!/^_ga(_|$)/.test(nome)) return;
+      var via = nome + '=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+      document.cookie = via;
+      for(var i = 0; i < pezzi.length - 1; i++){ document.cookie = via + '; domain=.' + pezzi.slice(i).join('.'); }
+    });
+  }
+
   document.getElementById('cookieAccept').addEventListener('click', function(){
     lsSet(KEY, 'accept');
     banner.hidden = true;
@@ -142,7 +157,8 @@ function allunga(btn,lista,nascosti,piu){
   document.getElementById('cookieReject').addEventListener('click', function(){
     lsSet(KEY, 'reject');
     banner.hidden = true;
-    window['ga-disable-G-2NTMVVV5GB'] = true;
+    window['ga-disable-G-2NTMVVV5GB'] = true;   // prima, così Google non li riscrive
+    togliCookieGA();
   });
 
   // Link "Gestisci cookie" nel footer — riapre il banner

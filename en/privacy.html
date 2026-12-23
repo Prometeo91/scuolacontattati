@@ -95,7 +95,7 @@
       --font-sans: 'Inter', system-ui, sans-serif;
       --font-display: 'EB Garamond', Georgia, serif;
       --on-gold: #1a1000;
-      --btn-bg: var(--gold); --btn-ink: var(--on-gold); --oro: #c49847; --s-ink: #1a1000;
+      --btn-bg: var(--gold); --btn-bg-hover: var(--gold-light); --btn-ink: var(--on-gold); --oro: #c49847; --s-ink: #1a1000;
       /* Tinte e coppie al posto dei colori scritti nelle regole (dicembre
          2026), come in style.css e test/test.css */
       --gold-rgb: 201,151,58;
@@ -117,7 +117,7 @@
       --border: rgba(120,90,30,0.30);
       --border-hover: rgba(120,90,30,0.55);
       --on-gold: #f8f2e6;
-      --btn-bg: var(--text); --btn-ink: #f8f2e6; --oro: #e0bb69;
+      --btn-bg: var(--text); --btn-bg-hover: #473009; --btn-ink: #f8f2e6; --oro: #e0bb69;
       --gold-rgb: 184,138,46;   /* oro medio per le trasparenze, come in style.css */
       --nav-bg: rgba(245,240,232,0.92);
       --card-soft: rgba(255,255,255,0.6);
@@ -126,12 +126,11 @@
       --footer-link-hover: #e8c97a;
     }
 
-    html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
-    main [id] { scroll-margin-top: 5.5rem; }
-    @media (max-width: 768px) {
-      html { scroll-padding-top: 4.5rem; }
-      main [id] { scroll-margin-top: 4.5rem; }
-    }
+    /* altezza della barra più 15px: dall'indice il titolo arriva subito sotto.
+       Un scroll-margin-top sui titoli si sommerebbe a questo. */
+    html { scroll-behavior: smooth; scroll-padding-top: 5.75rem; }
+    @media (max-width: 679px) { html { scroll-padding-top: 4.75rem; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body {
       font-family: var(--font-sans);
       background: var(--bg); color: var(--text);
@@ -169,21 +168,23 @@
     }
     .nav-back:hover { color: var(--gold-light); }
     .nav-logo, .nav-back { display: inline-flex; align-items: center; gap: 0.35em; min-height: 44px; }
-    /* sotto i 600px la barra non ci sta su una riga: il logo porta già alla
+    /* sotto i 680px la barra non ci sta su una riga: il logo porta già alla
        home, quindi si nasconde il link di ritorno e la scritta del tema */
-    @media (max-width: 600px) {
+    @media (max-width: 679px) {
       nav.topnav { padding: 0.5rem 1rem; }
       .nav-right { gap: 0.5rem; }
       .nav-back, .theme-toggle .lbl { display: none; }
       .theme-toggle { padding: 5px 10px; }
       .nav-logo { font-size: 18px; }
     }
+    /* il nome va su due righe strette, così la barra non si alza */
+    @media (max-width: 359px) { .nav-logo { line-height: 1.1; } }
     .nav-right { display: flex; align-items: center; gap: 1rem; }
     .theme-toggle {
       background: none; border: 0.5px solid var(--border);
       border-radius: 999px; padding: 5px 14px 5px 10px;
       cursor: pointer; color: var(--text);
-      font-size: 13px; line-height: 1;
+      font-size: 14px; line-height: 1;
       font-family: var(--font-sans); font-weight: 500;
       letter-spacing: 0.04em;
       transition: border-color 0.2s, color 0.2s, background 0.2s;
@@ -221,6 +222,7 @@
       font-size: 20px; line-height: 1.45; color: var(--text-muted);
       margin-bottom: 2.5rem;
     }
+    @media (min-width: 900px) { .page-sub { font-size: 22px; } }
     .page-updated {
       font-family: var(--font-sans); font-size: 14px;
       color: var(--text-muted); margin-bottom: 2.5rem;
@@ -251,7 +253,7 @@
       font-size: 16px; color: var(--text-muted);
       line-height: 1.78; margin-bottom: 1rem; text-wrap: pretty;
     }
-    p strong { color: var(--text); font-weight: 600; }
+    p strong, li strong { color: var(--text); font-weight: 600; }
     a { color: var(--gold-light); text-decoration: underline; text-underline-offset: 2px; transition: color 0.2s; }
     a:hover { color: var(--gold); }
 
@@ -292,7 +294,7 @@
     /* TABLE */
     .data-table {
       width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem;
-      font-size: 14px;
+      font-size: 16px; line-height: 1.6;
     }
     .data-table th, .data-table td {
       text-align: left; padding: 0.75rem 0.85rem;
@@ -307,7 +309,6 @@
     .data-table td { color: var(--text-muted); }
     .data-table td:first-child { color: var(--text); font-weight: 500; }
     @media (max-width: 600px) {
-      .data-table { font-size: 14px; }
       .data-table th, .data-table td { padding: 0.6rem 0.5rem; }
     }
     /* Sul telefono tre colonne non ci stanno e la pagina scorreva di lato: ogni
@@ -320,7 +321,7 @@
       .data-table tbody tr:first-child { border-top: 1px solid var(--border-hover); }
       .data-table td { padding: 0; border-bottom: 0; }
       .data-table td + td { margin-top: 0.6rem; }
-      .data-table td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-weight: 600; }
+      .data-table td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: 14px; font-weight: 600; }
     }
 
     /* DIVIDER */
@@ -358,31 +359,34 @@
     }
     @media (max-width: 540px) { .toc ol { grid-template-columns: 1fr; } }
     .toc li {
-      counter-increment: toc;
+      counter-increment: toc; display: flex; gap: 0.65rem;
       font-family: var(--font-sans); font-size: 14px;
       padding: 0.2rem 0; margin: 0;
     }
     .toc li::marker { content: ''; }
     .toc li::before {
-      content: counter(toc, upper-roman) '. ';
+      content: counter(toc, upper-roman) '.';
       font-family: var(--font-display); font-style: italic;
-      color: var(--text-muted); margin-right: 0.4rem;
+      color: var(--text-muted);
     }
     .toc a { text-decoration: none; color: var(--gold-light); }
     .toc a:hover { color: var(--text); }
 
-    /* COOKIE BUTTON */
+    /* COOKIE BUTTON: gli stessi valori di .btn-primary in style.css */
     .manage-cookies-btn {
       display: inline-block; margin-top: 0.5rem;
-      padding: 0.7rem 1.5rem;
+      padding: 0.8rem 2rem;
       background: var(--btn-bg);
-      border: none; border-radius: 999px;
-      color: var(--btn-ink); font-family: var(--font-sans);
-      font-size: 14px; font-weight: 500;  
+      border: none; border-radius: 6px;
+      color: var(--btn-ink); font-family: var(--font-display);
+      font-size: 18px; font-weight: 600; line-height: 1.4; letter-spacing: 0.01em;
       cursor: pointer; text-decoration: none;
-      transition: opacity 0.2s, transform 0.2s;
+      transition: background 0.25s ease, transform 0.16s cubic-bezier(0.23,1,0.32,1);
+      -webkit-tap-highlight-color: transparent;
     }
-    .manage-cookies-btn:hover { opacity: 0.88; transform: translateY(-1px); color: var(--btn-ink); }
+    .manage-cookies-btn:hover { background: var(--btn-bg-hover); color: var(--btn-ink); }
+    .manage-cookies-btn:active { transform: scale(0.97); }
+    @media (prefers-reduced-motion: reduce) { .manage-cookies-btn { transition-property: background; } }
 
     /* FOOTER */
     footer {
@@ -401,7 +405,7 @@
       color: var(--gold-light); margin-bottom: 0.5rem; letter-spacing: 0.02em;
     }
     footer p { font-size: 14px; line-height: 1.7; opacity: 0.85; }
-    footer a { color: var(--gold-light); }
+    footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold-light); }
 
     /* SKIP LINK */
     .skip-link {
