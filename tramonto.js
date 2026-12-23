@@ -81,11 +81,12 @@
     };
   }
 
-  var ripensa = null;
+  var ripensa = null, zona = null;
   window.SC_TRAMONTO = function (versoNotte, cambia) {
     if (ripensa) { ripensa(); return; }
     if (!document.startViewTransition) { cambia(); return; }
-    var anim = [], indietro = false, sfuma = calmo.matches;
+    var tasto = document.getElementById('themeToggle'), anim = [], indietro = false, sfuma = calmo.matches;
+    zona = tasto && tasto.getBoundingClientRect();
     if (!sfuma) stelle();
     /* nella dissolvenza la pagina tiene il suo nome, root: la nuova sta sopra la vecchia */
     function nome(notte) { if (!sfuma) html.style.viewTransitionName = notte ? 'sc-notte' : 'sc-giorno'; }
@@ -123,6 +124,14 @@
     function pulisci() { ripensa = null; html.style.viewTransitionName = ''; html.classList.remove('sc-tema'); }
     vt.finished.then(pulisci, pulisci);
   };
+
+  /* Durante il passaggio Chrome non consegna al pulsante i clic e i tocchi: li
+     riceve la pagina. Si guarda se cadono dov'era il pulsante quando è stato
+     premuto (sul telefono intanto il menu si è chiuso). Da tastiera ci arrivano. */
+  document.addEventListener('click', function (ev) {
+    if (!ripensa || !zona || (ev.target.closest && ev.target.closest('#themeToggle'))) return;
+    if (ev.clientX >= zona.left && ev.clientX <= zona.right && ev.clientY >= zona.top - 5 && ev.clientY <= zona.bottom + 5) ripensa();
+  });
 
   if (document.startViewTransition) ['pointerover', 'pointerdown', 'focusin'].forEach(function (e) {
     document.addEventListener(e, function (ev) {
