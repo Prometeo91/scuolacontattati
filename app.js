@@ -1080,7 +1080,9 @@ document.addEventListener('DOMContentLoaded', function() {
     },{passive:true});
     btt.addEventListener('click',function(e){
       e.preventDefault();
-      window.scrollTo({top:0,behavior:'smooth'});
+      window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+      /* in cima il pulsante sparisce: chi usa la tastiera riparte dalla barra */
+      if(e.detail===0)document.querySelector('.nav-logo').focus({preventScroll:true});
     });
   }
 

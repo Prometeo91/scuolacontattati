@@ -389,9 +389,12 @@
   color: var(--gold) !important;
   border-color: rgba(var(--bronze-rgb),0.25) !important;
 }
-[data-theme="light"] .back-to-top:hover {
-  background: var(--bg-2) !important;
-  border-color: rgba(var(--bronze-rgb),0.45) !important;
+@media (hover: hover) {
+  [data-theme="light"] .share-site-btn:hover,
+  [data-theme="light"] .back-to-top:hover {
+    background: var(--bg-2) !important;
+    border-color: rgba(var(--bronze-rgb),0.45) !important;
+  }
 }
 [data-theme="light"] .field input,
 [data-theme="light"] .field textarea {
@@ -2113,14 +2116,15 @@ input[type="radio"]:focus-visible {
 }
 .share-site-btn svg { width:22px; height:22px; fill:currentColor; }
 @media (hover: hover) {
-  .share-site-btn:hover { background:var(--surface-hover); border-color:var(--gold-light); }
+  /* il velo sopra il blu pieno: da solo era trasparente e si vedeva la pagina */
+  .share-site-btn:hover { background:linear-gradient(var(--surface-hover), var(--surface-hover)), rgb(var(--night-rgb)); border-color:var(--gold-light); }
 }
 .share-site-btn:active { transform:scale(0.96); transition:transform 0.12s var(--ease-out); }
 /* «Link copiato!»: stesso toast per i due Condividi, cambia solo dove sta */
 .share-toast {
   position:absolute; bottom:calc(100% + 8px);
   background:var(--gold); color:var(--on-gold);
-  font-family:var(--font-sans); font-size:13px; font-weight:600;
+  font-family:var(--font-sans); font-size:14px; font-weight:600;
   padding:6px 12px; border-radius: var(--radius-md); white-space:nowrap;
   opacity:0; pointer-events:none;
   transition:opacity var(--t-base), transform var(--t-move);
@@ -2128,8 +2132,9 @@ input[type="radio"]:focus-visible {
 .share-toast.show { opacity:1; }
 /* la stessa conferma per chi usa un lettore di schermo: la scrive app.js */
 .share-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-.share-site-btn .share-toast { right:0; transform:translateY(4px); }
-.share-site-btn .share-toast.show { transform:translateY(0); }
+/* a sinistra del pulsante: sopra c'è «torna su», che lo copriva a metà */
+.share-site-btn .share-toast { right:calc(100% + 10px); bottom:auto; top:50%; transform:translate(4px, -50%); }
+.share-site-btn .share-toast.show { transform:translate(0, -50%); }
 @media (max-width:768px) {
   .share-site-btn {
     bottom:calc(1.25rem + 52px + 12px + env(safe-area-inset-bottom, 0px));
@@ -2163,14 +2168,15 @@ input[type="radio"]:focus-visible {
   color:var(--gold-light); font-size:20px; line-height:1;
   display:flex; align-items:center; justify-content:center;
   cursor:pointer; opacity:0; pointer-events:none;
-  transition:opacity var(--t-base), transform var(--t-move), background var(--t-base), border-color var(--t-base);
+  transition:opacity var(--t-base), visibility var(--t-base), transform var(--t-move), background var(--t-base), border-color var(--t-base);
   text-decoration:none;
   -webkit-tap-highlight-color:transparent;
 }
 .back-to-top.visible { opacity:1; pointer-events:auto; }
+.back-to-top:not(.visible) { visibility:hidden; } /* da tastiera ci si fermava su un pulsante invisibile */
 /* Hover effects only on devices with real hover capability (desktop with mouse) */
 @media (hover: hover) {
-  .back-to-top:hover { background:var(--surface-hover); border-color:var(--gold-light); }
+  .back-to-top:hover { background:linear-gradient(var(--surface-hover), var(--surface-hover)), rgb(var(--night-rgb)); border-color:var(--gold-light); }
 }
 /* Tactile feedback on click/tap */
 .back-to-top:active { transform:scale(0.96); transition:transform 0.12s var(--ease-out); }

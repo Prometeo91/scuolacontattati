@@ -609,6 +609,9 @@ scorreva verso il basso, e Fabio ha chiesto di tenerli fermi.
 Chi vuole aggiungere un pulsante fisso sul telefono deve toglierne un altro.
 Il Condividi c'è anche nel footer, come quarta icona della fila social: i
 due pulsanti hanno la classe `.js-share` e ognuno mostra il proprio toast.
+Quello del pulsante fisso sta alla sua sinistra: sopra c'è «torna su», che lo
+copriva a metà. «Torna su» nascosto ha `visibility: hidden`, così da tastiera non
+ci si ferma. Col mouse il fondo resta pieno, perché sotto passa la pagina.
 
 ### Schermi bassi
 
