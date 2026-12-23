@@ -13,3 +13,7 @@
 /.impeccable/* /404 302
 /.github/* /404 302
 /scripts/* /404 302
+# Due prove tolte il 23 dicembre 2026: Cloudflare ne tiene una copia fino a sette
+# giorni. Dal 2027 queste due righe si possono cancellare.
+/Racconto /404 302
+/Divisione /404 302
