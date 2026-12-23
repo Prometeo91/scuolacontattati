@@ -112,5 +112,8 @@
   });
   var h = location.hash.match(/^#tipo-([1-9])$/);
   if (h) prendi(h[1]);
+  /* arrivando dall'altra lingua restano il numero e la direzione */
+  var L = window.SC_LINGUA;
+  if (L && L.enn) { verso = L.enn[1]; prendi(L.enn[0]); }
   disegna(false);
 })();

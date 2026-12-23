@@ -205,10 +205,10 @@ for (const m of leggi('sitemap.xml').matchAll(/<loc>https:\/\/scuolacontattati\.
 }
 
 /* ── 8. Le pagine proprie hanno lo stesso menu e gli stessi ?v= della home ──
-   Libro, Ispirazioni, Giochi e Argomenti copiano barra e footer della home: una voce di
+   Libro, Ispirazioni, Giochi, Argomenti ed Enneagramma copiano barra e footer della home: una voce di
    menu aggiunta solo in index.html, o un ?v= aggiornato solo lì, le lascerebbe
    indietro in silenzio. */
-const SOTTOPAGINE = ['libro', 'ispirazioni', 'giochi', 'argomenti'];
+const SOTTOPAGINE = ['libro', 'ispirazioni', 'giochi', 'argomenti', 'enneagramma'];
 const vociMenu = f => [...(leggi(f).match(/<nav class="barra[\s\S]*?<\/nav>/) || [''])[0].replace(/<svg[\s\S]*?<\/svg>/g, '')
   .matchAll(/<(?:a|summary|span)\b[^>]*>([^<]+)/g)].map(m => m[1].trim()).filter(Boolean).join(' · ');
 for (const [home, pre] of [['index.html', ''], ['en/index.html', 'en/']]) {
@@ -232,7 +232,7 @@ for (const [home, pre] of [['index.html', ''], ['en/index.html', 'en/']]) {
 /* Una graffa di chiusura in più non dà errore da nessuna parte: il browser
    scarta in silenzio la regola che viene dopo. Nel novembre 2026, tolta
    un'animazione, ne è rimasta una e il fondo del tema chiaro è sparito. */
-for (const css of ['style.css', 'test/test.css', 'argomenti/argomenti.css', 'libro/libro.css', 'giochi/styles.css', 'il-cammino-alchimista/rpg.css']) {
+for (const css of ['style.css', 'test/test.css', 'argomenti/argomenti.css', 'enneagramma/enneagramma.css', 'libro/libro.css', 'giochi/styles.css', 'il-cammino-alchimista/rpg.css']) {
   if (!esiste(css)) continue;
   const t = leggi(css).replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' ')).replace(/"[^"\n]*"|'[^'\n]*'/g, '""');
   let prof = 0, riga = 1;

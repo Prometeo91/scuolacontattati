@@ -441,7 +441,7 @@ sezione dichiara la propria `grid-template-columns` e il proprio collasso.
 Rifatta il 23 dicembre 2026 (`/impeccable`, approvata da Fabio sulla proposta).
 Tutte le regole stanno in un blocco solo di `style.css`, «LA BARRA IN ALTO», con
 misure e colori in variabili `--barra-*`; il comportamento è nel blocco con lo
-stesso nome in `app.js`. La barra è uguale nelle dieci pagine che la portano.
+stesso nome in `app.js`. La barra è uguale nelle dodici pagine che la portano.
 
 **Colore.** Nel tema chiaro, finché si vede la prima schermata della home, la
 barra è dello stesso oro pieno (classe `sulla-prima`); poi diventa pergamena.
@@ -782,6 +782,17 @@ diritti; dove non c'è posto resta il punto. Il tema scelto sta su un nastro pie
 (inchiostro sui toni chiari, carta sugli scuri) e il punto grande lo raggiunge in 0,42s
 con le frecce. Ogni cambio parte da dove si trova il disegno: si può scrivere
 senza aspettare. All'apertura è fermo, con «riduci movimento» cambia di colpo.
+
+**Figura dell'Enneagramma** (`enneagramma/enneagramma.js`): riquadro in oro pieno `--s0` come
+la spirale della home, tratti in `--s-ink`. Il dharma è una linea intera, il karma la stessa
+strada al contrario in tratti sempre più corti; una freccia sul primo tratto dice il verso
+anche da fermo. Toccando un numero o una direzione un punto arriva al primo numero in 0,45s
+e finisce il giro in un secondo. Il numero scelto è pieno, quello a cui porta ha il bordo
+doppio, gli altri il bordo sottile; gli stessi segni, linea intera e spezzata, stanno nei due
+pulsanti. I numeri sono 44px e la figura arriva a 400: sul telefono il pulsante «Karma» sta
+entro 550–750px dalla cima della figura, perché scegliendolo si veda la linea cambiare. Ogni
+racconto ha accanto una figura piccola (`.en-dove`) con l'arco percorso fin lì, dal 9 in poi.
+All'apertura è ferma, con «riduci movimento» cambia di colpo.
 
 **Citazioni** (`oracolo.js`, home e `ispirazioni/`): le lettere della citazione letta
 compongono la successiva in 0,9–1,5 secondi secondo la lunghezza. Partono in ordine di

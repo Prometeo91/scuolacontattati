@@ -117,7 +117,23 @@
     <priority>0.4</priority>
   </url>
 
-  <!-- Pagine proprie di Libro, Ispirazioni, Giochi e Argomenti -->
+  <!-- Pagine proprie di Libro, Ispirazioni, Giochi, Argomenti ed Enneagramma -->
+  <url>
+    <loc>https://scuolacontattati.com/enneagramma/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://scuolacontattati.com/enneagramma/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://scuolacontattati.com/en/enneagramma/"/>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://scuolacontattati.com/en/enneagramma/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://scuolacontattati.com/enneagramma/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://scuolacontattati.com/en/enneagramma/"/>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
   <url>
     <loc>https://scuolacontattati.com/argomenti/</loc>
     <xhtml:link rel="alternate" hreflang="it" href="https://scuolacontattati.com/argomenti/"/>

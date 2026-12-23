@@ -3,10 +3,10 @@
    Per circa un minuto Cloudflare risponde con pagine vecchie e nuove mescolate,
    e le prove fatte in quel momento danno errori che non ci sono.
 
-   node scripts/online.js [pagina.html…]     (senza nomi: le dodici pagine principali) */
+   node scripts/online.js [pagina.html…]     (senza nomi: le quattordici pagine principali) */
 const { execFile } = require('child_process'), fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..'), SITO = 'https://scuolacontattati.com/';
-const PAGINE = process.argv.length > 2 ? process.argv.slice(2) : ['', 'libro/', 'ispirazioni/', 'giochi/', 'argomenti/'].flatMap(x => [x + 'index.html', 'en/' + x + 'index.html']).concat('privacy.html', 'en/privacy.html');
+const PAGINE = process.argv.length > 2 ? process.argv.slice(2) : ['', 'libro/', 'ispirazioni/', 'giochi/', 'argomenti/', 'enneagramma/'].flatMap(x => [x + 'index.html', 'en/' + x + 'index.html']).concat('privacy.html', 'en/privacy.html');
 // Cloudflare nasconde gli indirizzi email e aggiunge lo script che li rimostra: da non contare
 const righe = t => t.replace(/<script[^>]*email-decode[^>]*><\/script>/g, '')
   .replace(/<a href="(mailto:[^"]*|\/cdn-cgi\/l\/email-protection[^"]*)"[^>]*>.*?<\/a>/g, 'EMAIL').trim();

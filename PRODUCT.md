@@ -89,7 +89,8 @@ scritto due volte. Fa eccezione una parte dei test: vedi sotto.
 - La home è una pagina unica; accanto ci sono pagine proprie: `libro/`,
   `ispirazioni/`, `giochi/` (separate dalla home nell'ottobre 2026 per
   accorciarla, che lì restano come anteprime), `argomenti/` (indice dei temi
-  delle lezioni, costruito da `lezioni.js`) e cinque test in `test/`. Barra,
+  delle lezioni, costruito da `lezioni.js`), `enneagramma/` (i nove enneatipi
+  con le parole di Anna Carla) e cinque test in `test/`. Barra,
   footer e banner dei cookie sono copiati in ogni pagina: chi cambia il menu
   lo cambia ovunque.
 - `index.html` (it) e `en/index.html` (en) sono speculari, così come ogni
