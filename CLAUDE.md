@@ -53,7 +53,7 @@ Sito della **Scuola ContattaTi** (Scuola di Consapevolezza ed Alchimia, Bari), g
 
 ## Il design system in Claude
 
-Dal 23 dicembre 2026 i pezzi del sito sono anche in un artifact di tipo Design System, nell'account Claude di Fabio: <https://claude.ai/artifact/SHT3wPGC2bbLkSg8e4q1zS> (slug `ccc06bcd-62f9-40c7-a7f6-2f86ef2d7413`). È privato e lo apre solo lui. Contiene colori, caratteri e misure in `tokens.json` e 74 componenti (home, libro, argomenti, test, giochi, privacy, 404, animazioni), ognuno con un'anteprima nei due temi e un README che dice quando si usa e quali classi ha. I file stanno lì e non in questo repository, per non avere due copie da tenere uguali.
+Dal 23 dicembre 2026 i pezzi del sito sono anche in un artifact di tipo Design System, nell'account Claude di Fabio: <https://claude.ai/artifact/SHT3wPGC2bbLkSg8e4q1zS> (slug `ccc06bcd-62f9-40c7-a7f6-2f86ef2d7413`). È privato e lo apre solo lui. Contiene colori, caratteri e misure in `tokens.json` e 77 componenti (home, libro, argomenti, enneagramma, test, giochi, privacy, 404, animazioni), ognuno con un'anteprima nei due temi e un README che dice quando si usa e quali classi ha. I file stanno lì e non in questo repository, per non avere due copie da tenere uguali.
 
 - **Il sito comanda.** Chi cambia l'aspetto o il testo di un pezzo del sito aggiorna anche il suo componente, dopo aver corretto qui. Molte anteprime contengono una copia di script e testi del sito (elenco in «Non sincronizzato» del README principale): non si aggiornano da sole.
 - **Come si aggiorna.** `list_files` e `read_file` del server `claude-artifacts` (prima `SKILL.md`, le regole del tipo), poi `publish_files` con `mode: "patch"` e i soli file cambiati, tutti sotto `project/`; ogni volta anche `project/design-system.json` con `lastChange` aggiornato. Non si scrivono `tokens.css`, `manifest.json` e `api/`. Gli stili di tutti i componenti sono in `components/bundle.css`: le regole si copiano da `style.css`, non si riscrivono.
@@ -206,13 +206,12 @@ Cose viste e non fatte, da riprendere solo se le chiede Fabio:
 - **Una X per chiudere il banner dei cookie**: da decidere con chi segue la Scuola per la privacy.
 - **Regole senza usi** nei due fogli dei giochi (`giochi/styles.css`, `il-cammino-alchimista/rpg.css`).
 - **Prove su un telefono vero**: i due video con YouTube, i pulsanti fissi, «Aggiungi al calendario», la figura, il racconto e la divisione di `enneagramma/`.
-- **La figura dell'Enneagramma nel design system in Claude**: la pagina è online dal 23 dicembre 2026, il componente non c'è ancora; mancano anche il racconto e la divisione.
 - **Le fasce in Safari**: in WebKitGTK la fascia `--band` di alcune sezioni (`box-shadow` con `100vmax` e `clip-path`) si ferma alla colonna invece di arrivare ai bordi; in Chrome e Firefox arriva. Visto in `enneagramma/`, c'era già prima. Da guardare su un iPhone o un Mac prima di toccarlo.
 - **«Le fasi di un progetto, dal 9 al 9»**: Anna Carla ne ha parlato nello stesso incontro; tenuto fuori dalla pagina `enneagramma/`, si può aggiungere. Serve di nuovo la trascrizione, che ha Fabio.
 
 Da chiedere ad Anna Carla e Nicolaos, prima di toccare i testi:
 
-- **I testi di `enneagramma/`** riscritti il 23 dicembre 2026 e le frasi della divisione («Il resto torna 1, quindi…»): vanno letti da Anna Carla. Punti in cui la frase nuova interpreta l'originale: la lussuria dell'8, le «prestazioni» del 3, l'identità e l'energia all'inizio del 5.
+- **I testi di `enneagramma/`** riscritti il 23 dicembre 2026 e le frasi della divisione («Il resto torna 1, quindi…»): vanno letti da Anna Carla. Punti in cui la frase nuova interpreta l'originale: la lussuria dell'8, le «prestazioni» del 3, l'identità e l'energia all'inizio del 5. Le correzioni vanno riportate anche nel design system in Claude (`EnneagrammaFigura`, `EnneagrammaRacconto`, `EnneagrammaDivisione`), che ha una copia dei testi in italiano.
 - **Vizio dell'enneatipo 7** in `enneagramma/`: «gola» viene dal test della Mappa, nell'incontro non è detto.
 - **3ª lezione del 2° anno** (13 dicembre 2026): la locandina su Facebook ha 14 temi e una citazione di Sri Aurobindo, `lezioni.js` ne ha 11 e una dal Vangelo di Tommaso. Serve la locandina.
 - **Firma di due citazioni**: «Quando incontri qualcuno ricordati che è un incontro sacro» (`data/citazioni.js`, firmata Scuola ContattaTi) risulta da *Un corso in miracoli*; «Destino e carattere sono due nomi del medesimo concetto» (2ª lezione del 2° anno, firmata Hesse) è di Novalis, citato da Hesse in *Demian*.
