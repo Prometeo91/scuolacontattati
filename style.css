@@ -183,7 +183,6 @@
   --parchment-rgb: 245,240,232;   /* il fondo di Pergamena */
   --parchment-light-rgb: 248,242,230;
   --gold-dark-rgb: 129,96,24;     /* l'oro scuro di Pergamena (--gold) */
-  --esp-tint-rgb: 29,158,117;     /* fondo del riquadro degli esperienziali */
   --urgent-rgb: 220,80,60;        /* conto alla rovescia sotto i sette giorni */
   /* gli aloni del cielo dietro la pagina: tre nello scuro, due nel chiaro */
   --sky-violet-rgb: 30,18,50;
@@ -403,9 +402,6 @@
 }
 [data-theme="light"] .section-band::before {
   background: linear-gradient(180deg, rgba(var(--gold-rgb),0.04) 0%, rgba(var(--gold-rgb),0.08) 50%, rgba(var(--gold-rgb),0.04) 100%);
-}
-[data-theme="light"] .esp-banner {
-  background: rgba(var(--esp-tint-rgb),0.06);
 }
 [data-theme="light"] .lesson-panel {
   background: rgba(var(--white-rgb),0.5);
@@ -1856,6 +1852,13 @@ input[type="radio"]:focus-visible {
 .video-facade-esp .video-facade-bg { background-image: linear-gradient(to bottom, rgba(var(--veil-rgb),0.32) 0%, rgba(var(--veil-rgb),0.16) 45%, rgba(var(--veil-rgb),0.74) 100%), url('images/gallery/05-esercizi-natura-thumb.webp'); }
 .video-facade-esp .video-facade-play { width: 52px; height: 52px; top: 34%; }   /* facciata più piccola: cerchio più in alto */
 .video-facade-esp .video-facade-title { font-size: var(--fs-voce); }
+/* Sui telefoni più stretti (320px) il titolo va su due righe e il cerchio ci
+   finiva sopra. Vale per le due copertine: per questo sta dopo .video-facade-esp. */
+@media (max-width: 339px) {
+  .video-facade { aspect-ratio: 4/3; }
+  .video-facade .video-facade-play { width: 48px; height: 48px; top: 30%; }
+}
+.esp-video-block .video-note { max-width: 560px; margin-inline: auto; }
 .esp-banner { background:rgba(var(--gold-rgb),0.07); border:0.5px solid rgba(var(--gold-rgb),0.35); border-radius: var(--radius-lg); padding:1.1rem 1.4rem; display:flex; gap:0.75rem; align-items:flex-start; margin-top:10px; }
 .esp-banner-title { font-size: 16px; font-weight:500; color:var(--text); margin-bottom:0.3rem; }
 

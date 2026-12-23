@@ -429,6 +429,8 @@ document.addEventListener('DOMContentLoaded', function() {
     facade.removeAttribute('role');
     facade.removeAttribute('tabindex');
     facade.removeAttribute('aria-label');
+    /* Il pulsante non c'è più: senza, da tastiera si ripartiva dall'inizio della pagina */
+    iframe.focus({ preventScroll: true });
   }
   document.querySelectorAll('.video-facade').forEach(function(facade) {
     facade.addEventListener('click', function() { activateVideoFacade(facade); });
