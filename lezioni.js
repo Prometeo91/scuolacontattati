@@ -51,7 +51,7 @@ var LESP=[
   {titolo:'La Magia dei 4 Elementi e la Quintessenza',sottotitolo:'Seminario Esperienziale in Natura per Aspiranti Maghi',temi:['I 4 Elementi: Fuoco-Aria-Acqua-Terra','Amore e Discordia','Ogni Elemento ha un Messaggio','I 4 Elementi vediamoli singolarmente','La Virt\u00f9 Ritrovata','Quando manca un Elemento?','Spiriti della Natura e la loro Magia: Salamandre, Silfidi, Ondine e Gnomi','Aspetti Magici','Come gestire la Magia dei 4 Elementi nel quotidiano e la Pozione Magica Perfetta'],citazione:'"L\'armonia tra i ritmi interni di una persona e i ritmi esterni della natura \u00e8 il fondamento del proprio senso di identificazione con il cosmo."',autore:'Alexander Lowen'},
   {titolo:'Ricchezza, Abbondanza e Mission \u2014 Le Chiavi della Realizzazione Interiore',sottotitolo:'Masseria Chinunno, Foresta Mercadante',temi:['Abbondanza e Mission: perch\u00e9 e come sono collegate?','Quali sono le Leggi che le regolano?','I simboli archetipici: Urano, Nettuno, Plutone'],citazione:'"L\'Abbondanza non \u00e8 qualcosa che acquisisci, ma \u00e8 qualcosa con cui sintonizzarti."',autore:'Wayne Dyer'},
   {titolo:"Il Tao nell'Alchimia di Coppia",sottotitolo:'Seminario in Natura \u2014 Corso teorico-pratico esperienziale',temi:['La coppia come strumento alchemico per raggiungere il Tao del Sacro Incontro degli Opposti',"L'incontro divino del Maschile e Femminile dentro e fuori di s\u00e9",'Come sublimare il proprio rapporto di coppia o accogliere l\'Anima Gemella','Spazi dedicati a Meditazione, Biodanza, Tantrayoga e Musica Sacra Indiana'],citazione:'"Gli amanti sono specchi tra loro. L\'amore ti rende consapevole del tuo volto originale."',autore:'Osho'},
-  {titolo:"Il Viaggio Archetipico dell'Anima attraverso i 22 Arcani Evolutivi",sottotitolo:'Seminario teorico-pratico',temi:['Lavoro su di s\u00e9 attraverso gli Arcani Maggiori, passando per i 22 campi di esperienza','I passi che la nostra Anima compie in ogni vita'],citazione:'"Conosci ci\u00f2 che ti sta davanti, e ci\u00f2 che ti \u00e8 nascosto ti verr\u00e0 rivelato."',autore:'Ges\u00f9 di Nazareth'},
+  {titolo:"Il Viaggio Archetipico dell'Anima attraverso i 22 Arcani Evolutivi",sottotitolo:'Seminario teorico-pratico',temi:['Lavoro su di s\u00e9 attraverso gli Arcani Maggiori, passando per i 22 campi di esperienza','I passi che la nostra Anima compie in ogni vita'],citazione:'"Conosci ci\u00f2 che ti sta davanti, e ci\u00f2 che ti \u00e8 nascosto ti verr\u00e0 rivelato."',autore:'Vangelo di Tommaso'},
   {titolo:'I 7 Chakra \u2014 Amare S\u00e9 Stessi',sottotitolo:'Masseria Chinunno, Cassano (BA)',temi:['I 7 Chakra','Le Ferite ed Emozioni dei Chakra','La Guarigione dei 7 Chakra',"L'Attivazione dei 7 Portali",'I Diritti dei Chakra','Attivare le Leggi Universali attraverso il Riequilibrio dei 7 Chakra','Imparare ad Amarsi','Le Relazioni Affettive e i 7 Chakra','Attivare il nostro Magnetismo','Esercizi e Meditazioni in Natura'],citazione:'"Nessuna grazia esteriore \u00e8 completa se non \u00e8 compenetrata e vivificata dalla bellezza interiore."',autore:'Victor Hugo'}
 ];
 
@@ -312,7 +312,7 @@ LESP: [
   sottotitolo:'Seminar, theory and practice',
   temi:['Work on oneself through the Major Arcana, across the 22 fields of experience','The steps our Soul takes in every life'],
   citazione:'"Know what is before your face, and what is hidden from you will be revealed to you."',
-  autore:'Jesus of Nazareth'},
+  autore:'Gospel of Thomas'},
 
  {titolo:'The 7 Chakras — Loving Yourself',
   sottotitolo:'Masseria Chinunno, Cassano (BA)',

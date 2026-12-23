@@ -44,5 +44,8 @@ window.SC_EVENTI = [
    en:{titolo:'Festival Harmoniae Mundi — "Where does Wealth dwell?"', dettaglio:'Talk by Anna Carla and Nicolaos, "The invisible roots of abundance: mind, energy and universal laws" · Masseria La Gatta Matta, Noci (BA)'}},
   {day:6, month:7, year:2025,
    it:{titolo:'Seminario in natura — Ricchezza, Abbondanza e Mission', dettaglio:'Gli stessi temi del primo libro di Anna Carla e Nicolaos · Masseria Chinunno, Bosco di Mercadante (BA)'},
-   en:{titolo:'Nature seminar — Wealth, Abundance and Mission', dettaglio:'The same themes as Anna Carla and Nicolaos\'s first book · Masseria Chinunno, Bosco di Mercadante (BA)'}}
+   en:{titolo:'Nature seminar — Wealth, Abundance and Mission', dettaglio:'The same themes as Anna Carla and Nicolaos\'s first book · Masseria Chinunno, Bosco di Mercadante (BA)'}},
+  {day:29, month:6, year:2024,
+   it:{titolo:'Seminario esperienziale — Gli Specchi Esseni e l\'Enneagramma', dettaglio:'Due giorni in natura, il 29 e il 30 giugno, con la collaborazione di Eleonora Digregorio · Masseria Chinunno, Bosco di Mercadante (BA)'},
+   en:{titolo:'Experiential seminar — The Essene Mirrors and the Enneagram', dettaglio:'Two days in nature, 29 and 30 June, with the collaboration of Eleonora Digregorio · Masseria Chinunno, Bosco di Mercadante (BA)'}}
 ];
