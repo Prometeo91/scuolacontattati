@@ -417,10 +417,19 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
+  /* La riga già in pagina prende stato, scritta e bollino di quella nuova, ma resta
+     lo stesso elemento: scheda-lezione.js la conosce, e può essere aperta. */
+  function aggiornaRiga(r,nuova){
+    var aperta=r.classList.contains('open');
+    r.className=nuova.className; r.classList.toggle('open',aperta);
+    ['.event-title','.badge'].forEach(function(s){var a=r.querySelector(s), b=nuova.querySelector(s); if(a&&b)a.parentNode.replaceChild(b,a);});
+  }
+  /* La prima volta scrive le righe, le altre volte le aggiorna (vedi riguarda) */
   function renderAnno(lista,listId,label){
     var el=document.getElementById(listId);if(!el)return;
     var prossimaTrovata=false,adessoTrovato=false;
-    lista.forEach(function(l){
+    lista.forEach(function(l,i){
+      var gia=el.children[i];
       var w=document.createElement('div');w.className='lesson-wrap';
       var hasDate=l.day&&l.month&&l.year;
       var st=hasDate?stato(l.day,l.month,l.year):null;
@@ -439,11 +448,12 @@ document.addEventListener('DOMContentLoaded', function() {
       if(!l.titolo){
         var dataBadge=hasDate?'<span class="'+bc+'">'+bt+'</span>':'<span class="badge badge-muted">'+SC_T.inArrivo+'</span>';
         w.innerHTML='<div class="event-row tbd'+(st?' '+st:'')+(ad?' adesso':'')+'"><div class="event-date"><p class="event-day ev-num">'+toRoman(l.num)+'</p><p class="event-month">'+label+'</p></div><div class="event-vline"></div><div class="event-info"><p class="event-title">'+SC_T.lezione+' '+toRoman(l.num)+sfx+'</p>'+(hasDate?'<p class="event-sub">'+l.day+' '+mesiL[l.month-1]+' '+l.year+'</p>':'<p class="event-sub">'+SC_T.locandinaInArrivo+'</p>')+'</div>'+dataBadge+'</div>';
-        el.appendChild(w);
+        if(gia)aggiornaRiga(gia.firstElementChild,w.firstElementChild); else el.appendChild(w);
         return;
       }
       var badgeHTML=hasDate?'<span class="'+bc+'">'+bt+'</span>':'';
       w.innerHTML='<div class="event-row has-detail'+(st?' '+st:'')+(ad?' adesso':'')+'" role="button" tabindex="0" aria-expanded="false"><div class="event-date"><p class="event-day ev-num">'+toRoman(l.num)+'</p><p class="event-month">'+label+'</p></div><div class="event-vline"></div><div class="event-info"><p class="event-title">'+SC_T.lezione+' '+toRoman(l.num)+sfx+'</p><p class="event-sub">'+loc(l).titolo+'</p>'+(hasDate?'<p style="font-size:14px;color:var(--text-muted);margin-top:2px;">'+l.day+' '+mesiL[l.month-1]+' '+l.year+'</p>':'')+'</div>'+badgeHTML+'<span class="detail-pill">'+SC_T.temi+' ▾</span></div>'+panelHTML(l);
+      if(gia){aggiornaRiga(gia.firstElementChild,w.firstElementChild);return;}
       el.appendChild(w);
       var row=w.querySelector('.event-row'),panel=w.querySelector('.lesson-panel');
       alTocco(row,panel);
@@ -464,13 +474,9 @@ document.addEventListener('DOMContentLoaded', function() {
   /* Calendario e banner della prossima lezione: solo dove c'è lezioni.js
      (la home). Le pagine Libro, Ispirazioni e Giochi non lo caricano. */
   if(typeof L2!=='undefined'){
-    renderAnno(L1,'calendar-list',SC_T.anno+' 1');
-    renderAnno(L2,'calendar-list-anno2',SC_T.anno+' 2');
-    renderAnno(L3,'calendar-list-anno3',SC_T.anno+' 3');
-    renderAnno(L4,'calendar-list-anno4',SC_T.anno+' 4');
-    renderAnno(L5,'calendar-list-anno5',SC_T.anno+' 5');
-    renderAnno(L6,'calendar-list-anno6',SC_T.anno+' 6');
-    renderAnno(L7,'calendar-list-anno7',SC_T.anno+' 7');
+    var ANNI=[L1,L2,L3,L4,L5,L6,L7], rifaiSpirale=null;
+    var righeAnni=function(){ANNI.forEach(function(L,i){renderAnno(L,'calendar-list'+(i?'-anno'+(i+1):''),SC_T.anno+' '+(i+1));});};
+    righeAnni();
     renderEsp(LESP,'calendar-list-esp');
 
     /* SPIRALE DEI SETTE ANNI (#spirale, in Insegnamenti): un giro per anno, un
@@ -484,15 +490,20 @@ document.addEventListener('DOMContentLoaded', function() {
       var tela=sp.querySelector('canvas'), g=tela.getContext&&tela.getContext('2d'); if(!g)return;
       var K=1.62, TAU=Math.PI*2, calmo=matchMedia('(prefers-reduced-motion: reduce)');
       var elenco=sp.querySelector('.sp-elenco'), righe=[].slice.call(sp.querySelectorAll('li')), testi=[].slice.call(sp.querySelectorAll('.sp-nota, .sp-ciclo, li'));
-      var anni=[L1,L2,L3,L4,L5,L6,L7].map(function(lista){
-        var pross=null, L=lista.map(function(l){
-          var d=l.day&&l.month&&l.year?new Date(l.year,l.month-1,l.day):null, x={l:l,fatta:!!d&&stato(l.day,l.month,l.year)==='passata',d:d};
-          if(d&&!x.fatta&&(!pross||d<pross.d))pross=x;
-          return x;
-        });
-        if(pross)pross.prossima=true;
-        return L;
+      var anni=ANNI.map(function(lista){
+        return lista.map(function(l){return {l:l,d:l.day&&l.month&&l.year?new Date(l.year,l.month-1,l.day):null};});
       });
+      function segnaPunti(){
+        anni.forEach(function(L){
+          var pross=null;
+          L.forEach(function(x){
+            x.fatta=!!x.d&&stato(x.l.day,x.l.month,x.l.year)==='passata'; x.prossima=false;
+            if(x.d&&!x.fatta&&(!pross||x.d<pross.d))pross=x;
+          });
+          if(pross)pross.prossima=true;
+        });
+      }
+      segnaPunti();
       var toni, INK, CARTA, W=0, H=0, riservata=0, R=1, X=0, Y=0, C=8, u=1, attivo=1, giro=0;
       var scelta=null, sotto=null, alone=0, cresce=0;  /* lezione scelta, quella sotto il mouse, anello che si apre */
       /* tinta delle scritte e della linea sopra il tono n */
@@ -672,6 +683,7 @@ document.addEventListener('DOMContentLoaded', function() {
       });
       tela.addEventListener('pointerleave',function(){guarda(null);});
       /* si disegna quando la sezione si avvicina, non al caricamento */
+      rifaiSpirale=function(){segnaPunti(); if(W&&!giro&&!scelta)riserva(); disegna();};
       function parti(){
         colori(); misura();
         if(window.ResizeObserver)new ResizeObserver(misura).observe(sp); else addEventListener('resize',misura);
@@ -693,52 +705,54 @@ document.addEventListener('DOMContentLoaded', function() {
        lezioni senza data (programma in definizione) non contano per le date:
        non si inventa niente. */
     (function(){
-      var anni=[L1,L2,L3,L4,L5,L6,L7];
-      var pross=null, prossPerAnno=[], fatta=null;   /* fatta: la lezione finita oggi */
-      var oggi=new Date();oggi.setHours(0,0,0,0);
+      var pross, prossPerAnno, fatta, oggi;   /* fatta: la lezione finita oggi */
       function giorno(d,l){
         var g=SC_T.giorniL[d.getDay()], m=SC_T.mesiL[l.month-1];
         return (SC_EN?g:g.toLowerCase())+' '+l.day+' '+(SC_EN?m:m.toLowerCase());
       }
 
-      anni.forEach(function(lista,i){
-        var conData=lista.filter(function(l){return l.day&&l.month&&l.year;});
-        var propria=null, svolte=0;
-        conData.forEach(function(l){
-          var d=new Date(l.year,l.month-1,l.day,9,0);
-          if(stato(l.day,l.month,l.year)==='passata'){
-            svolte++;
-            if(+new Date(d).setHours(0,0,0,0)===+oggi&&l.titolo&&(l.temi||[]).length>1)fatta={l:l,anno:i+1,lista:lista};
-            return;
-          }
-          if(!propria||d<propria.d)propria={d:d,l:l,anno:i+1};
-        });
-        if(propria){ prossPerAnno.push(propria); if(!pross||propria.d<pross.d)pross=propria; }
+      function conta(){
+        pross=fatta=null; prossPerAnno=[]; oggi=new Date(); oggi.setHours(0,0,0,0);
+        ANNI.forEach(function(lista,i){
+          var conData=lista.filter(function(l){return l.day&&l.month&&l.year;});
+          var propria=null, svolte=0;
+          conData.forEach(function(l){
+            var d=new Date(l.year,l.month-1,l.day,9,0);
+            if(stato(l.day,l.month,l.year)==='passata'){
+              svolte++;
+              if(+new Date(d).setHours(0,0,0,0)===+oggi&&l.titolo&&(l.temi||[]).length>1)fatta={l:l,anno:i+1,lista:lista};
+              return;
+            }
+            if(!propria||d<propria.d)propria={d:d,l:l,anno:i+1};
+          });
+          if(propria){ prossPerAnno.push(propria); if(!pross||propria.d<pross.d)pross=propria; }
 
-        /* stato dell'anno nella mappa: «Concluso · 2025/26»,
-           «In corso · 2026/27 · prossima lezione domenica 8 novembre»,
-           «6 lezioni in programma · date da definire» */
-        var el=document.getElementById('stato-anno-'+(i+1));
-        if(!el||!lista.length)return;
-        var testo, cls='';
-        if(!conData.length){
-          testo=SC_T.inProgramma.replace('{n}',lista.length)+' · '+SC_T.dateDaDefinire;
-        } else {
-          var y1=conData[0].year, y2=conData[conData.length-1].year;
-          var aa=y1===y2?String(y1):y1+'/'+String(y2).slice(2);
-          if(!propria) testo=SC_T.concluso+' · '+aa;
-          else {
-            cls='corso';
-            testo=(svolte?SC_T.inCorsoStato+' · '+aa+' · '+SC_T.prossimaL:aa+' · '+SC_T.primaL)+' '+giorno(propria.d,propria.l);
+          /* stato dell'anno nella mappa: «Concluso · 2025/26»,
+             «In corso · 2026/27 · prossima lezione domenica 8 novembre»,
+             «6 lezioni in programma · date da definire» */
+          var el=document.getElementById('stato-anno-'+(i+1));
+          if(!el||!lista.length)return;
+          var testo, cls='';
+          if(!conData.length){
+            testo=SC_T.inProgramma.replace('{n}',lista.length)+' · '+SC_T.dateDaDefinire;
+          } else {
+            var y1=conData[0].year, y2=conData[conData.length-1].year;
+            var aa=y1===y2?String(y1):y1+'/'+String(y2).slice(2);
+            if(!propria) testo=SC_T.concluso+' · '+aa;
+            else {
+              cls='corso';
+              testo=(svolte?SC_T.inCorsoStato+' · '+aa+' · '+SC_T.prossimaL:aa+' · '+SC_T.primaL)+' '+giorno(propria.d,propria.l);
+            }
           }
-        }
-        el.textContent=testo;
-        /* lo stesso stato sotto l'anno aperto della spirale */
-        var sp=document.getElementById('sp-stato-'+(i+1));
-        if(sp)sp.textContent=conData.length?testo:SC_T.dateDaDefinire.charAt(0).toUpperCase()+SC_T.dateDaDefinire.slice(1);
-        if(cls)el.closest('.pm-year').classList.add(cls);
-        else if(conData.length&&!propria)el.closest('.pm-year').classList.add('concluso');
-      });
+          el.textContent=testo;
+          /* lo stesso stato sotto l'anno aperto della spirale */
+          var sp=document.getElementById('sp-stato-'+(i+1));
+          if(sp)sp.textContent=conData.length?testo:SC_T.dateDaDefinire.charAt(0).toUpperCase()+SC_T.dateDaDefinire.slice(1);
+          var anno=el.closest('.pm-year').classList;
+          anno.toggle('corso',!!cls); anno.toggle('concluso',!!conData.length&&!propria);
+        });
+      }
+      conta();
 
       /* «tra 6 giorni», «domani», «oggi», accanto a «Prossima lezione» nell'hero */
       function conto(d){
@@ -827,7 +841,18 @@ document.addEventListener('DOMContentLoaded', function() {
       /* La prossima lezione nel riquadro dell'hero, sopra i pulsanti: chi
          arriva per sapere quando è la prossima lezione la trova nella prima
          schermata. Sede e orario sono nel markup. */
-      var hp=document.getElementById('hero-prossima');
+      var hp=document.getElementById('hero-prossima'), vuoto=hp&&hp.cloneNode(true);
+      /* Il riquadro com'era nell'HTML, per riscriverlo in un altro momento della
+         giornata. Il pulsante resta lo stesso elemento: lo sorvegliano i pulsanti
+         fissi del telefono. */
+      function daCapo(){
+        var n=vuoto.cloneNode(true), p=document.getElementById('hp-partecipa'), q=n.querySelector('#hp-partecipa');
+        [].slice.call(p.attributes).forEach(function(a){p.removeAttribute(a.name);});
+        [].slice.call(q.attributes).forEach(function(a){p.setAttribute(a.name,a.value);});
+        p.textContent=q.textContent; q.parentNode.replaceChild(p,q);
+        hp.textContent=''; while(n.firstChild)hp.appendChild(n.firstChild);
+        hp.className=vuoto.className; hp.hidden=true;
+      }
       /* Finita la lezione, fino a mezzanotte il riquadro tiene quella di oggi: il
          pulsante la apre a tutto schermo, e sotto il titolo ci sono le lezioni
          dell'anno su un tratto di spirale, piene quelle fatte. Gli elementi si
@@ -869,78 +894,105 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         hp.hidden=false;
       }
-      if(hp&&fatta)lezioneFinita();
-      else if(hp&&pross){
-        var hg=SC_T.giorniL[pross.d.getDay()], hm=SC_T.mesiL[pross.l.month-1];
-        document.getElementById('hp-data').textContent=hg+' '+pross.l.day+' '+(SC_EN?hm:hm.toLowerCase());
-        document.getElementById('hp-count').innerHTML=conto(pross.d);
-        var ht=document.getElementById('hp-titolo'), htl=loc(pross.l);
-        ht.textContent=(SC_EN?'Year '+pross.anno:pross.anno+'° Anno')+(htl.titolo?': '+htl.titolo:'');
-        ht.href='#anno-'+pross.anno;
-        /* l'oggetto del messaggio dice quale lezione: «Partecipare alla lezione di domenica 8 novembre (2° Anno)» */
-        var hpp=document.getElementById('hp-partecipa');
-        if(hpp)hpp.setAttribute('data-oggetto',(SC_EN?'Joining the lesson on ':'Partecipare alla lezione di ')+giorno(pross.d,pross.l)+' ('+(SC_EN?'Year '+pross.anno:pross.anno+'° Anno')+')');
-        /* «Aggiungi al calendario»: un file .ics con la lezione. Orario e
-           sede sono quelli scritti sul pulsante (ora di Roma, portata in UTC:
-           l'ora legale va dall'ultima domenica di marzo all'ultima di ottobre). */
-        var hc=document.getElementById('hp-calendario');
-        if(hc){
-          var oraInizio=hc.getAttribute('data-inizio').replace(/^0/,'');
-          var cy=pross.l.year, cm=pross.l.month-1, cg=pross.l.day;
-          var ultimaDom=function(m){var u=new Date(Date.UTC(cy,m+1,0));return u.getUTCDate()-u.getUTCDay();};
-          var legale=(cm>2&&cm<9)||(cm===2&&cg>=ultimaDom(2))||(cm===9&&cg<ultimaDom(9));
-          var utc=function(hhmm){var p=hhmm.split(':');return new Date(Date.UTC(cy,cm,cg,p[0]-(legale?2:1),+p[1])).toISOString().replace(/[-:]|\.\d{3}/g,'');};
-          var esc=function(t){return String(t).replace(/\\/g,'\\\\').replace(/([,;])/g,'\\$1').replace(/\n/g,'\\n');};
-          var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Scuola ContattaTi//Lezioni//IT','BEGIN:VEVENT',
-            'UID:lezione-'+cy+'-'+(cm+1)+'-'+cg+'-anno'+pross.anno+'@scuolacontattati.com',
-            'DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d{3}/g,''),
-            'DTSTART:'+utc(hc.getAttribute('data-inizio')),'DTEND:'+utc(hc.getAttribute('data-fine')),
-            'SUMMARY:'+esc('Scuola ContattaTi · '+ht.textContent),
-            'LOCATION:'+esc(hc.getAttribute('data-luogo')),
-            'DESCRIPTION:'+esc([SC_T.porta,SC_T.puntuali.replace('{ora}',oraInizio),SC_T.strisceBlu].join('\n')),
-            'URL:https://scuolacontattati.com/'+(SC_EN?'en/':'')+'#anno-'+pross.anno,
-            /* promemoria alle 18 della sera prima, in tempo per il quaderno */
-            'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT15H','DESCRIPTION:'+esc(SC_T.promemoria.replace('{ora}',oraInizio)),'END:VALARM',
-            'END:VEVENT','END:VCALENDAR'].map(function(r){return r.replace(/(.{60})(?=.)/g,'$1\r\n ');}).join('\r\n');
-          hc.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
-          hc.setAttribute('download',SC_EN?'scuola-contattati-lesson.ics':'lezione-scuola-contattati.ics');
-          hc.parentNode.hidden=false;
-          /* Dopo il tocco il link diventa il foglio di quel giorno e dice cosa fare
-             del file. Il promemoria della sera prima si nomina solo su iPhone, iPad e
-             Mac: Google Calendar, secondo più segnalazioni, lo perde, e lì si legge il
-             giorno. Il clic si ascolta sulla pagina perché ringrazia() copia questo
-             riquadro sotto il modulo. */
-          document.addEventListener('click',function(e){
-            var a=e.target.closest('.hp-calendario a'); if(!a||a.classList.contains('presa'))return;
-            var g=giorno(pross.d,pross.l), resta=/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&new Date()<new Date(cy,cm,cg-1,18);
-            var nota=resta?SC_T.seraPrima:SC_T.giornoOra.replace('{giorno}',g.charAt(0).toUpperCase()+g.slice(1)).replace('{ora}',oraInizio);
-            var prima=document.createElement('span'); prima.className='hc-prima'; while(a.firstChild)prima.appendChild(a.firstChild);
-            a.appendChild(prima);
-            a.insertAdjacentHTML('beforeend','<span class="hc-foglio" aria-hidden="true"><b>'+cg+'</b></span><span class="hc-detto" aria-hidden="true"><span>'+SC_T.apriFile+'</span><span>'+nota+'</span></span>');
-            var voce=document.createElement('span'); voce.className='hc-voce'; voce.setAttribute('role','status'); a.parentNode.appendChild(voce);
-            a.getBoundingClientRect();   /* il punto di partenza del movimento */
-            a.classList.add('presa');
-            setTimeout(function(){voce.textContent=SC_T.apriFileVoce+' '+nota+'.';},150);   /* la zona dev'essere già nella pagina, o non viene letta */
-          });
-          /* Il giorno della lezione chi apre il sito è per strada: il pulsante
-             porta alla mappa e al posto di «Aggiungi al calendario» c'è cosa
-             portare e dove si parcheggia. */
-          var mappa=hp.querySelector('.hp-luogo a');
-          if(hpp&&mappa&&+new Date(pross.d).setHours(0,0,0,0)===+oggi){
-            if(stato(cg,cm+1,cy)==='in-corso')hp.querySelector('.hp-label').textContent=SC_T.inCorsoFino+hc.getAttribute('data-fine');
-            hpp.textContent=SC_T.comeArrivare; hpp.href=mappa.href; hpp.target='_blank'; hpp.rel='noopener'; hpp.removeAttribute('data-oggetto');
-            hc.parentNode.className='hp-oggi'; hc.parentNode.textContent=SC_T.portaOggi+(pross.d.getDay()?'':' '+SC_T.strisceOggi);
+      function riempi(){
+        if(hp&&fatta)lezioneFinita();
+        else if(hp&&pross){
+          var hg=SC_T.giorniL[pross.d.getDay()], hm=SC_T.mesiL[pross.l.month-1];
+          document.getElementById('hp-data').textContent=hg+' '+pross.l.day+' '+(SC_EN?hm:hm.toLowerCase());
+          document.getElementById('hp-count').innerHTML=conto(pross.d);
+          var ht=document.getElementById('hp-titolo'), htl=loc(pross.l);
+          ht.textContent=(SC_EN?'Year '+pross.anno:pross.anno+'° Anno')+(htl.titolo?': '+htl.titolo:'');
+          ht.href='#anno-'+pross.anno;
+          /* l'oggetto del messaggio dice quale lezione: «Partecipare alla lezione di domenica 8 novembre (2° Anno)» */
+          var hpp=document.getElementById('hp-partecipa');
+          if(hpp)hpp.setAttribute('data-oggetto',(SC_EN?'Joining the lesson on ':'Partecipare alla lezione di ')+giorno(pross.d,pross.l)+' ('+(SC_EN?'Year '+pross.anno:pross.anno+'° Anno')+')');
+          /* «Aggiungi al calendario»: un file .ics con la lezione. Orario e
+             sede sono quelli scritti sul pulsante (ora di Roma, portata in UTC:
+             l'ora legale va dall'ultima domenica di marzo all'ultima di ottobre). */
+          var hc=document.getElementById('hp-calendario');
+          if(hc){
+            var oraInizio=hc.getAttribute('data-inizio').replace(/^0/,'');
+            var cy=pross.l.year, cm=pross.l.month-1, cg=pross.l.day;
+            var ultimaDom=function(m){var u=new Date(Date.UTC(cy,m+1,0));return u.getUTCDate()-u.getUTCDay();};
+            var legale=(cm>2&&cm<9)||(cm===2&&cg>=ultimaDom(2))||(cm===9&&cg<ultimaDom(9));
+            var utc=function(hhmm){var p=hhmm.split(':');return new Date(Date.UTC(cy,cm,cg,p[0]-(legale?2:1),+p[1])).toISOString().replace(/[-:]|\.\d{3}/g,'');};
+            var esc=function(t){return String(t).replace(/\\/g,'\\\\').replace(/([,;])/g,'\\$1').replace(/\n/g,'\\n');};
+            var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Scuola ContattaTi//Lezioni//IT','BEGIN:VEVENT',
+              'UID:lezione-'+cy+'-'+(cm+1)+'-'+cg+'-anno'+pross.anno+'@scuolacontattati.com',
+              'DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d{3}/g,''),
+              'DTSTART:'+utc(hc.getAttribute('data-inizio')),'DTEND:'+utc(hc.getAttribute('data-fine')),
+              'SUMMARY:'+esc('Scuola ContattaTi · '+ht.textContent),
+              'LOCATION:'+esc(hc.getAttribute('data-luogo')),
+              'DESCRIPTION:'+esc([SC_T.porta,SC_T.puntuali.replace('{ora}',oraInizio),SC_T.strisceBlu].join('\n')),
+              'URL:https://scuolacontattati.com/'+(SC_EN?'en/':'')+'#anno-'+pross.anno,
+              /* promemoria alle 18 della sera prima, in tempo per il quaderno */
+              'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT15H','DESCRIPTION:'+esc(SC_T.promemoria.replace('{ora}',oraInizio)),'END:VALARM',
+              'END:VEVENT','END:VCALENDAR'].map(function(r){return r.replace(/(.{60})(?=.)/g,'$1\r\n ');}).join('\r\n');
+            hc.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+            hc.setAttribute('download',SC_EN?'scuola-contattati-lesson.ics':'lezione-scuola-contattati.ics');
+            hc.parentNode.hidden=false;
+            /* Il giorno della lezione chi apre il sito è per strada: il pulsante
+               porta alla mappa e al posto di «Aggiungi al calendario» c'è cosa
+               portare e dove si parcheggia. */
+            var mappa=hp.querySelector('.hp-luogo a');
+            if(hpp&&mappa&&+new Date(pross.d).setHours(0,0,0,0)===+oggi){
+              if(stato(cg,cm+1,cy)==='in-corso')hp.querySelector('.hp-label').textContent=SC_T.inCorsoFino+hc.getAttribute('data-fine');
+              hpp.textContent=SC_T.comeArrivare; hpp.href=mappa.href; hpp.target='_blank'; hpp.rel='noopener'; hpp.removeAttribute('data-oggetto');
+              hc.parentNode.className='hp-oggi'; hc.parentNode.textContent=SC_T.portaOggi+(pross.d.getDay()?'':' '+SC_T.strisceOggi);
+            }
           }
+          prossPerAnno.filter(function(x){return x!==pross;}).sort(function(a,b){return a.d-b.d;}).forEach(function(x){
+            var p=altroAnno(x); p.className='hp-altri';
+            hp.appendChild(p);
+          });
+          hp.hidden=false;
         }
-        prossPerAnno.filter(function(x){return x!==pross;}).sort(function(a,b){return a.d-b.d;}).forEach(function(x){
-          var p=altroAnno(x); p.className='hp-altri';
-          hp.appendChild(p);
-        });
-        hp.hidden=false;
       }
+      riempi();
+      /* Dopo il tocco il link diventa il foglio di quel giorno e dice cosa fare
+         del file. Il promemoria della sera prima si nomina solo su iPhone, iPad e
+         Mac: Google Calendar, secondo più segnalazioni, lo perde, e lì si legge il
+         giorno. Il clic si ascolta sulla pagina perché ringrazia() copia questo
+         riquadro sotto il modulo. */
+      document.addEventListener('click',function(e){
+        var a=e.target.closest('.hp-calendario a'); if(!a||!pross||a.classList.contains('presa'))return;
+        var g=giorno(pross.d,pross.l), resta=/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&new Date()<new Date(pross.l.year,pross.l.month-1,pross.l.day-1,18);
+        var nota=resta?SC_T.seraPrima:SC_T.giornoOra.replace('{giorno}',g.charAt(0).toUpperCase()+g.slice(1)).replace('{ora}',SC_CAL.inizio);
+        var prima=document.createElement('span'); prima.className='hc-prima'; while(a.firstChild)prima.appendChild(a.firstChild);
+        a.appendChild(prima);
+        a.insertAdjacentHTML('beforeend','<span class="hc-foglio" aria-hidden="true"><b>'+pross.l.day+'</b></span><span class="hc-detto" aria-hidden="true"><span>'+SC_T.apriFile+'</span><span>'+nota+'</span></span>');
+        var voce=document.createElement('span'); voce.className='hc-voce'; voce.setAttribute('role','status'); a.parentNode.appendChild(voce);
+        a.getBoundingClientRect();   /* il punto di partenza del movimento */
+        a.classList.add('presa');
+        setTimeout(function(){voce.textContent=SC_T.apriFileVoce+' '+nota+'.';},150);   /* la zona dev'essere già nella pagina, o non viene letta */
+      });
       /* Riquadro riempito o lasciato nascosto: finisce la riserva di spazio
          (vedi .hp-attesa in style.css e lo script in <head>) */
       document.documentElement.classList.remove('hp-attesa');
+
+      /* Chi torna su una scheda lasciata aperta dalla sera prima leggeva ancora
+         «domani», senza «Come arrivare»: se nel frattempo è cambiato il giorno, o la
+         lezione è cominciata o finita, si rifà sul posto tutto ciò che dipende
+         dall'ora. Solo tornando sulla pagina, mai mentre la si legge; con una lezione
+         o una foto a tutto schermo si aspetta che si chiuda. La sezione che si stava
+         leggendo resta dov'era, anche se il riquadro cambia altezza. */
+      function momento(){
+        return new Date().toDateString()+ANNI.map(function(L){return L.map(function(l){return l.day?stato(l.day,l.month,l.year):'';});});
+      }
+      var ultimo=momento();
+      function riguarda(){
+        var m=momento();
+        if(m===ultimo||document.hidden||document.querySelector('dialog[open]'))return;
+        ultimo=m;
+        var sez=[].filter.call(document.querySelectorAll('main > section'),function(s){return s.getBoundingClientRect().top<=alta;}).pop();
+        var y=sez?sez.getBoundingClientRect().top:0, fuoco=document.activeElement;
+        righeAnni(); conta(); if(hp){daCapo(); riempi();} if(rifaiSpirale)rifaiSpirale();
+        if(sez)window.scrollBy({top:sez.getBoundingClientRect().top-y,behavior:'instant'});
+        if(fuoco!==document.activeElement&&fuoco.isConnected)fuoco.focus({preventScroll:true});   /* il pulsante è uscito un momento dalla pagina */
+      }
+      document.addEventListener('visibilitychange',riguarda);
+      window.addEventListener('pageshow',riguarda);        /* Indietro può rimettere la pagina di ieri */
+      document.addEventListener('close',riguarda,true);    /* la finestra a tutto schermo si è chiusa */
 
       /* Quale anno si apre all'arrivo: quello scritto nell'URL (#anno-3,
          #anno-esp, o #anno-3-2 per la seconda lezione, che si apre anche lei:
@@ -979,12 +1031,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
   /* Pulsanti che portano al form con un oggetto già scritto (data-oggetto,
      es. «Chiedi un primo colloquio» del Percorso Individuale): lo scrivono
-     solo se il campo è vuoto, per non cancellare quello che c'era */
-  document.querySelectorAll('a[data-oggetto]').forEach(function(a){
-    a.addEventListener('click',function(){
-      var o=document.getElementById('cf-oggetto');
-      if(o&&!o.value)o.value=a.getAttribute('data-oggetto');
-    });
+     solo se il campo è vuoto, per non cancellare quello che c'era. Il clic si
+     ascolta sulla pagina: quello della prossima lezione cambia col giorno. */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[data-oggetto]'), o=a&&document.getElementById('cf-oggetto');
+    if(o&&!o.value)o.value=a.getAttribute('data-oggetto');
   });
 
   /* BACK TO TOP */

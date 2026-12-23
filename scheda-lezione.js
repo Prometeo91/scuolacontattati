@@ -44,14 +44,19 @@ document.addEventListener('DOMContentLoaded',function(){
      sono una fila a parte, perché non stanno sulla spirale ── */
   var corso=[], esperienze=[];
   [L1,L2,L3,L4,L5,L6,L7].forEach(function(L,a){
-    var prossima=false;
-    L.forEach(function(l,i){
-      var x={l:l, anno:a+1, i:i, s:a+(i+0.5)/L.length, fila:corso, st:l.day&&l.month&&l.year?cal.stato(l.day,l.month,l.year):''};
-      if(x.st==='in-corso')prossima=true;   /* oggi c'è lezione: il segno va solo su questa */
-      if(x.st==='futura'&&!prossima)x.prossima=prossima=true;
-      corso.push(x);
-    });
+    L.forEach(function(l,i){corso.push({l:l, anno:a+1, i:i, s:a+(i+0.5)/L.length, fila:corso});});
   });
+  /* passata, in corso o futura: si rilegge a ogni apertura, perché la pagina può
+     essere rimasta aperta dal giorno prima */
+  function stati(){
+    var anno=0, prossima=false;
+    corso.forEach(function(x){
+      var l=x.l; if(x.anno!==anno){anno=x.anno; prossima=false;}
+      x.st=l.day&&l.month&&l.year?cal.stato(l.day,l.month,l.year):'';
+      x.prossima=x.st==='futura'&&!prossima;
+      if(x.st==='in-corso'||x.prossima)prossima=true;   /* oggi c'è lezione: il segno va solo su questa */
+    });
+  }
   (typeof LESP==='undefined'?[]:LESP).forEach(function(l,i){esperienze.push({l:l, anno:'esp', i:i, s:0, fila:esperienze, st:''});});
   corso.concat(esperienze).forEach(function(x){
     var w=document.querySelectorAll('#panel-anno-'+x.anno+' .lesson-wrap')[x.i];
@@ -549,7 +554,7 @@ document.addEventListener('DOMContentLoaded',function(){
   /* ── aprire ── */
   function apri(x,o,fermo){
     if(fase!=='chiusa'||!x)return;
-    fila=x.fila; ora=x; vk=0; mappa={0:x}; origine=o||null; sotto=null;
+    stati(); fila=x.fila; ora=x; vk=0; mappa={0:x}; origine=o||null; sotto=null;
     colori();
     if(!fermo)scrivi('pushState',true,indirizzo(x));
     pagine.forEach(function(p){p.x=null; p.el.textContent='';});
