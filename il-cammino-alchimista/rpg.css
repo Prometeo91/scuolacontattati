@@ -103,7 +103,7 @@ body::after {
 .rpg-choice {
   position: relative; text-align: left; cursor: pointer; font: inherit;
   background: var(--surface); border: 0.5px solid var(--border); border-radius: 12px;
-  padding: 0.85rem 1rem 0.85rem 1rem; color: var(--text); font-size: 16px; line-height: 1.45;
+  padding: 0.85rem 2.4rem 0.85rem 1rem; color: var(--text); font-size: 16px; line-height: 1.45;
   min-height: 48px; display: flex; align-items: center;
   transition: border-color var(--t-base), background var(--t-base), transform var(--t-fast);
 }
@@ -114,10 +114,13 @@ body::after {
 .rpg-choice.chosen-mechanical { border-color: var(--danger); background: rgba(var(--danger-rgb),0.10); }
 .rpg-choice.chosen-neutral { border-color: var(--gold); background: rgba(var(--gold-rgb),0.10); }
 .rpg-choice.dim { opacity: 0.45; }
-/* un glifo oltre al colore, come «✦ Esatto / ○ Non esatto» nei quiz */
-.rpg-choice.chosen-conscious::after { content: " ✦"; color: var(--green); }
-.rpg-choice.chosen-mechanical::after { content: " ○"; color: var(--danger); }
-.rpg-choice.chosen-neutral::after { content: " ·"; color: var(--gold); }
+/* un glifo oltre al colore, come «✦ Esatto / ○ Non esatto» nei quiz. Il suo
+   posto a destra è riservato da prima: se comparisse in coda al testo, una
+   risposta su dieci andrebbe a capo nel momento in cui la si tocca. */
+.rpg-choice::after { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); line-height: 1; }
+.rpg-choice.chosen-conscious::after { content: "✦"; color: var(--green); }
+.rpg-choice.chosen-mechanical::after { content: "○"; color: var(--danger); }
+.rpg-choice.chosen-neutral::after { content: "·"; color: var(--gold); }
 .rpg-choice:disabled { cursor: default; }
 
 /* ── Feedback ── */
