@@ -40,6 +40,9 @@ window.SC_EVENTI = [
    it:{titolo:'Presentazione Scuola — Libreria Roma', dettaglio:'P.zza Aldo Moro 13, Bari'},
    en:{titolo:'School presentation — Libreria Roma', dettaglio:'P.zza Aldo Moro 13, Bari'}},
   {day:19, month:7, year:2025,
-   it:{titolo:'Festival Harmoniae Mundi — "Dove dimora la Ricchezza?"', dettaglio:'Masseria La Gatta Matta, Noci (BA)'},
-   en:{titolo:'Festival Harmoniae Mundi — "Where does Wealth dwell?"', dettaglio:'Masseria La Gatta Matta, Noci (BA)'}}
+   it:{titolo:'Festival Harmoniae Mundi — "Dove dimora la Ricchezza?"', dettaglio:'Intervento di Anna Carla e Nicolaos, "Le radici invisibili dell\'abbondanza: mente, energia e leggi universali" · Masseria La Gatta Matta, Noci (BA)'},
+   en:{titolo:'Festival Harmoniae Mundi — "Where does Wealth dwell?"', dettaglio:'Talk by Anna Carla and Nicolaos, "The invisible roots of abundance: mind, energy and universal laws" · Masseria La Gatta Matta, Noci (BA)'}},
+  {day:6, month:7, year:2025,
+   it:{titolo:'Seminario in natura — Ricchezza, Abbondanza e Mission', dettaglio:'Gli stessi temi del primo libro di Anna Carla e Nicolaos · Masseria Chinunno, Bosco di Mercadante (BA)'},
+   en:{titolo:'Nature seminar — Wealth, Abundance and Mission', dettaglio:'The same themes as Anna Carla and Nicolaos\'s first book · Masseria Chinunno, Bosco di Mercadante (BA)'}}
 ];
