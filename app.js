@@ -42,7 +42,7 @@ var SC_T = SC_EN ? {
   formConnTitolo:'Connection error',
   formConnTesto:'Unable to send the message. Check your connection and try again, or write to us directly:',
   mostraMeno:'Show less ▴', mostraTutte:'Show all photos ▾',
-  mostraRiflessioni:'Show all reflections ▾', menoRiflessioni:'Show less ▴',
+  mostraRiflessioni:'Show all reflections ▾',
   chiudi:'Close'
 } : {
   menu:'Menu', chiudi:'Chiudi',
@@ -76,7 +76,7 @@ var SC_T = SC_EN ? {
   formConnTitolo:'Errore di connessione',
   formConnTesto:'Impossibile inviare il messaggio. Verifica la tua connessione e riprova, oppure scrivici direttamente:',
   mostraMeno:'Mostra meno ▴', mostraTutte:'Mostra tutte le foto ▾',
-  mostraRiflessioni:'Mostra tutte le riflessioni ▾', menoRiflessioni:'Mostra meno ▴',
+  mostraRiflessioni:'Mostra tutte le riflessioni ▾',
   chiudi:'Chiudi'
 };
 
@@ -84,6 +84,22 @@ var SC_T = SC_EN ? {
       blocca tutti i cookie: questi helper non devono mai uccidere lo script ── */
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+
+/* ── APRIRE E CHIUDERE — il movimento è in fisarmonica.js; se quel file non c'è
+      si apre e si chiude di colpo ── */
+function apreChiude(o){
+  if(window.SC_FISARMONICA)SC_FISARMONICA(o); else {o.dice(o.apri);o.mostra(o.apri);}
+}
+/* Un elenco che si allunga col pulsante che ha sotto: eventi, foto, riflessioni */
+function allunga(btn,lista,nascosti,piu){
+  btn.setAttribute('aria-expanded','false');
+  btn.addEventListener('click',function(e){
+    apreChiude({apri:btn.getAttribute('aria-expanded')!=='true',comando:btn,fermo:btn,subito:!e.isTrusted,
+      nuovi:[].slice.call(lista.querySelectorAll(nascosti)),
+      dice:function(si){btn.setAttribute('aria-expanded',si);btn.textContent=si?SC_T.mostraMeno:piu;},
+      mostra:function(si){lista.classList.toggle('expanded',si);}});
+  });
+}
 
 /* ── COOKIE BANNER (GDPR / ePrivacy) ── */
 (function(){
@@ -274,11 +290,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var presTog=document.getElementById('presToggle');
     if(presTog&&passati.length>VISIBILI){
       presTog.hidden=false;
-      presTog.addEventListener('click',function(){
-        var aperto=presList.classList.toggle('expanded');
-        presTog.setAttribute('aria-expanded',aperto);
-        presTog.textContent=aperto?SC_T.mostraMeno:SC_T.tuttiEventi;
-      });
+      allunga(presTog,presList,'.pres-hidden',SC_T.tuttiEventi);
     }
   }
 
@@ -733,10 +745,10 @@ document.addEventListener('DOMContentLoaded', function() {
          un anno preciso. replaceState e non pushState: il tasto Indietro deve
          riportare alla pagina da cui si arriva; history.state si passa
          com'è perché lo usa il blocco RITORNO. */
-      function apri(anno,aperto){
+      function apri(anno,aperto,soloPannello){
         var btn=document.getElementById('tab-anno-'+anno), pan=document.getElementById('panel-anno-'+anno);
         if(!btn||!pan)return false;
-        btn.setAttribute('aria-expanded',aperto?'true':'false');
+        if(!soloPannello)btn.setAttribute('aria-expanded',aperto?'true':'false');
         pan.hidden=!aperto;
         btn.closest('.pm-year').classList.toggle('open',aperto);
         return true;
@@ -745,11 +757,27 @@ document.addEventListener('DOMContentLoaded', function() {
         if(!window.history||!history.replaceState)return;
         try{history.replaceState(history.state,'','#anno-'+anno);}catch(e){}
       }
+      /* Aprendo un anno il filo scende lungo le lezioni e le accende una dopo
+         l'altra; arrivato a quella di oggi, o alla prossima, l'oro ne riempie la
+         riga. Il passo è più lento delle altre aperture: il filo si deve vedere. */
+      var FILO=[0.33,0.55,0.25,1];
+      function filo(m,inizio,corsa){
+        [].forEach.call(m.o.nuovi[0].querySelectorAll('.lesson-wrap'),function(w){
+          var y=w.getBoundingClientRect().top-inizio+30, q=w.querySelector('.adesso');
+          if(y>corsa)return;
+          var o={duration:260,delay:SC_FISARMONICA.quando(FILO,y/corsa)*m.T,easing:'cubic-bezier(0.23,1,0.32,1)',fill:'backwards',pseudoElement:'::before'};
+          m.extra.push(w.animate([{transform:'rotate(45deg) scale(0)'},{}],o));
+          if(q)m.extra.push(q.animate([{clipPath:'inset(-20px 100% -20px -60px)'},{clipPath:'inset(-20px -20px -20px -60px)'}],{duration:450,delay:o.delay+80,easing:o.easing,fill:'backwards'}));
+        });
+      }
       document.querySelectorAll('.pm-head').forEach(function(btn){
-        btn.addEventListener('click',function(){
-          var aperto=btn.getAttribute('aria-expanded')!=='true';
-          apri(btn.dataset.anno,aperto);
-          if(aperto)segnaURL(btn.dataset.anno);
+        btn.addEventListener('click',function(e){
+          var anno=btn.dataset.anno, aperto=btn.getAttribute('aria-expanded')!=='true';
+          apreChiude({apri:aperto,comando:btn,subito:!e.isTrusted,nuovi:[document.getElementById('panel-anno-'+anno)],
+            dice:function(si){btn.setAttribute('aria-expanded',si);},
+            mostra:function(si){apri(anno,si,true);},
+            curva:aperto?FILO:null,tempo:aperto?function(corsa){return Math.max(380,Math.min(640,300+corsa*0.6));}:null,dopo:filo});
+          if(aperto)segnaURL(anno);
         });
       });
       /* Link a un anno da un'altra parte della pagina (riquadro dell'hero,
@@ -1128,26 +1156,12 @@ document.addEventListener('DOMContentLoaded', function() {
   /* Gallery toggle */
   var tog=document.getElementById('galleryToggle');
   var grid=document.getElementById('galleryGrid');
-  if(tog&&grid){
-    var expanded=false;
-    tog.addEventListener('click',function(){
-      expanded=!expanded;
-      grid.classList.toggle('expanded',expanded);
-      tog.textContent=expanded?SC_T.mostraMeno:SC_T.mostraTutte;
-    });
-  }
+  if(tog&&grid)allunga(tog,grid,'.gallery-hidden',SC_T.mostraTutte);
 
   /* Riflessioni toggle — stesso pattern della galleria */
   var rtog=document.getElementById('riflessioniToggle');
   var rlist=document.getElementById('riflessioniList');
-  if(rtog&&rlist){
-    var rExp=false;
-    rtog.addEventListener('click',function(){
-      rExp=!rExp;
-      rlist.classList.toggle('expanded',rExp);
-      rtog.textContent=rExp?SC_T.menoRiflessioni:SC_T.mostraRiflessioni;
-    });
-  }
+  if(rtog&&rlist)allunga(rtog,rlist,'.riflessione-hidden',SC_T.mostraRiflessioni);
 })();
 
 /* ── SEMINAR ANNOUNCE DISMISS ── */

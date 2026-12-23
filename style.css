@@ -428,13 +428,14 @@
 /* Stelline → punti d'inchiostro su pergamena (inverte logica: era oro chiaro su crema, invisibile) */
 [data-theme="light"] section#ispirazioni::before {
   opacity: 0.85;
-  background-image:
-    radial-gradient(circle at 15% 20%, rgba(var(--umber-rgb),0.18) 0, rgba(var(--umber-rgb),0.18) 1px, transparent 2px),
-    radial-gradient(circle at 72% 15%, rgba(var(--bronze-rgb),0.14) 0, rgba(var(--bronze-rgb),0.14) 1px, transparent 2px),
-    radial-gradient(circle at 85% 65%, rgba(var(--umber-rgb),0.16) 0, rgba(var(--umber-rgb),0.16) 1px, transparent 2px),
-    radial-gradient(circle at 30% 80%, rgba(var(--bronze-rgb),0.14) 0, rgba(var(--bronze-rgb),0.14) 1px, transparent 2px),
-    radial-gradient(circle at 55% 45%, rgba(var(--umber-rgb),0.10) 0, rgba(var(--umber-rgb),0.10) 1px, transparent 2px),
-    radial-gradient(circle at 8% 60%, rgba(var(--bronze-rgb),0.12) 0, rgba(var(--bronze-rgb),0.12) 1px, transparent 2px);
+  background:
+    radial-gradient(circle, rgba(var(--umber-rgb),0.18) 0, rgba(var(--umber-rgb),0.18) 1px, transparent 2px) 15% 20% / 6px 6px,
+    radial-gradient(circle, rgba(var(--bronze-rgb),0.14) 0, rgba(var(--bronze-rgb),0.14) 1px, transparent 2px) 72% 15% / 6px 6px,
+    radial-gradient(circle, rgba(var(--umber-rgb),0.16) 0, rgba(var(--umber-rgb),0.16) 1px, transparent 2px) 85% 65% / 6px 6px,
+    radial-gradient(circle, rgba(var(--bronze-rgb),0.14) 0, rgba(var(--bronze-rgb),0.14) 1px, transparent 2px) 30% 80% / 6px 6px,
+    radial-gradient(circle, rgba(var(--umber-rgb),0.10) 0, rgba(var(--umber-rgb),0.10) 1px, transparent 2px) 55% 45% / 6px 6px,
+    radial-gradient(circle, rgba(var(--bronze-rgb),0.12) 0, rgba(var(--bronze-rgb),0.12) 1px, transparent 2px) 8% 60% / 6px 6px;
+  background-repeat: no-repeat;
 }
 /* Con 1rem di scroll-padding ogni salto da menu faceva finire l'occhiello
    della sezione sotto la barra sticky. L'altezza della nav non è fissa (a
@@ -1176,8 +1177,8 @@ picture > source { display: none; }  /* se no conta nel gap delle righe flex */
 [data-theme="light"] .conductor-tags-btn { color: var(--gold-deep); }
 .conductor-tags-btn::-webkit-details-marker { display: none; }
 .conductor-tags-btn::after { content: '▾'; font-size: 11px; transition: transform var(--t-move); }
-.conductor-tags-wrap[open] .conductor-tags-btn::after { transform: rotate(180deg); }
-.conductor-tags-wrap[open] .conductor-tags-btn { background: var(--surface-hover); border-color: var(--border-hover); }
+.conductor-tags-wrap[open]:not(.chiude) .conductor-tags-btn::after { transform: rotate(180deg); }
+.conductor-tags-wrap[open]:not(.chiude) .conductor-tags-btn { background: var(--surface-hover); border-color: var(--border-hover); }
 .conductor-tags {
   display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.75rem;
 }
@@ -2246,19 +2247,23 @@ section#conduttori > * { position: relative; z-index: 1; }
 section#ispirazioni {
   position: relative;
 }
+/* Ogni punto ha il suo riquadro di pochi pixel: con una sfumatura larga quanto la
+   sezione, aprire una riflessione su un computer senza scheda grafica fermava la
+   pagina per mezzo secondo. */
 section#ispirazioni::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-image:
-    radial-gradient(1.5px 1.5px at 10% 20%, rgba(var(--gold-light-rgb),0.55), transparent),
-    radial-gradient(1px 1px at 25% 50%, rgba(var(--gold-rgb),0.4), transparent),
-    radial-gradient(1px 1px at 45% 15%, rgba(var(--gold-light-rgb),0.4), transparent),
-    radial-gradient(1.5px 1.5px at 60% 80%, rgba(var(--gold-rgb),0.45), transparent),
-    radial-gradient(1px 1px at 75% 30%, rgba(var(--gold-light-rgb),0.35), transparent),
-    radial-gradient(1.5px 1.5px at 90% 70%, rgba(var(--gold-rgb),0.4), transparent),
-    radial-gradient(1px 1px at 15% 75%, rgba(var(--gold-light-rgb),0.3), transparent),
-    radial-gradient(1px 1px at 85% 10%, rgba(var(--gold-rgb),0.35), transparent);
+  background:
+    radial-gradient(1.5px 1.5px at 50% 50%, rgba(var(--gold-light-rgb),0.55), transparent) 10% 20% / 4px 4px,
+    radial-gradient(1px 1px at 50% 50%, rgba(var(--gold-rgb),0.4), transparent) 25% 50% / 4px 4px,
+    radial-gradient(1px 1px at 50% 50%, rgba(var(--gold-light-rgb),0.4), transparent) 45% 15% / 4px 4px,
+    radial-gradient(1.5px 1.5px at 50% 50%, rgba(var(--gold-rgb),0.45), transparent) 60% 80% / 4px 4px,
+    radial-gradient(1px 1px at 50% 50%, rgba(var(--gold-light-rgb),0.35), transparent) 75% 30% / 4px 4px,
+    radial-gradient(1.5px 1.5px at 50% 50%, rgba(var(--gold-rgb),0.4), transparent) 90% 70% / 4px 4px,
+    radial-gradient(1px 1px at 50% 50%, rgba(var(--gold-light-rgb),0.3), transparent) 15% 75% / 4px 4px,
+    radial-gradient(1px 1px at 50% 50%, rgba(var(--gold-rgb),0.35), transparent) 85% 10% / 4px 4px;
+  background-repeat: no-repeat;
   pointer-events: none;
   z-index: 0;
 }
@@ -2712,10 +2717,10 @@ html[data-theme="light"]::before {
   .chiave-more{font-family:var(--font-sans);font-size: 14px;font-weight:500;color:var(--gold-light);cursor:pointer;list-style:none;transition:color var(--t-fast);display:inline-flex;align-items:center;min-height:44px;gap:0.35rem;letter-spacing:0.02em}
   .chiave-more::-webkit-details-marker{display:none}
   .chiave-more::after{content:'▾';font-size:12px;transition:transform var(--t-move)}
-  .chiave-details[open] .chiave-more::after{transform:rotate(180deg)}
+  .chiave-details[open]:not(.chiude) .chiave-more::after{transform:rotate(180deg)}
   .chiave-more .chiave-more-close{display:none}
-  .chiave-details[open] .chiave-more .chiave-more-open{display:none}
-  .chiave-details[open] .chiave-more .chiave-more-close{display:inline}
+  .chiave-details[open]:not(.chiude) .chiave-more .chiave-more-open{display:none}
+  .chiave-details[open]:not(.chiude) .chiave-more .chiave-more-close{display:inline}
   .chiave-extra{margin-top:0.75rem;padding-top:0.75rem;border-top:0.5px solid rgba(var(--gold-rgb),0.12)}
   .chiave-extra p{margin-bottom:0.6rem;font-size: 16px;line-height:1.7;color:var(--text-muted)}
   .chiave-extra p:last-child{margin-bottom:0}
@@ -2731,15 +2736,14 @@ html[data-theme="light"]::before {
   .faq-breve dt{font-size: 14px;font-weight:500; color:var(--text-muted)}
   .faq-breve dd{margin:0;font-size: 16px;line-height:1.5;color:var(--text);font-variant-numeric:lining-nums}
   .faq-item{background:var(--card);border:1px solid var(--border);border-radius: var(--radius-md);overflow:hidden;transition:border-color var(--t-base)}
-  .faq-item[open]{border-color:var(--border-hover)}
+  .faq-item[open]:not(.chiude){border-color:var(--border-hover)}
   .faq-question{padding:1.1rem 1.4rem;font-family:var(--font-display);font-size:var(--fs-titolo);font-weight:500;line-height:1.25;color:var(--gold-light);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;user-select:none}
   /* sul telefono la colonna è di 255px: a 22px andavano a capo anche le domande brevi */
   @media(max-width:480px){.faq-question{font-size:var(--fs-voce)}}
   .faq-question::-webkit-details-marker{display:none}
   .faq-question::after{content:'▾';font-size:14px;color:var(--text-muted);transition:transform var(--t-move);flex-shrink:0}
-  .faq-item[open] .faq-question::after{transform:rotate(180deg)}
-  .faq-answer{padding:0 1.4rem 1.2rem;color:var(--text);font-size: 16px;line-height:1.7;transition:opacity var(--t-move),transform var(--t-move)}
-  @starting-style{.faq-item[open] .faq-answer{opacity:0;transform:translateY(-4px)}}
+  .faq-item[open]:not(.chiude) .faq-question::after{transform:rotate(180deg)}
+  .faq-answer{padding:0 1.4rem 1.2rem;color:var(--text);font-size: 16px;line-height:1.7}
   .faq-answer p{margin-bottom:0.8rem}
   .faq-answer p:last-child{margin-bottom:0}
   .faq-answer em{color:var(--text-muted)}
@@ -2750,10 +2754,10 @@ html[data-theme="light"]::before {
   .read-more>summary::-webkit-details-marker{display:none}
   .read-more>summary::after{content:'▾';font-size:12px;transition:transform var(--t-move)}
   .read-more[open]>summary{margin-bottom:0.5rem}
-  .read-more[open]>summary::after{transform:rotate(180deg)}
+  .read-more[open]:not(.chiude)>summary::after{transform:rotate(180deg)}
   .read-more .read-more-less{display:none}
-  .read-more[open] .read-more-more{display:none}
-  .read-more[open] .read-more-less{display:inline}
+  .read-more[open]:not(.chiude) .read-more-more{display:none}
+  .read-more[open]:not(.chiude) .read-more-less{display:inline}
   .read-more>.body-text:first-of-type{margin-top:0}
 
   /* Contributo — elemento sobrio (eleva il messaggio del banner Porte Aperte, mostrato una volta sola). NON una pricing table. */
@@ -2790,10 +2794,20 @@ html[data-theme="light"]::before {
 .pm-stato:empty { display: none; }
 .pm-year.corso .pm-num { width: fit-content; margin-bottom: 0.2rem; padding: 1px 8px; border-radius: var(--radius-xs); background: var(--oro); color: var(--s-ink); font-weight: 600; }
 .pm-year.corso .pm-stato { color: var(--text); }
-.pm-chev::before { content: '+'; display: block; font-family: var(--font-sans); font-size: 20px; line-height: 1; text-align: center; color: var(--gold); }
-.pm-head[aria-expanded="true"] .pm-chev::before { content: '\2212'; }
+/* il più diventa meno: il tratto verticale si corica su quello orizzontale */
+.pm-chev { position: relative; height: 20px; }
+.pm-chev::before, .pm-chev::after { content: ''; position: absolute; left: calc(50% - 5.5px); top: calc(50% - 0.75px); width: 11px; height: 1.5px; background: var(--gold); transition: transform var(--t-move); }
+.pm-chev::after { transform: rotate(90deg); }
+.pm-head[aria-expanded="true"] .pm-chev::after { transform: none; }
 @media (hover: hover) { .pm-head:hover .pm-title { color: var(--gold-light); } }
 .pm-body { margin: 0.5rem 0 1.75rem; }
+
+/* APRIRE E CHIUDERE (fisarmonica.js) — mentre un riquadro cresce il suo fondo è
+   tagliato, e con lui il bordo di sotto: lo ridisegna questo ::after, che scende
+   insieme al taglio. .chiude è un <details> che sta rientrando: è ancora aperto,
+   ma scritta e freccia dicono già «chiuso». */
+.fis-orlo { position: relative; overflow: visible !important; }
+.fis-orlo::after { content: '' !important; display: block !important; position: absolute; z-index: 2; inset: auto var(--orlo) var(--orlo); height: max(var(--tondo), 1px); border: inherit; border-top: 0; border-radius: inherit; border-top-left-radius: 0; border-top-right-radius: 0; background: none; opacity: 1; pointer-events: none; }
 .pm-desc { max-width: 62ch; margin-bottom: 1.25rem; font-size: 16px; line-height: 1.7; color: var(--text-reading); }
   @media(max-width:560px){.contributo{padding:1.5rem 1.3rem}.contributo-row{gap:1.25rem}.contributo-divider{display:none}}
 
