@@ -760,6 +760,41 @@ strong, b { font-weight: 600; }
 .hp-calendario svg { width: 16px; height: 16px; flex: none; }
 /* il giorno della lezione, al posto di «Aggiungi al calendario» */
 .hp-oggi { margin: 0.75rem 0 0.75rem; font-family: var(--font-sans); font-size: 16px; line-height: 1.5; color: var(--text); text-wrap: pretty; }
+/* Dopo il tocco: il foglio di quel giorno e cosa fare del file. Sta nei 44px del
+   link, così sotto non si sposta niente (lo scrive app.js) */
+.hp-calendario a { position: relative; }
+.hc-prima { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; transition: opacity var(--t-fast); }
+.hc-foglio, .hc-detto { position: absolute; left: 0; opacity: 0; }
+.hc-foglio { top: 4px; display: grid; grid-template-rows: 9px 1fr; width: 34px; height: 36px; border: 1.5px solid currentColor; border-radius: var(--radius-xs); overflow: hidden; transform: scale(0.4); transform-origin: 0 50%; transition: transform var(--t-giro), opacity var(--t-fast); }
+.hc-foglio::before { content: ''; background: currentColor; }
+.hc-foglio b { align-self: center; text-align: center; font: 600 21px/1 var(--font-display); transform: translateY(60%); transition: transform var(--t-giro) 0.06s; }
+.hc-detto { left: 46px; top: 0; display: grid; align-content: center; height: 44px; line-height: 1.35; color: var(--text); white-space: nowrap; transform: translateX(-8px); transition: transform var(--t-giro), opacity var(--t-base); }
+.hc-detto span + span { font-size: 14px; color: var(--text-muted); }
+.hp-calendario .presa { text-decoration: none; }
+.presa .hc-prima { opacity: 0; }
+.presa .hc-foglio, .presa .hc-detto { opacity: 1; transform: none; }
+.presa .hc-foglio b { transform: none; }
+.hc-voce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .hc-foglio, .hc-foglio b, .hc-detto { transform: none; transition: opacity var(--t-base); } }
+/* Finita la lezione: quelle dell'anno su un tratto di spirale, piene le svolte.
+   --y è la quota della curva in quel punto, da 0 a 1 (la scrive app.js) */
+.hp-data + .hp-luogo { margin-top: 0.5rem; }
+.hp-tappe { position: relative; margin-top: 0.6rem; --tappa: var(--oro); --foro: var(--bg); }
+[data-theme="light"] .hp-tappe { --tappa: var(--text); --foro: var(--oro); }
+.hp-tappe svg { position: absolute; left: 0; top: 10px; width: 100%; height: 14px; overflow: visible; pointer-events: none; }
+.hp-tappe path { fill: none; stroke: var(--tappa); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0.55; }
+.hp-tappe ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+.hp-tappe li { position: relative; }
+.hp-tappe li > * { display: flex; flex-direction: column; align-items: center; min-height: 56px; padding-top: calc(10px + var(--y) * 14px); color: var(--text); font-family: var(--font-sans); font-size: 14px; line-height: 1.25; text-align: center; text-decoration: none; }
+.hp-tappe i { width: 11px; height: 11px; margin: -5.5px 0 7px; border: 1.5px solid var(--tappa); border-radius: 50%; background: var(--foro); }
+.hp-tappe .fatta i { background: var(--tappa); }
+.hp-tappe .oggi i { width: 17px; height: 17px; margin-top: -8.5px; background: var(--tappa); box-shadow: 0 0 0 3px var(--foro), 0 0 0 4.5px var(--tappa); }
+.hp-tappe .oggi a { font-weight: 600; }
+.hp-tappe span span { color: var(--text-muted); }
+.hp-tappe a span { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(var(--gold-light-rgb),0.45); text-underline-offset: 3px; }
+.hp-tappe a:hover span { text-decoration-color: currentColor; }
+.hp-tappe + .hp-partecipa { margin-top: 0.75rem; }
+.hp-partecipa + .hp-altri { margin-top: 1rem; }
 .hp-altri { margin: 0.4rem 0 0; padding-top: 0.6rem; border-top: 0.5px solid var(--border); font-family: var(--font-sans); font-size: 14px; color: var(--text-muted); }
 .hp-altri a { color: var(--gold-light); text-underline-offset: 3px; }
 /* Da 900px: presentazione a sinistra, prossima lezione a destra, allineate in basso */
@@ -805,6 +840,7 @@ strong, b { font-weight: 600; }
   .hero-emblem { display: none; }
   .hero h1 { font-size: 46px; }
   .hero-lead { margin-top: 0.7rem; font-size: 18px; line-height: 1.4; }
+  .hero-prossima.finita .hp-data { font-size: 26px; }   /* il titolo di una lezione può andare su tre righe */
 }
 .btn-primary { display: inline-block; padding: 0.8rem 2rem; background: var(--btn-bg); border: none; border-radius: var(--radius-sm); color: var(--btn-ink); font-family: var(--font-display); font-size: var(--fs-pulsante); line-height: 1.4; font-weight: 600; text-decoration: none; letter-spacing: 0.01em; transition: background var(--t-base), transform var(--t-press); cursor: pointer; }
 .btn-primary:hover { background: var(--btn-bg-hover); }
@@ -1699,6 +1735,9 @@ html.sl-aperta body::after { display: none; }
   .fg-lezione { margin-inline: -0.75rem; padding-inline: 1.1rem; }
   .fg-lezione .hp-data { font-size: 26px; }
 }
+/* qui la colonna è più stretta della prima schermata: la seconda riga può andare a capo */
+.fg-lezione .presa .hc-prima { position: absolute; white-space: nowrap; }
+.fg-lezione .presa .hc-detto { position: static; height: auto; min-height: 44px; margin-left: 46px; white-space: normal; }
 .fg-porta { margin: 0.9rem 0 0; padding-top: 0.8rem; border-top: 1px solid rgba(var(--s-ink-rgb),0.3); font-size: 16px; line-height: 1.5; text-wrap: pretty; }
 @keyframes fgEntra { from { opacity: 0; } }
 @keyframes fgOro { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }

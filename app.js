@@ -37,6 +37,8 @@ var SC_T = SC_EN ? {
   porta:'Bring a pen and your “Know Thyself Notebook”.', strisceBlu:'On Sundays the blue-line parking spaces in the centre are free.',
   puntuali:'We begin at {ora}: arriving a few minutes early leaves time to sign the attendance sheet and pay the fee.',
   promemoria:'Lesson tomorrow at {ora}', apriLezione:'Open this lesson',
+  lezioneDiOggi:'Today’s lesson', annoLezione:'Year {anno}, lesson {n} of {tot}', rileggi:'Review the {n} topics', laProssima:'Next', lezioniAnno:'The lessons of Year {anno}',
+  apriFile:'Open the file to save it', seraPrima:'Reminder: 6 pm the day before', giornoOra:'{giorno}, at {ora}', apriFileVoce:'Open the downloaded file to save the date.',
   formErroreTitolo:'Sending error',
   formErroreTesto:'Something went wrong. You can write to us directly:',
   formConnTitolo:'Connection error',
@@ -71,6 +73,8 @@ var SC_T = SC_EN ? {
   porta:'Porta una penna e il tuo «Quaderno Conosci Te Stesso».', strisceBlu:'La domenica le strisce blu del centro sono gratuite.',
   puntuali:'Si inizia alle {ora}: arrivare qualche minuto prima lascia il tempo di firmare le presenze e versare la quota.',
   promemoria:'Domani lezione alle {ora}', apriLezione:'Apri questa lezione',
+  lezioneDiOggi:'La lezione di oggi', annoLezione:'{anno}° Anno, lezione {n} di {tot}', rileggi:'Rileggi i {n} temi', laProssima:'La prossima', lezioniAnno:'Le lezioni del {anno}° Anno',
+  apriFile:'Apri il file per salvarla', seraPrima:'Promemoria: la sera prima alle 18', giornoOra:'{giorno}, alle {ora}', apriFileVoce:'Apri il file scaricato per salvare la data.',
   formErroreTitolo:'Errore nell’invio',
   formErroreTesto:'Qualcosa è andato storto. Puoi scriverci direttamente:',
   formConnTitolo:'Errore di connessione',
@@ -690,7 +694,7 @@ document.addEventListener('DOMContentLoaded', function() {
        non si inventa niente. */
     (function(){
       var anni=[L1,L2,L3,L4,L5,L6,L7];
-      var pross=null, prossPerAnno=[];
+      var pross=null, prossPerAnno=[], fatta=null;   /* fatta: la lezione finita oggi */
       var oggi=new Date();oggi.setHours(0,0,0,0);
       function giorno(d,l){
         var g=SC_T.giorniL[d.getDay()], m=SC_T.mesiL[l.month-1];
@@ -701,8 +705,12 @@ document.addEventListener('DOMContentLoaded', function() {
         var conData=lista.filter(function(l){return l.day&&l.month&&l.year;});
         var propria=null, svolte=0;
         conData.forEach(function(l){
-          if(stato(l.day,l.month,l.year)==='passata'){svolte++;return;}
           var d=new Date(l.year,l.month-1,l.day,9,0);
+          if(stato(l.day,l.month,l.year)==='passata'){
+            svolte++;
+            if(+new Date(d).setHours(0,0,0,0)===+oggi&&l.titolo&&(l.temi||[]).length>1)fatta={l:l,anno:i+1,lista:lista};
+            return;
+          }
           if(!propria||d<propria.d)propria={d:d,l:l,anno:i+1};
         });
         if(propria){ prossPerAnno.push(propria); if(!pross||propria.d<pross.d)pross=propria; }
@@ -784,20 +792,27 @@ document.addEventListener('DOMContentLoaded', function() {
          indice degli Insegnamenti): lo apre, senza richiuderlo se è già
          aperto, e ci scorre */
       function vaiAnno(anno,e,lezione){
-        /* da un punto della spirale la lezione si apre lì dove si è */
-        if(lezione&&window.SC_SCHEDA){e.preventDefault(); SC_SCHEDA.daSpirale(anno,lezione,e.target.closest('li')); return;}
+        /* da un punto della spirale, o dalla lezione di oggi nella prima
+           schermata, la lezione si apre lì dove si è */
+        if(lezione&&window.SC_SCHEDA){
+          e.preventDefault(); var li=e.target.closest('#spirale li');
+          if(li)SC_SCHEDA.daSpirale(anno,lezione,li); else SC_SCHEDA.dallaPrima(anno,lezione,e.target.closest('a'));
+          return;
+        }
         if(!apri(anno,true))return;
         e.preventDefault(); segnaURL(anno);
         /* scroll animato: prima si disegnano tutte le sezioni (vedi .cv-off) */
         document.documentElement.classList.add('cv-off');
-        /* da un punto della spirale si arriva alla lezione, già aperta */
+        /* senza la scheda si arriva alla lezione nel calendario, già aperta */
         var w=lezione&&document.querySelectorAll('#panel-anno-'+anno+' .lesson-wrap')[lezione-1], riga=w&&w.querySelector('.event-row');
         if(riga){ if(!riga.classList.contains('open'))riga.click(); riga.focus({preventScroll:true}); }
         (w||document.getElementById('pm-anno-'+anno)).scrollIntoView({behavior:'smooth',block:'start'});
       }
       document.addEventListener('click',function(e){
         var a=e.target.closest&&e.target.closest('a[href^="#anno-"]');
-        if(a)vaiAnno(a.getAttribute('href').slice(6),e,+a.getAttribute('data-lezione'));
+        if(!a)return;
+        var dove=a.getAttribute('href').slice(6).split('-');   /* #anno-5, o #anno-5-2 */
+        vaiAnno(dove[0],e,+(dove[1]||a.getAttribute('data-lezione')));
       });
       /* «5° Anno: domenica 10 gennaio», con l'anno solare se diverso */
       function altroAnno(x){
@@ -813,7 +828,49 @@ document.addEventListener('DOMContentLoaded', function() {
          arriva per sapere quando è la prossima lezione la trova nella prima
          schermata. Sede e orario sono nel markup. */
       var hp=document.getElementById('hero-prossima');
-      if(hp&&pross){
+      /* Finita la lezione, fino a mezzanotte il riquadro tiene quella di oggi: il
+         pulsante la apre a tutto schermo, e sotto il titolo ci sono le lezioni
+         dell'anno su un tratto di spirale, piene quelle fatte. Gli elementi si
+         aggiornano senza sostituirli: #hp-partecipa è sorvegliato dai pulsanti fissi
+         del telefono. Una lezione senza temi lascia il posto alla prossima. */
+      function lezioneFinita(){
+        var L=fatta.lista, k=L.indexOf(fatta.l), n=L.length;
+        var scrivi=function(t){return t.replace('{anno}',fatta.anno).replace('{n}',k+1).replace('{tot}',n);};
+        hp.classList.add('finita');
+        hp.querySelector('.hp-label').textContent=SC_T.lezioneDiOggi;
+        document.getElementById('hp-data').textContent=loc(fatta.l).titolo;
+        document.getElementById('hp-titolo').parentNode.remove();
+        document.getElementById('hp-calendario').parentNode.remove();
+        var dove=hp.querySelector('.hp-luogo'); dove.textContent=scrivi(SC_T.annoLezione);
+        var tappe=document.createElement('div'); tappe.className='hp-tappe';
+        tappe.innerHTML='<svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14Q50 -14 100 14"/></svg><ol></ol>';
+        var ol=tappe.lastChild; ol.setAttribute('aria-label',scrivi(SC_T.lezioniAnno));
+        L.forEach(function(l,i){
+          var li=document.createElement('li'), el=document.createElement(l.titolo?'a':'span'), t=(i+0.5)/n, m=l.day?mesi[l.month-1]:'';
+          if(!SC_EN)m=m.toLowerCase();
+          li.style.setProperty('--y',Math.pow(2*t-1,2).toFixed(3));   /* la curva qui sopra, a quel punto */
+          var svolta=i!==k&&l.day&&stato(l.day,l.month,l.year)==='passata';
+          if(i===k)li.className='oggi'; else if(svolta)li.className='fatta';
+          /* con sette lezioni, sul telefono, giorno e mese stanno su due righe */
+          el.innerHTML='<i aria-hidden="true"></i><span>'+(i===k?SC_T.oggi:!l.day?toRoman(l.num):l.day+(n>4?'<br>':' ')+m)+'</span>';
+          if(l.titolo){
+            el.href='#anno-'+fatta.anno+'-'+(i+1);
+            el.setAttribute('aria-label',[loc(l).titolo,i===k?SC_T.oggi:l.day?l.day+' '+(SC_EN?mesiL[l.month-1]:mesiL[l.month-1].toLowerCase()):SC_T.lezione+' '+toRoman(l.num)].concat(svolta?SC_T.svolta.toLowerCase():[]).join(', '));
+          }
+          li.appendChild(el); ol.appendChild(li);
+        });
+        dove.after(tappe);
+        var p=document.getElementById('hp-partecipa');
+        p.textContent=SC_T.rileggi.replace('{n}',loc(fatta.l).temi.length); p.href='#anno-'+fatta.anno+'-'+(k+1); p.removeAttribute('data-oggetto');
+        if(pross){
+          var a=altroAnno(pross), q=a.lastChild; a.className='hp-altri';
+          a.textContent=SC_T.laProssima+': '; a.appendChild(q); a.appendChild(document.createTextNode(', '+(SC_EN?'Year '+pross.anno:pross.anno+'° Anno')));
+          hp.appendChild(a);
+        }
+        hp.hidden=false;
+      }
+      if(hp&&fatta)lezioneFinita();
+      else if(hp&&pross){
         var hg=SC_T.giorniL[pross.d.getDay()], hm=SC_T.mesiL[pross.l.month-1];
         document.getElementById('hp-data').textContent=hg+' '+pross.l.day+' '+(SC_EN?hm:hm.toLowerCase());
         document.getElementById('hp-count').innerHTML=conto(pross.d);
@@ -848,6 +905,23 @@ document.addEventListener('DOMContentLoaded', function() {
           hc.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
           hc.setAttribute('download',SC_EN?'scuola-contattati-lesson.ics':'lezione-scuola-contattati.ics');
           hc.parentNode.hidden=false;
+          /* Dopo il tocco il link diventa il foglio di quel giorno e dice cosa fare
+             del file. Il promemoria della sera prima si nomina solo su iPhone, iPad e
+             Mac: Google Calendar, secondo più segnalazioni, lo perde, e lì si legge il
+             giorno. Il clic si ascolta sulla pagina perché ringrazia() copia questo
+             riquadro sotto il modulo. */
+          document.addEventListener('click',function(e){
+            var a=e.target.closest('.hp-calendario a'); if(!a||a.classList.contains('presa'))return;
+            var g=giorno(pross.d,pross.l), resta=/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&new Date()<new Date(cy,cm,cg-1,18);
+            var nota=resta?SC_T.seraPrima:SC_T.giornoOra.replace('{giorno}',g.charAt(0).toUpperCase()+g.slice(1)).replace('{ora}',oraInizio);
+            var prima=document.createElement('span'); prima.className='hc-prima'; while(a.firstChild)prima.appendChild(a.firstChild);
+            a.appendChild(prima);
+            a.insertAdjacentHTML('beforeend','<span class="hc-foglio" aria-hidden="true"><b>'+cg+'</b></span><span class="hc-detto" aria-hidden="true"><span>'+SC_T.apriFile+'</span><span>'+nota+'</span></span>');
+            var voce=document.createElement('span'); voce.className='hc-voce'; voce.setAttribute('role','status'); a.parentNode.appendChild(voce);
+            a.getBoundingClientRect();   /* il punto di partenza del movimento */
+            a.classList.add('presa');
+            setTimeout(function(){voce.textContent=SC_T.apriFileVoce+' '+nota+'.';},150);   /* la zona dev'essere già nella pagina, o non viene letta */
+          });
           /* Il giorno della lezione chi apre il sito è per strada: il pulsante
              porta alla mappa e al posto di «Aggiungi al calendario» c'è cosa
              portare e dove si parcheggia. */
@@ -1069,6 +1143,9 @@ document.addEventListener('DOMContentLoaded', function() {
         lez.querySelectorAll('.hp-partecipa,.hp-altri').forEach(function(e){e.remove();});
         var nota=document.createElement('p'); nota.className='fg-porta'; nota.textContent=SC_T.grazieTuo;
         lez.insertBefore(nota,lez.querySelector('.hp-calendario'));
+        /* se la data era già stata presa dalla prima schermata, qui il link riparte com'era */
+        var presa=lez.querySelector('.presa');
+        if(presa){presa.classList.remove('presa'); presa.innerHTML=presa.querySelector('.hc-prima').innerHTML; presa.parentNode.lastChild.remove();}
         [lez].concat([].slice.call(lez.querySelectorAll('[id]'))).forEach(function(e){e.removeAttribute('id');});
         box.appendChild(lez);
       }

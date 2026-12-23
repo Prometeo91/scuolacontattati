@@ -929,6 +929,11 @@ document.addEventListener('DOMContentLoaded',function(){
       var t=li.querySelector('.sp-lez-titolo');
       apri(trova(anno,n),{box:li, titolo:t, fuoco:li.querySelector('.sp-det a'), x:trova(anno,n)});
     },
+    /* la lezione di oggi, dalla prima schermata: il titolo è lo stesso e vola anche da lì */
+    dallaPrima:function(anno,n,link){
+      var hp=document.getElementById('hero-prossima');
+      apri(trova(anno,n),{box:hp, titolo:hp.querySelector('.hp-data'), fuoco:link, x:trova(anno,n)});
+    },
     dalFilo:function(){return rientro||dalFilo();}   /* lo chiede RITORNO in app.js */
   };
   if(sulFilo())scrivi('replaceState',spinta(),location.hash);   /* ricaricando, il filo non si riapre */

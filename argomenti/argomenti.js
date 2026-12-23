@@ -11,7 +11,7 @@
     voci:function(n){return n+' topics';},
     trovati:function(n,q){return n===1?'1 topic for «'+q+'»':n+' topics for «'+q+'»';},
     anni:function(n){return n===7?', in\u00a0all\u00a07\u00a0years':n===1?', in\u00a0one\u00a0year\u00a0only':', in\u00a0'+n+'\u00a0years\u00a0out\u00a0of\u00a07';}, nAnni:function(n){return n+' years';},
-    nessuno:function(q){return 'No topic contains «'+q+'».';},
+    nessuno:function(q){return 'No topic contains «'+q+'».';}, forse:'Did you mean ', o:' or ',
     inProgramma:'upcoming', anche:'Also mentioned in the description of these lessons',
     mesi:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
     home:'../index.html'
@@ -20,7 +20,7 @@
     voci:function(n){return n+' argomenti';},
     trovati:function(n,q){return n===1?'1 argomento per «'+q+'»':n+' argomenti per «'+q+'»';},
     anni:function(n){return n===7?', in tutti e\u00a07\u00a0gli\u00a0anni':n===1?', in\u00a0un\u00a0anno\u00a0solo':', in\u00a0'+n+'\u00a0anni\u00a0su\u00a07';}, nAnni:function(n){return n+' anni';},
-    nessuno:function(q){return 'Nessun tema contiene «'+q+'».';},
+    nessuno:function(q){return 'Nessun tema contiene «'+q+'».';}, forse:'Forse cercavi ', o:' o ',
     inProgramma:'in programma', anche:'Se ne parla anche nella descrizione di queste lezioni',
     mesi:['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],
     home:'../index.html'
@@ -97,6 +97,31 @@
       out+=esc(t[i]);
     }
     return out+(dentro?'</mark>':'');
+  }
+
+  /* Parole scritte male: quando nessun tema e nessuna descrizione contiene la ricerca,
+     si propongono al massimo due parole dell'indice a una o due lettere di distanza
+     («gurdgieff»: Gurdjieff). La parola proposta trova sempre almeno un tema. */
+  var dizionario={};
+  elenco.forEach(function(v){v.t.split(/[^A-Za-zÀ-ÿ]+/).forEach(function(w){var p=piano(w);if(p.length>3&&!(p in dizionario))dizionario[p]=w;});});
+  /* distanza fra ciò che si è scritto e la parola, o il suo inizio se si sta ancora scrivendo */
+  function distanza(a,b){
+    var r=[],i,j,su,t; for(j=0;j<=b.length;j++)r[j]=j;
+    for(i=1;i<=a.length;i++){su=r[0];r[0]=i;for(j=1;j<=b.length;j++){t=r[j];r[j]=Math.min(r[j]+1,r[j-1]+1,su+(a[i-1]===b[j-1]?0:1));su=t;}}
+    return {tutta:r[b.length],inizio:Math.min.apply(null,r)};
+  }
+  function vicineA(w){
+    if(w.length<4)return [];
+    var max=w.length<6?1:2, c=Object.keys(dizionario).map(function(p){var d=distanza(w,p);return {p:p,i:d.inizio,t:d.tutta,s:p[0]===w[0]?0:1};}).filter(function(x){return x.i<=1||x.t<=max&&!x.s;});  /* due lettere sbagliate solo se la parola è finita e l'iniziale è giusta: «parking» proponeva «Making» */
+    c.sort(function(a,b){return a.i-b.i||a.t-b.t||a.s-b.s;});
+    return c.filter(function(x){return x.i===c[0].i&&x.t<=c[0].t+1;}).slice(0,2).map(function(x){return x.p;});
+  }
+  /* le lettere che cambiano: quelle fuori dalla sequenza comune più lunga */
+  function segnate(a,b){
+    var m=[],i,j,buone={}; for(i=0;i<=a.length;i++){m[i]=[];for(j=0;j<=b.length;j++)m[i][j]=i&&j?(a[i-1]===b[j-1]?m[i-1][j-1]+1:Math.max(m[i-1][j],m[i][j-1])):0;}
+    for(i=a.length,j=b.length;i&&j;){if(a[i-1]===b[j-1]){buones(j-1);i--;j--;}else if(m[i-1][j]>=m[i][j-1])i--;else j--;}
+    function buones(k){buone[k]=1;}
+    return dizionario[b].split('').map(function(x,k){return buone[k]?esc(x):'<b>'+esc(x)+'</b>';}).join('');
   }
 
   var lista=document.getElementById('arg-lista'), lettere=document.getElementById('arg-lettere');
@@ -179,6 +204,7 @@
 
     conto.textContent=parole.length?(trovate.length?T.trovati(trovate.length,intera(testo))+(anniDi(parole)?T.anni(anniDi(parole)):''):T.nessuno(intera(testo))):T.voci(elenco.length);
 
+    var vicine=[];
     /* Lezioni che ne parlano nella descrizione o nel titolo, senza averlo
        fra i temi: un secondo elenco, più breve */
     descBox.innerHTML=''; descBox.hidden=true;
@@ -194,6 +220,20 @@
         var u=document.createElement('ul'); u.className='arg-voci';
         altre.forEach(function(x){ var li=document.createElement('li'); li.appendChild(rimando(x)); u.appendChild(li); });
         descBox.appendChild(h); descBox.appendChild(u); descBox.hidden=false;
+      }
+      if(!trovate.length&&!altre.length){
+        var storte=parole.filter(function(w){return !elenco.some(function(v){return contiene(v.p,w);});});
+        if(storte.length===1)vicine=vicineA(storte[0]).map(function(p){return {p:p,frase:parole.map(function(w){return w===storte[0]?p:w;})};}).filter(function(x){return elenco.some(function(v){return tutte(v.p,x.frase);});});
+        if(vicine.length){
+          conto.appendChild(document.createTextNode(' '+T.forse));
+          vicine.forEach(function(x,i){
+            if(i)conto.appendChild(document.createTextNode(T.o));
+            var b=document.createElement('button'); b.type='button'; b.innerHTML=segnate(storte[0],x.p); b.setAttribute('aria-label',dizionario[x.p]);
+            b.addEventListener('click',function(){q.value=x.frase.join(' '); aggiorna(); (scheda.querySelector('button:not(:disabled)')||togli).focus({preventScroll:true});});  /* non il campo: sul telefono riaprirebbe la tastiera sopra la spirale */
+            conto.appendChild(b);
+          });
+          conto.appendChild(document.createTextNode('?'));
+        }
       }
     }
   }
@@ -243,6 +283,6 @@
   if(window.SC_LINGUA)indirizzo();
   q.addEventListener('input',function(){clearTimeout(timer); timer=setTimeout(aggiorna,120);});
   /* Invio chiude la tastiera del telefono: sotto c'è la spirale */
-  q.addEventListener('keydown',function(e){if(e.key==='Enter'&&matchMedia('(pointer: coarse)').matches)q.blur();});
+  q.addEventListener('keydown',function(e){if(e.key==='Enter'&&conto.querySelector('button')){conto.querySelector('button').click();return;} if(e.key==='Enter'&&matchMedia('(pointer: coarse)').matches)q.blur();});
   togli.addEventListener('click',function(){q.value=''; aggiorna(); q.focus();});
 })();

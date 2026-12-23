@@ -633,6 +633,22 @@ programma. **Il pulsante pieno deve stare nella prima schermata**:
   link, a 360×640, 360×740 e 393×727 coprivano la fine di «scrivici»); il banner dei cookie sta in alto, sotto la
   barra, per non coprirli alla prima visita.
 
+**Finita la lezione** (dalle 13:30 a mezzanotte, classe `.finita` su
+`#hero-prossima`) il riquadro tiene quella di oggi: titolo al posto della data,
+«5° Anno, lezione 2 di 3», le lezioni dell'anno su un tratto di spirale
+(`.hp-tappe`) e il pulsante pieno «Rileggi i 19 temi». I punti sono pieni per le
+lezioni fatte e vuoti per le prossime, quello di oggi ha l'anello; il colore è
+`--text` nel chiaro e `--oro` nello scuro. Il disegno è fermo. Fino a quattro lezioni
+la data sta su una riga, da cinque in su il mese va sotto il giorno. Va misurato
+anche con un titolo di tre righe («Il Cambiamento — Superare le resistenze
+attraverso l'Enneagramma»): col telefono in orizzontale scende per questo a 26px.
+
+**La data presa** (`.presa` sul link «Aggiungi al calendario»): al tocco il link
+diventa il foglio di quel giorno (`.hc-foglio`, 34×36px) con due righe accanto,
+dentro gli stessi 44px, così sotto non si sposta niente. Il foglio ha il colore
+del link. Nel riquadro di ringraziamento la colonna è più stretta e la seconda
+riga può andare a capo.
+
 Ogni modifica alla hero va rimisurata a 360×640, 375×667, 390×844, 844×390,
 768×1024, 1024×768 e 1440×900: a tutte queste misure il pulsante pieno è
 dentro la prima schermata (novembre 2026).
