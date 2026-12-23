@@ -2,12 +2,12 @@
    colore scritto qui. */
 
 /* le sezioni si alternano fra il fondo pagina e la fascia, come nel resto del sito */
-section#racconto, section#figura, section#test { background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
+section#direzioni, section#figura, section#test { background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
 /* quasi tutto testo e link interni: niente altezze stimate (vedi libro.css) */
 main > section:not(#chi-siamo):not(:only-of-type) { content-visibility: visible; }
 
 .en-origine { margin-bottom: 0.4rem; }
-.en-firma { margin-bottom: 1.75rem; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+.en-firma { margin-bottom: 1.5rem; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
 
 /* ── La figura da toccare ──
    Riquadro in oro pieno, come la spirale della home. I numeri sono radio con la
@@ -15,14 +15,20 @@ main > section:not(#chi-siamo):not(:only-of-type) { content-visibility: visible;
    mancano solo i percorsi, che li disegna enneagramma.js. */
 .en-mappa { display: grid; margin: 0 calc(50% - 50vw); padding: 1.5rem 0 1.25rem; background: var(--s0); color: var(--s-ink); }
 .en-invito { padding: 0 2rem; font: 500 var(--fs-voce)/1.3 var(--font-display); }
-.en-disegno { position: relative; width: min(100vw - 2.5rem, 400px); aspect-ratio: 1; margin: 0.5rem auto 0; }
+/* sul telefono figura e pulsanti stanno vicini: scegliendo il karma si deve vedere
+   il percorso che cambia, anche con le barre del browser aperte */
+.en-disegno { position: relative; width: min(100vw - 2.5rem, 400px); aspect-ratio: 1; margin: -0.25rem auto -1.5rem; }
 .en-disegno svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .en-base { fill: none; stroke: rgba(var(--s-ink-rgb), 0.34); stroke-width: 1.4; stroke-linejoin: round; }
 .en-via line, .en-via path { fill: none; stroke: var(--s-ink); stroke-linecap: round; stroke-linejoin: round; }
 .en-passo { fill: var(--s-ink); }
 .en-numeri { position: absolute; inset: 0; margin: 0; padding: 0; border: 0; }
 .en-numeri legend, .en-numeri input, .en-nascosto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.en-numeri label { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; border: 1.5px solid rgba(var(--s-ink-rgb), 0.55); border-radius: 50%; background: var(--s0); font: 600 23px/1 var(--font-display); font-variant-numeric: lining-nums; cursor: pointer; transition: background var(--t-base), color var(--t-base), border-color var(--t-base), box-shadow var(--t-base), transform var(--t-press); -webkit-tap-highlight-color: transparent; }
+/* il pulsante nascosto sta sotto il suo numero: toccandolo il browser lo porta in
+   vista, e nell'angolo della figura faceva saltare la pagina di 560px */
+.en-numeri > span { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+.en-numeri input { left: 21px; top: 21px; margin: 0; }
+.en-numeri label { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border: 1.5px solid rgba(var(--s-ink-rgb), 0.55); border-radius: 50%; background: var(--s0); font: 600 23px/1 var(--font-display); font-variant-numeric: lining-nums; cursor: pointer; transition: background var(--t-base), color var(--t-base), border-color var(--t-base), box-shadow var(--t-base), transform var(--t-press); -webkit-tap-highlight-color: transparent; }
 .en-numeri label:active { transform: scale(0.94); }
 @media (hover: hover) { .en-numeri label:hover { border-color: var(--s-ink); } }
 .en-numeri label.meta { border-color: var(--s-ink); box-shadow: 0 0 0 1.5px var(--s-ink); }
@@ -31,63 +37,72 @@ main > section:not(#chi-siamo):not(:only-of-type) { content-visibility: visible;
 
 /* le nove schede stanno una sull'altra: il riquadro è alto quanto la più lunga
    e scegliendo un numero la pagina sotto non si sposta */
-.en-schede { display: grid; padding: 1.25rem 2rem 0; }
+.en-schede { display: grid; padding: 1rem 2rem 0; }
 .en-scheda { grid-area: 1 / 1; visibility: hidden; }
 .en-mappa:has(#n-1:checked) .en-scheda:nth-child(1), .en-mappa:has(#n-2:checked) .en-scheda:nth-child(2), .en-mappa:has(#n-3:checked) .en-scheda:nth-child(3),
 .en-mappa:has(#n-4:checked) .en-scheda:nth-child(4), .en-mappa:has(#n-5:checked) .en-scheda:nth-child(5), .en-mappa:has(#n-6:checked) .en-scheda:nth-child(6),
 .en-mappa:has(#n-7:checked) .en-scheda:nth-child(7), .en-mappa:has(#n-8:checked) .en-scheda:nth-child(8), .en-mappa:has(#n-9:checked) .en-scheda:nth-child(9) { visibility: visible; }
 .en-nome { font: 600 clamp(27px, 7.4vw, 32px)/1.12 var(--font-display); text-wrap: balance; }
-.en-dati { margin: 0.5rem 0 0.9rem; font-size: 16px; line-height: 1.5; }
+.en-dati { margin: 0; padding: 0.8rem 0 0.4rem; border-top: 1px solid rgba(var(--s-ink-rgb), 0.28); font-size: 16px; line-height: 1.5; }
 .en-dati div { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); }
 .en-dati dt { color: var(--oro-nota); } .en-dati dd { margin: 0; font-weight: 500; }
-.en-vie { display: grid; }
-.en-vie button { display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: 0.75rem; width: 100%; min-height: 44px; padding: 0.75rem 0; border: 0; border-top: 1px solid rgba(var(--s-ink-rgb), 0.28); background: none; color: inherit; font: 400 16px/1.5 var(--font-sans); text-align: left; cursor: pointer; }
+.en-vie { display: grid; margin-top: 0.6rem; }
+.en-vie button { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 0.9rem; width: 100%; padding: 0.7rem 0; border: 0; border-top: 1px solid rgba(var(--s-ink-rgb), 0.28); background: none; color: inherit; font: 400 16px/1.5 var(--font-sans); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .en-vie b { display: block; font: 600 var(--fs-voce)/1.25 var(--font-display); }
 .en-vie button span { grid-column: 2; }
-/* il segno accanto al nome è lo stesso della figura: linea intera per il dharma,
-   spezzata per il karma. Pieno quando quel percorso è disegnato */
-.en-vie svg { grid-row: 1 / span 2; width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; opacity: 0.45; transition: opacity var(--t-base); }
-.en-vie [aria-pressed="true"] svg { opacity: 1; stroke-width: 3.2; }
-.en-vie [aria-pressed="true"] b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+/* il segno è lo stesso della figura, linea intera per il dharma e spezzata per il
+   karma, in un cerchio come i numeri: vuoto si può toccare, pieno è quello scelto */
+.en-vie svg { grid-row: 1 / span 2; width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-linecap: round; transition: transform var(--t-press); }
+.en-vie circle { stroke-width: 1.5; stroke-opacity: 0.55; transition: fill var(--t-base); }
+.en-vie path { stroke-width: 3; transition: stroke var(--t-base); }
+.en-vie [aria-pressed="true"] circle { fill: var(--s-ink); stroke-opacity: 1; }
+.en-vie [aria-pressed="true"] path { stroke: var(--s0); }
+.en-vie button:active svg { transform: scale(0.94); }
+@media (hover: hover) { .en-vie button:hover circle { stroke-opacity: 1; } }
 @media (hover: hover) { .en-vie button:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; } }
 .en-mappa :is(button, a):focus-visible { outline: 2px solid var(--s-ink); outline-offset: 2px; border-radius: var(--radius-xs); }
 .en-leggi { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-size: 16px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 .en-mappa ::selection { background: var(--s-ink); color: var(--s0); }
-@media (max-width: 768px) { .en-schede { padding-right: 3.5rem; } }  /* i pulsanti fissi stanno sul bordo destro */
+@media (max-width: 768px) { .en-schede { padding-right: 4.5rem; } }  /* i pulsanti fissi stanno sul bordo destro */
 @media (min-width: 900px) {
   .en-mappa { grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); grid-template-rows: auto 1fr; margin-inline: 0; padding: 1.75rem 0 1.5rem; border-radius: var(--radius-lg); }
-  .en-disegno { grid-row: 1 / span 2; width: 23.5rem; margin: 0.25rem auto; align-self: center; }
+  .en-disegno { grid-row: 1 / span 2; width: 25rem; margin: 0.25rem auto; align-self: center; }
   .en-invito { grid-column: 2; grid-row: 1; padding: 0 2rem 0 0.5rem; }
   .en-schede { grid-column: 2; padding: 0.9rem 2rem 0 0.5rem; }
 }
 
-/* ── Il racconto ── nove tentativi, uno dopo l'altro: il filo che unisce i numeri
-   dice che è una storia sola */
-.en-racconto { list-style: none; margin: 2.25rem 0 0; padding: 0; }
-.en-racconto li { position: relative; padding-bottom: 2.75rem; }
-.en-racconto li:last-child { padding-bottom: 0; }
-.en-racconto h3 { display: grid; grid-template-columns: 3rem minmax(0, 1fr); align-items: center; min-height: 3rem; font: 500 var(--fs-blocco)/1.15 var(--font-display); color: var(--text); text-wrap: balance; }
-.en-racconto h3 b { font: 500 46px/1 var(--font-display); font-variant-numeric: lining-nums; color: var(--oro-segno); }
-.en-racconto .en-voce { margin: 0.5rem 0 0.8rem; font: italic 400 clamp(22px, 5.8vw, 27px)/1.32 var(--font-display); color: var(--text); text-wrap: balance; }
+/* ── Karma e dharma ── le stesse due linee della figura, qui in salita e in discesa:
+   la sfera cade e la linea si rompe, oppure arriva in cima intera */
+.en-due { display: grid; gap: 2.5rem; margin-top: 0.5rem; }
+.en-due svg { display: block; width: 100%; max-width: 420px; height: auto; margin-bottom: 1rem; fill: none; stroke: var(--oro-segno); stroke-width: 3.4; stroke-linecap: round; overflow: visible; }
+.en-due circle { fill: var(--oro-segno); stroke: none; }
+.en-due h3 { margin: 0 0 0.5rem; font: 500 var(--fs-blocco)/1.2 var(--font-display); color: var(--text); }
+.en-montagna { margin: var(--blocco) 0 1rem; font: italic 400 clamp(25px, 3.4vw, 32px)/1.28 var(--font-display); color: var(--text); text-wrap: balance; }
+@media (min-width: 760px) { .en-due { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+
+/* ── Il racconto ── accanto a ogni numero la strada fatta fin lì sul cerchio: si
+   scende dall'Eden fino al 4, dal 5 si risale, e al 9 il giro è chiuso */
+#racconto .section-sub { margin-bottom: 1rem; }
+.en-racconto { list-style: none; margin: var(--blocco) 0 0; padding: 0; }
+.en-racconto li { position: relative; }
+.en-racconto li + li { margin-top: 3.5rem; }
+.en-dove { position: absolute; top: 0; right: -6px; width: 76px; height: 76px; fill: none; stroke: var(--border-hover); stroke-width: 1.3; stroke-linejoin: round; overflow: visible; }
+.en-dove .ora { stroke: var(--oro-segno); stroke-width: 4; }
+.en-dove .punto { fill: var(--oro-segno); stroke: none; }
+.en-racconto h3 { display: flex; align-items: center; gap: 0.9rem; min-height: 76px; padding-right: 92px; font: 600 var(--fs-titolo)/1.2 var(--font-display); color: var(--text); text-wrap: balance; }
+.en-racconto h3 b { flex: none; min-width: 0.5em; font: 500 60px/1 var(--font-display); font-variant-numeric: lining-nums; color: var(--oro-segno); }
+.en-racconto .en-voce { margin: 0.6rem 0 1rem; font: italic 400 clamp(25px, 6.6vw, 32px)/1.26 var(--font-display); color: var(--text); text-wrap: balance; }
 .en-racconto .body-text + .body-text { margin-top: 0.8rem; }
 .en-racconto strong { color: var(--text); }
 .en-torna { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.4rem; font-size: 16px; font-weight: 500; color: var(--gold-light); text-decoration: underline; text-decoration-color: var(--border-hover); text-underline-offset: 5px; }
 .en-torna:hover { text-decoration-color: currentColor; }
-@media (min-width: 700px) {
-  .en-racconto li { padding-left: 5.5rem; }
-  .en-racconto h3 { display: block; min-height: 0; }
-  .en-racconto h3 b { position: absolute; left: 0; top: -0.16em; width: 3.25rem; font-size: 60px; text-align: center; }
-  .en-racconto li:not(:last-child)::before { content: ''; position: absolute; left: 1.6rem; top: 4.1rem; bottom: 0.9rem; width: 1px; background: var(--border-hover); }
+@media (min-width: 760px) {
+  .en-racconto li { padding-left: 11rem; }
+  .en-racconto li + li { margin-top: 4.5rem; }
+  .en-dove { right: auto; left: -10px; top: 0; width: 132px; height: 132px; }
+  .en-racconto h3 { min-height: 0; padding-right: 0; }
+  .en-racconto h3 b { font-size: 68px; }
 }
-
-/* ── Karma e dharma ── */
-.en-due { display: grid; gap: 2.25rem; }
-.en-due h3 { display: flex; align-items: center; gap: 0.8rem; margin: 0 0 0.6rem; font: 500 var(--fs-blocco)/1.2 var(--font-display); color: var(--text); }
-.en-due h3 svg { flex: none; width: 44px; height: 24px; fill: none; stroke: var(--oro-segno); stroke-width: 3; stroke-linecap: round; }
-.en-due .en-giro { margin-top: 1rem; font: 500 var(--fs-voce)/1.6 var(--font-display); font-variant-numeric: lining-nums; color: var(--text); }
-.en-montagna { margin-top: 2.25rem; font: italic 400 clamp(23px, 3vw, 28px)/1.32 var(--font-display); color: var(--text); text-wrap: balance; }
-.en-montagna + p { margin-top: 1rem; }
-@media (min-width: 760px) { .en-due { grid-template-columns: 1fr 1fr; gap: 3rem; } }
 
 /* ── Com'è fatta la figura ── le tre geometrie si aggiungono una all'altra */
 .en-strati { list-style: none; margin: 0; padding: 0; }
@@ -105,5 +120,5 @@ main > section:not(#chi-siamo):not(:only-of-type) { content-visibility: visible;
 .en-domande .faq-list { margin-top: 1.5rem; }
 .en-domande ul { margin: 0.8rem 0; padding: 0; list-style: none; }
 .en-domande li + li { margin-top: 0.5rem; }
-.en-nota { margin-top: 1rem; font-size: 14px; line-height: 1.55; color: var(--text-muted); }
+.en-nota { margin-top: 0.9rem; font-size: 14px; line-height: 1.55; color: var(--text-muted); }
 @media (min-width: 900px) { .en-domande .faq-answer li { font-size: 19px; } }
