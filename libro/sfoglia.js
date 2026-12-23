@@ -258,8 +258,8 @@
 
   function etichetta(){
     var g=una?PG[cur]:(PG[2*cur]||PG[2*cur-1]), h=una?null:PG[2*cur-1], c=(g&&g.cap)||(h&&h.cap);
-    segna(); fin.setAttribute('data-k',cur); dove.textContent=c?c.nome:cur===0?T.trascina:cur>=n-1?L.dove.titolo:T.indice;
-    var qui=cur===foglioDi(IND); if(qui&&document.activeElement===q('indice'))fin.focus({preventScroll:true}); q('indice').hidden=qui;
+    segna(); fin.setAttribute('data-k',cur); var qui=cur===foglioDi(IND);
+    dove.textContent=c?c.nome:qui?T.indice:cur<foglioDi(IND)?T.trascina:cur>=(una?n:n-1)?L.dove.titolo:''; if(qui&&document.activeElement===q('indice'))fin.focus({preventScroll:true}); q('indice').hidden=qui;
     q('prec').disabled=cur===0; q('succ').disabled=cur===n;
   }
   /* sfoglia fino a k: più fogli partono uno dopo l'altro, come facendoli scorrere col pollice */
