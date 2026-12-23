@@ -87,10 +87,9 @@ h1 + .book-subtitle-editorial { font-size: var(--fs-citazione); margin-bottom: 0
 .dinamiche summary { display: grid; grid-template-columns: 2.1rem minmax(0,1fr) 14px; align-items: baseline; min-height: 48px; padding: 0.7rem 0; cursor: pointer; list-style: none; font: 500 var(--fs-voce)/1.2 var(--font-display); color: var(--gold-light); -webkit-tap-highlight-color: transparent; }
 .dinamiche summary::-webkit-details-marker { display: none; }
 .dinamiche summary::after { content: '▾'; text-align: center; font: 14px/1 var(--font-sans); color: var(--text-muted); transition: transform var(--t-move); }
-.dinamiche details[open] summary::after { transform: rotate(180deg); }
+.dinamiche details[open]:not(.chiude) summary::after { transform: rotate(180deg); }
 .dinamiche b { font-weight: 500; font-variant-numeric: lining-nums tabular-nums; color: var(--text-muted); }
-.dinamiche details p { padding: 0 0 1rem 2.1rem; font-size: 16px; line-height: 1.65; color: var(--text-reading); transition: opacity var(--t-move), transform var(--t-move); }
-@starting-style { .dinamiche details[open] p { opacity: 0; transform: translateY(-4px); } }
+.dinamiche details p { padding: 0 0 1rem 2.1rem; font-size: 16px; line-height: 1.65; color: var(--text-reading); }
 
 /* le 6 leggi: le ultime due hanno il disegno delle slide */
 .leggi { list-style: none; counter-reset: legge; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2.25rem 2.5rem; margin: 1.75rem 0 0; padding: 0; }

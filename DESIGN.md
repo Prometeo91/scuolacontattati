@@ -698,11 +698,34 @@ I timing stanno in variabili, che sono la voce cinetica del sito:
 
 Le durate non si scrivono a mano: si usa una di queste variabili.
 
-Si muove solo ciò che risponde a un gesto: tendina «Test», locandine e
-risposte delle FAQ entrano in 180-200ms con `@starting-style`, i pulsanti
-reagiscono alla pressione. Non c'è movimento che parte da solo: la
+Si muove solo ciò che risponde a un gesto: tendina «Test» e locandine
+entrano in 180-200ms con `@starting-style`, i pulsanti reagiscono alla
+pressione. Non c'è movimento che parte da solo: la
 dissolvenza d'ingresso dei blocchi (`.sr`) e lo sfondo che si muoveva
 (`sfondo-respira`) sono stati tolti nel novembre 2026, e non vanno rimessi.
+
+**Aprire e chiudere** (`fisarmonica.js`, 23 dicembre 2026): «Leggi tutto», FAQ,
+anni del calendario, competenze dei conduttori, i 22 punti del libro e i tre
+elenchi con «Mostra tutto» si muovono allo stesso modo. Ciò che si apre si
+srotola dal punto toccato e spinge giù il resto; ciò che si chiude ci rientra.
+
+- Il comando toccato resta fermo sotto il dito. Se sta sotto l'elenco («Mostra
+  meno») sono le righe sopra a scendere al loro posto.
+- Aprire dura da 240 a 460ms secondo quanto spazio c'è da coprire sullo schermo,
+  chiudere tre quarti di quel tempo, «Mostra meno» 380ms; curva `--ease-out`.
+  Sono calcolate dalla distanza, e per questo non sono variabili.
+- Ritoccando a metà strada si torna indietro da lì; toccando altrove la pagina
+  è subito finita.
+- **Solo nel calendario** l'apertura è più lenta, da 380 a 640ms: il filo scende
+  lungo le lezioni e accende i segni uno dopo l'altro, e l'oro riempie da
+  sinistra la riga della prossima lezione. Le altre aperture non hanno niente
+  del genere, e non va aggiunto.
+- Scritta, freccia e `aria-expanded` cambiano al tocco, non alla fine.
+- Il più degli anni diventa meno coricando il tratto verticale (`.pm-chev`).
+- Con «riduci movimento» il testo nuovo compare in dissolvenza (200ms) e la
+  chiusura è immediata, sempre col comando fermo.
+- L'altezza non si anima: la pagina si calcola una volta sola, poi si muovono
+  solo `translate` e `clip-path` di ciò che si vede.
 
 **Eccezione, solo nei test:** il risultato (`.scena` in `test/test.css`) si apre
 a tutto schermo nel colore dell'esito, con un'animazione di circa tre secondi
