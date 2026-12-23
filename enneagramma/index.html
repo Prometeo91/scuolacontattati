@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+
+  <!-- Google Analytics (GA4) — caricato solo dopo consenso (GDPR / ePrivacy) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    // Consent Mode v2 — default: tutto negato finché l'utente non sceglie
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
+    (function(){
+      var c = null;
+      try{ c = localStorage.getItem('sc-cookie'); }catch(e){}
+      if(c === 'accept'){
+        gtag('consent', 'update', { 'analytics_storage': 'granted' });
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-2NTMVVV5GB';
+        document.head.appendChild(s);
+        gtag('config', 'G-2NTMVVV5GB', { 'allow_google_signals': false, 'allow_ad_personalization_signals': false });
+      }
+    })();
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="robots" content="noindex"/>
+  <meta name="author" content="Scuola ContattaTi"/>
+  <meta name="format-detection" content="telephone=no"/>
+  <meta name="google-site-verification" content="TZUtM4nDXrj2tNXWp7Hp1FRAtMOhQDTUHlKgJvn57mw"/>
+
+  <!-- Font preload (only above-the-fold critical weights) -->
+  <link rel="preload" href="../fonts/eb-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/eb-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png"/>
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png"/>
+  <link rel="shortcut icon" href="../favicon.ico"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png"/>
+  <link rel="manifest" href="../site.webmanifest"/>
+  <meta name="theme-color" content="#0d0b1a" id="metaThemeColor"/>
+  <!-- Anti-flash: applica il tema salvato prima del render -->
+  <script>
+    (function(){
+      var t=null;try{t=localStorage.getItem('sctema2')}catch(e){}
+      if(t!=='dark'){
+        document.documentElement.setAttribute('data-theme','light');
+        var m=document.getElementById('metaThemeColor');
+        if(m)m.content='#f8f2e6';
+      }
+      /* Chi arriva con un #ancora (es. /#calendario, /#anno-3) deve atterrare
+         nel punto giusto: le sezioni lontane si disegnano tutte da subito,
+         altrimenti la destinazione si calcola su altezze stimate. */
+      if(location.hash)document.documentElement.classList.add('cv-off');
+    })();
+  </script>
+  <meta name="color-scheme" content="dark light"/>
+  <link rel="canonical" href="https://scuolacontattati.com/enneagramma/"/>
+  <title>L’Enneagramma: i nove enneatipi, karma e dharma · Scuola ContattaTi</title>
+  <meta name="description" content="Che cos’è l’Enneagramma, spiegato con le parole di Anna Carla Digregorio: i nove enneatipi raccontati uno dopo l’altro, le due direzioni di ogni numero e com’è fatta la figura."/>
+  <meta property="og:title" content="L’Enneagramma: i nove enneatipi, karma e dharma · Scuola ContattaTi"/>
+  <meta property="og:description" content="Che cos’è l’Enneagramma, spiegato con le parole di Anna Carla Digregorio: i nove enneatipi raccontati uno dopo l’altro, le due direzioni di ogni numero e com’è fatta la figura."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Scuola ContattaTi"/>
+  <meta property="og:url" content="https://scuolacontattati.com/enneagramma/"/>
+  <meta property="og:locale" content="it_IT"/>
+  <meta property="og:image" content="https://scuolacontattati.com/og-image.jpg?v=2"/>
+  <meta property="og:image:width" content="1600"/>
+  <meta property="og:image:height" content="840"/>
+  <meta property="og:image:alt" content="Scuola di Consapevolezza ed Alchimia · Conduttori: Anna Carla Digregorio &amp; Nicolaos Anifantis. Γνῶθι Σεαυτόν · Conosci Te Stesso."/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="L’Enneagramma: i nove enneatipi, karma e dharma · Scuola ContattaTi"/>
+  <meta name="twitter:description" content="Che cos’è l’Enneagramma, spiegato con le parole di Anna Carla Digregorio: i nove enneatipi raccontati uno dopo l’altro, le due direzioni di ogni numero e com’è fatta la figura."/>
+  <meta name="twitter:image" content="https://scuolacontattati.com/og-image.jpg?v=2"/>
+
+ <!-- TYPOGRAPHY — EB Garamond (serif display) + Inter (sans body) — self-hosted, zero dipendenze esterne -->
+  <script src="../passaggio.js?v=e07fdc5b"></script>
+  <script src="../tramonto.js?v=9616267c" defer></script>
+  <link rel="stylesheet" href="../style.css?v=eba9a59a"/>
+  <link rel="stylesheet" href="enneagramma.css?v=135143bb"/>
+
+</head>
+<body id="top">
+
+<a class="skip-link" href="#enneagramma">Vai al contenuto</a>
+<nav class="barra" aria-label="Menu principale">
+  <a class="nav-logo" href="../index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l1.9 6.7 6.8-1.7-4.9 5 4.9 5-6.8-1.7L10 20l-1.9-6.7L1.3 15l4.9-5-4.9-5 6.8 1.7z"/></svg>Scuola ContattaTi</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel"><span>Menu</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><line x1="2" y1="6.5" x2="18" y2="6.5"/><line x1="2" y1="13.5" x2="18" y2="13.5"/></svg></button>
+  <div class="nav-panel" id="nav-panel">
+    <div class="nav-links">
+      <a href="../index.html#chi-siamo">Chi siamo</a>
+      <a href="../index.html#insegnamenti">Insegnamenti</a>
+      <a href="../index.html#conduttori">Conduttori</a>
+      <a href="../index.html#galleria">Eventi</a>
+      <a href="../index.html#calendario">Calendario</a>
+      <a href="../libro/">Libro</a>
+      <a href="../index.html#faq">FAQ</a>
+      <a href="../index.html#contatti">Contatti</a>
+      <details class="nav-drop">
+        <summary>Test <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 3.2 5 6.8l3.5-3.6"/></svg></summary>
+        <div class="nav-drop-menu">
+          <a href="../test/quattro-elementi/">Quattro Elementi</a>
+          <a href="../test/temperamento/">Temperamento</a>
+          <a href="../test/enneagramma/">Enneatipo</a>
+          <a href="../test/enneagramma-mappa/">Mappa individuale dell’Enneagramma</a>
+          <a href="../test/sette-raggi/">Sette Raggi</a>
+        </div>
+      </details>
+    </div>
+    <div class="nav-tools">
+      <a href="https://portale.scuolacontattati.com" target="_blank" rel="noopener" class="btn-portale"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 28V10a10 10 0 0 1 20 0v18"/><path d="M6 28h20"/><rect x="13" y="16" width="6" height="12" rx="3"/></svg> Portale Allievi</a>
+      <span class="lang-pill" role="group" aria-label="Lingua"><a href="#" class="lang-active" aria-current="page">IT</a><a href="../en/" onclick="try{localStorage.setItem('sc-lang','en')}catch(e){}">EN</a></span>
+      <button class="theme-toggle" id="themeToggle" type="button" title="Cambia tema"><svg class="verso-chiaro" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4"/></svg><span class="lbl verso-chiaro">Tema chiaro</span><svg class="verso-scuro" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="translate(1.1 -1)" d="M14.3 13.5A6.5 6.5 0 0 1 6.5 5.7 6.5 6.5 0 1 0 14.3 13.5z"/></svg><span class="lbl verso-scuro">Tema scuro</span></button>
+    </div>
+  </div>
+  <span class="nav-filo" aria-hidden="true"></span>
+</nav>
+
+<!-- Banner dei cookie: subito dopo la barra, per chi usa la tastiera -->
+<div id="cookie-banner" class="cookie-banner" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-desc" hidden>
+  <p id="cookie-title" class="cookie-banner-title">Privacy &amp; cookie</p>
+  <p id="cookie-desc">Con il tuo consenso usiamo <strong>Google Analytics</strong> per sapere quali pagine vengono lette; il sito funziona anche se rifiuti. <a href="../privacy.html">Informativa</a>.</p>
+  <div class="cookie-actions">
+    <button type="button" id="cookieReject" class="cookie-btn">Rifiuta</button>
+    <button type="button" id="cookieAccept" class="cookie-btn">Accetto</button>
+  </div>
+</div>
+
+<main>
+<section id="enneagramma">
+  <h1 class="section-title">L’Enneagramma</h1>
+  <p class="section-sub en-origine">«Un insegnamento che risale alla Mesopotamia, 5.000 anni fa, e che nell’arco di questi 5.000 anni si è ampliato fino a poter dare una visione d’insieme del macrocosmo e del microcosmo.»</p>
+  <p class="en-firma">Le parole di questa pagina sono di Anna Carla Digregorio, da un incontro con i giovani.</p>
+
+  <!-- La figura: scegliendo un numero, enneagramma.js disegna il suo percorso.
+       I testi delle due direzioni sono quelli della guida nel test dell'Enneatipo -->
+  <div class="en-mappa" id="mappa">
+    <p class="en-invito">Tocca un numero: la figura mostra le sue due direzioni.</p>
+    <div class="en-disegno">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <g class="en-base"><circle cx="200" cy="200" r="150"/><polygon points="200.0,50.0 329.9,275.0 70.1,275.0"/><polygon points="296.4,85.1 251.3,341.0 347.7,174.0 103.6,85.1 148.7,341.0 52.3,174.0"/></g>
+        <g class="en-via"></g>
+      </svg>
+      <fieldset class="en-numeri">
+        <legend>Scegli un enneatipo</legend>
+        <input type="radio" name="numero" id="n-1" value="1" checked><label for="n-1" style="--x:74.10;--y:21.27">1<span class="en-nascosto">, Il perfezionista</span></label>
+        <input type="radio" name="numero" id="n-2" value="2"><label for="n-2" style="--x:86.93;--y:43.49">2<span class="en-nascosto">, Il donatore</span></label>
+        <input type="radio" name="numero" id="n-3" value="3"><label for="n-3" style="--x:82.48;--y:68.75">3<span class="en-nascosto">, Il realizzatore</span></label>
+        <input type="radio" name="numero" id="n-4" value="4"><label for="n-4" style="--x:62.83;--y:85.24">4<span class="en-nascosto">, Il romantico tragico</span></label>
+        <input type="radio" name="numero" id="n-5" value="5"><label for="n-5" style="--x:37.17;--y:85.24">5<span class="en-nascosto">, L’osservatore</span></label>
+        <input type="radio" name="numero" id="n-6" value="6"><label for="n-6" style="--x:17.52;--y:68.75">6<span class="en-nascosto">, Lo scettico leale</span></label>
+        <input type="radio" name="numero" id="n-7" value="7"><label for="n-7" style="--x:13.07;--y:43.49">7<span class="en-nascosto">, L’edonista, il Peter Pan</span></label>
+        <input type="radio" name="numero" id="n-8" value="8"><label for="n-8" style="--x:25.90;--y:21.27">8<span class="en-nascosto">, Lo sfidante</span></label>
+        <input type="radio" name="numero" id="n-9" value="9"><label for="n-9" style="--x:50.00;--y:12.50">9<span class="en-nascosto">, L’armonizzatore</span></label>
+      </fieldset>
+    </div>
+    <div class="en-schede">
+      <div class="en-scheda">
+        <h2 class="en-nome">Il perfezionista</h2>
+        <dl class="en-dati"><div><dt>Vizio</dt><dd>Ira</dd></div><div><dt>Difficoltà</dt><dd>Tra dovere e piacere</dd></div></dl>
+        <div class="en-vie">
+          <button type="button" data-via="dharma" aria-pressed="true"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 21L23 5"/></svg><b>Dharma, verso il 7</b><span>Diventa spontaneo, flessibile, gioioso e capace di accettare l’imperfezione.</span></button>
+          <button type="button" data-via="karma" aria-pressed="false"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 5l7 5.6M14 13.8l3.2 2.6M20.6 19.1l.9.7"/></svg><b>Karma, verso il 4</b><span>Diventa umorale, incompreso, incline all’autocompatimento e all’auto-sabotaggio.</span></button>
+        </div>
+        <a class="en-leggi" href="#tipo-1">Leggi il racconto dell’1</a>
+      </div>
+      <div class="en-scheda">
+        <h2 class="en-nome">Il donatore</h2>
+        <dl class="en-dati"><div><dt>Vizio</dt><dd>Superbia</dd></div><div><dt>Difficoltà</dt><dd>Tra dare e ricevere</dd></div></dl>
+        <div class="en-vie">
+          <button type="button" data-via="dharma" aria-pressed="true"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 21L23 5"/></svg><b>Dharma, verso il 4</b><span>Sviluppa autoconsapevolezza, impara a prendersi cura di sé e diventa autentico nei propri sentimenti.</span></button>
+          <button type="button" data-via="karma" aria-pressed="false"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 5l7 5.6M14 13.8l3.2 2.6M20.6 19.1l.9.7"/></svg><b>Karma, verso l’8</b><span>Diventa aggressivo, pretenzioso, controllante e risentito per il mancato riconoscimento.</span></button>
+        </div>
+        <a class="en-leggi" href="#tipo-2">Leggi il racconto del 2</a>
+      </div>
+      <div class="en-scheda">
+        <h2 class="en-nome">Il realizzatore</h2>
+        <dl class="en-dati"><div><dt>Vizio</dt><dd>Vanità</dd></div><div><dt>Difficoltà</dt><dd>Tra vincere e perdere</dd></div></dl>
+        <div class="en-vie">
+          <button type="button" data-via="dharma" aria-pressed="true"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 21L23 5"/></svg><b>Dharma, verso il 6</b><span>Diventa cooperativo, leale, orientato al bene comune e genuinamente autentico.</span></button>
+          <button type="button" data-via="karma" aria-pressed="false"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 5l7 5.6M14 13.8l3.2 2.6M20.6 19.1l.9.7"/></svg><b>Karma, verso il 9</b><span>Diventa apatico, rassegnato, evasivo e perde la motivazione.</span></button>
+        </div>
+        <a class="en-leggi" href="#tipo-3">Leggi il racconto del 3</a>
+      </div>
+      <div class="en-scheda">
+        <h2 class="en-nome">Il romantico tragico</h2>
+        <dl class="en-dati"><div><dt>Vizio</dt><dd>Invidia</dd></div><div><dt>Difficoltà</dt><dd>Tra sensibilità e insensibilità</dd></div></dl>
+        <div class="en-vie">
+          <button type="button" data-via="dharma" aria-pressed="true"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 21L23 5"/></svg><b>Dharma, verso l’1</b><span>Diventa disciplinato, concreto, oggettivo e capace di incanalare le emozioni nell’azione reale.</span></button>
+          <button type="button" data-via="karma" aria-pressed="false"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 5l7 5.6M14 13.8l3.2 2.6M20.6 19.1l.9.7"/></svg><b>Karma, verso il 2</b><span>Diventa bisognoso, dipendente, manipolativo per mantenere vicine le persone.</span></button>
+        </div>
+        <a class="en-leggi" href="#tipo-4">Leggi il racconto del 4</a>
+      </div>
+      <div class="en-scheda">
+        <h2 class="en-nome">L’osservatore</h2>
+        <dl class="en-dati"><div><dt>Vizio</dt><dd>Avidità</dd></div><div><dt>Difficoltà</dt><dd>Tra realtà e sogno</dd></div></dl>
+        <div class="en-vie">
+          <button type="button" data-via="dharma" aria-pressed="true"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 21L23 5"/></svg><b>Dharma, verso l’8</b><span>Diventa d’azione, sicuro di sé, incarnato e pronto a mettere le proprie intuizioni al servizio del mondo.</span></button>
+          <button type="button" data-via="karma" aria-pressed="false"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 5l7 5.6M14 13.8l3.2 2.6M20.6 19.1l.9.7"/></svg><b>Karma, verso il 7</b><span>Diventa iperattivo, dispersivo, agitato mentalmente e in fuga dalla realtà.</span></button>
+        </div>
+        <a class="en-leggi" href="#tipo-5">Leggi il racconto del 5</a>
+      </div>
+      <div class="en-scheda">
+        <h2 class="en-nome">Lo scettico leale</h2>
+        <dl class="en-dati"><div><dt>Vizio</dt><dd>Paura</dd></div><div><dt>Difficoltà</dt><dd>Tra conformismo e trasgressione</dd></div></dl>
+        <div class="en-vie">
+          <button type="button" data-via="dharma" aria-pressed="true"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 21L23 5"/></svg><b>Dharma, verso il 9</b><span>Trova la pace interiore, la fiducia nella vita, la calma e la stabilità.</span></button>
+          <button type="button" data-via="karma" aria-pressed="false"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 5l7 5.6M14 13.8l3.2 2.6M20.6 19.1l.9.7"/></svg><b>Karma, verso il 3</b><span>Diventa competitivo, opportunista, concentrato solo sul fare per difendersi.</span></button>
+        </div>
+        <a class="en-leggi" href="#tipo-6">Leggi il racconto del 6</a>
+      </div>
+      <div class="en-scheda">
+        <h2 class="en-nome">L’edonista, il Peter Pan</h2>
+        <dl class="en-dati"><div><dt>Vizio</dt><dd>Gola</dd></div><div><dt>Difficoltà</dt><dd>Tra entusiasmo e noia</dd></div></dl>
+        <div class="en-vie">
+          <button type="button" data-via="dharma" aria-pressed="true"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 21L23 5"/></svg><b>Dharma, verso il 5</b><span>Sviluppa profondità, capacità di sintesi, sobrietà e presenza focalizzata nel qui e ora.</span></button>
+          <button type="button" data-via="karma" aria-pressed="false"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 5l7 5.6M14 13.8l3.2 2.6M20.6 19.1l.9.7"/></svg><b>Karma, verso l’1</b><span>Diventa iper-critico, dogmatico, insofferente e rigido.</span></button>
+        </div>
+        <a class="en-leggi" href="#tipo-7">Leggi il racconto del 7</a>
+      </div>
+      <div class="en-scheda">
+        <h2 class="en-nome">Lo sfidante</h2>
+        <dl class="en-dati"><div><dt>Vizio</dt><dd>Lussuria</dd></div><div><dt>Difficoltà</dt><dd>Tra forza e fragilità</dd></div></dl>
+        <div class="en-vie">
+          <button type="button" data-via="dharma" aria-pressed="true"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 21L23 5"/></svg><b>Dharma, verso il 2</b><span>Diventa protettivo con dolcezza, aperto al cuore, compassionevole e generoso.</span></button>
+          <button type="button" data-via="karma" aria-pressed="false"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 5l7 5.6M14 13.8l3.2 2.6M20.6 19.1l.9.7"/></svg><b>Karma, verso il 5</b><span>Diventa paranoico, chiuso, diffidente e si isola distaccandosi da tutti.</span></button>
+        </div>
+        <a class="en-leggi" href="#tipo-8">Leggi il racconto dell’8</a>
+      </div>
+      <div class="en-scheda">
+        <h2 class="en-nome">L’armonizzatore</h2>
+        <dl class="en-dati"><div><dt>Vizio</dt><dd>Accidia</dd></div><div><dt>Difficoltà</dt><dd>Tra rinuncia e assertività</dd></div></dl>
+        <div class="en-vie">
+          <button type="button" data-via="dharma" aria-pressed="true"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 21L23 5"/></svg><b>Dharma, verso il 3</b><span>Diventa attivo, focalizzato, consapevole del proprio valore e determinato nel realizzare i propri scopi.</span></button>
+          <button type="button" data-via="karma" aria-pressed="false"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 5l7 5.6M14 13.8l3.2 2.6M20.6 19.1l.9.7"/></svg><b>Karma, verso il 6</b><span>Diventa ansioso, insicuro, passivo-aggressivo e pervaso dal dubbio.</span></button>
+        </div>
+        <a class="en-leggi" href="#tipo-9">Leggi il racconto del 9</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="racconto">
+  <h2 class="section-title">I nove enneatipi, un racconto solo</h2>
+  <p class="section-sub">Il bambino sente di non andare bene così e si interroga, non col mentale ma con i comportamenti, su quale sia il modo migliore di presentarsi per farsi amare. Però ha solo i suoi strumenti, non può prendere quelli degli altri. Pian piano, vita dopo vita, ci incarniamo in ogni punto.</p>
+  <ol class="en-racconto">
+    <li id="tipo-1">
+      <h3><b>1</b> <span>Il perfezionista</span></h3>
+      <p class="en-voce">«Per essere amato basterebbe che io perfezionassi tutto.»</p>
+      <p class="body-text">L’anima scende dall’Eden, dove è tutto perfetto, viene in terra e dice: «Che è successo? Qua è tutto imperfetto».</p>
+      <p class="body-text">Se andiamo a dire che il vizio dell’1 è l’ira, gli 1 diranno di no, che non è vero, perché non si arrabbiano quasi mai. L’1 è il perfezionista, e per lui l’ira non è perfetta, quindi non può manifestarla. E allora come la manifesto? Con il risentimento.</p>
+      <p class="body-text">Viene chiamato anche il giudice, perché elenca tutto: tutto ciò che hai fatto di giusto, tutto ciò che non mi hai fatto di giusto, tutto ciò che ho fatto giusto io.</p>
+      <p class="body-text"><strong>Tra dovere e piacere.</strong> «Ora mi dedico al dovere, poi il piacere. Però è meglio se mi anticipo questa cosa: il dovere, poi il piacere». Il piacere non arriva, se non va in 7.</p>
+      <a class="en-torna" href="#mappa" data-numero="1">Vedi karma e dharma dell’1</a>
+    </li>
+    <li id="tipo-2">
+      <h3><b>2</b> <span>Il donatore</span></h3>
+      <p class="en-voce">«Vuoi vedere che per essere amato devo essere di soccorso agli altri, compiacerli, aiutarli, vedere i loro bisogni prima dei miei?»</p>
+      <p class="body-text">Nella vita dopo si è accorto che, anche se ha perfezionato tutto e si è perfezionato fino all’unghia, ugualmente non si è sentito riconosciuto, amato, compreso, integrato e via di seguito.</p>
+      <p class="body-text">Prova quindi un’altra strategia di adattamento: compiacere. Fai esattamente quello che vuole mamma, poi esattamente quello che vuole papà, poi esattamente quello che vuole la maestra.</p>
+      <p class="body-text">La sensazione che gli viene è: «Guarda come sono indispensabile, io riesco a colmare i bisogni di tutti». Quindi va in orgoglio e in superbia.</p>
+      <p class="body-text"><strong>Tra dare e ricevere.</strong> Sa dare e ha difficoltà a chiedere. Dà incondizionatamente, poi alla fine condizionatamente: «Oh, e mo vuoi dare anche tu?».</p>
+      <a class="en-torna" href="#mappa" data-numero="2">Vedi karma e dharma del 2</a>
+    </li>
+    <li id="tipo-3">
+      <h3><b>3</b> <span>Il realizzatore</span></h3>
+      <p class="en-voce">«Forse, se inizio ad avere grosso valore, risultati e successo, questi mi riconoscono, questi mi ameranno.»</p>
+      <p class="body-text">Quindi ha capito che hai voglia a correggere, hai voglia a compiacere e servire gli altri. E cerca di diventare un prodigio dei successi.</p>
+      <p class="body-text">Costi quel che costi, anche schiacciando i piedi agli altri, deve arrivare all’obiettivo. Ma non perché è cattivo, attenzione: in quella vita sta cercando una strategia per essere riconosciuto e amato.</p>
+      <p class="body-text">Vanità significa che inizierà a fare tutto per esteriorità, non c’è più niente di vero. E così, successo dopo successo, anche lui è frustrato.</p>
+      <p class="body-text"><strong>Tra vincere e perdere.</strong> Il 3 non può perdere. All’inizio diventa prestante, ma se poi non ci arriva diventa arrivista.</p>
+      <a class="en-torna" href="#mappa" data-numero="3">Vedi karma e dharma del 3</a>
+    </li>
+    <li id="tipo-4">
+      <h3><b>4</b> <span>Il romantico tragico</span></h3>
+      <p class="en-voce">«Vuoi vedere che per essere riconosciuti e amati bisogna essere unici?»</p>
+      <p class="body-text">Anche questa vita è stata frustrata: ha cercato nel successo il suo valore, invece di cercare prima il suo valore da manifestare poi nel successo.</p>
+      <p class="body-text">Drammatizza, vede l’amore come qualcosa di molto romantico, oppure va troppo giù. Non viene mai capito, non può mai essere capito, perché in quell’unicità «chi sono questi plebei che mi possono comprendere?».</p>
+      <p class="body-text">L’invidia è non vedere ciò che ho, ma vedere ciò che mi manca.</p>
+      <p class="body-text"><strong>Tra sensibilità e insensibilità.</strong> Il 4 sente tutto, non può non sentire. L’unico modo per non sentire è chiudere il cuore, ma questa non è la capacità di sentire meno.</p>
+      <a class="en-torna" href="#mappa" data-numero="4">Vedi karma e dharma del 4</a>
+    </li>
+    <li id="tipo-5">
+      <h3><b>5</b> <span>L’osservatore</span></h3>
+      <p class="en-voce">«Se riuscirò a capire bene quello che mi serve e ad accumulare abbastanza energia, lì sarò amato e andrò bene.»</p>
+      <p class="body-text">Non ci riesce, e siamo già a quattro fregature ricevute. Iniziamo a essere stanchi, e per di più ora dobbiamo risalire: guardate la figura, ci aspetta una salita. Quindi comprendiamo che la mancanza non era di identità: ci mancava l’energia.</p>
+      <p class="body-text">Deve capire tutto, deve avere tutto chiaro: come funziona la realtà, come funzionano gli altri, come funziona il compito. Smonta il mondo per vedere com’è fatto l’ingranaggio.</p>
+      <p class="body-text">Per accumulare energia si isola dal mondo, crea un distacco, e si macchia quindi del vizio dell’avidità: avidità energetica. Una parola in meno sì, una in più no; un sorriso in meno sì, uno in più no.</p>
+      <p class="body-text"><strong>Tra realtà e sogno.</strong> L’equilibrio diviene difficile se stai sempre ritratto e non fai tutte le esperienze che devi fare nel mondo: la realtà diviene un po’ teorica.</p>
+      <a class="en-torna" href="#mappa" data-numero="5">Vedi karma e dharma del 5</a>
+    </li>
+    <li id="tipo-6">
+      <h3><b>6</b> <span>Lo scettico leale</span></h3>
+      <p class="en-voce">«Non sarà che sono stato lì isolato, nascosto dal mondo, perché il mondo è pericoloso?»</p>
+      <p class="body-text">Poi si accorge che il problema non era l’energia: non è che vieni amato perché hai un po’ più di energia rispetto agli altri.</p>
+      <p class="body-text">Quindi inizio a vedere i pericoli, inizio a dubitare, ad avere delle ansie, delle paure, come se non mi potessi fidare totalmente di me stesso, della vita e degli altri, e divento circospetto. Ci sono però due tipologie di 6: il fobico, che di fronte alla paura si arresta, va in ansia e si blocca; il controfobico, che di fronte alla paura attacca.</p>
+      <p class="body-text">Il 6 viene chiamato lo scettico leale, perché poi è una persona molto leale: non fidandosi degli altri, cerca di diventare lui quello su cui ci si può appoggiare e di cui ci si può fidare.</p>
+      <p class="body-text"><strong>Tra conformismo e trasgressione.</strong> O le regole sono così e non si passa col rosso, non si fa quello, oppure basta, selvaggi al 100% e non ci ferma nessuno. Non c’è un equilibrio tra queste due parti.</p>
+      <a class="en-torna" href="#mappa" data-numero="6">Vedi karma e dharma del 6</a>
+    </li>
+    <li id="tipo-7">
+      <h3><b>7</b> <span>L’edonista, il Peter Pan</span></h3>
+      <p class="en-voce">«Allora facciamo finta che dolore e paura non esistano. Andiamo a divertirci.»</p>
+      <p class="body-text">Entra quindi nella vita successiva avendo visto che, affrontando le paure o rifugiandosi dalle paure, non si è risolto niente. «Secondo me, se porto gioia al mondo, il mondo mi ama, il mondo mi apprezzerà».</p>
+      <p class="body-text">Come Peter Pan, cerca di lasciare la sua ombra, cioè le sue paure, le sue ferite, i suoi dolori, da un’altra parte. Ma quell’ombra ovviamente lo segue, e allora tende ancora di più a cercare opportunità, novità, cambiamento. Sembra che non voglia perdersi nulla, ma in realtà sta fuggendo da quell’ombra che non vuole affrontare.</p>
+      <p class="body-text"><strong>Tra entusiasmo e noia.</strong> Il 7 o si annoia o è a palla. Non può entusiasmarsi al 5% per dieci minuti: al 5% si annoia, deve essere il 100% perché vada bene.</p>
+      <a class="en-torna" href="#mappa" data-numero="7">Vedi karma e dharma del 7</a>
+    </li>
+    <li id="tipo-8">
+      <h3><b>8</b> <span>Lo sfidante</span></h3>
+      <p class="en-voce">«Proteggendosi non funziona, evadendo non funziona: allora devo controllare tutto.»</p>
+      <p class="body-text">A un certo punto neanche questo riesce nel suo intento e si incarna nell’8. Tutto deve essere sotto il suo controllo, anche come gli altri si muovono: «Anzi, farò in modo di muoverli come voglio io, come su una scacchiera».</p>
+      <p class="body-text">Per lussuria non intendiamo solo quella che ci ha descritto Dante: può essere anche quel lato, ma non necessariamente. Lussuria è «io mi posso permettere il lusso, tu no». «Io mi posso permettere il lusso di dirti questo in faccia, perché sono schietto, ma tu no.»</p>
+      <p class="body-text">Bene, il controllo secondo voi funzionerà? Non funzionerà.</p>
+      <p class="body-text"><strong>Tra forza e fragilità.</strong> «Non posso mostrare la fragilità», dice l’8. «Io devo combattere, io sono forte, io ho la potenza dentro.»</p>
+      <a class="en-torna" href="#mappa" data-numero="8">Vedi karma e dharma dell’8</a>
+    </li>
+    <li id="tipo-9">
+      <h3><b>9</b> <span>L’armonizzatore</span></h3>
+      <p class="en-voce">«Scegliete voi, va bene, dai, non litighiamo.»</p>
+      <p class="body-text">Quindi c’è il ritorno all’Eden, dove dell’Eden ci si è addirittura dimenticati ulteriormente. Vede conflitti ovunque, perché da quella posizione ha una visione d’insieme.</p>
+      <p class="body-text">Allora decide di armonizzare, pacificare a tutti i costi, anche a costo di non sentire più i suoi bisogni, la sua volontà e tutto ciò che lo rappresenta.</p>
+      <p class="body-text">Si va quindi a macchiare di accidia, cioè di disinteresse: non prende realmente in mano la propria vita. Viene chiamato l’ambasciatore, il pacifista, l’armonizzatore, il diplomatico.</p>
+      <p class="body-text"><strong>Tra rinuncia e assertività.</strong> «Se sono assertivo, poi devo contrastare gli altri; a me non va di contrastare gli altri, allora rinuncio». Continuerà tendenzialmente a rinunciare.</p>
+      <a class="en-torna" href="#mappa" data-numero="9">Vedi karma e dharma del 9</a>
+    </li>
+  </ol>
+</section>
+
+<section id="direzioni">
+  <h2 class="section-title">Karma e dharma</h2>
+  <p class="section-sub">Se guardiamo le linee che uniscono i punti, ognuna può essere percorsa in due direzioni. L’enneagramma usa i termini disintegrazione e integrazione.</p>
+  <div class="en-due">
+    <div>
+      <h3><svg viewBox="0 0 44 24" aria-hidden="true"><path d="M2 12h16M25 12h7M39 12h1.5"/></svg>Karma</h3>
+      <p class="body-text">Il karma avviene naturalmente, perché il karma è l’entropia. E l’entropia, cioè il disordine, aumenta naturalmente: non bisogna fare nulla. Lasciate una casa abbandonata per dieci anni, tornate e trovate polvere, ragnatele, i topi che hanno rosicchiato.</p>
+      <p class="en-giro">1 → 4 → 2 → 8 → 5 → 7 → 1<br>9 → 6 → 3 → 9</p>
+    </div>
+    <div>
+      <h3><svg viewBox="0 0 44 24" aria-hidden="true"><path d="M2 12h40"/></svg>Dharma</h3>
+      <p class="body-text">Per avere sintropia, si chiama così in fisica, mentre in alchimia si chiama dharma, che è il contrario del karma, devi fare un grande lavoro consapevole. La casa non si aggiusta da sola, a meno che non lasci le chiavi alla mamma.</p>
+      <p class="en-giro">1 → 7 → 5 → 8 → 2 → 4 → 1<br>9 → 3 → 6 → 9</p>
+    </div>
+  </div>
+  <p class="en-montagna">È come rotolare naturalmente da una montagna e distruggersi in mille pezzi, oppure salire e vincere il premio dello scalatore dell’anno.</p>
+</section>
+
+<section id="figura">
+  <h2 class="section-title">Com’è fatta la figura</h2>
+  <p class="section-sub">È una geometria che consiste in più geometrie sovrapposte tra di loro. Considerate che è stata studiata anche da Pitagora e da Tesla.</p>
+  <ol class="en-strati">
+    <li><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="66" class="ora"/><circle class="punto" cx="90" cy="90" r="4"/></svg>
+      <div>
+        <h3>Il cerchio, la legge dell’uno</h3>
+        <p class="body-text">Questa geometria rappresenta proprio il momento del Big Bang: il cerchio con il punto iniziale, che scompare ma che è sotteso dalla circonferenza. Ciò che era uno, inconoscibile, inintelligibile, è diventato manifestazione all’interno dello spazio-tempo.</p>
+      </div></li>
+    <li><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="66"/><path d="M90.0,24.0 L147.2,123.0 L32.8,123.0 Z" class="ora"/><text x="90.0" y="15.0">9</text><text x="159.3" y="135.0">3</text><text x="20.7" y="135.0">6</text></svg>
+      <div>
+        <h3>Il triangolo, la legge del 3</h3>
+        <p class="body-text">La geometria del triangolo rappresenta quella che noi, nella cultura occidentale, chiamiamo la Trinità: Padre, Figlio e Spirito Santo. In Oriente gli indiani la chiamano Vishnu, Brahma e Shiva; in matematica la chiamiamo positivo, negativo e neutro. Sono le tre polarità della forza.</p>
+        <p class="en-conto">1 : 3 = 0,333…<small>L’unità divisa per le tre forze. 1, 2 e 3 divisi per questo numero danno 3, 6 e 9.</small></p>
+        <p class="body-text">Cosa dice Tesla? Che se qualcuno conoscesse il segreto del 3, 6, 9 avrebbe compreso la magnificenza dell’universo.</p>
+      </div></li>
+    <li><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="66"/><path d="M90.0,24.0 L147.2,123.0 L32.8,123.0 Z"/><path d="M132.4,39.4 L112.6,152.0 L155.0,78.5 L47.6,39.4 L67.4,152.0 L25.0,78.5 Z" class="ora"/><text x="141.4" y="33.7">1</text><text x="168.8" y="81.1">2</text><text x="159.3" y="135.0">3</text><text x="117.4" y="170.2">4</text><text x="62.6" y="170.2">5</text><text x="20.7" y="135.0">6</text><text x="11.2" y="81.1">7</text><text x="38.6" y="33.7">8</text><text x="90.0" y="15.0">9</text></svg>
+      <div>
+        <h3>L’esade, la legge del 7</h3>
+        <p class="body-text">Se la legge del 3 è la legge del movimento, della generazione di qualcosa, la legge del 7 ci dice come si svolge quel fenomeno una volta generato: attraverso un processo. I sette giorni della creazione, le sette note, le sette fasi in cui un processo si svolge.</p>
+        <p class="en-conto">1 : 7 = 0,<b>142857</b>…<small>Le cifre sono i vertici dell’esade, nell’ordine in cui la linea li unisce.</small></p>
+        <p class="body-text">Questo calcolo rappresenta ciò che avviene naturalmente, quindi il karma. Il numero è periodico, quindi dopo il 7 ricomincia dall’1. Se invece percorro la stessa linea al contrario ho il dharma, che è la via di ritorno a casa.</p>
+      </div></li>
+  </ol>
+</section>
+
+<section id="domande" class="en-domande">
+  <h2 class="section-title">Domande</h2>
+  <div class="faq-list">
+    <details class="faq-item"><summary class="faq-question">Si può essere due numeri?</summary><div class="faq-answer">
+      <p>È possibile avere delle ali. Le ali sono i due numeri che si trovano intorno al proprio, da una parte e dall’altra. Quindi non è che abbiamo più numeri: abbiamo alcune qualità che ci fanno assomigliare a qualcos’altro.</p></div></details>
+    <details class="faq-item"><summary class="faq-question">Nel test ho due punteggi alti: qual è il mio?</summary><div class="faq-answer">
+      <p>Può essere che uno sia una risorsa molto attiva e l’altro il tuo enneatipo. Come capisci qual è il tuo? Innanzitutto ti devi un po’ osservare.</p>
+      <p>Tante volte ci troviamo in un momento della vita molto confuso, non sappiamo nemmeno che cosa rispondere e rispondiamo lo stesso, e poi non ci ritroviamo nella lettura delle caratteristiche. In quel caso il test si rifà, quando siamo un po’ più sereni, per vedere se effettivamente ci ritroviamo.</p></div></details>
+    <details class="faq-item"><summary class="faq-question">L’enneatipo cambia nel corso della vita?</summary><div class="faq-answer">
+      <p>L’enneatipo non cambia dall’inizio alla fine. Posso migliorarmi o peggiorarmi, se vado nella direzione del dharma o del karma: posso acquisire nuove ombre disintegrandomi, o molta più luce integrandomi.</p>
+      <p>Tra 20, 30, 40 anni i capelli diventeranno tutti bianchi. Il capello è cambiato, ma se vai a vedere al microscopio il DNA di quel capello, per quanto esteriormente sembri cambiato, la sua cellula porta all’interno la stessa informazione. Acquisisci delle cose, ma non cambi la natura.</p></div></details>
+    <details class="faq-item"><summary class="faq-question">C’è un enneatipo migliore degli altri?</summary><div class="faq-answer">
+      <p>È un programma, è Excel, è Word: non ha un’accezione. Imparo a conoscere la mia personalità per sfruttare meglio il programma. È come dire: ho messo Excel sul computer, che sono fesso, che non lo imparo a usare?</p>
+      <p>Togliete tutte le categorie, le etichette, perché noi siamo una molteplicità.</p></div></details>
+    <details class="faq-item"><summary class="faq-question">Che cosa sono i sottotipi?</summary><div class="faq-answer">
+      <p>Sono i tre stili che dovremmo avere tutti in equilibrio, ma che sono stati in qualche modo deviati dall’educazione e da tutta una serie di situazioni.</p>
+      <ul>
+        <li><strong>Sessuale.</strong> Cerca la relazione, anche quando non è in relazione.</li>
+        <li><strong>Sociale.</strong> È una persona più interessata a fare progetti per l’esterno, a stare sui social, a convogliare più gente, a manifestarsi nel mondo.</li>
+        <li><strong>Conservativo.</strong> È interessato solo ed esclusivamente al suo nucleo, alle persone che per lui sono di valore.</li>
+      </ul>
+      <p>Ne abbiamo due attivi, il primario e il secondario, e uno sottotono, che si chiama negletto.</p></div></details>
+    <details class="faq-item"><summary class="faq-question">Ci sono numeri più compatibili?</summary><div class="faq-answer">
+      <p>Ci sono dei numeri che appartengono a uno stesso asse. Gli assi di polarità si creano tra ogni numero e quello che ha di fronte, attivo e passivo: 1 con 5, 2 con 6, 3 con 7, 4 con 8. Queste sono le compatibilità più semplici.</p></div></details>
+    <details class="faq-item"><summary class="faq-question">C’è un legame con i segni zodiacali?</summary><div class="faq-answer">
+      <p>Ci sono varie connessioni, ma non nette. Lo zodiaco evidenzia 12 movimenti e l’enneagramma ne evidenzia 9: anche volendo, non si possono corrispondere.</p></div></details>
+  </div>
+</section>
+
+<section id="test">
+  <h2 class="section-title">Trova il tuo numero</h2>
+  <p class="section-sub">Se io devo andare da Bari a Milano, la mappa mi dice esattamente ogni svincolo che devo prendere. Ma se penso di trovarmi a Bari e invece mi trovo a Bologna, e seguo la mappa, non ci arriverò mai a Milano.</p>
+  <ul class="test-lista">
+    <li><a href="../test/enneagramma/"><span class="tl-testo"><span class="tl-nome">Enneatipo</span><span class="tl-desc">270 frasi tipiche dei nove enneatipi, da spuntare se ti ci riconosci. Alla fine, il tuo enneatipo primario e l’eventuale ala.</span></span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
+    <li><a href="../test/enneagramma-mappa/"><span class="tl-testo"><span class="tl-nome">Mappa individuale dell’Enneagramma</span><span class="tl-desc">270 affermazioni a cui rispondere sì o no. Alla fine, la figura dell’Enneagramma con le nove energie cariche e scariche.</span></span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
+    <li><a href="../index.html#anno-2"><span class="tl-testo"><span class="tl-nome">Le lezioni del secondo anno</span><span class="tl-desc">Nella Scuola l’Enneagramma si studia nel secondo anno, insieme alla Numerologia.</span></span><span class="pi-arrow" aria-hidden="true">→</span></a></li>
+  </ul>
+  <p class="en-nota">Nel test alcuni enneatipi hanno un altro nome, per esempio l’Individualista per il romantico tragico: conta il numero.</p>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-seal" aria-hidden="true">✶</div>
+    <p class="footer-logo">Scuola ContattaTi</p>
+    <p class="serif-footer serif-footer-motto"><span lang="el">Γνῶθι Σεαυτόν</span> · Conosci Te Stesso</p>
+
+    <div class="footer-rule" aria-hidden="true"><span>◆  ◆  ◆</span></div>
+
+    <nav class="footer-links" aria-label="Link rapidi">
+      <a href="../index.html#chi-siamo">Chi siamo</a>
+      <a href="../index.html#insegnamenti">Insegnamenti</a>
+      <a href="../index.html#conduttori">Conduttori</a>
+      <a href="../index.html#galleria">Eventi</a>
+      <a href="../index.html#calendario">Calendario</a>
+      <a href="../argomenti/">Argomenti</a>
+      <a href="../libro/">Libro</a>
+      <a href="../index.html#faq">FAQ</a>
+      <a href="../index.html#contatti">Contatti</a>
+      <a href="../ispirazioni/">Ispirazioni</a>
+      <a href="../giochi/">Giochi</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="#" id="manageCookies">Gestisci cookie</a>
+    </nav>
+
+    <div class="footer-social">
+      <a href="https://www.facebook.com/nicolaosanifantis" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.12 8.44 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99C18.34 21.12 22 16.99 22 12z"/></svg></a>
+      <a href="tel:+393349991888" aria-label="Telefono"><svg class="icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg></a>
+      <a href="https://wa.me/393349991888" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a10 10 0 00-8.6 14.9L2 22l5.2-1.4A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1112 20zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4-.1-.1-.5-1.3-.7-1.8-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.4 3.8 3.4.5.2 1 .4 1.3.5.6.2 1.1.1 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.3-.2-.5-.3z"/></svg></a>
+      <button class="footer-share js-share" type="button" aria-label="Condividi il sito"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg><span class="share-toast">Link copiato!</span></button>
+    </div>
+
+    <hr class="footer-divider"/>
+    <p><a href="tel:+393349991888" aria-label="Chiama Nicolaos al 334 999 1888">334 999 1888</a> <span class="footer-punto">&nbsp;·&nbsp;</span> <span id="email-footer"></span></p>
+    <p class="serif-footer serif-footer-quote">"Il lavoro su di sé è ricordare chi si è già."</p>
+    <p class="footer-copyright">© 2026 Scuola ContattaTi · Anna Carla Digregorio & Nicolaos Anifantis (P.IVA&nbsp;08713530726)</p>
+  </div>
+</footer>
+<!-- Pulsanti fissi: WhatsApp, Condividi, torna su (un landmark, per i lettori di schermo) -->
+<aside aria-label="Scorciatoie">
+<!-- WhatsApp sticky (mobile) -->
+<a class="wa-sticky" href="https://wa.me/393349991888" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.05 21.785h-.01a9.84 9.84 0 01-5.016-1.373l-.36-.214-3.73.978.996-3.635-.235-.374A9.86 9.86 0 012.166 12c0-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zm8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- Condividi sito -->
+<button class="share-site-btn js-share" id="shareSiteBtn" type="button" aria-label="Condividi il sito">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
+  <span class="share-toast" id="shareToast">Link copiato!</span>
+</button>
+
+<!-- Back to top -->
+<a class="back-to-top" href="#top" id="backToTop" aria-label="Torna in cima"><span aria-hidden="true">↑</span></a>
+</aside>
+
+<script src="enneagramma.js?v=02f0e96c" defer></script>
+<script src="../fisarmonica.js?v=f54495c0" defer></script>
+<script src="../app.js?v=505f9cde" defer></script>
+</body>
+</html>
