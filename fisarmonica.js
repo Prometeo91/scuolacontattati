@@ -90,7 +90,11 @@ window.SC_FISARMONICA = (function () {
   /* Il comando sta sopra: il bordo scende (o sale) sotto di lui. */
   function srotola(o, m) {
     var ultimo = o.nuovi[o.nuovi.length - 1];
-    var c = confronta(o, function () { return o.nuovi.concat(vicini(ultimo, 'nextElementSibling'), contenitori(ultimo)); });
+    var barre = function (e) { return [].slice.call(e.querySelectorAll('.test-actions')); };
+    var c = confronta(o, function () {
+      var v = vicini(ultimo, 'nextElementSibling');
+      return o.nuovi.concat(v, contenitori(ultimo), [].concat.apply([], v.map(barre)));
+    });
     var di = function (e) { var i = c.el.indexOf(e); return { A: c.A[i], B: c.B[i] }; };
     var n0 = di(o.nuovi[0]), nu = di(ultimo), sposta = function (d) { return d.A.h ? d.B.t - d.A.t : 0; };
     var inizio = n0.B.t + n0.A.h, S = sposta(nu) + nu.B.b - (nu.A.h ? nu.B.t + nu.A.h : inizio);
@@ -107,7 +111,14 @@ window.SC_FISARMONICA = (function () {
     sotto.forEach(function (e) {
       var d = di(e), s = sposta(d);
       if (!s || d.A.t > window.innerHeight + 80) return;
-      passo(e, -s, s > 0 ? Math.min(s, D) - s : 0, function (x, y) { muovi(m, e, { translate: '0 ' + px(x) }, { translate: '0 ' + px(y) }); });
+      var fine = s > 0 ? Math.min(s, D) - s : 0;
+      passo(e, -s, fine, function (x, y) { muovi(m, e, { translate: '0 ' + px(x) }, { translate: '0 ' + px(y) }); });
+      /* la barra «Calcola» dei test è ferma in fondo allo schermo, ma sta dentro
+         il modulo che si sposta: fa lo stesso percorso al contrario */
+      barre(e).forEach(function (b) {
+        var db = di(b);
+        if (db.A.h && db.B.h) passo(b, s - db.B.t + db.A.t, -fine, function (x, y) { muovi(m, b, { translate: '0 ' + px(x) }, { translate: '0 ' + px(y) }); });
+      });
     });
     o.nuovi.forEach(function (e) {
       var d = di(e), s = sposta(d), da = d.A.h ? d.B.h - d.A.h : d.B.b - inizio;

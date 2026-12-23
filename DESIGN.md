@@ -705,8 +705,8 @@ dissolvenza d'ingresso dei blocchi (`.sr`) e lo sfondo che si muoveva
 (`sfondo-respira`) sono stati tolti nel novembre 2026, e non vanno rimessi.
 
 **Aprire e chiudere** (`fisarmonica.js`, 23 dicembre 2026): «Leggi tutto», FAQ,
-anni del calendario, competenze dei conduttori, i 22 punti del libro e i tre
-elenchi con «Mostra tutto» si muovono allo stesso modo. Ciò che si apre si
+anni del calendario, competenze dei conduttori, i 22 punti del libro, i tre
+elenchi con «Mostra tutto» e i riquadri dei test si muovono allo stesso modo. Ciò che si apre si
 srotola dal punto toccato e spinge giù il resto; ciò che si chiude ci rientra.
 
 - Il comando toccato resta fermo sotto il dito. Se sta sotto l'elenco («Mostra
@@ -721,7 +721,8 @@ srotola dal punto toccato e spinge giù il resto; ciò che si chiude ci rientra.
   sinistra la riga della prossima lezione. Le altre aperture non hanno niente
   del genere, e non va aggiunto.
 - Scritta, freccia e `aria-expanded` cambiano al tocco, non alla fine.
-- Il più degli anni diventa meno coricando il tratto verticale (`.pm-chev`).
+- Il più degli anni diventa meno coricando il tratto verticale (`.pm-chev`); nei
+  test (`.temp-more`) il tratto si accorcia fino a sparire.
 - Con «riduci movimento» il testo nuovo compare in dissolvenza (200ms) e la
   chiusura è immediata, sempre col comando fermo.
 - L'altezza non si anima: la pagina si calcola una volta sola, poi si muovono
