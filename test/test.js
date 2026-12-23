@@ -99,15 +99,15 @@
      passato per <img> perderebbe i caratteri), con i colori del tema attivo
      letti dalle variabili CSS. d = { title, blocks }, e i blocchi sono:
      { enn, vals, cls(k) }          la figura dell'Enneagramma, come in pagina
-     { t, c, s, sans, tight }       testo centrato, a capo da solo; c = text|muted|gold|ok|ko
-     { left, right, off }           titolo a sinistra e stato a destra (in oro se off)
+     { t, c, s, sans, tight }       testo centrato, a capo da solo; c = text|muted|ok|ko
+     { left, right, off }           titolo a sinistra e stato a destra (in grassetto se off)
      { bar, frac, ticks, value, soft, wide, col }  etichetta, barra con le tacche, valore; col = variabile CSS del colore
      { gap }                        spazio
      I due test dell'Enneagramma passano { vals, cls, lines } al posto di blocks. */
   function resultImage(d) {
     var cs = getComputedStyle(document.documentElement);
     var v = function (n) { return cs.getPropertyValue(n).trim(); };
-    var C = { bg: v('--bg'), text: v('--text'), muted: v('--text-muted'), gold: v('--gold-light'), oro: v('--gold'), onGold: v('--on-gold'),
+    var C = { bg: v('--bg'), text: v('--text'), muted: v('--text-muted'), gold: v('--gold-light'), oro: v('--gold'), scelto: v('--scelto'), inchiostro: v('--s-ink'),
               ok: v('--ok-text'), ko: v('--ko-text'), okBg: 'rgba(' + v('--ok-rgb') + ',0.1)', koBg: 'rgba(' + v('--ko-rgb') + ',0.08)',
               surface: v('--surface'), line: v('--border-hover'), track: v('--border'), oroSoft: 'rgba(' + v('--gold-rgb') + ',0.55)' };
     var W = 1080, PAD = 80, K = 2.1;
@@ -117,7 +117,7 @@
     var cv = document.createElement('canvas'); cv.width = W; cv.height = 5000;
     var g = cv.getContext('2d');
     g.textBaseline = 'middle'; g.textAlign = 'center';
-    g.fillStyle = C.gold; g.font = '600 38px ' + serif; g.fillText('Scuola ContattaTi', W / 2, 90);
+    g.fillStyle = C.text; g.font = '600 38px ' + serif; g.fillText('Scuola ContattaTi', W / 2, 90);
     g.fillStyle = C.text; g.font = '500 56px ' + serif; g.fillText(d.title, W / 2, 165);
     g.fillStyle = C.muted; g.font = '400 26px ' + sans;
     g.fillText(new Date().toLocaleDateString(document.documentElement.lang || 'it'), W / 2, 225);
@@ -136,7 +136,7 @@
       });
       g.globalAlpha = 1; g.lineCap = 'butt';
       /* gli stessi riquadri di .enn-box in test.css */
-      var BOX = { su: [C.okBg, C.ok, C.ok], giu: [C.koBg, C.ko, C.ko, true], top: [C.oro, C.oro, C.onGold], vicino: [C.surface, C.oro, C.gold], '': [C.surface, C.line, C.muted] };
+      var BOX = { su: [C.okBg, C.ok, C.ok], giu: [C.koBg, C.ko, C.ko, true], top: [C.scelto, C.oro, C.inchiostro], vicino: [C.surface, C.oro, C.gold], '': [C.surface, C.line, C.muted] };
       for (var k = 1; k <= 9; k++) {
         var c = pt(k, 164), n = pt(k, 126), st = BOX[b.cls(k)] || BOX[''];
         var x = c[0] - 22 * K, yy = c[1] - 18 * K, w = 44 * K, h = 36 * K, r = 6 * K;
@@ -162,8 +162,8 @@
       y += b.tight ? 0 : 18;
     }
     function titolo(b) {
-      g.textAlign = 'left'; g.font = '600 42px ' + serif; g.fillStyle = b.off ? C.gold : C.text; g.fillText(b.left, PAD, y + 30);
-      if (b.right) { g.textAlign = 'right'; g.font = '400 27px ' + sans; g.fillStyle = b.off ? C.gold : C.muted; g.fillText(b.right, W - PAD, y + 32); }
+      g.textAlign = 'left'; g.font = '600 42px ' + serif; g.fillStyle = C.text; g.fillText(b.left, PAD, y + 30);
+      if (b.right) { g.textAlign = 'right'; g.font = (b.off ? '600' : '400') + ' 27px ' + sans; g.fillStyle = b.off ? C.text : C.muted; g.fillText(b.right, W - PAD, y + 32); }
       y += 70;
     }
     function barra(b) {
@@ -528,7 +528,7 @@
       /* immagine: i tre riepiloghi in grande, poi le stesse schede della pagina */
       var bl = [];
       [[Lb.dominant, domT], [Lb.missingEl, misT], [Lb.excessEl, excT]].forEach(function (p) {
-        bl.push({ t: p[0], c: 'muted', s: 26, sans: true, tight: true }, { t: cap(p[1]), c: 'gold', s: 42 });
+        bl.push({ t: p[0], c: 'muted', s: 26, sans: true, tight: true }, { t: cap(p[1]), c: 'text', s: 42 });
       });
       bl.push({ gap: 14 });
       els.forEach(function (k) {
@@ -619,7 +619,7 @@
       h += '</section>';
       var img = { title: T.share_title, blocks: [
         { t: Lb.predominant, c: 'muted', s: 28, sans: true, tight: true },
-        { t: pred.join(', '), c: 'gold', s: 76, tight: true },
+        { t: pred.join(', '), c: 'text', s: 76, tight: true },
         { t: order.filter(function (k) { return s[k] === top; }).map(function (k) { return Lb.el[k]; }).join(', '), c: 'muted', s: 28, sans: true },
         { gap: 30 }
       ].concat(order.map(function (k, i) { return { bar: (i + 1) + '. ' + Lb.names[k], wide: true, frac: s[k] / 75, value: P[k] + '%', col: EL_VAR[TEMP_EL[k]] }; })) };
@@ -718,7 +718,7 @@
       if (fraseAla) righe.push(fraseAla);
       if (fraseSecondo) righe.push(fraseSecondo);
       var img = { title: T.share_title, vals: vals, cls: function (k) { return top.indexOf(k) >= 0 ? 'top' : vicini.indexOf(k) >= 0 ? 'vicino' : ''; },
-        lines: righe.map(function (t, i) { return i ? { t: t, c: 'text', s: 30, sans: true } : { t: t, c: 'gold', s: 40 }; })
+        lines: righe.map(function (t, i) { return i ? { t: t, c: 'text', s: 30, sans: true } : { t: t, c: 'text', s: 40 }; })
           .concat([{ t: Lb.legendaImg, c: 'muted', s: 28, sans: true }]) };
       var text = righe.join('\n') + '\n\n' + Lb.tabella + ':\n' +
         order.map(function (k) { return nome(k) + ': ' + vals[k - 1] + '/30'; }).join('\n');
@@ -793,7 +793,7 @@
       var text = fmt(top.length > 1 ? Lb.primario_pari : Lb.primario, { tipi: lista(top) }) + ': ' + max + '/15\n\n' + Lb.tabella + ':\n' + order.map(function (k) { return nome(k) + ' (' + R[k].nome + '): ' + vals[k - 1] + '/15'; }).join('\n');
       var img = { title: T.share_title, blocks: [
         { t: Lb.img, c: 'muted', s: 28, sans: true, tight: true },
-        { t: lista(top), c: 'gold', s: 76, tight: true }
+        { t: lista(top), c: 'text', s: 76, tight: true }
       ].concat(top.map(function (k) { return { t: R[k].nome, c: 'text', s: 40, tight: true }; }),
         top.length === 1 ? [{ gap: 14 }, { t: R[top[0]].dialogo, c: 'muted', s: 28, sans: true }] : [],
         notaPari ? [{ t: notaPari, c: 'muted', s: 24, sans: true }] : [], [{ gap: 30 }],

@@ -15,7 +15,7 @@
       var t=null;try{t=localStorage.getItem('sctema2')}catch(e){}
       if(t!=='dark'){
         document.documentElement.setAttribute('data-theme','light');
-        document.getElementById('metaThemeColor').content='#f5f0e8';
+        document.getElementById('metaThemeColor').content='#e0bb69';
       }
     })();
   </script>
@@ -37,25 +37,20 @@
       --text: #e8e0f0;
       --text-muted: #c4b8d0;
       --gold: #c9973a;
-      --gold-light: #e8c97a;
-      --gold-rgb: 201,151,58;
       --haze: rgba(46,31,110,0.25);       /* foschia viola dall'alto */
-      --btn-border: rgba(201,151,58,0.4);
-      --btn-hover: rgba(201,151,58,0.08);
+      --btn-bg: #c9973a; --btn-bg-hover: #e8c97a; --btn-ink: #0d0b1a;
       --font-display: 'EB Garamond', Georgia, serif;
       --font-sans: 'Inter', system-ui, sans-serif;
     }
     [data-theme="light"] {
-      /* stessi valori del tema chiaro di style.css */
-      --bg: #f5f0e8;
-      --text: #2a1f08;
-      --text-muted: #5a4a3a;
-      --gold: #816018;
-      --gold-light: #7d5b1c;
-      --gold-rgb: 184,138,46;
-      --haze: rgba(184,138,46,0.16);      /* alone d'oro, come nei giochi */
-      --btn-border: rgba(120,90,30,0.35);
-      --btn-hover: rgba(184,138,46,0.1);
+      /* oro pieno, come la prima schermata della home: --oro, --s-ink e
+         --oro-nota di style.css */
+      --bg: #e0bb69;
+      --text: #1a1000;
+      --text-muted: #473009;
+      --gold: #1a1000;
+      --haze: transparent;
+      --btn-bg: #2a1f08; --btn-bg-hover: #473009; --btn-ink: #f8f2e6;
     }
 
     *{margin:0;padding:0;box-sizing:border-box}
@@ -68,18 +63,18 @@
     }
     main{max-width:480px}
     .seal{font-size:40px;color:var(--gold);margin-bottom:1.5rem;line-height:1}
-    h1{font-family:var(--font-display);font-size:clamp(64px,14vw,96px);font-weight:500;color:var(--gold-light);line-height:1;letter-spacing:0.02em}
-    .motto{font-family:var(--font-display);font-size:21px;font-weight:500;color:var(--gold);margin:1rem 0 1.75rem}
+    h1{font-family:var(--font-display);font-size:clamp(64px,14vw,96px);font-weight:500;color:var(--text);line-height:1;letter-spacing:0.02em}
+    .motto{font-family:var(--font-display);font-size:21px;font-weight:500;color:var(--text);margin:1rem 0 1.75rem}
     p{font-size:17px;line-height:1.7;color:var(--text-muted);margin-bottom:0.5rem}
     p[lang="en"]{font-size:16px;margin-bottom:2rem}
     a.home{
       display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0.8rem 2rem;
-      border:1px solid var(--btn-border);border-radius:6px;
+      background:var(--btn-bg);border-radius:6px;
       font-family:var(--font-display);font-size:18px;font-weight:500;line-height:1.4;letter-spacing:0.01em;
-      color:var(--gold-light);text-decoration:none;
-      transition:background .25s ease,border-color .25s ease;
+      color:var(--btn-ink);text-decoration:none;
+      transition:background .25s ease;
     }
-    a.home:hover{background:var(--btn-hover);border-color:var(--gold)}
+    a.home:hover{background:var(--btn-bg-hover)}
     a.home:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
     .quote{margin-top:2.5rem;font-family:var(--font-display);font-style:italic;font-size:20px;line-height:1.5;text-wrap:balance;color:var(--text-muted)}
     /* l'autore sotto la citazione, come .section-blockquote cite della home */

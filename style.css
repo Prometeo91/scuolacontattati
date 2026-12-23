@@ -212,6 +212,7 @@
      segni grandi (numeri da 24px in su, bordi): non basta per un testo. */
   --s-ink-rgb: 26,16,0;
   --oro: var(--s0); --oro-nota: #332105; --oro-segno: #c9973a;
+  --campo: rgba(var(--gold-rgb),0.6);  /* bordo dei campi: almeno 3:1 */
   /* Pulsante principale: oro nello scuro, inchiostro nel chiaro */
   --btn-bg: var(--gold); --btn-bg-hover: var(--gold-light); --btn-ink: var(--bg);
   --t-giro: 0.45s var(--ease-out);
@@ -275,7 +276,7 @@
   --media-bg: #f0eadd;
   --foto-fondo: var(--s7);
   --s0: #e0bb69; --s1: #cf9f42; --s2: #bb8528;
-  --oro-nota: #473009; --oro-segno: #a47927;
+  --oro-nota: #473009; --oro-segno: #a47927; --campo: var(--oro-segno);
   --btn-bg: var(--text); --btn-bg-hover: var(--s5); --btn-ink: var(--bg-1);
   --ink-rgb: 42,31,8;       /* --text come canali, per filetti e sottolineature sull'oro pieno */
 }
@@ -1605,7 +1606,7 @@ html.sl-aperta body::after { display: none; }
 }
 .contact-form > * { position: relative; z-index: 1; }
 .field label { display: block; font-size: 14px; font-weight: 500; color: var(--text-muted); margin-bottom: 5px; }
-.field input, .field textarea { width: 100%; min-height: 44px; font-family: var(--font-sans); font-size: 16px; padding: 10px 14px; background: rgba(var(--white-rgb),0.03); border: 0.5px solid var(--border); border-radius: var(--radius-md); color: var(--text); outline: none; transition: border-color var(--t-base); }
+.field input, .field textarea { width: 100%; min-height: 44px; font-family: var(--font-sans); font-size: 16px; padding: 10px 14px; background: rgba(var(--white-rgb),0.03); border: 1px solid var(--campo); border-radius: var(--radius-md); color: var(--text); outline: none; transition: border-color var(--t-base); }
 .field input:focus, .field textarea:focus { border-color: var(--gold); }
 /* stato d'errore: riga sotto il campo (app.js), bordo e contorno coi colori --ko-* */
 .field-error { font-size: 14px; color: var(--ko-text); margin-top: 0.4rem; line-height: 1.4; }

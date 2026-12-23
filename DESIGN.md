@@ -16,6 +16,7 @@ colors:
   oro: "#c49847"
   oro-nota: "#332105"
   oro-segno: "#c9973a"
+  campo: "rgba(201,151,58,0.6)"
   on-gold: "#1a1000"
   tag-olistica: "#b49fe0"
   tag-coaching: "#7de0a0"
@@ -157,6 +158,15 @@ prima schermata scura, la lingua attiva. Nel tema chiaro è in oro pieno **tutta
 la prima schermata**. Accanto c'è sempre anche la parola («Prossima», «In
 corso»): il colore non è l'unico segno. Non si usa per decorare.
 
+**Nelle altre pagine** (23 dicembre 2026, `/impeccable colorize`, approvato da Fabio sul
+confronto prima/dopo). Nei test la risposta scelta è attuale, quindi in Pergamena è in oro
+pieno: `--scelto` per il numero o la casella, `--scelta` (`#ead097`) per la scheda intera
+delle frasi da spuntare. In Officina restano `--gold` e il suo velo. L'oro sulla scheda
+stacca solo 1,5:1, quindi il numero scelto ha anche un bordo da 2px in `--gold` e la cifra
+a 600: non toglierli. La scena dell'Enneatipo (`.oro`) usa `--scelto`. La 404 in Pergamena
+è tutta in oro pieno, come la prima schermata della home. Le variabili `--scelto` e
+`--scelta` stanno solo in `test/test.css`.
+
 Sopra un'area in oro pieno l'oro scuro dei link si confonde col fondo: si
 cambiano le variabili sul contenitore (vedi `[data-theme="light"] .hero` e
 `.event-row.adesso`), non le singole regole.
@@ -185,6 +195,9 @@ Tema chiaro: `--text: #2a1f08`, `--text-muted: #5a4a3a`,
   avorio.
 - **Filetto** (`rgba(201,151,58,0.18)`, `--border`): bordo di default, oro a
   bassissima opacità. Hover: `rgba(201,151,58,0.4)`.
+- **Bordo dei campi** (`--campo`: `rgba(201,151,58,0.6)` / `#a47927`): i campi del
+  modulo e le caselle da 1 a 5 dei test, a 1px. Un campo si riconosce dal bordo,
+  quindi serve almeno 3:1: col Filetto era a 1,5:1 in Pergamena e 1,3:1 in Officina.
 - **Fascia** (`--band`): fondo a piena larghezza che scandisce il ritmo
   verticale. Nel tema scuro è una velatura (`rgba(201,151,58,0.05)`), nel
   chiaro un secondo tono pieno di pergamena (`#f3e5c5`). Dal 22 dicembre 2026
@@ -263,8 +276,11 @@ pulsanti. Titoli di scheda, ruoli, prezzi, citazioni, date, etichette e occhiell
 sono in `--text` o `--text-muted`. Prima del 22 dicembre 2026 su 112 testi in oro
 della home 48 non si toccavano. Fanno eccezione i segni grandi (`--oro-segno`), i
 titoli sulle tavole blu notte del libro e i tag di competenza dei conduttori, dove il
-colore è la categoria. Nei test, nella privacy, nella 404 e nei giochi i titoli in oro
-sono rimasti.
+colore è la categoria. Dal 23 dicembre 2026 la regola vale anche nei test, nella
+privacy e nella 404: «Istruzioni generali» e gli altri enneatipi sono in oro perché si
+aprono, i titoli dei Raggi e dei Temperamenti nei risultati hanno il colore dell'esito, e
+restano in oro i glifi degli Elementi e i numeri romani della privacy, che sono segni.
+Nei giochi i titoli in oro sono rimasti.
 
 **La regola dell'oro unico.** L'oro è l'unica famiglia d'accento. Un secondo
 colore va introdotto solo se porta un'informazione che l'oro non può portare.

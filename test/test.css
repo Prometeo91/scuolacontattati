@@ -47,6 +47,10 @@
   /* pulsante principale e oro pieno (lingua attiva), come in style.css */
   --btn-bg: var(--gold); --btn-bg-hover: var(--gold-light); --btn-ink: var(--on-gold);
   --oro: #c49847; --s-ink: #1a1000;
+  /* bordo di campi e caselle: almeno 3:1 sul fondo e sulla scheda, come in style.css */
+  --campo: rgba(var(--gold-rgb),0.6);
+  /* la risposta scelta: oro pieno, col testo in --s-ink; --scelta è la scheda intera */
+  --scelto: var(--gold); --scelta: rgba(var(--gold-rgb),0.2);
   /* Mappa dell'Enneagramma: energia carica (verde) e scarica (rossa) */
   --ok-rgb: 40,160,80;
   --ok-text: #7de0a0;
@@ -89,7 +93,8 @@
   --border-hover: rgba(120,90,30,0.55);
   --on-gold: #f8f2e6;
   --btn-bg: var(--text); --btn-bg-hover: #473009; --btn-ink: #f8f2e6;
-  --oro: #e0bb69;
+  --oro: #e0bb69; --campo: #a47927;
+  --scelto: var(--oro); --scelta: #ead097;
   --gold-deep: #6b4f18;
   --ok-rgb: 30,120,60;
   --ok-text: #14542c;
@@ -149,7 +154,7 @@ nav.topnav {
 }
 .nav-logo {
   font-family: var(--font-display); font-size: 20px; font-weight: 600;
-  color: var(--gold-light); letter-spacing: 0.04em; text-decoration: none;
+  color: var(--text); letter-spacing: 0.04em; text-decoration: none;
 }
 .nav-back {
   font-family: var(--font-sans); font-size: 14px;
@@ -171,7 +176,7 @@ nav.topnav {
 .theme-toggle {
   background: none; border: 0.5px solid var(--border);
   border-radius: 999px; padding: 5px 14px 5px 10px;
-  cursor: pointer; color: var(--gold-light);
+  cursor: pointer; color: var(--text);
   font-size: 14px; line-height: 1;
   font-family: var(--font-sans); font-weight: 500;
   letter-spacing: 0.04em;
@@ -197,7 +202,7 @@ main {
  display: flex; align-items: center; gap: 0.75rem;
  margin-bottom: 0.75rem;
  font-size: 14px; 
- color: var(--gold); font-weight: 500;
+ color: var(--text-muted); font-weight: 500;
 }
 .page-eyebrow::after {
   content: ''; flex: 1; height: 0.5px;
@@ -211,7 +216,7 @@ h1.page-title {
 }
 .page-sub {
   font-family: var(--font-display); font-style: italic;
-  font-size: var(--fs-citazione); line-height: 1.45; color: var(--gold-light);
+  font-size: var(--fs-citazione); line-height: 1.45; color: var(--text-muted);
   margin-bottom: 2.5rem;
 }
 .page-updated {
@@ -222,7 +227,7 @@ h1.page-title {
 
 h2 {
   font-family: var(--font-display); font-size: var(--fs-blocco); font-weight: 600;
-  color: var(--gold-light); margin-top: 2.75rem; margin-bottom: 1rem;
+  color: var(--text); margin-top: 2.75rem; margin-bottom: 1rem;
   line-height: 1.25;
   display: flex; align-items: baseline; gap: 0.75rem;
 }
@@ -346,7 +351,7 @@ a:focus-visible, button:focus-visible {
    trova chiuse (test.js) e arriva prima alla prima domanda. */
 .test-intro summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 0.5rem; min-height: 44px; }
 .test-intro summary::-webkit-details-marker { display: none; }
-.test-intro summary h2 { margin: 0; }
+.test-intro summary h2 { margin: 0; color: var(--gold-light); }  /* in oro perché si tocca */
 .test-intro summary::after { content: '\25BE'; color: var(--gold); font-size: 14px; }
 .test-intro[open] summary::after { content: '\25B4'; }
 .test-intro summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
@@ -357,14 +362,14 @@ a:focus-visible, button:focus-visible {
 /* soglie dei Quattro Elementi nelle istruzioni: una tabella al posto di sei voci */
 .soglie-table { font-size: 14px; margin: 0.5rem 0 0.75rem; }
 .soglie-table th, .soglie-table td { padding: 0.45rem 0.6rem 0.45rem 0; }
-.soglie-table thead th { color: var(--gold); font-size: 14px; font-weight: 500; }
+.soglie-table thead th { color: var(--text-muted); font-size: 14px; font-weight: 500; }
 .soglie-table tbody th { white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 .test-section { margin-top: 3rem; }
 .test-section h2 { margin-top: 0; margin-bottom: 0.25rem; }
 .test-section-sub {
   font-family: var(--font-display); font-style: italic;
-  font-size: var(--fs-citazione); line-height: 1.45; color: var(--gold-light); margin-bottom: 0.5rem;
+  font-size: var(--fs-citazione); line-height: 1.45; color: var(--text-muted); margin-bottom: 0.5rem;
 }
 .test-section-note { font-size: 14px; color: var(--text-muted); margin-bottom: 1rem; }
 .test-center { font-family: var(--font-display); font-size: var(--fs-titolo); font-weight: 600; line-height: 1.25; color: var(--text); margin: 1.5rem 0 0.5rem; }
@@ -390,14 +395,14 @@ a:focus-visible, button:focus-visible {
 .scale span {
   display: flex; align-items: center; justify-content: center;
   min-height: 44px; border-radius: 10px;
-  border: 0.5px solid var(--border-hover);
+  border: 1px solid var(--campo);
   font-family: var(--font-sans); font-size: 15px; font-weight: 500;
   color: var(--text-muted); cursor: pointer; background: var(--bg);
   transition: background 0.15s, color 0.15s, border-color 0.15s;
   font-variant-numeric: tabular-nums;
 }
 .scale label:hover span { border-color: var(--gold); color: var(--gold-light); }
-.scale input:checked + span { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+.scale input:checked + span { background: var(--scelto); border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); color: var(--s-ink); font-weight: 600; }
 .scale input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
 .scale-ends {
   display: flex; justify-content: space-between; margin-top: 0.35rem;
@@ -415,7 +420,7 @@ a:focus-visible, button:focus-visible {
 }
 /* Sì scelto pieno, No scelto col solo bordo: scorrendo una pagina i sì si
    distinguono senza rileggere la posizione */
-.scale-2 label:last-child input:checked + span { background: var(--surface); border-color: var(--gold); color: var(--gold-light); }
+.scale-2 label:last-child input:checked + span { background: var(--surface); border-color: var(--gold); box-shadow: none; font-weight: 500; color: var(--gold-light); }
 [data-theme="light"] .scale-2 label:last-child input:checked + span { color: var(--gold-deep); }  /* con --gold-light era a 4,47:1 */
 /* glifo alchemico dell'Elemento, nei titoli di sezione e nelle schede del risultato */
 .el-glyph { width: 0.72em; height: 0.72em; flex: none; fill: none; stroke: var(--gold); stroke-width: 1.5; stroke-linejoin: round; align-self: center; }
@@ -458,7 +463,7 @@ h2 .el-glyph { margin-right: 0.1em; }
 .code-box {
   margin: 1rem 0 1.5rem; padding: 1.25rem 1.5rem; border-radius: 14px;
   border: 0.5px solid var(--border-hover); text-align: center;
-  font-family: var(--font-display); font-size: 22px; line-height: 1.5; color: var(--gold-light);
+  font-family: var(--font-display); font-size: 22px; line-height: 1.5; color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 .result-table { width: 100%; border-collapse: collapse; margin: 0.5rem 0 1.5rem; font-size: 16px; }
@@ -469,7 +474,7 @@ h2 .el-glyph { margin-right: 0.1em; }
 .result-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
 .test-closing {
   margin-top: 2rem; text-align: center;
-  font-family: var(--font-display); font-style: italic; font-size: var(--fs-citazione); line-height: 1.5; color: var(--gold-light);
+  font-family: var(--font-display); font-style: italic; font-size: var(--fs-citazione); line-height: 1.5; color: var(--text);
 }
 .test-key p, .test-key li { font-size: 16px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -496,13 +501,12 @@ a.btn-test-ghost:hover { color: var(--gold-light); }
 .code-copy { justify-content: center; margin: -0.5rem 0 1.75rem; }
 /* Quattro Elementi: una scheda per Elemento con due barre (qualità piena,
    eccesso attenuata) e le tacche alle soglie; dominante e mancante hanno il
-   bordo e il nome in oro chiaro */
+   bordo più scuro e lo stato in grassetto */
 .el-cards { display: flex; flex-direction: column; gap: 0.75rem; margin: 0.5rem 0 1.25rem; }
 .el-card { padding: 0.9rem 1.1rem 1rem; border-radius: 14px; border: 0.5px solid var(--border); background: var(--card-soft); }
 .el-card.off { border-color: var(--border-hover); }
 .el-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
 .el-name { display: inline-flex; align-items: center; gap: 0.4em; font-family: var(--font-display); font-size: var(--fs-titolo); line-height: 1.25; font-weight: 600; color: var(--text); }
-.el-card.off .el-name { color: var(--gold-light); }
 .el-status { font-size: 14px; color: var(--text-muted); }
 .el-bars { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.5rem 0.65rem; align-items: center; font-size: 14px; color: var(--text-muted); }
 .el-bars .num { color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -510,19 +514,19 @@ a.btn-test-ghost:hover { color: var(--gold-light); }
 .el-track i { position: absolute; left: 0; top: 0; height: 100%; border-radius: 999px; background: var(--gold); }
 .el-track b { position: absolute; top: -4px; width: 1px; height: 16px; background: var(--text); opacity: 0.8; }
 .el-state { margin: 0.6rem 0 0; font-size: 14px; color: var(--text); }
-.el-card.off .el-state { color: var(--gold-light); }
+.el-card.off .el-state { font-weight: 600; }
 
 /* Profilo temperamentale */
 .temp-profiles { margin-top: 2.5rem; }
-.temp-profiles > h3 { font-size: var(--fs-blocco); line-height: 1.2; color: var(--gold-light); margin-bottom: 0.5rem; }
+.temp-profiles > h3 { font-size: var(--fs-blocco); line-height: 1.2; color: var(--text); margin-bottom: 0.5rem; }
 h4.temp-group { margin: 1.75rem 0 0.6rem; font-family: var(--font-display); font-size: var(--fs-titolo); line-height: 1.25; font-weight: 600; color: var(--text); }
 .temp-profile { margin: 0.75rem 0 1.5rem; padding: 1.1rem 1.25rem; border-radius: 14px; border: 0.5px solid var(--border); }
 .temp-profile p { font-size: 16px; }
 .temp-profile p:last-child { margin-bottom: 0; }
-h5.temp-profile-title { margin: 0 0 0.35rem; font-family: var(--font-display); font-size: var(--fs-titolo); line-height: 1.25; font-weight: 600; color: var(--gold-light); }
-.temp-profile .temp-profile-sub { font-family: var(--font-display); font-style: italic; font-size: var(--fs-citazione); line-height: 1.45; color: var(--gold-light); margin-bottom: 0.75rem; }
+h5.temp-profile-title { margin: 0 0 0.35rem; font-family: var(--font-display); font-size: var(--fs-titolo); line-height: 1.25; font-weight: 600; color: var(--text); }
+.temp-profile .temp-profile-sub { font-family: var(--font-display); font-style: italic; font-size: var(--fs-citazione); line-height: 1.45; color: var(--text-muted); margin-bottom: 0.75rem; }
 .temp-work { margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 10px; background: var(--surface); }
-.temp-work .temp-work-label { margin: 0 0 0.35rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--gold); }
+.temp-work .temp-work-label { margin: 0 0 0.35rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--text); }
 .temp-more { padding: 0; }
 .temp-more summary {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px;
@@ -569,8 +573,8 @@ h5.temp-profile-title { margin: 0 0 0.35rem; font-family: var(--font-display); f
 .enn-box text { fill: var(--text-muted); }
 .enn-box.vicino rect { stroke: var(--gold); stroke-width: 1.5; }
 .enn-box.vicino text { fill: var(--gold-light); }
-.enn-box.top rect { fill: var(--gold); stroke: var(--gold); }
-.enn-box.top text { fill: var(--on-gold); }
+.enn-box.top rect { fill: var(--scelto); stroke: var(--gold); }
+.enn-box.top text { fill: var(--s-ink); }
 .enn-media { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; font-size: 14px; color: var(--text-muted); margin-bottom: 1rem; }
 .enn-media b { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--text); }
 .enn-legenda { font-size: 14px; color: var(--text-muted); text-align: center; margin-top: 0.5rem; }
@@ -589,15 +593,15 @@ h5.temp-profile-title { margin: 0 0 0.35rem; font-family: var(--font-display); f
 }
 /* quadrato dove se ne spuntano quante si vuole, tondo dove la scelta è una sola */
 .q-check input[type="radio"] ~ .q-mark { border-radius: 50%; }
-.q-mark::after { content: '\2713'; font-size: 15px; font-weight: 600; color: var(--on-gold); opacity: 0; }
+.q-mark::after { content: '\2713'; font-size: 15px; font-weight: 600; color: var(--s-ink); opacity: 0; }
 .q-check label:hover .q-mark { border-color: var(--gold); }
-.q-check input:checked ~ .q-mark { background: var(--gold); border-color: var(--gold); }
+.q-check input:checked ~ .q-mark { background: var(--scelto); border-color: var(--gold); }
 .q-check input:checked ~ .q-mark::after { opacity: 1; }
 .q-check input:focus-visible ~ .q-mark { outline: 2px solid var(--gold); outline-offset: 2px; }
 .q-text { flex: 1; font-size: 17px; line-height: 1.5; color: var(--text); }
-.q-check:has(input:checked) { border-color: var(--gold); background: rgba(var(--gold-rgb), 0.2); }
+.q-check:has(input:checked) { border-color: var(--gold); background: var(--scelta); }
 .enn-focus { padding: 0.9rem 1.1rem; border-radius: 14px; border: 0.5px solid var(--border); }
-.enn-focus strong { font-family: var(--font-display); font-size: var(--fs-titolo); font-weight: 600; color: var(--gold-light); }
+.enn-focus strong { font-family: var(--font-display); font-size: var(--fs-titolo); font-weight: 600; color: var(--text); }
 .temp-more > p { margin-top: 0.25rem; }
 .temp-more-pct { white-space: nowrap; }
 .stato.su, .enn-equilibrio.su { color: var(--ok-text); }
@@ -610,8 +614,7 @@ h5.temp-profile-title { margin: 0 0 0.35rem; font-family: var(--font-display); f
 .tri-guide h3, .enn-guide h4 { margin: 1.75rem 0 0.4rem; font-family: var(--font-display); font-size: var(--fs-titolo); line-height: 1.25; font-weight: 600; color: var(--text); }
 /* i titoli della guida stanno direttamente nel riquadro: stesso rientro degli altri figli di .temp-more */
 .enn-guide .temp-more > h4 { margin-left: 1.25rem; margin-right: 1.25rem; }
-.tri-center.low h3 { color: var(--gold-light); }
-.tri-you { margin-top: -0.2rem; font-size: 14px; color: var(--gold-light); }
+.tri-you { margin-top: -0.2rem; font-size: 14px; color: var(--text-muted); }
 .tri-guide-consult { margin-top: 1.5rem; }
 
 /* Sette Raggi: due test in una pagina e, in fondo, il dialogo fra i due risultati */
@@ -619,7 +622,7 @@ h5.temp-profile-title { margin: 0 0 0.35rem; font-family: var(--font-display); f
 h2.raggi-titolo { font-size: clamp(30px, 4vw, 36px); line-height: 1.2; margin-bottom: 0.25rem; }
 .raggi-panel > .page-sub { margin-bottom: 1.25rem; }
 .raggi-panel > form { margin-top: 2rem; }
-h5.raggi-h { margin: 1.25rem 0 0.35rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--gold); }
+h5.raggi-h { margin: 1.25rem 0 0.35rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--text); }
 .temp-profile li { font-size: 16px; }
 /* il Test 2 finché il Test 1 non è finito: solo titolo e pulsante per aprirlo (data-dopo in test.js) */
 .raggi-panel:not(.chiuso) > .test-chiuso, .raggi-panel.chiuso > :not(.raggi-titolo, .test-chiuso) { display: none; }
@@ -636,10 +639,10 @@ h5.raggi-h { margin: 1.25rem 0 0.35rem; font-family: var(--font-sans); font-size
 /* Percezione, Motivazione e Servizio: una riga per voce, titolo a sinistra */
 .raggi-tre { margin: 1rem 0 1.25rem; border-top: 0.5px solid var(--border); }
 .raggi-tre > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 0.75rem; padding: 0.8rem 0; border-bottom: 0.5px solid var(--border); }
-.raggi-tre h5.raggi-h { margin: 0; font-family: var(--font-display); font-size: var(--fs-voce); line-height: 1.35; color: var(--rg-t, var(--gold-light)); }
+.raggi-tre h5.raggi-h { margin: 0; font-family: var(--font-display); font-size: var(--fs-voce); line-height: 1.35; color: var(--rg-t, var(--text)); }
 .raggi-tre ul { margin: 0; padding: 0; list-style: none; }
 .raggi-tre li::marker { content: none; }
-.raggi-motto { font-family: var(--font-display); font-style: italic; font-size: var(--fs-citazione) !important; line-height: 1.45; color: var(--gold-light); }
+.raggi-motto { font-family: var(--font-display); font-style: italic; font-size: var(--fs-citazione) !important; line-height: 1.45; color: var(--text); }
 /* i due esiti affiancati anche su telefono: è il confronto che conta */
 .raggi-coppia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 1.5rem 0; border: 0.5px solid var(--border-hover); border-radius: 14px; }
 .raggi-coppia .temp-profile { margin: 0; padding: 1.1rem 0.9rem 1.2rem; border: 0; border-radius: 0; }
@@ -654,8 +657,8 @@ h5.raggi-h { margin: 1.25rem 0 0.35rem; font-family: var(--font-sans); font-size
 .raggi-esito-num { font-family: var(--font-display); font-weight: 500; font-size: 64px !important; line-height: 1 !important; color: var(--rg-t); margin: 0.5rem 0 0.35rem !important; }
 .raggi-esito-num small { font-size: 20px; }
 .raggi-esito + .raggi-esito { margin-top: 1rem; padding-top: 0.5rem; border-top: 0.5px solid var(--border); }
-.raggi-coppia .temp-work-label { margin: 0 0 0.35rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--gold); }
-.raggi-coppia strong { font-family: var(--font-display); font-size: var(--fs-voce); font-weight: 600; color: var(--gold-light); }
+.raggi-coppia .temp-work-label { margin: 0 0 0.35rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--text); }
+.raggi-coppia strong { font-family: var(--font-display); font-size: var(--fs-voce); font-weight: 600; color: var(--text); }
 .raggi-dialogo li { font-size: 16px; margin-bottom: 0.4rem; }
 @media (max-width: 359px) {
   .raggi-tre > div { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
@@ -690,7 +693,7 @@ h5.raggi-h { margin: 1.25rem 0 0.35rem; font-family: var(--font-sans); font-size
 .el-Ac { --rg: var(--r2); --rg-t: var(--r2-t); --rg-b: var(--r2-b); --rg-on: var(--r-on); }
 .el-T  { --rg: var(--r3); --rg-t: var(--r3-t); --rg-b: var(--r3-b); --rg-on: var(--r-on); }
 /* Enneatipo: nove tipi non hanno un colore proprio, fascia e barre restano in oro */
-.oro { --rg: var(--gold); --rg-t: var(--gold-light); --rg-b: var(--gold); --rg-on: var(--on-gold); }
+.oro { --rg: var(--gold); --rg-t: var(--gold-light); --rg-b: var(--scelto); --rg-on: var(--s-ink); }
 .el-card .el-track i { background: var(--rg, var(--gold)); }
 .el-card .el-track.excess i { opacity: 0.55; }
 .el-card .el-glyph { stroke: var(--rg-t, var(--gold)); }

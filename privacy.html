@@ -160,7 +160,7 @@
     }
     .nav-logo {
       font-family: var(--font-display); font-size: 20px; font-weight: 600;
-      color: var(--gold-light); letter-spacing: 0.04em; text-decoration: none;
+      color: var(--text); letter-spacing: 0.04em; text-decoration: none;
     }
     .nav-back {
       font-family: var(--font-sans); font-size: 14px;
@@ -182,7 +182,7 @@
     .theme-toggle {
       background: none; border: 0.5px solid var(--border);
       border-radius: 999px; padding: 5px 14px 5px 10px;
-      cursor: pointer; color: var(--gold-light);
+      cursor: pointer; color: var(--text);
       font-size: 13px; line-height: 1;
       font-family: var(--font-sans); font-weight: 500;
       letter-spacing: 0.04em;
@@ -204,7 +204,7 @@
       display: flex; align-items: center; gap: 0.75rem;
       margin-bottom: 0.75rem;
       font-size: 14px;  
-      color: var(--gold); font-weight: 500;
+      color: var(--text-muted); font-weight: 500;
     }
     .page-eyebrow::after {
       content: ''; flex: 1; height: 0.5px;
@@ -218,7 +218,7 @@
     }
     .page-sub {
       font-family: var(--font-display); font-style: italic;
-      font-size: 20px; line-height: 1.45; color: var(--gold-light);
+      font-size: 20px; line-height: 1.45; color: var(--text-muted);
       margin-bottom: 2.5rem;
     }
     .page-updated {
@@ -229,7 +229,7 @@
 
     h2 {
       font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 30px); font-weight: 600;
-      color: var(--gold-light); margin-top: 2.75rem; margin-bottom: 1rem;
+      color: var(--text); margin-top: 2.75rem; margin-bottom: 1rem;
       line-height: 1.25; text-wrap: balance;
       display: flex; align-items: baseline; gap: 0.75rem;
     }
@@ -301,7 +301,7 @@
     }
     .data-table th {
       font-family: var(--font-sans); font-size: 14px;
-      font-weight: 600;  color: var(--gold);
+      font-weight: 600;  color: var(--text-muted);
       border-bottom: 1px solid var(--border-hover);
     }
     .data-table td { color: var(--text-muted); }
@@ -320,7 +320,7 @@
       .data-table tbody tr:first-child { border-top: 1px solid var(--border-hover); }
       .data-table td { padding: 0; border-bottom: 0; }
       .data-table td + td { margin-top: 0.6rem; }
-      .data-table td[data-label]::before { content: attr(data-label); display: block; color: var(--gold); font-weight: 600; }
+      .data-table td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-weight: 600; }
     }
 
     /* DIVIDER */
@@ -349,7 +349,7 @@
     [data-theme="light"] .toc { background: rgba(var(--gold-rgb),0.06); }
     .toc-title {
       font-size: 14px;  
-      color: var(--gold); margin-bottom: 0.75rem; font-weight: 500;
+      color: var(--text-muted); margin-bottom: 0.75rem; font-weight: 500;
     }
     .toc ol {
       list-style: none; padding: 0; margin: 0;
@@ -366,10 +366,10 @@
     .toc li::before {
       content: counter(toc, upper-roman) '. ';
       font-family: var(--font-display); font-style: italic;
-      color: var(--gold); margin-right: 0.4rem;
+      color: var(--text-muted); margin-right: 0.4rem;
     }
-    .toc a { text-decoration: none; color: var(--text-muted); }
-    .toc a:hover { color: var(--gold-light); }
+    .toc a { text-decoration: none; color: var(--gold-light); }
+    .toc a:hover { color: var(--text); }
 
     /* COOKIE BUTTON */
     .manage-cookies-btn {
@@ -611,7 +611,7 @@
 
   <div class="epigraphic-rule" aria-hidden="true"><span class="glyph">◆ &nbsp; ◆ &nbsp; ◆</span></div>
 
-  <p style="text-align:center; font-family:var(--font-display); font-style:italic; color:var(--gold-light); font-size:20px; line-height:1.5; margin-top:1.5rem;">"Siamo trasparenti perché crediamo che la Verità sia parte del cammino."</p>
+  <p style="text-align:center; font-family:var(--font-display); font-style:italic; color:var(--text); font-size:20px; line-height:1.5; margin-top:1.5rem;">"Siamo trasparenti perché crediamo che la Verità sia parte del cammino."</p>
 </main>
 
 <footer>
