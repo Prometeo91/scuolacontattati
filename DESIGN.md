@@ -758,7 +758,7 @@ Gli elenchi sono righe con filetti, non card. Tre cose rispondono al tocco, in s
 
 - *Le 8 forme*: la grandezza del titolo è la priorità, dal più grande al più piccolo
   secondo i Veda; «Oggi» rovescia le misure e lascia le righe al loro posto.
-- *Da cosa dipende*: 22 voci in due colonne, una sotto l'altra sul telefono, che si
+- *Da cosa dipende l'abbondanza*: 22 voci in due colonne, una sotto l'altra sul telefono, che si
   aprono sul posto.
 - *Le 3 chiavi*: una tavola come quelle del libro da sfogliare, blu notte in Pergamena e
   oro pieno in Officina (`--tav`, `--tav-ink`, `--tav-nota`, `--tav-filo`). Toccando
