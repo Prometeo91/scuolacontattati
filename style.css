@@ -294,9 +294,6 @@
 /* Selezione testo coerente con palette */
 [data-theme="light"] ::selection { background: rgba(var(--gold-light-rgb),0.55); color: var(--text); }
 [data-theme="light"] ::-moz-selection { background: rgba(var(--gold-light-rgb),0.55); color: var(--text); }
-[data-theme="light"] nav {
-  background: rgba(var(--parchment-rgb),0.92);
-}
 [data-theme="light"] .btn-ghost {
   border-color: rgba(var(--bronze-rgb),0.35);
   color: var(--gold-ink);
@@ -438,33 +435,13 @@
     radial-gradient(circle at 55% 45%, rgba(var(--umber-rgb),0.10) 0, rgba(var(--umber-rgb),0.10) 1px, transparent 2px),
     radial-gradient(circle at 8% 60%, rgba(var(--bronze-rgb),0.12) 0, rgba(var(--bronze-rgb),0.12) 1px, transparent 2px);
 }
-/* Theme toggle button */
-.theme-toggle {
-  background: none; border: 0.5px solid var(--border);
-  border-radius: var(--radius-pill); padding: 5px 14px 5px 10px;
-  cursor: pointer; color: var(--gold-light);
-  font-size: 13px; line-height: 1;
-  font-family: var(--font-sans); font-weight: 500;
-  letter-spacing: 0.04em;
-  transition: border-color var(--t-base), color var(--t-fast), background var(--t-base);
-  display: flex; align-items: center; justify-content: center; gap: 5px;
-  min-width: 44px; min-height: 44px; white-space: nowrap;
-}
-.theme-toggle:hover { border-color: var(--border-hover); color: var(--gold); background: var(--surface); }
-.theme-toggle-icon { font-size: 16px; line-height: 1; }
-/* Separatore prima del toggle nella nav desktop */
-.nav-links .theme-toggle { margin-left: 0.75rem; padding-left: 14px; }
-@media (max-width: 1023px) {
-  .nav-links .theme-toggle { margin-left: 0; margin-top: 0.5rem; align-self: center; }
-}
-
 /* Con 1rem di scroll-padding ogni salto da menu faceva finire l'occhiello
    della sezione sotto la barra sticky. L'altezza della nav non è fissa (a
    larghezze intermedie va a capo), quindi app.js la misura e la scrive in
    --nav-h; il valore qui sotto è il ripiego se il JS non gira. */
 /* clip e non hidden: hidden fa di html un contenitore di scorrimento e può
    rompere gli elementi sticky. */
-html { scroll-behavior: smooth; overflow-x: clip; scroll-padding-top: calc(var(--nav-h, 67px) + 1rem); }
+html { scroll-behavior: smooth; overflow-x: clip; scroll-padding-top: calc(var(--nav-h, 64px) + 1rem); }
 body { overflow-x: clip; }
 
 /* Ancore: distanza dalla nav sticky quando si naviga via #hash */
@@ -472,7 +449,7 @@ section[id], header[id], main [id] {
   scroll-margin-top: 0;
 }
 @media (max-width: 768px) {
-  html { scroll-padding-top: calc(var(--nav-h, 67px) + 0.75rem); }
+  html { scroll-padding-top: calc(var(--nav-h, 64px) + 0.75rem); }
   section[id], header[id], main [id] {
     scroll-margin-top: 0;
   }
@@ -491,78 +468,187 @@ body {
   padding-right: env(safe-area-inset-right, 0px);
 }
 
-/* NAV */
-nav {
+/* ── LA BARRA IN ALTO ──
+   Tutte le sue regole stanno qui (23 dicembre 2026, approvata da Fabio sulla
+   proposta). Prima erano sparse in sette punti del file e si annullavano a
+   vicenda: la riga sotto la voce era 8px più in basso del previsto, «Portale
+   Allievi» 3px. Misure e soglie in DESIGN.md, «La barra in alto». */
+.barra {
+  --barra-carta: var(--bg);                 /* la tendina resta così anche con la barra in oro */
+  --barra-fondo: var(--barra-carta);
+  --barra-testo: var(--text); --barra-nota: var(--text-muted);
+  --barra-segno: var(--oro-segno); --barra-bordo: var(--border-hover); --barra-incavo: var(--surface-hover);
+  --barra-scelta: var(--oro); --barra-scelta-testo: var(--s-ink);
+  --barra-alta: 64px; --barra-lato: 2.5rem; --barra-passo: 0.75rem;
   position: sticky; top: 0; z-index: 100;
-  background: rgba(var(--night-rgb),0.9); backdrop-filter: blur(16px);
-  border-bottom: 0.5px solid var(--border);
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0.75rem 2.5rem; flex-wrap: wrap; gap: 0.75rem;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 1.75rem;
+  height: var(--barra-alta); padding: 0 var(--barra-lato);
+  background: var(--barra-fondo); border-bottom: 1px solid var(--border);
+  font-size: 15px; line-height: 1.2; color: var(--barra-testo);
+  transition: background-color var(--t-base), border-color var(--t-base);
 }
-.nav-logo { font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--gold-light); letter-spacing: 0.04em; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3em; min-height: 44px; }
-.nav-links { display: flex; gap: 1.45rem; flex-wrap: wrap; }
-.nav-links a {
-  font-size: 15px; color: var(--text-muted); text-decoration: none;
-  letter-spacing: 0.04em;
-  position: relative; padding-bottom: 2px;
-  transition: color var(--t-fast);
+[data-theme="light"] .barra { --barra-carta: var(--bg-1); }
+/* Finché si vede la prima schermata, nel tema chiaro la barra è dello stesso
+   oro; la classe la mette e la toglie app.js */
+[data-theme="light"] .barra.sulla-prima {
+  --barra-fondo: var(--oro);
+  --barra-testo: var(--s-ink); --barra-nota: var(--oro-nota); --barra-segno: var(--s-ink);
+  --barra-bordo: rgba(var(--s-ink-rgb),0.55); --barra-incavo: rgba(var(--s-ink-rgb),0.1);
+  --barra-scelta: var(--s-ink); --barra-scelta-testo: var(--s-carta);
 }
-/* La riga del menu si allunga a 44px (l'altezza del Portale): senza centrare
-   il testo, le voci stavano 10px sopra logo e pulsanti. La sottolineatura
-   resta attaccata al testo. */
+.barra.sulla-prima:not(.scorsa) { border-bottom-color: transparent; }
+[data-theme="light"] .barra.sulla-prima.scorsa { border-bottom-color: rgba(var(--s-ink-rgb),0.3); }
+/* al cambio di tema i colori non sfumano per conto loro (ci pensa tramonto.js),
+   e nemmeno quando la pagina si apre a metà */
+html.sc-tema .barra, html.sc-tema .barra *, .barra.ferma, .barra.ferma * { transition: none; }
+.barra a { color: inherit; text-decoration: none; }
+.barra :focus-visible { outline-color: var(--barra-segno); outline-offset: 2px; }
+
+.nav-logo {
+  display: inline-flex; align-items: center; justify-self: start; gap: 9px; white-space: nowrap;
+  font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: 0.01em;
+}
+.nav-logo svg { width: 17px; height: 17px; flex: none; fill: var(--barra-segno); }
+.nav-toggle { display: none; }
+/* sul computer voci e strumenti sono due colonne della barra; sul telefono
+   questo contenitore diventa il menu che scende */
+.nav-panel { display: contents; }
+
+/* Le voci sono alte quanto la barra e comprendono metà dello spazio che le
+   separa: anche «FAQ» si tocca per più di 44px */
+.nav-links { display: flex; align-items: stretch; }
+.nav-links > a, .nav-drop > summary {
+  position: relative; display: flex; align-items: center; gap: 6px;
+  padding: 0 var(--barra-passo); white-space: nowrap; cursor: pointer; list-style: none;
+  color: var(--barra-nota); transition: color var(--t-fast);
+}
+.nav-drop > summary::-webkit-details-marker { display: none; }
+.nav-links > a::after, .nav-drop > summary::after {
+  content: ''; position: absolute; left: var(--barra-passo); right: var(--barra-passo); bottom: -1px;
+  height: 3px; background: var(--barra-segno); opacity: 0; transition: opacity var(--t-fast);
+}
+.nav-links > a:focus-visible, .nav-drop > summary:focus-visible { outline-offset: -3px; border-radius: var(--radius-sm); }
+.nav-links > a[aria-current], .nav-drop[open] > summary { color: var(--barra-testo); }
+.nav-links > a[aria-current]::after { opacity: 0.38; }
+.nav-links > a[aria-current="page"]::after { opacity: 1; }
+@media (hover: hover) {
+  .nav-links > a:hover, .nav-drop > summary:hover { color: var(--barra-testo); }
+  .nav-links > a:not([aria-current]):hover::after, .nav-drop > summary:hover::after { opacity: 0.38; }
+}
+/* Il filo: arriva alla voce della sezione che si sta leggendo e la riempie man
+   mano che si va avanti (app.js). Sul telefono, dove le voci non si vedono,
+   dice a che punto è la pagina. */
+.nav-filo {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; pointer-events: none;
+  background: var(--barra-segno); transform: scaleX(0); transform-origin: left;
+}
+
+/* Voce «Test» con tendina: un link per test. <details> si apre e si chiude
+   anche senza JS; app.js la chiude al clic fuori e con Esc. */
+.nav-drop { position: relative; display: flex; }
+.nav-drop > summary svg { width: 10px; height: 10px; margin-top: 1px; transition: transform var(--t-move); }
+.nav-drop[open] > summary svg { transform: rotate(180deg); }
+.nav-drop-menu {
+  position: absolute; top: 100%; left: calc(var(--barra-passo) - 1rem); min-width: 15rem; padding: 0.4rem;
+  background: var(--barra-carta); color: var(--text); border: 1px solid var(--border); border-top: 0;
+  border-radius: 0 0 var(--radius-md) var(--radius-md); box-shadow: var(--card-shadow);
+}
+.nav-drop-menu a { display: flex; align-items: center; min-height: 44px; padding: 0 calc(0.6rem - 1px); border-radius: var(--radius-sm); white-space: nowrap; }
+@media (hover: hover) { .nav-drop-menu a:hover { background: var(--surface-hover); } }
+
+/* Strumenti: Portale, lingua, tema. Alti 36px, si toccano per 44 */
+.nav-tools { display: flex; align-items: center; gap: 0.5rem; }
+.btn-portale, .barra .lang-pill a, .theme-toggle { position: relative; }
+.btn-portale::after, .barra .lang-pill a::after, .theme-toggle::after { content: ''; position: absolute; inset: -5px 0; }
+.btn-portale {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 11px; margin-right: 0.5rem;
+  border: 1px solid var(--barra-bordo); border-radius: var(--radius-sm); font-weight: 500; white-space: nowrap;
+  transition: background-color var(--t-base), color var(--t-fast), border-color var(--t-base), transform var(--t-press);
+}
+.btn-portale svg { width: 18px; height: 18px; flex: none; }
+@media (hover: hover) { .barra .btn-portale:hover { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-ink); } }
+.barra .lang-pill { display: inline-flex; align-items: center; height: 36px; padding: 3px; border-radius: var(--radius-pill); background: var(--barra-incavo); font-size: 13px; font-weight: 600; }
+.barra .lang-pill a { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 30px; border-radius: var(--radius-pill); color: var(--barra-nota); transition: color var(--t-fast), background-color var(--t-base); }
+.barra .lang-pill a::after { inset: -7px 0; }
+.barra .lang-pill a.lang-active { background: var(--barra-scelta); color: var(--barra-scelta-testo); }
+@media (hover: hover) { .barra .lang-pill a:not(.lang-active):hover { color: var(--barra-testo); } }
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; height: 36px; margin-right: -12px; padding: 0;
+  border: 0; border-radius: var(--radius-pill); background: none; color: inherit; font-size: inherit; cursor: pointer;
+  transition: background-color var(--t-base);
+}
+.theme-toggle svg { width: 20px; height: 20px; }
+/* sole e luna sono tutti e due nell'HTML: si vede quello del tema a cui si va */
+[data-theme="light"] .theme-toggle .verso-chiaro, html:not([data-theme="light"]) .theme-toggle .verso-scuro { display: none; }
+@media (hover: hover) { .theme-toggle:hover { background: var(--barra-incavo); } }
+
+/* La tendina, e sul telefono il menu, entrano dal bordo della barra in 180ms.
+   Il ritaglio ferma l'ombra al bordo: verso l'alto sporcava la barra */
+.nav-drop-menu, .nav-panel { clip-path: inset(0 -40px -40px); transition: opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out); }
+@starting-style { .nav-drop[open] > .nav-drop-menu, .nav-toggle[aria-expanded="true"] + .nav-panel { opacity: 0; transform: translateY(-4px); } }
+
+/* Una riga da 1250px in su, più stretta fino a 1379; da 1024 a 1249 due righe,
+   sopra nome e strumenti, sotto le voci. Misurato sull'italiano, che ha le voci
+   più lunghe */
+@media (min-width: 1250px) and (max-width: 1379px) {
+  .barra { --barra-passo: 0.5rem; --barra-lato: 1.75rem; column-gap: 1rem; }
+}
 @media (min-width: 1024px) {
-  .nav-links { align-items: stretch; }
-  .nav-links a { display: inline-flex; align-items: center; padding-bottom: 0; }
-  .nav-links a::after { bottom: calc(50% - 0.95em); }
-  .nav-drop summary { height: 100%; padding-bottom: 0; }
+  /* il nome del pulsante resta per chi usa un lettore di schermo */
+  .theme-toggle .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
-.nav-links a::after {
-  content: ''; position: absolute;
-  left: 0; bottom: 0;
-  width: 100%; height: 0.5px;
-  background: var(--gold);
-  opacity: 0.85;
-  /* si allarga dal centro con transform, che non ricalcola il layout
-     (prima animava width e left) */
-  transform: scaleX(0); transform-origin: center;
-  transition: transform var(--t-move);
-}
-.nav-links a:hover::after { transform: scaleX(1); }
-.nav-links a:hover { color: var(--gold-light); }
-
-/* Scroll-spy: voce di menu della sezione corrente */
-.nav-links a.active { color: var(--gold-light); }
-.nav-links a.active::after { transform: scaleX(1); }
-
-/* Le dodici voci stanno accanto al logo su una riga sola solo da 1492px in su
-   (misurato sull'italiano, che ha le voci più lunghe).
-   Sotto, fino alla soglia dell'hamburger, si stringono: spaziatura ridotta e
-   toggle alla sola icona (title e aria-label dicono cosa fa). Da 1024 a 1214
-   la barra diventa due righe, logo sopra e menu sotto, che e' un assetto
-   ordinato; sotto i 1024 si passa all'hamburger. Nel menu verticale la
-   scritta del toggle ci sta e resta. */
-@media (min-width: 1024px) and (max-width: 1491px) {
-  .nav-links { gap: 0.65rem; }
-  .nav-links a { font-size: 14px; }
-  .nav-links .theme-toggle { margin-left: 0.4rem; }
-  .theme-toggle .lbl { display: none; }
-  .theme-toggle { padding: 5px 10px; }
+@media (min-width: 1024px) and (max-width: 1249px) {
+  .barra { --barra-alta: 101px; grid-template: 56px 44px / 1fr auto; row-gap: 0; }
+  .nav-tools { grid-area: 1 / 2; }
+  .nav-links { grid-area: 2 / 1 / 3 / 3; margin-left: calc(var(--barra-passo) * -1); }
 }
 
-/* Scroll progress bar — filetto dorato sopra la nav */
-.scroll-progress {
-  position: fixed; top: 0; left: 0; right: 0;
-  height: 2px; z-index: 101;
-  background: linear-gradient(90deg, var(--gold-light) 0%, var(--gold) 100%);
-  transform-origin: left center;
-  transform: scaleX(var(--scroll-pct, 0));
-  transition: transform 0.06s linear;
-  pointer-events: none;
-  opacity: 0.85;
+/* Telefono e tablet: nome e pulsante «Menu». Il menu scende sopra la pagina
+   senza spostarla, e se lo schermo è basso scorre al suo interno. */
+@media (max-width: 1023px) {
+  .barra { --barra-alta: 60px; --barra-lato: 2rem; grid-template-columns: 1fr auto; column-gap: 0.5rem; }
+  .nav-toggle {
+    display: inline-flex; align-items: center; align-self: center; gap: 9px; min-height: 44px; padding: 0 0.6rem; margin-right: -0.6rem;
+    border: 0; background: none; color: inherit; font-size: 16px; font-weight: 500; line-height: 1; cursor: pointer;
+  }
+  .nav-toggle svg { width: 20px; height: 20px; overflow: visible; }
+  .nav-toggle line { transform-origin: 10px 10px; transition: transform var(--t-move); }
+  .nav-toggle[aria-expanded="true"] line:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] line:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+  .nav-toggle[aria-expanded="true"] ~ .nav-filo { display: none; }
+
+  .nav-panel {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 0 var(--barra-lato) 1rem;
+    max-height: calc(100vh - var(--barra-alta)); max-height: calc(100dvh - var(--barra-alta));
+    overflow-y: auto; overscroll-behavior: contain;
+    background: var(--barra-carta); border-bottom: 1px solid var(--border); box-shadow: var(--card-shadow);
+  }
+  .nav-toggle[aria-expanded="true"] + .nav-panel { display: block; }
+  .nav-links { display: grid; padding: 0.4rem 0; border-top: 1px solid var(--border); }
+  .nav-links > a, .nav-drop > summary { min-height: 44px; padding: 0; color: var(--barra-testo); font-family: var(--font-display); font-size: 21px; font-weight: 500; }
+  .nav-links > a::after, .nav-drop > summary::after { display: none; }
+  .nav-links > a[aria-current]::after {
+    content: 'sei qui'; display: block; position: static; height: auto; margin-left: auto; background: none; opacity: 1;
+    font: 400 14px/1 var(--font-sans); color: var(--barra-nota);
+  }
+  .nav-links > a[aria-current]:lang(en)::after { content: 'you are here'; }
+  .nav-drop { display: block; }
+  .nav-drop > summary svg { width: 13px; height: 13px; margin-left: auto; }
+  .nav-drop-menu { position: static; min-width: 0; padding: 0 0 0.5rem; border: 0; box-shadow: none; background: none; }
+  .nav-drop-menu a { padding: 0; font-size: 16px; line-height: 1.3; white-space: normal; color: var(--barra-nota); }
+  .nav-tools { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 0.75rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .btn-portale { grid-column: 1 / 3; justify-content: center; height: 48px; margin: 0; font-size: 16px; }
+  .barra .lang-pill { height: 44px; padding: 4px; font-size: 14px; }
+  .barra .lang-pill a { min-width: 52px; height: 36px; }
+  .theme-toggle { height: 44px; margin-right: 0; font-size: 16px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .scroll-progress { transition: none; }
+@media (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) { .barra { --barra-alta: 52px; } }
+/* sotto i 360px nome e «Menu» stanno ancora su una riga */
+@media (max-width: 359px) {
+  .barra { --barra-lato: 1.25rem; }
+  .nav-logo { font-size: 20px; gap: 7px; }
 }
+@media (prefers-reduced-motion: reduce) { .barra, .barra * { transition: none !important; } }
 
 /* Fondo pagina: tre sfumature fisse (fino al novembre 2026 si muovevano) */
 body::before {
@@ -1675,30 +1761,6 @@ input[type="radio"]:focus-visible {
   outline-color: var(--gold-light);
 }
 
-/* HAMBURGER MENU */
-.nav-toggle { display: none; background: none; border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: 0 10px; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; cursor: pointer; color: var(--gold-light); font-size: 20px; line-height: 1; }
-/* Soglia dell'hamburger: sotto i 1024px le voci del menu si spezzano su due
-   righe anche strette, e la barra diventa tre tronconi disallineati. */
-@media (max-width: 1023px) {
-  .nav-toggle { display: flex; }
-  .nav-links { display: none; width: 100%; flex-direction: column; flex-wrap: nowrap; gap: 0.5rem; padding-top: 0.75rem; border-top: 0.5px solid var(--border); }
-  .nav-links.open { display: flex; }
-  .nav-links a { padding: 0.8rem 0; font-size: 16px; }
-  /* Aperto, il menu è alto circa 670px: la barra resta ferma in cima, quindi
-     su un telefono da 667px, o girato in orizzontale, le ultime voci (Portale,
-     lingua, tema) restavano irraggiungibili. Scorre al suo interno. */
-  .nav-links.open {
-    max-height: calc(100vh - 70px); max-height: calc(100dvh - 70px);
-    overflow-y: auto; overscroll-behavior: contain;
-  }
-}
-/* sotto i 340px logo e pulsante non stavano su una riga, e la barra copriva un
-   quarto dello schermo */
-@media (max-width: 339px) { nav { padding-left: 1.25rem; padding-right: 1.25rem; } }
-@media (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) {
-  nav { padding-top: 0.25rem; padding-bottom: 0.25rem; }
-  .nav-links.open { max-height: calc(100vh - 54px); max-height: calc(100dvh - 54px); }
-}
 
 /* (carousel counter removed — oracle uses .quote-oracle-counter) */
 
@@ -1893,10 +1955,8 @@ input[type="radio"]:focus-visible {
 .footer-inner > * { position: relative; z-index: 1; }
 /* Le voci sono alte 44px per il tocco: il gap verticale va a zero, altrimenti
    il footer cresce di trecento pixel per la sola spaziatura. */
-.footer-links { display:flex; flex-wrap:wrap; gap:0 1.5rem; justify-content:center; margin-bottom:0; }
-/* È un <nav>: senza questa regola prende fondo, sfocatura e filetto della barra in
-   alto. Il selettore è lungo perché deve vincere su [data-theme="light"] nav. */
-footer nav.footer-links { background:transparent; backdrop-filter:none; border:none; }
+.footer-links { display:flex; flex-wrap:wrap; align-items:center; gap:0 1.5rem; justify-content:center; padding:0.75rem 2.5rem; margin-bottom:0; }
+@media (max-width: 339px) { .footer-links { padding-left:1.25rem; padding-right:1.25rem; } }
 .footer-links a { display:inline-flex; align-items:center; min-height:44px; font-size: 14px; color:var(--text-muted); text-decoration:none; transition: color var(--t-fast); font-family: var(--font-sans); }
 .footer-links a:hover { color:var(--gold-light); }
 .footer-social { display:flex; gap:14px; justify-content:center; margin-top:1.25rem; }
@@ -1909,7 +1969,7 @@ footer nav.footer-links { background:transparent; backdrop-filter:none; border:n
      dell'hero (100% a 375x667, «Contattaci» a 390x844, 82% a 1024x768) e i
      pulsanti fissi. --nav-h la misura app.js, anche con la barra su due righe */
   position: fixed;
-  top: calc(var(--nav-h, 67px) + 0.75rem);
+  top: calc(var(--nav-h, 64px) + 0.75rem);
   left: 50%; transform: translateX(-50%);
   z-index: 9999;
   max-width: 560px; width: calc(100% - 2rem);
@@ -1973,7 +2033,7 @@ footer nav.footer-links { background:transparent; backdrop-filter:none; border:n
    alla prima visita: una frase sola (scelta di Fabio, le informazioni
    complete stanno nell'informativa), senza titolo, pulsanti affiancati. */
 @media (max-width: 480px) {
-  .cookie-banner { padding: 0.8rem 0.95rem 0.85rem; top: calc(var(--nav-h, 67px) + 0.5rem); width: calc(100% - 1.2rem); }
+  .cookie-banner { padding: 0.8rem 0.95rem 0.85rem; top: calc(var(--nav-h, 64px) + 0.5rem); width: calc(100% - 1.2rem); }
   .cookie-banner-title { display: none; }   /* resta il nome del dialogo per aria-labelledby */
   .cookie-banner p { font-size: 14px; line-height: 1.45; margin-bottom: 0.7rem; }
   .cookie-actions { gap: 0.5rem; }
@@ -2551,13 +2611,6 @@ html[data-theme="light"]::before {
 
 
 
-/* Pulsante Portale Allievi */
-.btn-portale{display:inline-flex;align-items:center;gap:.45rem;padding:6px 15px;border-radius: var(--radius-sm);background:rgba(var(--gold-rgb),.1);border:0.5px solid rgba(var(--gold-rgb),.45);color:var(--gold);font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;white-space:nowrap;transition:background var(--t-base), color var(--t-fast), border-color var(--t-base), transform var(--t-press)}
-.btn-portale:hover{background:var(--gold);color:var(--on-gold)}
-/* .nav-links a:hover ha specificita' (0,2,1) e vinceva sul colore lasciando
-   oro chiaro su oro pieno, 1.47:1. Questa sale a (0,3,1) e riporta --on-gold. */
-.nav-links a.btn-portale:hover{color:var(--on-gold)}
-.btn-portale img{width:15px;height:15px;display:block}
 
 /* ═══════════════════════════════════════════════════════════════════════
    BLOCCO SPOSTATO DAL <style> INLINE DEI DUE INDEX
@@ -2744,64 +2797,7 @@ html[data-theme="light"]::before {
   @media(max-width:560px){.contributo{padding:1.5rem 1.3rem}.contributo-row{gap:1.25rem}.contributo-divider{display:none}}
 
 
-  /* Language switcher pill */
-  .lang-pill{display:inline-flex;align-items:center;gap:0;border:0.5px solid var(--border);border-radius: var(--radius-pill);padding:2px;margin-right:0.25rem;font-family:var(--font-sans);font-size:12px;font-weight:600;letter-spacing:0.06em}
-  .lang-pill a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:32px;padding:4px 10px;border-radius: var(--radius-pill);text-decoration:none;transition:color var(--t-fast), background var(--t-base);line-height:1}
-  .lang-pill a.lang-active{background:var(--oro);color:var(--s-ink)}
-  .lang-pill a:not(.lang-active){color:var(--text-muted)}
-  .lang-pill a:not(.lang-active):hover{color:var(--gold-light)}
-  .lang-pill .lang-dot{color:var(--border);font-size:8px;padding:0 1px;user-select:none}
   
-
-/* Voce «Test» con tendina: un link per test. <details> si apre e si chiude
-   anche senza JS; app.js la chiude al clic fuori e con Esc. Nel menu a
-   hamburger la tendina diventa una sottolista che si apre sul posto. */
-.nav-drop { position: relative; }
-.nav-drop summary {
-  list-style: none; cursor: pointer;
-  font-size: 15px; color: var(--text-muted); letter-spacing: 0.04em;
-  display: flex; align-items: center; gap: 0.27em; padding-bottom: 2px;
-  transition: color var(--t-fast);
-}
-.nav-drop summary::-webkit-details-marker { display: none; }
-.nav-drop summary::after {
-  content: ''; width: 5px; height: 5px; margin-top: -3px;
-  border: solid currentColor; border-width: 0 1px 1px 0;
-  transform: rotate(45deg); transition: transform var(--t-fast);
-}
-.nav-drop[open] summary::after { transform: rotate(-135deg); margin-top: 3px; }
-.nav-drop summary:hover, .nav-drop[open] summary { color: var(--gold-light); }
-.nav-drop-menu {
-  position: absolute; top: calc(100% + 0.9rem); left: 50%; transform: translateX(-50%);
-  min-width: 13rem; padding: 0.4rem; z-index: 101;
-  background: var(--bg); border: 0.5px solid var(--border-hover); border-radius: var(--radius-md);
-  box-shadow: var(--card-shadow);
-  display: flex; flex-direction: column;
-}
-.nav-links .nav-drop-menu a {
-  display: flex; align-items: center; min-height: 44px; padding: 0 0.9rem;
-  border-radius: var(--radius-sm); white-space: nowrap; font-size: 15px;
-}
-.nav-links .nav-drop-menu a::after { display: none; }
-/* Entra dalla voce che l'ha aperta, in 180ms */
-@media (min-width: 1024px) {
-  .nav-drop-menu { transform-origin: top center; transition: opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out); }
-  @starting-style { .nav-drop[open] .nav-drop-menu { opacity: 0; transform: translateX(-50%) translateY(-4px) scale(0.97); } }
-}
-.nav-links .nav-drop-menu a:hover { background: var(--surface-hover); }
-@media (min-width: 1024px) and (max-width: 1491px) {
-  .nav-drop summary { font-size: 14px; }
-}
-@media (max-width: 1023px) {
-  .nav-drop summary { padding: 0.8rem 0; font-size: 16px; }
-  .nav-drop-menu {
-    position: static; transform: none; min-width: 0; padding: 0 0 0.25rem 1rem;
-    background: none; border: none; box-shadow: none;
-  }
-  /* nel menu a hamburger una voce lunga va a capo («Mappa individuale
-     dell'Enneagramma» a 375px usciva di 25px) */
-  .nav-links .nav-drop-menu a { padding: 0.35rem 0; font-size: 16px; line-height: 1.35; white-space: normal; }
-}
 
 /* ── LETTURA SU SCHERMI LARGHI ── */
 /* Da 900px in su la colonna di testo è larga e le righe arrivavano a 80-100

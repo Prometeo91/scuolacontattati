@@ -144,7 +144,8 @@ sembra marrone: l'oro vero si vede solo come **fondo**, con l'inchiostro sopra.
 È lo stesso della spirale.
 
 - `--oro` (= `--s0`: `#c49847` scuro, `#e0bb69` chiaro): il fondo. Ci si scrive
-  in `--s-ink`; righe secondarie in `--oro-nota` (`#332105` / `#473009`).
+  in `--s-ink`; righe secondarie in `--oro-nota` (`#332105` / `#473009`). Nel
+  chiaro lo prende anche la barra in alto, finché si vede la prima schermata.
 - `--oro-segno` (`#c9973a` / `#a47927`): segni grandi, da 24px in su, e bordi
   dell'oro pieno (numeri delle 4 chiavi, lettere dell'indice degli argomenti).
   Nel chiaro sta fra 3 e 4:1, quindi non va bene per un testo.
@@ -227,11 +228,8 @@ colore di marca di terze parti, non una scelta di palette.
 ### Testo sopra un fondo oro
 
 `--on-gold` (`#1a1000` scuro, `#f8f2e6` chiaro) è il colore del testo e dei
-glifi quando il fondo è `--gold`: skip-link, `.btn-portale:hover`, il triangolo
-del play. Sopra `--oro` si usa invece `--s-ink`, uguale nei due temi. **La coppia si inverte rispetto a
-tutte le altre**, perché nel tema chiaro l'oro è scuro. Attenzione alla
-specificità quando si usa dentro la nav: `.nav-links a:hover` è più specifico
-di una regola di componente e vince sul colore senza vincere sul fondo.
+glifi quando il fondo è `--gold`: skip-link, il triangolo del play. Sopra `--oro` si usa invece `--s-ink`, uguale nei due temi. **La coppia si inverte rispetto a
+tutte le altre**, perché nel tema chiaro l'oro è scuro.
 
 ### Named Rules
 
@@ -422,29 +420,48 @@ e **640px** (griglie a due colonne che collassano a una) e **480px** (card che
 passano da riga a colonna). Non c'è un sistema di griglia astratto: ogni
 sezione dichiara la propria `grid-template-columns` e il proprio collasso.
 
-### La barra di navigazione ha tre assetti
+### La barra in alto
 
-Le dodici voci del menu (otto sezioni, con «Eventi» al posto di «Giochi»
-dall'ottobre 2026, poi Test, Portale Allievi, selettore di lingua, toggle del
-tema) stanno accanto al logo su una riga sola con la
-spaziatura piena **solo da 1492px in su**. Le soglie sono misurate
-sull'italiano, che ha le voci più lunghe.
+Rifatta il 23 dicembre 2026 (`/impeccable`, approvata da Fabio sulla proposta).
+Tutte le regole stanno in un blocco solo di `style.css`, «LA BARRA IN ALTO», con
+misure e colori in variabili `--barra-*`; il comportamento è nel blocco con lo
+stesso nome in `app.js`. La barra è uguale nelle dieci pagine che la portano.
 
-- **≥ 1492px**: una riga, spaziatura `1.45rem`, toggle con la scritta.
-- **1024–1491px**: spaziatura `0.65rem`, voci a 14px, toggle alla sola icona.
-  Da 1215 in su ci stanno accanto al logo; sotto, la barra va a due righe,
-  logo sopra e menu sotto, che è un assetto ordinato e voluto.
-- **≤ 1023px**: hamburger. Sotto i 1024 le voci si spezzerebbero su due righe
-  anche strette, e la barra diventava tre tronconi disallineati.
+**Colore.** Nel tema chiaro, finché si vede la prima schermata della home, la
+barra è dello stesso oro pieno (classe `sulla-prima`); poi diventa pergamena.
+Nello scuro è sempre del colore della pagina. Il fondo è pieno, senza
+trasparenza né sfocatura. Le voci sono in `--barra-nota`, quella della sezione
+che si sta leggendo in `--barra-testo`: niente oro nel testo, perché qui tutto
+si tocca.
 
-La soglia era a 768px e lasciava scoperta tutta la fascia dei portatili.
-Chi tocca il menu deve rimisurare: aggiungere una voce può far saltare la
-riga a 1024, dove il margine è di 4px. La voce «Test» è una tendina
-(`<details class="nav-drop">`); la sua freccina è stata compensata
-stringendo le spaziature sopra (da 1.5 e 0.7rem), perché le soglie
-restassero 1210 e 1492 (la prima è 1215 da dicembre 2026, con lo spazio fra
-la stella e il nome nel logo). Su desktop il testo delle voci è centrato nella
-riga da 44px e la sottolineatura gli sta attaccata.
+**Il filo.** Una riga da 3px sul bordo inferiore dice due cose insieme: la voce
+della sezione in cui ci si trova e quanto se n'è letta. Arriva fino a quella
+voce e avanza sotto di essa mentre si scorre; dopo l'ultima sezione del menu
+prosegue fino al bordo destro, che raggiunge in fondo alla pagina. Ha
+sostituito la riga di avanzamento in cima allo schermo e la sottolineatura
+della voce. Sul telefono, dove le voci non si vedono, è l'avanzamento nella
+pagina; nelle altre pagine sul computer non c'è, e nella pagina del libro
+resta ferma una riga sotto «Libro».
+
+**Assetti**, misurati sull'italiano, che ha le voci più lunghe:
+
+| Larghezza | Assetto | Altezza |
+|---|---|---|
+| da 1380px | una riga, 24px fra le voci | 64px |
+| 1250–1379px | una riga, 16px fra le voci | 64px |
+| 1024–1249px | due righe: nome e strumenti sopra, voci sotto | 101px |
+| fino a 1023px | nome e pulsante «Menu» | 60px, 52px col telefono in orizzontale |
+
+A 1250px fra «Test» e «Portale Allievi» restano 23px: chi aggiunge una voce, o
+ne allunga una, rimisura a 1250, 1380 e 1024 e sposta le soglie.
+Le voci sono alte quanto la barra e comprendono metà dello spazio che le
+separa: la più corta è larga 45px.
+
+**Sul telefono** il menu scende sopra la pagina, senza spostarla. Le voci sono
+in Garamond a 21px, la sezione in cui ci si trova porta scritto «sei qui»,
+Portale, lingua e tema stanno in fondo. Tutto il menu è alto 608px con la
+barra; se lo schermo è più basso scorre al suo interno. Lo chiudono il
+pulsante, Esc, un tocco fuori e la scelta di una voce.
 
 ### Le distanze
 
@@ -543,20 +560,16 @@ Oro, sottolineatura solo in hover.
 ### Aree di tocco
 
 **Ogni comando isolato è alto almeno 44px** — anni della mappa del calendario, `summary`
-di «Leggi tutto», pulsanti di galleria e oracolo, hamburger, logo, icone
+di «Leggi tutto», pulsanti di galleria e oracolo, «Menu», nome della Scuola nella barra, icone
 social, voci del menu del footer, bottoni del banner cookie, chiusura della
 lightbox. Dove l'altezza cresce si toglie la spaziatura che la circondava
-(la nav ha ridotto il padding verticale, il menu del footer ha azzerato il
-gap tra le righe), così la pagina non si allunga.
+(il menu del footer ha azzerato il gap tra le righe), così la pagina non si allunga.
 
-Tre eccezioni, deliberate:
+Due eccezioni, deliberate:
 
 - **I link dentro una frase** (email e telefono nel footer, «Leggi
   l'informativa completa» nel banner cookie) restano alti quanto la riga:
   allargarli spezzerebbe il testo. È l'eccezione prevista da WCAG 2.5.8.
-- **Le etichette corte del menu** (FAQ, Libro) sono larghe 31 e 39px. Un
-  `min-width` le centrerebbe in una scatola più larga del testo e romperebbe
-  la spaziatura regolare fra le voci.
 - **Il selettore di lingua** è 40×32 per metà: a 44 il tondo dorato dell'IT
   attivo diventa un cerchio e perde la forma allungata. Nei giochi, dal
   dicembre 2026, il disegno è lo stesso ma l'area che si tocca arriva a 44px
@@ -608,9 +621,9 @@ Ogni modifica alla hero va rimisurata a 360×640, 375×667, 390×844, 844×390,
 768×1024, 1024×768 e 1440×900: a tutte queste misure il pulsante pieno è
 dentro la prima schermata (novembre 2026).
 
-**Il menu a hamburger aperto è alto circa 670px** e la barra è fissa: se è
-più alto dello schermo scorre al suo interno, altrimenti su un 375×667 le
-ultime voci (Portale, lingua, tema) non si raggiungono.
+**Il menu del telefono scorre al suo interno** quando è più alto dello schermo
+(608px chiuso «Test», 836 aperto): altrimenti le ultime voci (Portale, lingua,
+tema) non si raggiungerebbero.
 
 **Tacca dell'iPhone**: il viewport è `viewport-fit=cover`, quindi il `body`
 ha `padding-left/right: env(safe-area-inset-*)`. Chromium non simula la

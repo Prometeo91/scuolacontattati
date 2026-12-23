@@ -11,8 +11,7 @@
    ENTRAMBE le tabelle qui sotto (en e it). */
 var SC_EN = (document.documentElement.lang || 'it').indexOf('en') === 0;
 var SC_T = SC_EN ? {
-  temaChiaro:'Light theme', temaScuro:'Dark theme',
-  apriMenu:'Open menu', chiudiMenu:'Close menu',
+  menu:'Menu', chiudi:'Close',
   mesi:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
   mesiL:['January','February','March','April','May','June','July','August','September','October','November','December'],
   giorniL:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
@@ -46,8 +45,7 @@ var SC_T = SC_EN ? {
   mostraRiflessioni:'Show all reflections ▾', menoRiflessioni:'Show less ▴',
   chiudi:'Close'
 } : {
-  temaChiaro:'Tema chiaro', temaScuro:'Tema scuro',
-  apriMenu:'Apri menu', chiudiMenu:'Chiudi menu',
+  menu:'Menu', chiudi:'Chiudi',
   mesi:['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'],
   mesiL:['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'],
   giorniL:['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'],
@@ -196,37 +194,17 @@ document.addEventListener('DOMContentLoaded', function() {
   var themeBtn=document.getElementById('themeToggle');
   if(themeBtn){
     var isDark=document.documentElement.getAttribute('data-theme')!=='light';
-    function updThemeBtn(){
-      var soleSvg='<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="10" cy="10" r="3.5"/><line x1="10" y1="2.5" x2="10" y2="4.5"/><line x1="10" y1="15.5" x2="10" y2="17.5"/><line x1="2.5" y1="10" x2="4.5" y2="10"/><line x1="15.5" y1="10" x2="17.5" y2="10"/><line x1="4.7" y1="4.7" x2="6.1" y2="6.1"/><line x1="13.9" y1="13.9" x2="15.3" y2="15.3"/><line x1="4.7" y1="15.3" x2="6.1" y2="13.9"/><line x1="13.9" y1="6.1" x2="15.3" y2="4.7"/></svg>';
-      var lunaSvg='<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.3 13.5A6.5 6.5 0 0 1 6.5 5.7 6.5 6.5 0 1 0 14.3 13.5z"/></svg>';
-      /* La .lbl va riscritta ogni volta: il CSS la nasconde dove la barra e'
-         stretta, e senza questo span il toggle restava con la scritta. */
-      themeBtn.innerHTML=isDark
-        ?'<span class="theme-toggle-icon">'+soleSvg+'</span> <span class="lbl">'+SC_T.temaChiaro+'</span>'
-        :'<span class="theme-toggle-icon">'+lunaSvg+'</span> <span class="lbl">'+SC_T.temaScuro+'</span>';
-    }
-    updThemeBtn();
     function cambiaTema(){
       isDark=!isDark;
       if(isDark){
         document.documentElement.removeAttribute('data-theme');
         lsSet('sctema2','dark');
-        document.getElementById('metaThemeColor').content='#0d0b1a';
       } else {
         document.documentElement.setAttribute('data-theme','light');
         lsSet('sctema2','light');
-        document.getElementById('metaThemeColor').content='#f5f0e8';
       }
-      updThemeBtn();
-      /* Chiudi menu mobile */
-      var nl=document.querySelector('.nav-links');
-      var nt=document.querySelector('.nav-toggle');
-      if(nl && nl.classList.contains('open')){
-        nl.classList.remove('open');
-        nt.setAttribute('aria-expanded','false');
-        nt.innerHTML='☰';
-        nt.setAttribute('aria-label',SC_T.apriMenu);
-      }
+      apriMenu(false);
+      coloreBrowser();
     }
     /* il tramonto e l'alba sono in tramonto.js */
     themeBtn.addEventListener('click',function(){
@@ -304,16 +282,97 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  /* NAV MOBILE TOGGLE */
-  var navToggle = document.querySelector('.nav-toggle');
-  var navLinks = document.querySelector('.nav-links');
-  if (navToggle && navLinks) {
-    navToggle.addEventListener('click', function() {
-      var isOpen = navLinks.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', isOpen);
-      navToggle.innerHTML = isOpen ? '✕' : '☰';
-      navToggle.setAttribute('aria-label', isOpen ? SC_T.chiudiMenu : SC_T.apriMenu);
+  /* ── LA BARRA IN ALTO ──
+     Sul telefono le voci stanno in un menu che scende sopra la pagina: lo stato
+     è l'aria-expanded del pulsante, e il CSS segue quello. */
+  var barra=document.querySelector('.barra'), menuBtn=barra&&barra.querySelector('.nav-toggle');
+  function menuAperto(){ return !!menuBtn&&menuBtn.getAttribute('aria-expanded')==='true'; }
+  function apriMenu(si){
+    if(!menuBtn||si===menuAperto())return;
+    menuBtn.setAttribute('aria-expanded',si);
+    menuBtn.firstElementChild.textContent=si?SC_T.chiudi:SC_T.menu;
+    segui();
+  }
+  /* La barra del browser prende il colore di quella del sito */
+  function coloreBrowser(){
+    var c=barra&&getComputedStyle(barra).getPropertyValue('--barra-fondo').trim(), m=document.getElementById('metaThemeColor');
+    if(c&&m&&m.content!==c)m.content=c;
+  }
+
+  /* Il filo sul bordo della barra arriva alla voce della sezione che si sta
+     leggendo, e la riempie man mano che si va avanti. Conta la linea al 30%
+     dello schermo sotto la barra, la stessa per la voce corrente. Dopo
+     l'ultima voce il filo prosegue fino al bordo destro mentre la pagina
+     finisce. Dove le voci non si vedono (telefono) dice a che punto è la
+     pagina; nelle pagine proprie, sul computer, non c'è. */
+  var computer=window.matchMedia('(min-width: 1024px)'), hero=document.querySelector('.hero');
+  var filo=barra&&barra.querySelector('.nav-filo'), larga=1, alta=64, corrente=null;
+  var voci=[].map.call(barra?barra.querySelectorAll('.nav-links > a'):[],function(a){
+    var id=a.getAttribute('data-id')||(a.getAttribute('href').charAt(0)==='#'&&a.getAttribute('href').slice(1));
+    return {a:a, sez:id&&document.getElementById(id)};
+  }).filter(function(v){ return v.sez; });
+  /* le misure della barra cambiano solo con lo schermo e coi caratteri: a ogni
+     scorrimento si leggono soltanto le sezioni */
+  function misuraBarra(){
+    if(!barra)return;
+    larga=barra.offsetWidth; alta=barra.offsetHeight;
+    document.documentElement.style.setProperty('--nav-h',alta+'px');
+    var sin=barra.getBoundingClientRect().left;
+    voci.forEach(function(v){
+      var r=v.a.getBoundingClientRect(), q=parseFloat(getComputedStyle(v.a).paddingLeft);
+      v.da=r.left-sin+q; v.al=r.right-sin-q;
     });
+    segui();
+  }
+  function segui(){
+    if(!barra)return;
+    var y=window.scrollY, vista=window.innerHeight, linea=alta+vista*0.3, fine=Math.max(1,document.documentElement.scrollHeight-vista);
+    var inOro=!!hero&&!menuAperto()&&hero.getBoundingClientRect().bottom>alta+1, i=-1, x=0, r=null;
+    voci.forEach(function(v,k){ var q=v.sez.getBoundingClientRect(); if(q.height&&q.top<=linea){ i=k; r=q; } });
+    if(y<8)i=-1;
+    var dentro=i>=0&&linea<r.bottom;
+    if(!computer.matches)x=larga*Math.min(1,y/fine);
+    else if(i>=0){
+      x=voci[i].da+(voci[i].al-voci[i].da)*Math.min(1,(linea-r.top)/Math.max(1,r.height));
+      if(!dentro&&i===voci.length-1)x+=(larga-x)*Math.min(1,(linea-r.bottom)/Math.max(1,fine-y+linea-r.bottom));
+    }
+    filo.style.transform='scaleX('+(x/larga).toFixed(4)+')';
+    var ora=dentro?voci[i].a:null;
+    if(ora!==corrente){
+      if(corrente)corrente.removeAttribute('aria-current');
+      if(ora)ora.setAttribute('aria-current','true');
+      corrente=ora;
+    }
+    barra.classList.toggle('scorsa',y>8);
+    if(hero&&barra.classList.contains('sulla-prima')!==inOro){ barra.classList.toggle('sulla-prima',inOro); coloreBrowser(); }
+  }
+  if(barra){
+    /* chi arriva a metà pagina trova la barra già del suo colore, senza dissolvenza */
+    barra.classList.add('ferma');
+    misuraBarra(); coloreBrowser();
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ barra.classList.remove('ferma'); }); });
+    var inCoda=false;
+    window.addEventListener('scroll',function(){
+      if(!inCoda){ inCoda=true; requestAnimationFrame(function(){ inCoda=false; segui(); }); }
+    },{passive:true});
+    window.addEventListener('resize',misuraBarra);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(misuraBarra);
+
+    menuBtn.addEventListener('click',function(){ apriMenu(!menuAperto()); });
+    barra.querySelector('.nav-panel').addEventListener('click',function(e){ if(e.target.closest('a'))apriMenu(false); });
+    /* tendina «Test» e menu: si chiudono toccando fuori e con Esc, che
+       riporta il fuoco sul comando che li ha aperti */
+    var test=barra.querySelector('.nav-drop');
+    document.addEventListener('click',function(e){
+      if(test.open&&!test.contains(e.target))test.open=false;
+      if(!barra.contains(e.target))apriMenu(false);
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.key!=='Escape')return;
+      if(test.open){ test.open=false; test.querySelector('summary').focus(); }
+      else if(menuAperto()){ apriMenu(false); menuBtn.focus(); }
+    });
+    if(computer.addEventListener)computer.addEventListener('change',function(){ apriMenu(false); });
   }
 
   /* VIDEO FACADE — swap CSS thumbnail with embedded YouTube iframe on user action */
@@ -803,65 +862,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
   /* BANNER "PORTE APERTE" rimosso: il messaggio del contributo è stato elevato in un elemento .contributo visibile in cima alla sezione (una sola fonte, niente duplicazioni). */
 
-  /* ALTEZZA DELLA NAV -> --nav-h, usata da scroll-padding-top.
-     La nav va a capo a larghezze intermedie (68px a 1440, 167px a 1100),
-     quindi un valore fisso lasciava l'occhiello della sezione sotto la barra. */
-  (function(){
-    var nav=document.querySelector('nav');
-    if(!nav)return;
-    var links=document.querySelector('.nav-links');
-    function misura(){
-      /* A menu mobile aperto la nav è alta 625px: misurarla in quello stato
-         portava scroll-padding-top a 638px su una viewport di 844, e ogni
-         voce del menu atterrava mezzo schermo sopra la sua sezione. */
-      if(links&&links.classList.contains('open'))return;
-      document.documentElement.style.setProperty('--nav-h', Math.round(nav.getBoundingClientRect().height)+'px');
-    }
-    window.SC_misuraNav=misura;
-    misura();
-    if(window.ResizeObserver) new ResizeObserver(misura).observe(nav);
-    else window.addEventListener('resize', misura);
-  })();
-
-  /* TENDINA «TEST» NEL MENU: si chiude al clic fuori e con Esc */
-  document.querySelectorAll('.nav-drop').forEach(function(dd){
-    document.addEventListener('click',function(e){ if(dd.open&&!dd.contains(e.target))dd.open=false; });
-    dd.addEventListener('keydown',function(e){
-      if(e.key==='Escape'&&dd.open){ dd.open=false; dd.querySelector('summary').focus(); }
-    });
-  });
-
-  /* CLOSE MOBILE MENU ON LINK CLICK */
-  document.querySelectorAll('.nav-links a').forEach(function(link){
-    link.addEventListener('click',function(){
-      var nl=document.querySelector('.nav-links');
-      var btn=document.querySelector('.nav-toggle');
-      if(nl&&nl.classList.contains('open')){
-        nl.classList.remove('open');
-        btn.setAttribute('aria-expanded','false');
-        btn.innerHTML='☰';
-        btn.setAttribute('aria-label',SC_T.apriMenu);
-        /* Rimisura subito: il salto all'ancora parte in questo stesso tick e
-           non può aspettare il ResizeObserver. */
-        if(window.SC_misuraNav)window.SC_misuraNav();
-      }
-    });
-  });
-
-  /* Esc chiude il menu aperto e rimette il focus sul bottone, come già
-     fanno la tendina Test e la lightbox. */
-  document.addEventListener('keydown',function(e){
-    if(e.key!=='Escape')return;
-    var nl=document.querySelector('.nav-links'), btn=document.querySelector('.nav-toggle');
-    if(nl&&btn&&nl.classList.contains('open')){
-      nl.classList.remove('open');
-      btn.setAttribute('aria-expanded','false');
-      btn.innerHTML='☰';
-      btn.setAttribute('aria-label',SC_T.apriMenu);
-      btn.focus();
-    }
-  });
-
   /* Pulsanti fissi del telefono nascosti finché si vede il pulsante pieno
      dell'hero o i link sotto (vedi .hero-cta-in-vista in style.css). Servono
      tutti e due: su molti telefoni all'apertura i link sono ancora sotto il
@@ -1148,67 +1148,6 @@ document.addEventListener('DOMContentLoaded', function() {
       rtog.textContent=rExp?SC_T.menoRiflessioni:SC_T.mostraRiflessioni;
     });
   }
-})();
-
-/* ── SCROLL PROGRESS + SCROLL-SPY ── */
-(function(){
-  /* Progress bar */
-  var bar = document.querySelector('.scroll-progress');
-  if (bar) {
-    var ticking = false;
-    function updateProgress() {
-      var doc = document.documentElement;
-      var max = (doc.scrollHeight - window.innerHeight) || 1;
-      var pct = Math.min(1, Math.max(0, window.scrollY / max));
-      bar.style.setProperty('--scroll-pct', pct.toFixed(4));
-      ticking = false;
-    }
-    window.addEventListener('scroll', function(){
-      if (!ticking) { requestAnimationFrame(updateProgress); ticking = true; }
-    }, { passive: true });
-    window.addEventListener('resize', updateProgress, { passive: true });
-    updateProgress();
-  }
-
-  /* Scroll-spy: evidenzia la voce di menu della sezione corrente */
-  if (!('IntersectionObserver' in window)) return;
-  /* senza il link della lingua attiva (href="#" anche lui): il suo aria-current="page" non va toccato */
-  var navLinks = document.querySelectorAll('.nav-links a[href^="#"]:not(.lang-active)');
-  if (!navLinks.length) return;
-  var linkById = {};
-  navLinks.forEach(function(a){
-    var id = a.getAttribute('href').slice(1);
-    if (id) linkById[id] = a;
-  });
-  /* Si osservano TUTTE le sezioni, non solo quelle che hanno una voce di
-     menu: Galleria e Ispirazioni non ce l'hanno, e osservando solo le altre
-     restava acceso l'ultimo link mentre si era dentro di loro. setActive
-     spegne sempre tutto e riaccende solo se una voce esiste davvero. */
-  var watched = [];
-  document.querySelectorAll('section[id]').forEach(function(el){ watched.push(el); });
-  Object.keys(linkById).forEach(function(id){
-    var el = document.getElementById(id);
-    if (el && watched.indexOf(el) === -1) watched.push(el);
-  });
-  if (!watched.length) return;
-
-  function setActive(id){
-    navLinks.forEach(function(a){
-      a.classList.remove('active');
-      a.removeAttribute('aria-current');
-    });
-    var a = linkById[id];
-    if (a) { a.classList.add('active'); a.setAttribute('aria-current', 'true'); }
-  }
-
-  /* Banda di attivazione: linea invisibile al 30% dall'alto del viewport.
-     La sezione che attraversa quella linea diventa "attiva". */
-  var spy = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if (e.isIntersecting) setActive(e.target.id);
-    });
-  }, { rootMargin: '-30% 0px -65% 0px', threshold: 0 });
-  watched.forEach(function(s){ spy.observe(s); });
 })();
 
 /* ── SEMINAR ANNOUNCE DISMISS ── */

@@ -209,10 +209,11 @@ for (const m of leggi('sitemap.xml').matchAll(/<loc>https:\/\/scuolacontattati\.
    menu aggiunta solo in index.html, o un ?v= aggiornato solo lì, le lascerebbe
    indietro in silenzio. */
 const SOTTOPAGINE = ['libro', 'ispirazioni', 'giochi', 'argomenti'];
-const vociMenu = f => [...(leggi(f).match(/<div class="nav-links">([\s\S]*?)<span class="lang-pill">/) || ['', ''])[1]
-  .matchAll(/<(?:a|summary)\b[^>]*>([^<]+)/g)].map(m => m[1].trim()).filter(Boolean).join(' · ');
+const vociMenu = f => [...(leggi(f).match(/<nav class="barra[\s\S]*?<\/nav>/) || [''])[0].replace(/<svg[\s\S]*?<\/svg>/g, '')
+  .matchAll(/<(?:a|summary|span)\b[^>]*>([^<]+)/g)].map(m => m[1].trim()).filter(Boolean).join(' · ');
 for (const [home, pre] of [['index.html', ''], ['en/index.html', 'en/']]) {
   const menuHome = vociMenu(home);
+  if (!menuHome) errore('pagine', `${home}: non trovo la barra in alto (<nav class="barra">)`);
   const vHome = versioniInPagina(home);
   for (const slug of SOTTOPAGINE) {
     const f = pre + slug + '/index.html';

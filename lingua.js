@@ -397,7 +397,7 @@
     verso = null;
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
     var t = document.querySelector('.nav-toggle');
-    if (t && document.querySelector('.nav-links.open')) t.click();   /* il menu si chiude: il testo sotto torna al suo posto */
+    if (t && t.getAttribute('aria-expanded') === 'true') t.click();   /* il menu si chiude: cambia il testo che c'è sotto */
     /* al posto dell'inizio della sezione si va al punto esatto; l'anno aperto resta nell'indirizzo */
     a.href = a.href.replace(/#.*$/, '') + (location.hash.match(/^#anno-\w+/) || [''])[0];
     verso = a.pathname; congela();
