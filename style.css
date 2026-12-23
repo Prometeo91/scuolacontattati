@@ -845,8 +845,8 @@ strong, b { font-weight: 600; }
 .btn-primary { display: inline-block; padding: 0.8rem 2rem; background: var(--btn-bg); border: none; border-radius: var(--radius-sm); color: var(--btn-ink); font-family: var(--font-display); font-size: var(--fs-pulsante); line-height: 1.4; font-weight: 600; text-decoration: none; letter-spacing: 0.01em; transition: background var(--t-base), transform var(--t-press); cursor: pointer; }
 .btn-primary:hover { background: var(--btn-bg-hover); }
 /* Risposta alla pressione: i pulsanti fissi l'avevano, i principali no */
-.btn-primary, .btn-ghost, .pm-head, .faq-question, .btn-portale, .submit-btn, .gallery-toggle, .quote-oracle-btn { -webkit-tap-highlight-color: transparent; }
-.btn-primary:active, .btn-ghost:active, .btn-portale:active, .submit-btn:active, .gallery-toggle:active, .quote-oracle-btn:active { transform: scale(0.97); }
+.btn-primary, .btn-ghost, .pm-head, .faq-question, .btn-portale, .submit-btn, .gallery-toggle, .quote-oracle-btn, .cookie-btn { -webkit-tap-highlight-color: transparent; }
+.btn-primary:active, .btn-ghost:active, .btn-portale:active, .submit-btn:active, .gallery-toggle:active, .quote-oracle-btn:active, .cookie-btn:active { transform: scale(0.97); }
 .btn-ghost { display: inline-block; padding: 0.8rem 2rem; background: transparent; border: 1px solid var(--border-hover); border-radius: var(--radius-sm); color: var(--gold-light); font-family: var(--font-display); font-size: var(--fs-pulsante); line-height: 1.4; font-weight: 500; text-decoration: none; letter-spacing: 0.01em; transition: background var(--t-base), border-color var(--t-base), transform var(--t-press); cursor: pointer; }
 .btn-ghost:hover { background: rgba(var(--gold-rgb),0.08); border-color: var(--gold); }
 
@@ -2013,7 +2013,7 @@ input[type="radio"]:focus-visible {
   position: fixed;
   top: calc(var(--nav-h, 64px) + 0.75rem);
   left: 50%; transform: translateX(-50%);
-  z-index: 9999;
+  z-index: 95; /* sotto la barra (100): sopra il menu aperto copriva le voci */
   max-width: 560px; width: calc(100% - 2rem);
   background: rgba(var(--night-rgb),0.97);
   backdrop-filter: blur(16px);
@@ -2030,7 +2030,7 @@ input[type="radio"]:focus-visible {
   pointer-events: none;
 }
 .cookie-banner > * { position: relative; z-index: 1; }
-.cookie-banner-title {
+.cookie-banner .cookie-banner-title {
   font-family: var(--font-display); font-size: var(--fs-voce); line-height: 1.25; font-weight: 500;
   color: var(--text); margin-bottom: 0.4rem; letter-spacing: 0.01em;
   display: flex; align-items: center; gap: 0.5rem;
@@ -2045,38 +2045,29 @@ input[type="radio"]:focus-visible {
 .cookie-banner p a { color: var(--gold-light); text-decoration: underline; text-underline-offset: 2px; }
 .cookie-banner p a:hover { color: var(--gold); }
 .cookie-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+/* «Rifiuta» e «Accetto» hanno lo stesso aspetto: scegliere l'uno o l'altro
+   deve essere ugualmente facile. */
 .cookie-btn {
- flex: 1; min-width: 110px; min-height: 44px;
- padding: 0.7rem 1.25rem;
- border-radius: var(--radius-sm);
- font-family: var(--font-sans); font-size: 15px; font-weight: 500; 
- cursor: pointer; transition: opacity var(--t-base), transform var(--t-move), background var(--t-base), border-color var(--t-base);
- text-decoration: none; text-align: center;
- border: none;
-}
-.cookie-btn-accept {
-  background: var(--btn-bg);
-  color: var(--btn-ink);
-}
-.cookie-btn-accept:hover { background: var(--btn-bg-hover); }
-.cookie-btn-reject {
-  background: transparent;
-  border: 0.5px solid var(--border-hover);
+  flex: 1; min-width: 110px; min-height: 44px;
+  padding: 0.7rem 1.25rem;
+  background: transparent; border: 1px solid var(--campo); border-radius: var(--radius-sm);
   color: var(--gold-light);
+  font-family: var(--font-sans); font-size: 15px; font-weight: 500; text-align: center;
+  cursor: pointer; transition: transform var(--t-move), background var(--t-base), border-color var(--t-base);
 }
-.cookie-btn-reject:hover { background: rgba(var(--gold-rgb),0.08); }
+.cookie-btn:hover { background: rgba(var(--gold-rgb),0.08); border-color: var(--gold); }
 /* tema chiaro */
 [data-theme="light"] .cookie-banner {
   background: rgba(var(--parchment-rgb),0.97);
   border-color: rgba(var(--bronze-rgb),0.3);
 }
-[data-theme="light"] .cookie-btn-reject { color: var(--gold-ink); border-color: rgba(var(--bronze-rgb),0.4); }
+[data-theme="light"] .cookie-btn { color: var(--gold-ink); }
 /* Sul telefono il banner era alto 320px e copriva i due pulsanti dell'hero
    alla prima visita: una frase sola (scelta di Fabio, le informazioni
    complete stanno nell'informativa), senza titolo, pulsanti affiancati. */
 @media (max-width: 480px) {
   .cookie-banner { padding: 0.8rem 0.95rem 0.85rem; top: calc(var(--nav-h, 64px) + 0.5rem); width: calc(100% - 1.2rem); }
-  .cookie-banner-title { display: none; }   /* resta il nome del dialogo per aria-labelledby */
+  .cookie-banner .cookie-banner-title { display: none; }   /* resta il nome del dialogo per aria-labelledby */
   .cookie-banner p { font-size: 14px; line-height: 1.45; margin-bottom: 0.7rem; }
   .cookie-actions { gap: 0.5rem; }
   .cookie-btn { min-width: 0; padding: 0.6rem 0.75rem; }

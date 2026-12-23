@@ -552,8 +552,8 @@ entrambi i bordi e l'ombra.
   lh 1.4, `letter-spacing: 0.01em`, raggio `sm`, padding `0.8rem 2rem`. Hover:
   `--btn-bg-hover`. Nel tema scuro è oro; nel chiaro è inchiostro (`--text`), che
   si stacca sia dalla pergamena sia dall'oro pieno: prima era marrone. Le stesse
-  variabili valgono per «Invia messaggio», «Accetto» del banner e, nei loro fogli
-  di stile, per i pulsanti dei test e della privacy.
+  variabili valgono per «Invia messaggio» e, nei loro fogli di stile, per i
+  pulsanti dei test e della privacy.
 - **Allineamento**: i pulsanti a fine sezione e quelli che allungano un elenco
   (`.sezione-pagina`, `.gallery-toggle`) stanno a sinistra, sul
   bordo dei titoli. Resta centrato «Un'altra ispirazione», che è il comando
@@ -561,6 +561,9 @@ entrambi i bordi e l'ombra.
 - **`.btn-ghost`**: trasparente, bordo `1px --border-hover`, testo
   `--gold-light`, Garamond 500. Hover: velo `rgba(201,151,58,0.08)` e bordo
   `--gold`.
+- **`.cookie-btn`** («Rifiuta» e «Accetto» del banner dei cookie): in contorno
+  tutti e due, bordo `1px --campo`, Inter 500 15px. Devono restare uguali per
+  misura e colore, perché rifiutare sia facile quanto accettare.
 
 ### Badge (`.badge`)
 
@@ -631,7 +634,8 @@ programma. **Il pulsante pieno deve stare nella prima schermata**:
 - I pulsanti fissi WhatsApp e Condividi, sul telefono, compaiono solo quando
   `#hp-partecipa` e `.hero-ctas` sono usciti dallo schermo (guardando solo i
   link, a 360×640, 360×740 e 393×727 coprivano la fine di «scrivici»); il banner dei cookie sta in alto, sotto la
-  barra, per non coprirli alla prima visita.
+  barra, per non coprirli alla prima visita, e sotto il menu aperto
+  (`z-index: 95`), altrimenti ne copriva le prime voci.
 
 **Finita la lezione** (dalle 13:30 a mezzanotte, classe `.finita` su
 `#hero-prossima`) il riquadro tiene quella di oggi: titolo al posto della data,

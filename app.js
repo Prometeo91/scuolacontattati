@@ -151,23 +151,30 @@ function allunga(btn,lista,nascosti,piu){
 
   document.getElementById('cookieAccept').addEventListener('click', function(){
     lsSet(KEY, 'accept');
-    banner.hidden = true;
+    chiudi();
     loadGA();
   });
   document.getElementById('cookieReject').addEventListener('click', function(){
     lsSet(KEY, 'reject');
-    banner.hidden = true;
+    chiudi();
     window['ga-disable-G-2NTMVVV5GB'] = true;   // prima, così Google non li riscrive
     togliCookieGA();
   });
 
-  // Link "Gestisci cookie" nel footer — riapre il banner
-  var manage = document.getElementById('manageCookies');
+  // «Gestisci cookie» nel footer riapre il banner: da tastiera ci si trova sul primo
+  // pulsante e, fatta la scelta, di nuovo sul link
+  var manage = document.getElementById('manageCookies'), dalLink = false;
   if(manage){
     manage.addEventListener('click', function(e){
       e.preventDefault();
       banner.hidden = false;
+      dalLink = true;
+      document.getElementById('cookieReject').focus({preventScroll:true});
     });
+  }
+  function chiudi(){
+    banner.hidden = true;
+    if(dalLink){ dalLink = false; manage.focus({preventScroll:true}); }
   }
 })();
 
