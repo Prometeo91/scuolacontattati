@@ -10,16 +10,71 @@
      confronta un componente con il sito, elemento per elemento, a quattro
      larghezze e nei due temi. Gli elementi nascosti sul sito vanno aperti prima
    node scripts/design-system.js fogli <cartella> <bundle.css di prima>
-     dice quali componenti cambiano aspetto col foglio nuovo */
+     dice quali componenti cambiano aspetto col foglio nuovo
+   node scripts/design-system.js monta <cartella>
+     rifà dal sito le anteprime di EnneagrammaFigura, EnneagrammaRacconto ed
+     EnneagrammaDivisione e i loro stili in bundle.css: si lancia dopo aver
+     corretto enneagramma/. I README si aggiornano a mano */
 const fs = require('fs'), path = require('path'), http = require('http');
-const { chromium } = require('playwright');
 const [comando, cartella, ...resto] = process.argv.slice(2);
 const SITO = path.join(__dirname, '..'), P = path.join(cartella || '', 'project');
-if (!['scatti', 'sito', 'fogli'].includes(comando) || !fs.existsSync(P + '/tokens.json')) {
-  console.error('Uso: node scripts/design-system.js scatti|sito|fogli <cartella con dentro project/> …');
+if (!['scatti', 'sito', 'fogli', 'monta'].includes(comando) || !fs.existsSync(P + '/tokens.json')) {
+  console.error('Uso: node scripts/design-system.js scatti|sito|fogli|monta <cartella con dentro project/> …');
   process.exit(1);
 }
+if (comando === 'monta') { monta(); process.exit(0); }
+const { chromium } = require('playwright');
 const TIPI = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.json': 'application/json' };
+
+/* L'Enneagramma: tutto viene dalla pagina italiana. Se la pagina cambia forma e un pezzo non
+   si trova più, si ferma prima di scrivere */
+function monta() {
+  const leggi = f => fs.readFileSync(`${SITO}/enneagramma/${f}`, 'utf8');
+  const H = leggi('index.html'), C = leggi('enneagramma.css').split('\n'), J = leggi('enneagramma.js');
+  const manca = x => { throw new Error('non trovo, o trovo più volte: ' + x); };
+  const uno = (testo, a, b) => testo.split(a).length === 2 ? testo.replace(a, () => b) : manca(a);
+  /* un <div> intero, fino alla sua chiusura */
+  const blocco = inizio => {
+    const i = H.indexOf(inizio); if (i < 0) manca(inizio);
+    let n = 0;
+    for (const m of H.slice(i).matchAll(/<(\/?)div\b/g)) { n += m[1] ? -1 : 1; if (!n) return H.slice(i, H.indexOf('>', i + m.index) + 1).replace(/^  /gm, ''); }
+    return manca(inizio);
+  };
+  const riga = (a, da = 0) => { const i = C.findIndex((r, k) => k >= da && r.startsWith(a)); return i < 0 ? manca(a) : i; };
+  const stili = (a, b) => { const i = riga(a); return C.slice(i, riga(b, i + 1)).join('\n').trimEnd(); };
+
+  const css = ['/* ── la pagina dell’Enneagramma ── da enneagramma/enneagramma.css: la figura, il racconto e la divisione */',
+    stili('/* ── La figura da toccare', '/* ── Karma e dharma'), C[riga('.en-nota {')],
+    stili('/* Una figura sola accompagna', '/* ── Com'), stili('/* ogni vertice dell', '.en-strati {'), ''].join('\n');
+  const foglio = P + '/components/bundle.css', B = fs.readFileSync(foglio, 'utf8');
+  const da = B.indexOf('/* ── la pagina dell’Enneagramma ──'), a = B.indexOf('/* anteprima del racconto:', da);
+  if (da < 0 || a < 0) manca('gli stili dell’Enneagramma in bundle.css');
+
+  const F = J.match(/^\(function \(\) \{\n[\s\S]*?^\}\)\(\);$/gm) || [];
+  if (F.length !== 3) manca('le tre funzioni di enneagramma.js');
+  const fermi = "document.addEventListener('click', function (e) { if (e.target.closest('a')) e.preventDefault(); });      /* qui i link non portano da nessuna parte */\n";
+  /* nell'anteprima non c'è la barra e scorre il riquadro, non la pagina */
+  let racconto = uno(F[1], "  var barra = document.querySelector('.barra');\n", "  var barra = { offsetHeight: 0 }, pagina = document.querySelector('.ds-scorre');      /* sul sito c'è la barra e scorre la pagina; qui scorre il riquadro */\n");
+  racconto = uno(racconto, '    scrollBy({ top:', '    pagina.scrollBy({ top:');
+  racconto = uno(racconto, "  addEventListener('scroll', segui", "  pagina.addEventListener('scroll', segui");
+  const nota = (H.match(/<p class="en-nota">.*?<\/p>/) || manca('.en-nota'))[0];
+  const pezzi = {
+    EnneagrammaFigura: [`<div class="ds-pagina">\n${blocco('<div class="en-mappa" id="mappa">').replace(/"#tipo-[1-9]"/g, '"#"')}\n${nota}\n</div>`, fermi + F[0]],
+    EnneagrammaRacconto: [`<div class="ds-schermo ds-racconto">\n<div class="ds-scorre" tabindex="0" role="region" aria-label="Il racconto dei nove enneatipi">\n<div class="ds-pagina">\n${blocco('<div class="rc">').replaceAll('href="#mappa"', 'href="#"')}\n</div>\n</div>\n</div>`, fermi + racconto],
+    EnneagrammaDivisione: [`<div class="ds-pagina ds-fascia">\n${blocco('<div class="dv">')}\n</div>`, "document.documentElement.lang = 'it';      /* lo script sceglie la lingua da qui */\n" + F[2]]
+  };
+  const file = Object.entries(pezzi).map(([nome, [corpo, script]]) => {
+    const f = `${P}/components/${nome}/preview.html`;
+    /* la prima riga, con altezza e sottotitolo, resta com'è: se l'altezza cambia lo dice `scatti` */
+    return [f, `${fs.readFileSync(f, 'utf8').split('\n')[0]}\n${corpo}\n<script>\n${script}\n</script>\n`];
+  });
+  file.push([foglio, B.slice(0, da) + css + B.slice(a)]);
+  for (const [f, nuovo] of file) {
+    const uguale = fs.readFileSync(f, 'utf8') === nuovo;
+    if (!uguale) fs.writeFileSync(f, nuovo);
+    console.log(uguale ? 'uguale   ' : 'cambiato ', path.relative(cartella, f));
+  }
+}
 
 /* Le variabili e i caratteri di tokens.json: il visualizzatore li prepara da sé */
 function gettoni() {

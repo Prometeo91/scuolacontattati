@@ -59,7 +59,8 @@ Dal 23 dicembre 2026 i pezzi del sito sono anche in un artifact di tipo Design S
 - **Come si aggiorna.** `list_files` e `read_file` del server `claude-artifacts` (prima `SKILL.md`, le regole del tipo), poi `publish_files` con `mode: "patch"` e i soli file cambiati, tutti sotto `project/`; ogni volta anche `project/design-system.json` con `lastChange` aggiornato. Non si scrivono `tokens.css`, `manifest.json` e `api/`. Gli stili di tutti i componenti sono in `components/bundle.css`: le regole si copiano da `style.css`, non si riscrivono.
 - **Mai nelle anteprime** numeri di telefono, email, codice fiscale e indirizzo veri: si usano «000 000 0000» e `nome@esempio.it`, con i link a `#`.
 - **Nella pagina vera le anteprime** non possono inviare moduli (si ascolta il clic sul pulsante, non `submit`) e sono alte quanto il contenuto: ciò che dipende dallo scorrimento ha bisogno di un riquadro interno che scorre.
-- **Per provarle:** `scripts/design-system.js`, con i file scaricati in una cartella fuori dal repository. `scatti` fotografa i componenti, `sito` ne confronta uno con il sito, `fogli` dice quali cambiano con un `bundle.css` nuovo.
+- **Per provarle:** `scripts/design-system.js`, con i file scaricati in una cartella fuori dal repository. `scatti` fotografa i componenti, `sito` ne confronta uno con il sito, `fogli` dice quali cambiano con un `bundle.css` nuovo. `read_file` accetta al massimo 32 file per volta. Nella cartella vanno copiati anche i caratteri, da `fonts/` a `project/fonts/`: senza, i titoli escono in un altro carattere e `sito` segnala differenze che non ci sono (successo il 23 dicembre 2026).
+- **I tre componenti dell'Enneagramma si rifanno dal sito**: dopo una correzione in `enneagramma/`, scaricare `tokens.json`, `design-system.json`, `bundle.css` e le tre anteprime, lanciare `node scripts/design-system.js monta <cartella>`, poi `scatti` (dice se l'altezza è ancora giusta) e `publish_files`.
 
 ## Critique di design (`/impeccable critique`, `audit`, `polish`)
 
@@ -164,6 +165,7 @@ Due trappole che fanno perdere tempo, entrambe già costate diversi tentativi a 
 
 - **`clip` usa le coordinate del documento, non della viewport.** Dopo uno `scrollTo(0, 3000)` un `clip:{y:600}` fotografa la cima della pagina, e si ottiene un ritaglio vuoto che sembra un elemento mancante.
 - **Un clic sulla barra in alto si fa con `page.mouse.click`, non con `locator.click()`**: quest'ultimo prima fa scorrere la pagina di circa 400px, e il cambio di lingua sembra perdere la posizione anche se funziona.
+- **Lo stesso vale sul telefono**: `locator.tap()` fa scorrere la pagina, si usa `page.touchscreen.tap` con le coordinate (23 dicembre 2026, provando il cambio di lingua in `enneagramma/`).
 - **Per un elemento `position:fixed` (pulsanti sticky, banner) usare `page.locator('#id').screenshot()`**, che lo inquadra da solo ed è l'unico modo affidabile: nello screenshot della viewport a pagina scrollata gli elementi fissi possono non comparire.
 
 - **Il fondo della pagina si controlla con uno screenshot della viewport, non a pagina intera.** Il fondo è un `body::before` fisso: in uno scatto `fullPage` copre solo la prima schermata e sotto resta bianco. Nel novembre 2026, per avere scatti lunghi presentabili, il colore di fondo veniva impostato a mano su `html` prima di fotografare: così un fondo rotto (macchie grigie nel tema chiaro, per una graffa orfana nel CSS) è passato in tutti gli scatti e l'ha visto Fabio. Dopo ogni modifica al CSS, almeno uno scatto della viewport a pagina scorsa, senza toccare gli stili.
@@ -211,7 +213,7 @@ Cose viste e non fatte, da riprendere solo se le chiede Fabio:
 
 Da chiedere ad Anna Carla e Nicolaos, prima di toccare i testi:
 
-- **I testi di `enneagramma/`** riscritti il 23 dicembre 2026 e le frasi della divisione («Il resto torna 1, quindi…»): vanno letti da Anna Carla. Punti in cui la frase nuova interpreta l'originale: la lussuria dell'8, le «prestazioni» del 3, l'identità e l'energia all'inizio del 5. Le correzioni vanno riportate anche nel design system in Claude (`EnneagrammaFigura`, `EnneagrammaRacconto`, `EnneagrammaDivisione`), che ha una copia dei testi in italiano.
+- **I testi di `enneagramma/`** riscritti il 23 dicembre 2026 e le frasi della divisione («Il resto torna 1, quindi…»): vanno letti da Anna Carla. Punti in cui la frase nuova interpreta l'originale: la lussuria dell'8, le «prestazioni» del 3, l'identità e l'energia all'inizio del 5. Le correzioni vanno riportate anche nel design system in Claude, che ha una copia dei testi in italiano: `node scripts/design-system.js monta`.
 - **Vizio dell'enneatipo 7** in `enneagramma/`: «gola» viene dal test della Mappa, nell'incontro non è detto.
 - **3ª lezione del 2° anno** (13 dicembre 2026): la locandina su Facebook ha 14 temi e una citazione di Sri Aurobindo, `lezioni.js` ne ha 11 e una dal Vangelo di Tommaso. Serve la locandina.
 - **Firma di due citazioni**: «Quando incontri qualcuno ricordati che è un incontro sacro» (`data/citazioni.js`, firmata Scuola ContattaTi) risulta da *Un corso in miracoli*; «Destino e carattere sono due nomi del medesimo concetto» (2ª lezione del 2° anno, firmata Hesse) è di Novalis, citato da Hesse in *Demian*.
