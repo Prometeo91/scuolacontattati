@@ -258,9 +258,11 @@
 
   function etichetta(){
     var g=una?PG[cur]:(PG[2*cur]||PG[2*cur-1]), h=una?null:PG[2*cur-1], c=(g&&g.cap)||(h&&h.cap);
-    segna(); fin.setAttribute('data-k',cur); var qui=cur===foglioDi(IND);
-    dove.textContent=c?c.nome:qui?T.indice:cur<foglioDi(IND)?T.trascina:cur>=(una?n:n-1)?L.dove.titolo:''; if(qui&&document.activeElement===q('indice'))fin.focus({preventScroll:true}); q('indice').hidden=qui;
+    segna(); fin.setAttribute('data-k',cur); var qui=cur===foglioDi(IND), su=document.activeElement;
+    dove.textContent=c?c.nome:qui?T.indice:cur<foglioDi(IND)?T.trascina:cur>=(una?n:n-1)?L.dove.titolo:''; q('indice').hidden=qui;
     q('prec').disabled=cur===0; q('succ').disabled=cur===n;
+    /* il pulsante premuto sta per sparire o si è spento: porterebbe via il focus, e le frecce non girerebbero più le pagine */
+    if(su&&su.matches('.lb [hidden],.lb :disabled,.lb-vai'))fin.focus({preventScroll:true});
   }
   /* sfoglia fino a k: più fogli partono uno dopo l'altro, come facendoli scorrere col pollice */
   function vai(k){
@@ -425,6 +427,8 @@
   }
   scena.addEventListener('pointerup',alza); scena.addEventListener('pointercancel',alza);
   scena.addEventListener('click',function(e){var b=e.target.closest('.lb-vai'); if(b&&!e.detail){var c=CAP.filter(function(c){return c.id===b.getAttribute('data-cap');})[0]; vai(foglioDi(c.pag));}});
+  /* col dito il focus arriverebbe sul capitolo dopo che la pagina è partita */
+  scena.addEventListener('mousedown',function(e){if(e.target.closest('.lb-vai'))e.preventDefault();});
   /* col mouse, avvicinandosi al bordo il foglio si solleva appena */
   function solleva(e){
     if(e.pointerType!=='mouse'||fase!=='aperta'||una||presa||calmo.matches)return;
