@@ -117,3 +117,182 @@
   if (L && L.enn) { verso = L.enn[1]; prendi(L.enn[0]); }
   disegna(false);
 })();
+
+/* Il racconto: una figura sola per i nove numeri. Il punto cammina sul cerchio mentre si
+   legge, dal 9 (l'Eden) fino al 4 e poi su fino al 9; toccando un numero, o portando il
+   punto col dito, si va al suo capitolo. Senza script restano i nove link. */
+(function () {
+  var rc = document.querySelector('.rc');
+  if (!rc) return;
+  var ruota = rc.querySelector('.rc-ruota'), disco = rc.querySelector('.rc-disco'), corpo = rc.querySelector('.rc-corpo'), apre = rc.querySelector('.rc-apri');
+  var arco = rc.querySelector('.rc-arco'), punto = rc.querySelector('.rc-punto'), nome = rc.querySelector('.rc-nome'), ora = rc.querySelector('.rc-ora');
+  var LI = [].slice.call(rc.querySelectorAll('.en-racconto > li')), A = [].slice.call(rc.querySelectorAll('.rc-numeri a'));
+  var barra = document.querySelector('.barra');
+  var fermo = matchMedia('(prefers-reduced-motion: reduce)'), larga = matchMedia('(min-width: 760px)');
+  var qui = -1, corsa = 0, volo = null, dito = null, detto = 9, trascinato = false;
+
+  /* da 0 (il 9, l'Eden) a 9 (di nuovo il 9): a ogni numero il punto sta fermo per la prima
+     metà del capitolo, poi va verso il prossimo */
+  function letto() {
+    var q = rc.getBoundingClientRect(), riga = barra.offsetHeight + (larga.matches ? 130 : 150), i = 0;
+    if (q.top > riga + 400) return 0;
+    if (q.bottom < 0) return 9;
+    var T = LI.map(function (l) { return l.getBoundingClientRect().top; });
+    if (T[0] > riga) return Math.max(0, 1 - (T[0] - riga) / 260);
+    while (i < 8 && T[i + 1] <= riga) i++;
+    if (i === 8) return 9;
+    var f = Math.max(0, ((riga - T[i]) / (T[i + 1] - T[i]) - 0.45) / 0.55);
+    return i + 1 + f * f * (3 - 2 * f);
+  }
+  function mostra(t) {
+    if (t === qui && !dito) return;
+    qui = t;
+    var r = (t * 40 - 90) * Math.PI / 180, giro = Math.round(t), n = giro || 9;
+    arco.setAttribute('stroke-dasharray', Math.min(360, t * 40) + ' 400');
+    punto.setAttribute('cx', 200 + 150 * Math.cos(r)); punto.setAttribute('cy', 200 + 150 * Math.sin(r));
+    A.forEach(function (a, i) {
+      if (i + 1 === n && Math.abs(t - giro) < 0.3) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    if (n === detto) return;
+    detto = n;
+    ora.firstElementChild.textContent = n;
+    ora.lastElementChild.textContent = nome.textContent = LI[n - 1].querySelector('h3 span').textContent;
+  }
+  function segui() {
+    if (corsa || volo || dito) return;
+    corsa = requestAnimationFrame(function () { corsa = 0; if (!volo && !dito) mostra(letto()); });
+  }
+
+  /* si salta al capitolo, e il punto percorre il cerchio fin lì */
+  function vai(n, tasti) {
+    var da = qui, li = LI[n - 1], io = volo = {}, t0 = performance.now(), dura = 260 + Math.abs(n - da) * 60;
+    scrollBy({ top: li.getBoundingClientRect().top - barra.offsetHeight - (larga.matches ? 48 : 104), behavior: 'instant' });
+    if (tasti) { li.tabIndex = -1; li.focus({ preventScroll: true }); }      /* da tastiera si riparte dal capitolo scelto */
+    if (fermo.matches) { volo = null; mostra(n); return; }
+    requestAnimationFrame(function passo(t) {
+      if (volo !== io) return;
+      var u = Math.min(1, Math.max(0, t - t0) / dura);
+      mostra(da + (n - da) * (1 - Math.pow(1 - u, 3)));
+      if (u < 1) requestAnimationFrame(passo); else { volo = null; segui(); }
+    });
+  }
+  function apri(si) { ruota.classList.toggle('rc-aperta', si); apre.setAttribute('aria-expanded', si); }
+
+  /* il numero sotto il dito, con i decimali; al centro del cerchio nessuno */
+  function sotto(e) {
+    var r = corpo.getBoundingClientRect(), l = larga.matches ? 200 : 300;
+    var x = e.clientX - (larga.matches ? r.left : r.right - l) - l / 2, y = e.clientY - r.top - l / 2;
+    return Math.hypot(x, y) < l * 0.14 ? null : (Math.atan2(x, -y) * 180 / Math.PI + 360) % 360 / 40;
+  }
+  addEventListener('pointerdown', function (e) { if (!disco.contains(e.target)) apri(false); });
+  disco.addEventListener('pointerdown', function (e) {
+    if (e.button || dito) return;
+    dito = { id: e.pointerId, x: e.clientX, y: e.clientY, n: 0 };
+    volo = null; trascinato = false; if (!larga.matches) apri(true);
+  });
+  addEventListener('pointermove', function (e) {
+    if (!dito || e.pointerId !== dito.id) return;
+    if (!trascinato) {
+      if (Math.hypot(e.clientX - dito.x, e.clientY - dito.y) < 8) return;
+      trascinato = true; try { disco.setPointerCapture(e.pointerId); } catch (x) {}
+    }
+    var t = sotto(e); if (t === null) return;
+    if (t < 0.5) t = qui > 5 ? 9 : 0.5;      /* passando dal 9 il giro non ricomincia */
+    dito.n = Math.max(1, Math.min(9, Math.round(t))); mostra(t);
+  });
+  addEventListener('pointerup', function (e) {
+    if (!dito || e.pointerId !== dito.id) return;
+    var n = dito.n; dito = null;
+    if (trascinato) { apri(false); if (n) vai(n); else segui(); }
+  });
+  addEventListener('pointercancel', function (e) { if (dito && e.pointerId === dito.id) { dito = null; apri(false); segui(); } });
+  disco.addEventListener('dragstart', function (e) { e.preventDefault(); });      /* i numeri sono link: senza, il browser trascina il link */
+  disco.addEventListener('click', function (e) {
+    var a = e.target.closest('a'), tasti = e.detail === 0;
+    if (a) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); if (trascinato && !tasti) return;
+      apri(false); vai(A.indexOf(a) + 1, tasti);
+    } else if (tasti) apri(apre.getAttribute('aria-expanded') !== 'true');
+  });
+  ruota.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && ruota.classList.contains('rc-aperta')) { apri(false); apre.focus(); }
+  });
+  addEventListener('scroll', segui, { passive: true });
+  new ResizeObserver(segui).observe(rc);
+  mostra(letto());
+})();
+
+/* La divisione che disegna la figura: ogni vertice dell'esade è la prima cifra di una
+   divisione per 7 (1 : 7 = 0,142857… parte dall'1, 3 : 7 = 0,428571… dal 4) e le altre
+   cifre sono la strada della linea. I tre del triangolo sono i terzi. */
+(function () {
+  var dv = document.querySelector('.dv');
+  if (!dv) return;
+  var EN = document.documentElement.lang === 'en', SEGNO = EN ? ' ÷ ' : ' : ', ZERO = EN ? '0.' : '0,';
+  var SETTE = { 1: 1, 2: 2, 4: 3, 5: 4, 7: 5, 8: 6 }, TRE = { 3: 1, 6: 2, 9: 3 }, TRATTO = 270;
+  var via = dv.querySelector('.dv-via'), conto = dv.querySelector('.dv-conto > span'), cifre = dv.querySelector('.dv-cifre'), nota = dv.querySelector('.dv-nota'), passi = dv.querySelector('.dv-passi');
+  var fermo = matchMedia('(prefers-reduced-motion: reduce)'), giro = 0, B = {};
+  dv.querySelectorAll('.dv-numeri button').forEach(function (b) { B[b.textContent] = b; });
+
+  function punto(n) { var a = (n * 40 - 90) * Math.PI / 180; return [200 + 150 * Math.cos(a), 200 + 150 * Math.sin(a)]; }
+  /* la divisione in colonna: cifra e resto, finché il resto torna quello di partenza */
+  function dividi(a) {
+    var r = a, out = [];
+    do { out.push({ da: r * 10, c: Math.floor(r * 10 / 7), r: r * 10 % 7 }); r = r * 10 % 7; } while (r !== a);
+    return out;
+  }
+  function spiega(n, num) {
+    if (n === 9) return EN ? '0.999… is equal to 1, the whole unit.' : '0,999… è uguale a 1, l’unità intera.';
+    if (TRE[n]) return EN ? 'The digit is always the same: the path stays still on the\u00a0' + n + '.' : 'La cifra è sempre la stessa: la strada resta ferma sul\u00a0' + n + '.';
+    return EN ? 'The remainder is ' + num + ' again, so the same six digits repeat from the\u00a0' + n + ' and the line closes.'
+      : 'Il resto torna ' + num + ', quindi le stesse sei cifre ricominciano ' + (n === 1 || n === 8 ? 'dall’' : 'dal\u00a0') + n + ' e la linea si chiude.';
+  }
+
+  function scegli(n, muovi) {
+    var io = ++giro, tre = !!TRE[n], num = TRE[n] || SETTE[n], P = tre ? [] : dividi(num), D = tre ? [n, n, n] : P.map(function (p) { return p.c; });
+    document.querySelectorAll('.dv-vola').forEach(function (v) { v.remove(); });
+    for (var k in B) { B[k].setAttribute('aria-pressed', +k === n); B[k].classList.remove('preso'); }
+    dv.classList.toggle('dv-tre', tre);
+    conto.textContent = num + SEGNO + (tre ? 3 : 7) + ' =';
+    cifre.innerHTML = ZERO + D.map(function (d) { return '<b class="attesa">' + d + '</b>'; }).join('') + '…';
+    /* con i terzi la tabella resta com'era, nascosta: tiene il posto */
+    if (!tre) passi.innerHTML = P.map(function (p) { return '<li class="attesa"><span>' + p.da + SEGNO + '7 = <b>' + p.c + '</b></span><span>' + (EN ? p.r + ' left' : 'resto ' + p.r) + '</span></li>'; }).join('');
+    nota.textContent = spiega(n, num);
+
+    var S = cifre.children, L = tre ? [] : D.concat(n).map(punto);
+    function fino(q) {                         /* q: quanti tratti sono disegnati */
+      var i = Math.min(L.length - 1, Math.floor(q)), f = q - i, V = L.slice(0, i + 1);
+      if (f > 0 && L[i + 1]) V.push([L[i][0] + (L[i + 1][0] - L[i][0]) * f, L[i][1] + (L[i + 1][1] - L[i][1]) * f]);
+      via.setAttribute('d', V.length ? 'M' + V.join('L') : '');
+    }
+    function arriva(i, vola) {
+      var b = S[i], da = B[D[i]];
+      da.classList.add('preso'); if (!tre) passi.children[i].classList.remove('attesa');
+      if (!vola) { b.classList.remove('attesa'); return; }
+      /* la cifra parte dal suo numero sulla figura e va a scriversi nel risultato */
+      var p = da.getBoundingClientRect(), a = b.getBoundingClientRect(), v = document.createElement('span'), z = parseFloat(getComputedStyle(b).fontSize) / 23;
+      var x = p.left + p.width / 2 - a.left - a.width / 2, y = p.top + p.height / 2 - a.top - a.height / 2, qui = 'translate(-50%,-50%) ';
+      v.className = 'dv-vola'; v.setAttribute('aria-hidden', 'true'); v.textContent = D[i];
+      v.style.left = a.left + a.width / 2 + 'px'; v.style.top = a.top + a.height / 2 + 'px';
+      document.body.appendChild(v);
+      v.animate([{ transform: qui + 'translate(' + x + 'px,' + y + 'px)' },
+        { transform: qui + 'translate(' + x * 0.45 + 'px,' + (y * 0.45 - 64) + 'px) scale(' + (1 + z) / 2 + ')', offset: 0.5 },
+        { transform: qui + 'scale(' + z + ')' }], { duration: 460, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' })
+        .onfinish = function () { v.remove(); b.classList.remove('attesa'); };
+    }
+    if (!muovi || fermo.matches) { fino(L.length - 1); D.forEach(function (_, i) { arriva(i, false); }); return; }
+    fino(0);
+    var t0 = performance.now(), fatte = 0;
+    requestAnimationFrame(function passo(t) {
+      if (io !== giro) return;
+      var q = Math.max(0, t - t0) / TRATTO, i = Math.floor(q), f = q - i;
+      fino(Math.min(L.length - 1, i + f * f * (3 - 2 * f)));
+      while (fatte < D.length && fatte <= q) arriva(fatte++, true);
+      if (q < Math.max(L.length - 1, D.length)) requestAnimationFrame(passo);
+    });
+  }
+  dv.addEventListener('click', function (e) { var b = e.target.closest('.dv-numeri button'); if (b) scegli(+b.textContent, true); });
+  var L = window.SC_LINGUA;      /* arrivando dall'altra lingua resta il numero scelto */
+  if (L && L.enn && L.enn[2] > 1) scegli(L.enn[2], false);
+})();

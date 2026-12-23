@@ -383,7 +383,7 @@
     P.aperti = tutti('main details[open]', chiave);
     P.scelti = tutti('.forme-scala input:checked, .glifi-segni input:checked', function (e) { return e.id; });   /* nella pagina del libro */
     var enn = document.querySelector('.en-numeri input:checked');
-    if (enn) P.enn = [enn.value, document.querySelector('.en-vie [aria-pressed="true"]').getAttribute('data-via')];   /* li riprende enneagramma.js */
+    if (enn) P.enn = [enn.value, document.querySelector('.en-vie [aria-pressed="true"]').getAttribute('data-via'), +document.querySelector('.dv-numeri [aria-pressed="true"]').textContent];   /* li riprende enneagramma.js */
     P.espansi = tutti('main .expanded[id]', function (e) { return e.id; });
     P.anni = tutti('.pm-head[aria-expanded="true"]', function (e) { return e.id; });
     if (giro) P.giro = [[].indexOf.call(document.querySelectorAll('#spirale li'), giro) + 1, +giro.querySelector('a').getAttribute('data-lezione')];

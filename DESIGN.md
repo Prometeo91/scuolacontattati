@@ -790,9 +790,23 @@ anche da fermo. Toccando un numero o una direzione un punto arriva al primo nume
 e finisce il giro in un secondo. Il numero scelto è pieno, quello a cui porta ha il bordo
 doppio, gli altri il bordo sottile; gli stessi segni, linea intera e spezzata, stanno nei due
 pulsanti. I numeri sono 44px e la figura arriva a 400: sul telefono il pulsante «Karma» sta
-entro 550–750px dalla cima della figura, perché scegliendolo si veda la linea cambiare. Ogni
-racconto ha accanto una figura piccola (`.en-dove`) con l'arco percorso fin lì, dal 9 in poi.
+entro 550–750px dalla cima della figura, perché scegliendolo si veda la linea cambiare.
 All'apertura è ferma, con «riduci movimento» cambia di colpo.
+
+**Racconto dell'Enneagramma** (`.rc`, stesso file): una figura sola accompagna i nove
+racconti. L'arco in `--oro-segno` parte dal 9 e arriva al numero che si legge; il punto sta
+fermo per la prima metà del capitolo e nella seconda va verso il prossimo. Da 760px è larga
+200px e resta ferma di lato; sotto è una riga di 72px sotto la barra, con numero e nome, e il
+disco di 60px si apre a 320 in oro pieno `--s0` in 0,45s. Toccando un numero la pagina salta
+al capitolo e il punto fa il giro in 0,3–0,8s; si può anche portarlo col dito o col mouse. Le
+linee si interrompono intorno ai numeri con una maschera, perché il fondo della pagina non è
+di un colore solo. Con «riduci movimento» il punto è subito al suo posto.
+
+**Divisione dell'Enneagramma** (`.dv`, stesso file): i numeri sono pulsanti di 44px, pieni in
+`--s0` quando la linea ci è passata. Un tratto dura 0,27s e la sua cifra vola dal numero al
+risultato in 0,46s; la divisione intera sta sotto i due secondi e un tocco a metà strada la
+ricomincia dal numero nuovo. Il risultato e la nota hanno un'altezza fissa: cambiando numero
+la pagina sotto sta ferma. All'apertura c'è 1 : 7 già fatta.
 
 **Citazioni** (`oracolo.js`, home e `ispirazioni/`): le lettere della citazione letta
 compongono la successiva in 0,9–1,5 secondi secondo la lunghezza. Partono in ordine di
