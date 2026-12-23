@@ -220,7 +220,16 @@ window.scSpiraleTemi=function(lezioni,o){
     base(); scritte=[]; via=[]; disponi(); fine(); disegna();
   }
 
-  function rifai(){W=0; misura();}
+  /* è arrivato un carattere, e le misure cambiano. A disegno fermo si rifà tutto;
+     se si sta muovendo si rifanno le scritte, e ognuna riprende da dov'era */
+  function rifai(){
+    if(!giro){W=0; misura(); return;}
+    var prime=scritte; passi={}; larghezze={}; scritte=[]; base(); disponi();
+    prime.forEach(function(v){
+      var e=scritte.filter(function(x){return x.q===v.q&&x.peso===v.peso;})[0];
+      if(e){e.v=v.v; e.w=v.w;} else if(v.v>0.02)via.push(v);
+    });
+  }
   /* greco e sanscrito stanno in file di font a parte: si chiedono solo quando
      una scritta ne ha bisogno, poi si ridisegna */
   var chiesti={};
