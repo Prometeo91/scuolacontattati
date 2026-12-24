@@ -18,8 +18,8 @@
   <!-- Anti-flash: applica il tema salvato prima del render -->
   <script>
     (function(){
-      var t=localStorage.getItem('sctema2');
-      if(t!=='dark'){
+      var t=localStorage.getItem('sctema3');
+      if(t==='light'){
         document.documentElement.setAttribute('data-theme','light');
         var m=document.getElementById('metaThemeColor');
         if(m)m.content='#f5f0e8';
@@ -472,7 +472,7 @@
   <p class="page-eyebrow"><span>Documento legale</span></p>
   <h1 class="page-title">Privacy &amp; Cookie</h1>
   <p class="page-sub">Informativa ai sensi del Regolamento UE 2016/679 (GDPR) e del D.Lgs. 196/2003.</p>
-  <p class="page-updated">Ultimo aggiornamento: 23 dicembre 2026</p>
+  <p class="page-updated">Ultimo aggiornamento: 24 dicembre 2026</p>
 
   <p>Questa pagina spiega in modo trasparente <strong>quali dati raccogliamo</strong>, <strong>perché</strong>, <strong>per quanto tempo</strong> e <strong>quali diritti hai</strong> nei nostri confronti. Lo facciamo nello stesso spirito con cui conduciamo la Scuola: con onestà, senza nascondere nulla.</p>
 
@@ -577,7 +577,7 @@
   <h3>Memoria del browser (sempre attiva)</h3>
   <p>Salviamo nel tuo browser, attraverso <code>localStorage</code>, solo ciò che serve a far funzionare quello che usi. Questi dati restano sul tuo dispositivo e non ci vengono inviati:</p>
   <ul>
-    <li><strong><code>sctema2</code></strong> — la tua scelta di tema (chiaro/scuro), per non chiedertela a ogni visita.</li>
+    <li><strong><code>sctema3</code></strong> — la tua scelta di tema (chiaro/scuro), per non chiedertela a ogni visita.</li>
     <li><strong><code>sc-lang</code></strong> — la lingua scelta (italiano o inglese).</li>
     <li><strong><code>sc-cookie</code></strong> — la tua scelta sul banner cookie (accettato / rifiutato), per non mostrartelo di nuovo.</li>
     <li><strong><code>sc-lingua</code></strong> — quando passi da una lingua all’altra, il testo che hai sullo schermo e il punto in cui sei, per ritrovarti lì. Sta in <code>sessionStorage</code> e si cancella appena si apre la pagina nell’altra lingua.</li>
@@ -683,11 +683,11 @@
       isDark=!isDark;
       if(isDark){
         document.documentElement.removeAttribute('data-theme');
-        localStorage.setItem('sctema2','dark');
+        localStorage.setItem('sctema3','dark');
         document.getElementById('metaThemeColor').content='#0d0b1a';
       } else {
         document.documentElement.setAttribute('data-theme','light');
-        localStorage.setItem('sctema2','light');
+        localStorage.setItem('sctema3','light');
         document.getElementById('metaThemeColor').content='#f5f0e8';
       }
       upd();

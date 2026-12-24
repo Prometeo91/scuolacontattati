@@ -111,15 +111,15 @@ se stanno guardando una scuola o un corso di spiritualità da vendere.
 
 L'atmosfera la costruiscono palette, tipografia e spaziature. Il linguaggio
 visivo nasce dai mockup del gioco L'Officina Sotterranea, declinati in chiave
-istituzionale: fondo di pergamena (notturno nel tema scuro), oro come unico
+istituzionale: fondo notturno (di pergamena nel tema chiaro), oro come unico
 accento, un serif rinascimentale per i titoli. Dove il gioco può permettersi effetti, il sito resta fermo.
 
 Anti-reference confermata: l'estetica corporate/startup, il viola-e-oro della
 spiritualità commerciale, i simboli esoterici sparsi come decorazione.
 
 **Key Characteristics:**
-- Tema chiaro (Pergamena) di default dal novembre 2026; il tema scuro
-  (Officina) resta di pari dignità e si sceglie dal pulsante in barra
+- Tema scuro (Officina) di default dal 24 dicembre 2026; il tema chiaro
+  (Pergamena) resta di pari dignità e si sceglie dal pulsante in barra
 - Un solo accento cromatico: l'oro, in due livelli
 - Titoli serif, corpo sans: due famiglie in tutto
 - Profondità per stratificazione e filetti, non per ombre

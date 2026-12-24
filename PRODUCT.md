@@ -136,9 +136,9 @@ scritto due volte. Fa eccezione una parte dei test: vedi sotto.
 - Conduttori: Anna Carla Digregorio e Nicolaos Anifantis.
 - Libro: *Ricchezza, Abbondanza e Mission*, Gagliano Edizioni.
 - Il toggle chiaro/scuro è un impegno preso: i due temi sono entrambi di
-  prima classe, nessuno è una derivazione dell'altro. Dal novembre 2026 il
-  predefinito è il chiaro, scelto da Fabio perché le foto della Scuola sono
-  tutte di giorno.
+  prima classe, nessuno è una derivazione dell'altro. Dal 24 dicembre
+  2026 il predefinito è lo scuro, scelto da Fabio (dal novembre 2026 era il
+  chiaro).
 - **Voce.** Niente prosa manierata: quando esiste l'espressione letterale si
   usa quella. Tre tell già ripuliti dal sito e da non reintrodurre: il chiasmo
   «non X, ma Y», l'em-dash retorico a metà periodo (quelli strutturali restano),

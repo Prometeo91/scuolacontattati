@@ -231,7 +231,7 @@ const COMANDI = {
     const diff = {}, lavori = []; let n = 0;
     for (const w of [360, 700, 900, 1280]) for (const tema of ['light', 'dark']) lavori.push(async () => {
       const c = await b.newContext({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' });
-      await c.addInitScript(t => { localStorage.setItem('sc-cookie', 'reject'); if (t === 'dark') localStorage.setItem('sctema2', 'dark'); }, tema);
+      await c.addInitScript(t => { localStorage.setItem('sc-cookie', 'reject'); localStorage.setItem('sctema3', t); }, tema);
       const s = await c.newPage(), a = await c.newPage();
       await s.goto(`${U}/${pagina}`); await a.goto(`${U}/anteprima/${comp}/${tema}`);
       await s.evaluate(() => { document.documentElement.classList.add('cv-off'); document.querySelectorAll('img[loading=lazy]').forEach(i => { i.loading = 'eager'; }); });

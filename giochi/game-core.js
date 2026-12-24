@@ -10,7 +10,7 @@
    ============================================================ */
 (function(){
 "use strict";
-const LS_LANG="sc-lang", LS_THEME="sctema2";
+const LS_LANG="sc-lang", LS_THEME="sctema3";
 
 /* La lingua può arrivare nel link (?lang=en dalle pagine inglesi, ?lang=it
    da quelle italiane): vale come scelta anche se il gioco si apre in una

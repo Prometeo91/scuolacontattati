@@ -10,10 +10,10 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/>
   <script>
-    /* Tema come nel resto del sito: chiaro, salvo chi ha scelto lo scuro */
+    /* Tema come nel resto del sito: scuro, salvo chi ha scelto il chiaro */
     (function(){
-      var t=null;try{t=localStorage.getItem('sctema2')}catch(e){}
-      if(t!=='dark'){
+      var t=null;try{t=localStorage.getItem('sctema3')}catch(e){}
+      if(t==='light'){
         document.documentElement.setAttribute('data-theme','light');
         document.getElementById('metaThemeColor').content='#e0bb69';
       }

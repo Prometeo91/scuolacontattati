@@ -110,7 +110,7 @@ const fuori = () => {
   async function guarda([u, risultato, tema, w]) {
     const c = await b.newContext({ viewport: { width: w, height: 844 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
     try {
-      await c.addInitScript(t => { localStorage.setItem('sc-cookie', 'reject'); if (t === 'dark') localStorage.setItem('sctema2', 'dark'); }, tema);
+      await c.addInitScript(t => { localStorage.setItem('sc-cookie', 'reject'); localStorage.setItem('sctema3', t); }, tema);
       const p = await c.newPage(), no = [];
       p.on('pageerror', e => no.push('errore ' + e.message));
       p.on('response', r => { if (r.status() >= 400) no.push(r.status() + ' ' + r.url().replace(base, '')); });

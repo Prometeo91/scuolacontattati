@@ -247,10 +247,10 @@ document.addEventListener('DOMContentLoaded', function() {
       isDark=!isDark;
       if(isDark){
         document.documentElement.removeAttribute('data-theme');
-        lsSet('sctema2','dark');
+        lsSet('sctema3','dark');
       } else {
         document.documentElement.setAttribute('data-theme','light');
-        lsSet('sctema2','light');
+        lsSet('sctema3','light');
       }
       apriMenu(false);
       coloreBrowser();
