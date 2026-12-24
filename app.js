@@ -39,8 +39,11 @@ var SC_T = SC_EN ? {
   promemoria:'Lesson tomorrow at {ora}', apriLezione:'Open this lesson',
   lezioneDiOggi:'Today’s lesson', annoLezione:'Year {anno}, lesson {n} of {tot}', rileggi:'Review the {n} topics', laProssima:'Next', lezioniAnno:'The lessons of Year {anno}',
   apriFile:'Open the file to save it', seraPrima:'Reminder: 6 pm the day before', giornoOra:'{giorno}, at {ora}', apriFileVoce:'Open the downloaded file to save the date.',
+  invioInCorso:'Sending…',
   formErroreTitolo:'Sending error',
-  formErroreTesto:'Something went wrong. You can write to us directly:',
+  formErroreTesto:'Your message has not been sent. Try again shortly, or write to us directly:',
+  formTempoTitolo:'No response',
+  formTempoTesto:'We do not know whether your message has arrived. Try again shortly, or write to us directly:',
   formConnTitolo:'Connection error',
   formConnTesto:'Unable to send the message. Check your connection and try again, or write to us directly:',
   mostraMeno:'Show less ▴', mostraTutte:'Show all photos ▾',
@@ -75,8 +78,11 @@ var SC_T = SC_EN ? {
   promemoria:'Domani lezione alle {ora}', apriLezione:'Apri questa lezione',
   lezioneDiOggi:'La lezione di oggi', annoLezione:'{anno}° anno, lezione {n} di {tot}', rileggi:'Rileggi i {n} temi', laProssima:'La prossima', lezioniAnno:'Le lezioni del {anno}° anno',
   apriFile:'Apri il file per salvarla', seraPrima:'Promemoria: la sera prima alle 18', giornoOra:'{giorno}, alle {ora}', apriFileVoce:'Apri il file scaricato per salvare la data.',
+  invioInCorso:'Invio in corso…',
   formErroreTitolo:'Errore nell’invio',
-  formErroreTesto:'Qualcosa è andato storto. Puoi scriverci direttamente:',
+  formErroreTesto:'Il messaggio non è partito. Riprova fra poco, oppure scrivici direttamente:',
+  formTempoTitolo:'Nessuna risposta',
+  formTempoTesto:'Non sappiamo se il messaggio è arrivato. Riprova fra poco, oppure scrivici direttamente:',
   formConnTitolo:'Errore di connessione',
   formConnTesto:'Impossibile inviare il messaggio. Verifica la tua connessione e riprova, oppure scrivici direttamente:',
   mostraMeno:'Mostra meno ▴', mostraTutte:'Mostra tutte le foto ▾',
@@ -1190,14 +1196,13 @@ document.addEventListener('DOMContentLoaded', function() {
       +'<a href="https://wa.me/393349991888" target="_blank" rel="noopener">WhatsApp 334 999 1888</a>'
       +'<a href="mailto:'+em+'">'+em+'</a></span>';
 
+    function scorri(el){ el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'}); }
     function showFeedback(kind,title,body,azioni){
       cFb.className='form-feedback visible '+kind;
       cFb.innerHTML='<strong>'+title+'</strong>'+body+(azioni||'');
       /* Scroll the feedback into view smoothly if off-screen */
       var r=cFb.getBoundingClientRect();
-      if(r.top<0||r.bottom>window.innerHeight){
-        cFb.scrollIntoView({behavior:'smooth',block:'center'});
-      }
+      if(r.top<0||r.bottom>window.innerHeight)scorri(cFb);
     }
 
     /* Errori dei campi scritti dal sito, sotto il campo, nella lingua della
@@ -1230,8 +1235,30 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     /* l'errore sparisce appena il campo torna valido, senza aspettare l'invio */
     campi.forEach(function(el){
-      ['input','change'].forEach(function(t){ el.addEventListener(t,function(){ if(el.hasAttribute('aria-invalid'))segnaCampo(el); }); });
+      ['input','change'].forEach(function(t){ el.addEventListener(t,function(){ el.setCustomValidity(''); if(el.hasAttribute('aria-invalid'))segnaCampo(el); }); });
     });
+    /* segna i campi da correggere e porta sul primo */
+    function correggi(){
+      campi.forEach(segnaCampo);
+      showFeedback('error',SC_T.formCampiTitolo,SC_T.formCampiTesto);
+      var primo=campi.filter(function(e){return !e.validity.valid;})[0];
+      if(primo){ primo.focus({preventScroll:true}); scorri(primo); }
+    }
+
+    /* Mentre il messaggio parte il pulsante lo dice a parole e non si può premere
+       due volte. Non si usa `disabled`: un pulsante disattivato perde il fuoco, e
+       da tastiera, se l'invio non riusciva, si ripartiva dall'inizio della pagina.
+       La stessa frase va in #form-feedback, che finché è nascosto la dice solo
+       allo screen reader. */
+    var inviando=false, cScritta=cBtn.textContent;
+    function attesa(si){
+      inviando=si;
+      cBtn.classList.toggle('is-loading',si);
+      cBtn.textContent=si?SC_T.invioInCorso:cScritta;
+      if(si){ cBtn.setAttribute('aria-disabled','true'); cFb.className='form-feedback'; }
+      else cBtn.removeAttribute('aria-disabled');
+      cFb.textContent=si?SC_T.invioInCorso:'';
+    }
 
     /* Messaggio partito: il modulo lascia il posto alla risposta, col nome di chi
        ha scritto. Chi arriva da «Puoi iniziare da questa lezione» trova sotto la
@@ -1257,6 +1284,7 @@ document.addEventListener('DOMContentLoaded', function() {
       });
       cForm.classList.add('esce');
       setTimeout(function(){
+        attesa(false);
         ['cf-oggetto','cf-messaggio'].forEach(function(id){campo(id).value='';}); campo('cf-privacy').checked=false;
         cForm.classList.remove('esce'); cForm.classList.add('inviato'); cForm.appendChild(box);
         /* sul telefono il pulsante è in fondo al modulo: si rimette in vista l'inizio */
@@ -1268,12 +1296,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
     cForm.addEventListener('submit',function(ev){
       ev.preventDefault();
+      if(inviando)return;
 
       if(!cForm.checkValidity()){
-        campi.forEach(segnaCampo);
-        showFeedback('error',SC_T.formCampiTitolo,SC_T.formCampiTesto);
-        var primo=campi.filter(function(e){return !e.validity.valid;})[0];
-        if(primo){ primo.focus({preventScroll:true}); primo.scrollIntoView({behavior:'smooth',block:'center'}); }
+        correggi();
         return;
       }
 
@@ -1292,37 +1318,42 @@ document.addEventListener('DOMContentLoaded', function() {
       }
 
       /* All checks passed — send via AJAX */
-      cBtn.classList.add('is-loading');
-      cBtn.disabled=true;
-      cFb.classList.remove('visible');
-
       var data=new FormData(cForm);
+      attesa(true);
+
+      /* Con poca rete la risposta può non arrivare mai: dopo mezzo minuto si smette
+         di aspettare. Il messaggio potrebbe essere arrivato lo stesso, e lo si dice. */
+      var stop=window.AbortController?new AbortController():null, scaduto=false;
+      var limite=setTimeout(function(){ scaduto=true; if(stop)stop.abort(); },30000);
 
       fetch(cForm.action,{
         method:'POST',
         body:data,
-        headers:{'Accept':'application/json'}
+        headers:{'Accept':'application/json'},
+        signal:stop?stop.signal:undefined
       }).then(function(resp){
-        cBtn.classList.remove('is-loading');
-        cBtn.disabled=false;
         if(resp.ok){
+          clearTimeout(limite);
           ringrazia();
           pulisciErrori();
           cTocco=0; /* il secondo messaggio si cronometra da capo */
-        } else {
-          resp.json().then(function(json){
-            var msg=(json&&json.errors&&json.errors.length)
-              ? json.errors.map(function(e){return e.message;}).join(' ')
-              : SC_T.formErroreTesto;
-            showFeedback('error',SC_T.formErroreTitolo,msg,cFallback);
-          }).catch(function(){
-            showFeedback('error',SC_T.formErroreTitolo,SC_T.formErroreTesto,cFallback);
-          });
+          return;
         }
-      }).catch(function(){
-        cBtn.classList.remove('is-loading');
-        cBtn.disabled=false;
-        showFeedback('error',SC_T.formConnTitolo,SC_T.formConnTesto,cFallback);
+        /* Formspree spiega l'errore in inglese: non si riporta. Se ha rifiutato
+           l'indirizzo email lo si dice sotto il campo, nella lingua della pagina. */
+        resp.json().catch(function(){}).then(function(json){
+          var email=document.getElementById('cf-email');
+          clearTimeout(limite); attesa(false);
+          if(json&&[].concat(json.errors||[]).some(function(e){return e.field===email.name;})){
+            email.setCustomValidity(SC_T.erroreEmail);
+            correggi();
+          }else showFeedback('error',SC_T.formErroreTitolo,SC_T.formErroreTesto,cFallback);
+        });
+      },function(){
+        clearTimeout(limite);
+        attesa(false);
+        if(scaduto)showFeedback('error',SC_T.formTempoTitolo,SC_T.formTempoTesto,cFallback);
+        else showFeedback('error',SC_T.formConnTitolo,SC_T.formConnTesto,cFallback);
       });
     });
   }

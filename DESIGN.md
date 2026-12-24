@@ -762,6 +762,13 @@ Quando l'invio fallisce, il messaggio offre WhatsApp e email come **link
 veri** (`.form-feedback-links`), non come numero scritto nel testo: da
 telefono un numero scritto non si tocca.
 
+Mentre il messaggio parte il pulsante tiene il suo colore e dice «Invio in
+corso…», con la rotellina accanto (`.submit-btn.is-loading`). Resta raggiungibile
+da tastiera: si usa `aria-disabled`, mai `disabled`. Se l'invio non riesce il fuoco
+è ancora sul pulsante, e il Tab dopo porta a WhatsApp; se è da correggere un campo,
+va su quello. L'avviso dice cosa è successo al messaggio (non è partito, oppure non
+si sa) e cosa fare.
+
 Quando il messaggio parte, i campi lasciano il posto a `.form-grazie`: il nome di
 chi ha scritto nel ruolo `--fs-sezione`, una riga di testo e, se il messaggio
 riguarda la prossima lezione, `.fg-lezione`, la lezione in oro pieno (è attuale,

@@ -1686,7 +1686,6 @@ html.sl-aperta body::after { display: none; }
 @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
 .submit-btn { padding: 0.8rem; background: var(--btn-bg); border: none; border-radius: var(--radius-sm); color: var(--btn-ink); font-family: var(--font-display); font-size: var(--fs-pulsante); line-height: 1.4; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; transition: background var(--t-base), transform var(--t-press); }
 .submit-btn:hover { background: var(--btn-bg-hover); }
-.submit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
 /* Video facade — lazy inline YouTube player with CSS custom thumbnail */
 .video-facade { position: relative; width: 100%; aspect-ratio: 16/9; border-radius: var(--radius-lg); overflow: hidden; border: 0.5px solid var(--border); cursor: pointer; background: var(--media-bg); isolation: isolate; }
@@ -1736,15 +1735,17 @@ html.sl-aperta body::after { display: none; }
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
 /* Form feedback states */
-.form-feedback { display: none; padding: 1rem 1.25rem; border-radius: var(--radius-md); font-size: 16px; line-height: 1.5; margin-top: 0.5rem; }
-.form-feedback.visible { display: block; animation: feedbackFadeIn 0.3s ease; }
+/* Finché è vuoto o in attesa resta nella pagina senza vedersi: con display:none lo
+   screen reader può non leggere il messaggio quando compare. */
+.form-feedback:not(.visible) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.form-feedback.visible { padding: 1rem 1.25rem; border-radius: var(--radius-md); font-size: 16px; line-height: 1.5; margin-top: 0.5rem; animation: feedbackFadeIn 0.3s ease; }
 .form-feedback.success { background: var(--ok-bg); border: 0.5px solid var(--ok-border); color: var(--ok-text); }
 .form-feedback.error { background: var(--ko-bg); border: 0.5px solid var(--ko-border); color: var(--ko-text); }
 .form-feedback strong { display: block; font-family: var(--font-display); font-size: var(--fs-voce); line-height: 1.25; font-weight: 600; margin-bottom: 0.3rem; }
 /* Recapiti di ripiego quando l'invio fallisce: link veri, alti abbastanza
    da essere toccati da telefono. Ereditano il colore del messaggio. */
-.form-feedback-links { display: flex; flex-wrap: wrap; column-gap: 1.5rem; margin-top: 0.15rem; }
-.form-feedback-links a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.form-feedback-links { display: flex; flex-wrap: wrap; column-gap: 1.5rem; margin-top: 0.4rem; }
+.form-feedback-links a { display: inline-flex; align-items: center; min-width: 0; min-height: 44px; overflow-wrap: anywhere; color: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 /* Messaggio partito (app.js, ringrazia): nel riquadro del modulo restano il
    ringraziamento e, per chi ha scritto di una lezione, la lezione in oro pieno.
    L'oro si stende da sinistra a destra, una volta. */
@@ -1775,11 +1776,12 @@ html.sl-aperta body::after { display: none; }
 @media (prefers-reduced-motion: reduce) { .fg-lezione { animation: none; } }
 @keyframes feedbackFadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 
-/* Loading spinner inside submit button */
-.submit-btn.is-loading { position: relative; color: transparent; pointer-events: none; }
+/* Mentre il messaggio parte: «Invio in corso…» con la rotellina accanto, che col
+   margine negativo non occupa posto: la scritta resta al centro e non va a capo */
+.submit-btn.is-loading { pointer-events: none; }
 .submit-btn.is-loading::after {
-  content: ''; position: absolute; top: 50%; left: 50%;
-  width: 16px; height: 16px; margin: -8px 0 0 -8px;
+  content: ''; display: inline-block;
+  width: 14px; height: 14px; margin: 0 calc(-14px - 0.4rem) 0 0.4rem; vertical-align: -1px;
   border: 2px solid var(--btn-ink); border-top-color: transparent;
   border-radius: 50%; animation: submitSpin 0.7s linear infinite;
 }
