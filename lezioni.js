@@ -52,7 +52,7 @@ var LESP=[
   {titolo:'Ricchezza, Abbondanza e Mission \u2014 Le Chiavi della Realizzazione Interiore',sottotitolo:'Masseria Chinunno, Foresta Mercadante',temi:['Abbondanza e Mission: perch\u00e9 e come sono collegate?','Quali sono le Leggi che le regolano?','I simboli archetipici: Urano, Nettuno, Plutone'],citazione:'"L\'Abbondanza non \u00e8 qualcosa che acquisisci, ma \u00e8 qualcosa con cui sintonizzarti."',autore:'Wayne Dyer'},
   {titolo:"Il Tao nell'Alchimia di Coppia",sottotitolo:'Seminario in Natura \u2014 Corso teorico-pratico esperienziale',temi:['La coppia come strumento alchemico per raggiungere il Tao del Sacro Incontro degli Opposti',"L'incontro divino del Maschile e Femminile dentro e fuori di s\u00e9",'Come sublimare il proprio rapporto di coppia o accogliere l\'Anima Gemella','Spazi dedicati a Meditazione, Biodanza, Tantrayoga e Musica Sacra Indiana'],citazione:'"Gli amanti sono specchi tra loro. L\'amore ti rende consapevole del tuo volto originale."',autore:'Osho'},
   {titolo:"Il Viaggio Archetipico dell'Anima attraverso i 22 Arcani Evolutivi",sottotitolo:'Seminario teorico-pratico',temi:['Lavoro su di s\u00e9 attraverso gli Arcani Maggiori, passando per i 22 campi di esperienza','I passi che la nostra Anima compie in ogni vita'],citazione:'"Conosci ci\u00f2 che ti sta davanti, e ci\u00f2 che ti \u00e8 nascosto ti verr\u00e0 rivelato."',autore:'Vangelo di Tommaso'},
-  {titolo:'I 7 Chakra \u2014 Amare S\u00e9 Stessi',sottotitolo:'Masseria Chinunno, Cassano (BA)',temi:['I 7 Chakra','Le Ferite ed Emozioni dei Chakra','La Guarigione dei 7 Chakra',"L'Attivazione dei 7 Portali",'I Diritti dei Chakra','Attivare le Leggi Universali attraverso il Riequilibrio dei 7 Chakra','Imparare ad Amarsi','Le Relazioni Affettive e i 7 Chakra','Attivare il nostro Magnetismo','Esercizi e Meditazioni in Natura'],citazione:'"Nessuna grazia esteriore \u00e8 completa se non \u00e8 compenetrata e vivificata dalla bellezza interiore."',autore:'Victor Hugo'}
+  {titolo:'I 7 Chakra \u2014 Amare S\u00e9 Stessi',sottotitolo:'Masseria Chinunno, Altamura (BA)',temi:['I 7 Chakra','Le Ferite ed Emozioni dei Chakra','La Guarigione dei 7 Chakra',"L'Attivazione dei 7 Portali",'I Diritti dei Chakra','Attivare le Leggi Universali attraverso il Riequilibrio dei 7 Chakra','Imparare ad Amarsi','Le Relazioni Affettive e i 7 Chakra','Attivare il nostro Magnetismo','Esercizi e Meditazioni in Natura'],citazione:'"Nessuna grazia esteriore \u00e8 completa se non \u00e8 compenetrata e vivificata dalla bellezza interiore."',autore:'Victor Hugo'}
 ];
 
 var L7=[
@@ -315,7 +315,7 @@ LESP: [
   autore:'Gospel of Thomas'},
 
  {titolo:'The 7 Chakras — Loving Yourself',
-  sottotitolo:'Masseria Chinunno, Cassano (BA)',
+  sottotitolo:'Masseria Chinunno, Altamura (BA)',
   temi:['The 7 Chakras','The Wounds and Emotions of the Chakras','Healing the 7 Chakras','Activating the 7 Portals','The Rights of the Chakras','Activating the Universal Laws by rebalancing the 7 Chakras','Learning to love yourself','Relationships and the 7 Chakras','Activating our Magnetism','Exercises and Meditations in Nature'],
   citazione:'"No outward grace is complete unless it is interpenetrated and quickened by inner beauty."',
   autore:'Victor Hugo'}
