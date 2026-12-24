@@ -222,7 +222,7 @@ window.SC_FILI=[
     '3-3 La Magia Naturale e la Magia Ermetica',
     '3-4 Ho’oponopono e la Magia Ermetica',
     '5-1 La Magia Ermetica',
-    '5-3 15 Elementi nella Magia Ermetica',
+    '5-3 5 Elementi nella Magia Ermetica',
     '7-1 Magia Ermetica e Sciamanesimo: un Percorso di Trasformazione'
   ]],
   ['Lo Scambio Magico', 'Magical Exchange', [
