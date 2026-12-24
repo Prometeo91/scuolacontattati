@@ -64,20 +64,48 @@
 .arg-conto:empty::before { content: "\00a0"; }
 .arg-attesa .arg-nota, .arg-attesa footer { visibility: hidden; }
 
-.arg-lettere { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 0; margin: 0 0 1rem; padding: 0.5rem 0; border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); }
+/* Le lettere restano sotto la barra mentre si scorre l'elenco, che sul telefono è
+   lungo 85 schermate: da una lettera si passa a un'altra senza risalire. Fino a 899px
+   sono una riga che si trascina di lato, da 900 stanno tutte e 26 sulla colonna. La
+   lettera in cui ci si trova è in oro pieno (aria-current, in argomenti.js). */
+.arg-lettere {
+  position: sticky; top: var(--nav-h, 60px); z-index: 2;
+  display: flex; margin: -0.75rem -2rem 0; padding: 0 1.4rem;
+  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+}
+[data-theme="light"] .arg-lettere { background: var(--bg-1); }      /* lo stesso fondo della barra */
+.arg-lettere::-webkit-scrollbar { display: none; }
 .arg-lettere[hidden] { display: none; }
 .arg-lettere a, .arg-lettere span {
-  display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px;
+  flex: 0 0 44px; display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
   font-family: var(--font-display); font-size: var(--fs-voce); font-weight: 500; text-decoration: none; border-radius: var(--radius-sm);
 }
+.arg-lettere a:focus-visible { outline-offset: -3px; }
+.arg-lettere a[aria-current] { background: linear-gradient(var(--oro), var(--oro)) center / 32px 32px no-repeat; color: var(--s-ink); font-weight: 600; }
 .arg-lettere a { color: var(--gold-light); }
 .arg-lettere a:hover, .arg-lettere a:focus-visible { background: var(--surface-hover); }
 .arg-lettere span { color: var(--text-muted); opacity: 0.35; }
+@media (min-width: 900px) {
+  .arg-lettere { display: grid; grid-template-columns: repeat(26, minmax(0, 1fr)); margin: 0; padding: 0; overflow: visible; }
+  /* il fondo c'è solo quando sotto passano le righe dell'elenco: da ferma, la striscia sta sulla pagina */
+  .arg-lettere, [data-theme="light"] .arg-lettere { background: none; }
+  .arg-lettere:has([aria-current])::before { content: ''; position: absolute; z-index: -1; inset: 0 -1rem; background: var(--bg); }
+  [data-theme="light"] .arg-lettere:has([aria-current])::before { background: var(--bg-1); }
+}
+/* un link a una lettera, o arrivarci col tasto Tab, si ferma sotto la riga delle lettere */
+main .arg-gruppo[id] { scroll-margin-top: 44px; }
+.arg-lista a { scroll-margin-top: 60px; }
+/* telefono in orizzontale: con la barra coprirebbe quasi un terzo dello schermo */
+@media (orientation: landscape) and (max-height: 500px) {
+  .arg-lettere { position: static; }
+  main .arg-gruppo[id], .arg-lista a { scroll-margin-top: 0; }
+}
 
 .arg-gruppo { font-family: var(--font-display); font-size: 30px; font-weight: 600; color: var(--oro-segno); margin: 2rem 0 0.25rem; line-height: 1.2; }
 .arg-gruppo-desc { font-size: 22px; font-weight: 500; color: var(--text); }
 .arg-voci { list-style: none; margin: 0; padding: 0; border-top: 0.5px solid var(--border); }
-.arg-voci li { padding: 0.8rem 0.25rem; border-bottom: 0.5px solid var(--border); }
+.arg-voci li { padding: 0.8rem 0; border-bottom: 0.5px solid var(--border); }
 .arg-tema { display: block; font-size: 17px; color: var(--text); line-height: 1.45; }
 .arg-tema mark { background: rgba(var(--gold-rgb), 0.24); color: inherit; border-radius: 2px; padding: 0 1px; }
 .arg-rifs { display: flex; flex-direction: column; gap: 0.15rem; margin-top: 0.3rem; }
@@ -86,7 +114,7 @@
 .arg-titolo { color: var(--text-muted); }
 .arg-titolo::before { content: " · "; color: var(--text-muted); }
 .arg-rif:hover .arg-dove, .arg-rif:focus-visible .arg-dove { text-decoration: underline; text-underline-offset: 3px; }
-.arg-desc .arg-voci li { padding: 0.5rem 0.25rem; }
+.arg-desc .arg-voci li { padding: 0.5rem 0; }
 
 .arg-nota { margin-top: 2.5rem; font-size: 16px; color: var(--text-muted); line-height: 1.65; }
 

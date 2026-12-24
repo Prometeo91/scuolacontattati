@@ -910,6 +910,7 @@ section#insegnamenti, section#seminario, section#galleria, section#libro, sectio
    titoli da 20-22px che contenevano. */
 .blocco-titolo { font-family: var(--font-display); font-size: var(--fs-blocco); font-weight: 500; line-height: 1.2; color: var(--text); margin: var(--blocco) 0 1rem; }
 .blocco-titolo + .section-sub { margin-bottom: 1.75rem; }
+.section-eyebrow + .blocco-titolo { margin-top: 0; }
 /* titoli senza sottotitolo: l'aria sotto che dava quella riga */
 .section-title + :is(.faq-breve, .eventi-prossimi, .book-editorial) { margin-top: 1.75rem; }
 
@@ -1041,6 +1042,9 @@ picture > source { display: none; }  /* se no conta nel gap delle righe flex */
 /* RIFLESSIONI — "Dal quaderno della Scuola" in #ispirazioni */
 .riflessioni-list { display: flex; flex-direction: column; gap: 14px; max-width: 820px; margin: 0 auto; }
 .riflessione-item .card-title { margin-bottom: 0.2rem; }
+/* i 12px d'aria dentro «Leggi tutto» si scalano dal fondo della scheda; da aperta li rimette il testo */
+.riflessione-item { padding-bottom: calc(1.85rem - 0.75rem); }
+.riflessione-item .chiave-extra { padding-bottom: 0.75rem; }
 .riflessione-firma { font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: var(--text-muted); margin-bottom: 0.7rem; }
 
 /* GRIDS */
@@ -1599,7 +1603,10 @@ html.sl-aperta body::after { display: none; }
 .quote-oracle-btn svg { width: 16px; height: 16px; transition: transform 0.25s var(--ease-out); }
 .quote-oracle-prec { min-height: 44px; padding: 0 0.75rem; border: 0; background: none; color: var(--gold-light); font: 500 14px/1.4 var(--font-sans); cursor: pointer; }
 .quote-oracle-prec:hover { text-decoration: underline; text-underline-offset: 3px; }
-.quote-oracle-counter { font-size: 14px; color: var(--text-muted); }
+.quote-oracle-counter { margin-top: 0.6rem; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+/* sotto i comandi restano sempre i 44px di «Torna alla precedente», anche quando non si vede: contano come aria */
+.quote-oracle-comandi + .blocco-titolo { margin-top: calc(var(--blocco) - 1.5rem); }
+.quote-oracle-comandi + .sezione-pagina { margin-top: 0.5rem; }
 @media (max-width: 640px) {
   .quote-oracle { --cit-max: 34px; height: 430px; padding: 1.5rem 1.4rem; }
   /* due righe riservate: «Anna Carla Digregorio & Nicolaos Anifantis» va a capo, e lo spazio della citazione non deve cambiare */
@@ -1932,7 +1939,9 @@ input[type="radio"]:focus-visible {
 
 /* GIOCHI — griglia e card */
 .giochi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.giochi-grid-lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+/* la pagina dei giochi: due colonne, così titolo e descrizione stanno su una riga sola; min() perché a 320px una colonna non sia più larga della pagina */
+.giochi-grid-lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.giochi-grid-lg + .section-eyebrow{margin-top:var(--blocco)}
 .gioco-card{text-decoration:none;color:inherit;display:flex;align-items:center;gap:14px;padding:18px 20px;position:relative}
 .gioco-card-lg{text-decoration:none;color:inherit;display:flex;align-items:center;gap:14px;padding:20px 22px;position:relative}
 /* Sigillo conquistato sulla card del gioco */
@@ -2753,7 +2762,9 @@ html[data-theme="light"]::before {
   #panel-anno-esp .calendar-list::before { background:linear-gradient(to bottom, transparent 0%, rgba(var(--gold-rgb),0.5) 8%, rgba(var(--gold-rgb),0.5) 92%, transparent 100%) !important; }
 
   /* Chiavi - approfondisci */
-  .chiave-details{margin-top:0.75rem}
+  /* il comando è alto 44px e porta già 12px d'aria sopra la scritta: con altro margine
+     «Leggi tutto» stava più vicino al blocco dopo che al testo che continua */
+  .chiave-details{margin-top:0.25rem}
   .chiave-more{font-family:var(--font-sans);font-size: 14px;font-weight:500;color:var(--gold-light);cursor:pointer;list-style:none;transition:color var(--t-fast);display:inline-flex;align-items:center;min-height:44px;gap:0.35rem;letter-spacing:0.02em}
   .chiave-more::-webkit-details-marker{display:none}
   .chiave-more::after{content:'▾';font-size:12px;transition:transform var(--t-move)}
@@ -2773,6 +2784,7 @@ html[data-theme="light"]::before {
   .faq-breve dl{margin:0}
   .faq-breve dl > div{display:grid;grid-template-columns:5.5rem minmax(0,1fr);align-items:baseline;gap:0.75rem;padding:0.6rem 0;border-top:0.5px solid var(--border)}
   .faq-breve dl > div:first-child{border-top:0}
+  @media (max-width:480px){ .faq-breve dl > div{grid-template-columns:3.75rem minmax(0,1fr)} }
   .faq-breve dt{font-size: 14px;font-weight:500; color:var(--text-muted)}
   .faq-breve dd{margin:0;font-size: 16px;line-height:1.5;color:var(--text);font-variant-numeric:lining-nums}
   .faq-item{background:var(--card);border:1px solid var(--border);border-radius: var(--radius-md);overflow:hidden;transition:border-color var(--t-base)}
@@ -2789,7 +2801,7 @@ html[data-theme="light"]::before {
   .faq-answer em{color:var(--text-muted)}
 
   /* Read-more — continuazione di prosa nascosta (riusa il linguaggio di .chiave-more, senza restyling dei paragrafi) */
-  .read-more{margin-top:1.25rem}
+  .read-more{margin-top:0.25rem}
   .read-more>summary{font-family:var(--font-sans);font-size: 14px;font-weight:500;color:var(--gold-light);cursor:pointer;list-style:none;transition:color var(--t-fast);display:inline-flex;align-items:center;min-height:44px;gap:0.4rem;user-select:none}
   .read-more>summary::-webkit-details-marker{display:none}
   .read-more>summary::after{content:'▾';font-size:12px;transition:transform var(--t-move)}

@@ -191,6 +191,7 @@ main > section:not(#chi-siamo):not(:only-of-type) { content-visibility: visible;
 @media (min-width: 760px) and (max-width: 899px) { .dv { grid-template-columns: 300px minmax(0, 1fr); } .dv-conto { font-size: 44px; } }
 .en-strati { list-style: none; margin: 0; padding: 0; }
 .en-strati li { padding: 1.75rem 0; border-top: 1px solid var(--border); }
+.en-strati li:last-child { padding-bottom: 0; }      /* l'aria a fine sezione è già della sezione */
 .en-strati h3 { margin-bottom: 0.5rem; font: 500 var(--fs-blocco)/1.2 var(--font-display); color: var(--text); text-wrap: balance; }
 .en-conto { margin: 1.1rem 0; font: 500 clamp(30px, 8.6vw, 44px)/1.15 var(--font-display); font-variant-numeric: lining-nums; color: var(--text); }
 .en-conto b { font-weight: 600; color: var(--oro-segno); }

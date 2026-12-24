@@ -492,7 +492,33 @@ Tre livelli, dal più largo al più stretto (dicembre 2026):
 3. **Dentro un blocco**: 1–1.75rem, scritti sul posto. Per questi una scala in
    variabili non c'è ancora.
 
-Sopra un titolo c'è sempre più aria che sotto.
+Sopra un titolo c'è sempre più aria che sotto. «Leggi tutto» sta vicino al testo
+che continua (da 4 a 16px): la sua area di tocco è alta 44px e porta già dell'aria con sé.
+
+Dal 24 dicembre 2026 le stesse distanze valgono nelle sottopagine
+(`/impeccable layout`):
+
+- la distanza fra la barra e il primo testo è quella fra due sezioni anche in
+  `giochi/`, nei test e nella privacy, che avevano valori loro;
+- in `giochi/` le due serie sono su due colonne (`.giochi-grid-lg`): con tre
+  restavano una scheda sola nell'ultima riga e le descrizioni su tre righe;
+- in `ispirazioni/` il conto delle citazioni («1 / 150») sta sotto il suo
+  pulsante, non sopra il titolo del quaderno;
+- nella privacy, da 900px, i numeri romani stanno fuori dal margine e i titoli
+  partono dal bordo del testo; l'indice si legge dall'alto in basso, una colonna alla volta;
+- nei test con la scala da 1 a 5, da 760px, la domanda sta a sinistra e la scala
+  a destra (260px), come il Sì/No della Mappa: le pagine dei Quattro Elementi e
+  del Temperamento sono più corte di circa un quinto. Sul telefono il Sì/No riempie la scheda;
+- la barra col conteggio in fondo ai test è alta 90px da 360px in su: il conteggio
+  va a capo nella sua metà e il pulsante gli resta accanto.
+
+**Le lettere dell'indice degli argomenti** (`.arg-lettere`) restano ferme sotto la
+barra mentre si scorre l'elenco, che sul telefono è lungo più di 80 schermate. Fino a
+899px sono una riga che si trascina di lato, con caselle da 44px; da 900px le 26
+lettere stanno tutte in vista. La lettera in cui ci si trova è in oro pieno
+(`aria-current`, la mette `segna` in `argomenti.js`). Da 900px il fondo della riga
+c'è solo quando sotto passa l'elenco. Su un telefono in orizzontale la riga non è
+ferma: con la barra coprirebbe quasi un terzo dello schermo.
 
 **Tutto parte dal bordo dei titoli**, anche sul telefono: la scheda di Eleonora
 e l'anteprima del libro erano le sole centrate, ora hanno foto e nome in testa

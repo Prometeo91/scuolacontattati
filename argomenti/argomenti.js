@@ -238,6 +238,24 @@
     }
   }
 
+  /* La riga delle lettere resta sotto la barra (argomenti.css): qui si segna quella in cui
+     ci si trova e, dove la riga è più larga dello schermo, la si tiene al centro */
+  var attesa=0;
+  function segna(){
+    attesa=0;
+    if(lettere.hidden)return;
+    var limite=lettere.getBoundingClientRect().bottom+24, ora=null, gruppi=lista.querySelectorAll('.arg-gruppo');
+    for(var i=0;i<gruppi.length&&gruppi[i].getBoundingClientRect().top<=limite;i++)ora=gruppi[i];
+    var prima=lettere.querySelector('[aria-current]'), a=ora&&lettere.querySelector('a[href="#'+ora.id+'"]');
+    if(a===prima)return;
+    if(prima)prima.removeAttribute('aria-current');
+    if(a)a.setAttribute('aria-current','true');
+    if(lettere.scrollWidth>lettere.clientWidth)lettere.scrollLeft=a?a.offsetLeft-(lettere.clientWidth-a.offsetWidth)/2:0;
+  }
+  function risegna(){ if(!attesa)attesa=requestAnimationFrame(segna); }
+  addEventListener('scroll',risegna,{passive:true});
+  addEventListener('resize',risegna);
+
   /* Cambiando lingua la ricerca resta: «legge» diventa «law». La traduzione viene dai
      temi stessi: fra quelli trovati nell'altra lingua, la parola (o le due parole di
      seguito) che qui ritrova gli stessi temi e pochi altri. Se la scelta è incerta, come
@@ -279,7 +297,7 @@
       history.replaceState(history.state,'',u.pathname+u.search);
     }catch(e){}
   }
-  function aggiorna(){ clearTimeout(timer); mostra(q.value); indirizzo(); }
+  function aggiorna(){ clearTimeout(timer); mostra(q.value); risegna(); indirizzo(); }
   if(window.SC_LINGUA)indirizzo();
   q.addEventListener('input',function(){clearTimeout(timer); timer=setTimeout(aggiorna,120);});
   /* Invio chiude la tastiera del telefono: sotto c'è la spirale */
