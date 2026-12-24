@@ -60,7 +60,8 @@ Dal 23 dicembre 2026 i pezzi del sito sono anche in un artifact di tipo Design S
 - **Come si aggiorna.** `list_files` e `read_file` del server `claude-artifacts` (prima `SKILL.md`, le regole del tipo), partendo sempre dai file della versione viva e non da una copia di prima, poi `publish_files` con `mode: "patch"` e i soli file cambiati, tutti sotto `project/`; ogni volta anche `project/design-system.json` con `lastChange` aggiornato. Non si scrivono `tokens.css`, `manifest.json` e `api/`. Gli stili di tutti i componenti sono in `components/bundle.css`: le regole si copiano da `style.css`, non si riscrivono.
 - **Mai nelle anteprime** numeri di telefono, email, codice fiscale e indirizzo veri: si usano «000 000 0000» e `nome@esempio.it`, con i link a `#`.
 - **Nella pagina vera le anteprime** non possono inviare moduli (si ascolta il clic sul pulsante, non `submit`) e sono alte quanto il contenuto: ciò che dipende dallo scorrimento ha bisogno di un riquadro interno che scorre.
-- **Per provarle:** `scripts/design-system.js`, con i file scaricati in una cartella fuori dal repository. `scatti` fotografa i componenti, `sito` ne confronta uno con il sito, `fogli` dice quali cambiano con un `bundle.css` nuovo. `read_file` accetta al massimo 32 file per volta. Nella cartella vanno copiati anche i caratteri, da `fonts/` a `project/fonts/`: senza, i titoli escono in un altro carattere e `sito` segnala differenze che non ci sono (successo il 23 dicembre 2026).
+- **Per provarle:** `scripts/design-system.js`, con i file scaricati in una cartella fuori dal repository. `scatti` fotografa i componenti, `sito` ne confronta uno con il sito, `fogli` dice quali cambiano con un `bundle.css` nuovo. `read_file` accetta al massimo 32 file per volta. Nella cartella vanno copiati anche i caratteri, da `fonts/` a `project/fonts/`: senza, i titoli escono in un altro carattere e `sito` segnala differenze che non ci sono (successo il 23 dicembre 2026). `fogli` guarda solo i componenti scaricati: dopo una modifica agli stili scaricare tutte le anteprime che usano quelle classi.
+- **`PassaggioPagine` contiene una copia dell'inizio di ventuno pagine**, fra cui tutto l'elenco dei giochi: chi cambia `giochi/index.html` aggiorna `ElencoGiochi` e anche quello. `IndiceAlfabetico` ha una copia di `segna` di `argomenti.js`.
 - **I tre componenti dell'Enneagramma si rifanno dal sito**: dopo una correzione in `enneagramma/`, scaricare `tokens.json`, `design-system.json`, `bundle.css` e le tre anteprime, lanciare `node scripts/design-system.js monta <cartella>` con una cartella **fuori dal repository** (il 23 dicembre 2026 due anteprime sono finite nella radice e online), poi `scatti` (dice se l'altezza è ancora giusta) e `publish_files`.
 
 ## I post di Facebook della Scuola
@@ -178,6 +179,8 @@ Due trappole che fanno perdere tempo, entrambe già costate diversi tentativi a 
 
 - **`clip` usa le coordinate del documento, non della viewport.** Dopo uno `scrollTo(0, 3000)` un `clip:{y:600}` fotografa la cima della pagina, e si ottiene un ritaglio vuoto che sembra un elemento mancante.
 - **Un clic sulla barra in alto si fa con `page.mouse.click`, non con `locator.click()`**: quest'ultimo prima fa scorrere la pagina di circa 400px, e il cambio di lingua sembra perdere la posizione anche se funziona.
+- **Un link con `#` arriva in fondo a uno scorrimento morbido**: in `argomenti/` ci mette più di un secondo, e chi misura prima trova il titolo a migliaia di pixel (24 dicembre 2026). Aspettare che la posizione smetta di cambiare, o usare `reducedMotion: 'reduce'`.
+- **In `argomenti/` il cambio di lingua tiene ferma una voce sola**: le altre cambiano posto con l'alfabeto, quindi per provarlo si cerca una voce con lo stesso `data-chiave` alla stessa altezza, non quella in un punto a caso dello schermo.
 - **Lo stesso vale sul telefono**: `locator.tap()` fa scorrere la pagina, si usa `page.touchscreen.tap` con le coordinate (23 dicembre 2026, provando il cambio di lingua in `enneagramma/`).
 - **Per un elemento `position:fixed` (pulsanti sticky, banner) usare `page.locator('#id').screenshot()`**, che lo inquadra da solo ed è l'unico modo affidabile: nello screenshot della viewport a pagina scrollata gli elementi fissi possono non comparire.
 
@@ -221,7 +224,7 @@ Cose viste e non fatte, da riprendere solo se le chiede Fabio:
 
 - **Una X per chiudere il banner dei cookie**: da decidere con chi segue la Scuola per la privacy.
 - **Regole senza usi** nei due fogli dei giochi (`giochi/styles.css`, `il-cammino-alchimista/rpg.css`).
-- **Prove su un telefono vero**: i due video con YouTube, i pulsanti fissi, «Aggiungi al calendario», la figura, il racconto e la divisione di `enneagramma/`.
+- **Prove su un telefono vero**: i due video con YouTube, i pulsanti fissi, «Aggiungi al calendario», la figura, il racconto e la divisione di `enneagramma/`, la riga delle lettere di `argomenti/` (deve restare ferma sotto la barra e trascinarsi col dito; dal 24 dicembre 2026, provata solo in Chromium).
 - **Le fasce in Safari**: in WebKitGTK la fascia `--band` di alcune sezioni (`box-shadow` con `100vmax` e `clip-path`) si ferma alla colonna invece di arrivare ai bordi; in Chrome e Firefox arriva. Visto in `enneagramma/`, c'era già prima. Da guardare su un iPhone o un Mac prima di toccarlo.
 - **«Le fasi di un progetto, dal 9 al 9»**: Anna Carla ne ha parlato nello stesso incontro; tenuto fuori dalla pagina `enneagramma/`, si può aggiungere. Serve di nuovo la trascrizione, che ha Fabio.
 
