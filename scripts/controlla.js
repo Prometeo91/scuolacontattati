@@ -93,7 +93,7 @@ if (BASE) {
 /* Ogni ?v= è l'impronta del contenuto del file (scripts/versione.js): un
    ?v= diverso vuol dire un file cambiato senza aggiornare la versione, e
    chi torna sul sito resterebbe col file vecchio. Vale per tutte le pagine,
-   test compresi, e per la lista CORE di sw.js. */
+   test compresi, per la lista CORE di sw.js e per le icone del manifest. */
 {
   const crypto = require('crypto');
   const impronta = f => crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8);
@@ -110,6 +110,9 @@ if (BASE) {
     for (const [f, v] of Object.entries(versioniInPagina(pagina))) {
       if (esiste(f) && impronta(f) !== v) vecchi.add(`${f} (?v=${v} in ${pagina})`);
     }
+  }
+  for (const [, f, v] of leggi('site.webmanifest').matchAll(/"src": "([^"?]+)(?:\?v=([^"]+))?"/g)) {
+    if (!esiste(f) || impronta(f) !== v) vecchi.add(`${f} (?v=${v} in site.webmanifest)`);
   }
   for (const [f, v] of Object.entries(vSw)) if (esiste(f) && impronta(f) !== v) vecchi.add(`${f} (?v=${v} in sw.js)`);
   if (vecchi.size) errore('cache', `?v= che non corrispondono al contenuto del file: ${[...vecchi].slice(0, 5).join(', ')}${vecchi.size > 5 ? ` e altri ${vecchi.size - 5}` : ''}. Lanciare node scripts/versione.js`);

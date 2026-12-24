@@ -50,6 +50,19 @@ const cambi = {};          // file caricato → { da: Set, a }
 const pagineToccate = [];
 const nota = (f, da, a) => { (cambi[f] = cambi[f] || { da: new Set(), a }).da.add(da); };
 
+/* ── site.webmanifest: prima delle pagine, perché cambiando cambia anche la sua impronta ── */
+{
+  const f = 'site.webmanifest';
+  const testo = fs.readFileSync(path.join(ROOT, f), 'utf8');
+  const nuovo = testo.replace(/("src": ")([^"?]+)\?v=([^"]+)"/g, (tutto, pre, url, v) => {
+    const h = impronta(url);
+    if (!h || h === v) return tutto;
+    nota(url, v, h);
+    return `${pre}${url}?v=${h}"`;
+  });
+  if (nuovo !== testo && !PROVA) fs.writeFileSync(path.join(ROOT, f), nuovo);
+}
+
 /* ── pagine HTML ── */
 for (const pagina of paginaHtml('', [])) {
   const testo = fs.readFileSync(path.join(ROOT, pagina), 'utf8');

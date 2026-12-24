@@ -83,8 +83,9 @@ function ico(immagini) {
   scrivi('apple-touch-icon.png', await png(suFondo(.92), 180));
   for (const lato of [192, 512]) {
     scrivi(`icon-${lato}.png`, await png(svg(grande), lato));
-    // Android ritaglia un tondo: la stella sta nell'80% centrale
-    scrivi(`icon-maskable-${lato}.png`, await png(suFondo(.84), lato));
+    // Certi telefoni mostrano solo i due terzi centrali (visto su un Pixel 9 con
+    // GrapheneOS): la stella ci sta intera, con un po' d'aria attorno
+    scrivi(`icon-maskable-${lato}.png`, await png(suFondo(.64), lato));
   }
   await b.close();
 })();
