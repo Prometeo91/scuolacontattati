@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-/* Apre in Chromium tutte le pagine del sito tranne i quindici giochi, in chiaro
-   a 390px e in scuro a 1280px; nei test compila le domande e guarda il risultato.
+/* Apre in Chromium tutte le pagine del sito tranne i quindici giochi, in scuro
+   a 390px e in chiaro a 1280px; nei test compila le domande e guarda il risultato.
 
    node scripts/pagine.js [cartella]
      ordine dei titoli, accessibilità (axe), errori in console, file mancanti.
@@ -103,7 +103,7 @@ const fuori = () => {
   }
   await new Promise(si => server.listen(0, '127.0.0.1', si));
   const base = 'http://127.0.0.1:' + server.address().port, b = await chromium.launch();
-  const viste = lettere ? (process.argv[3] || '320,360,390').split(',').map(w => ['light', +w]) : [['light', 390], ['dark', 1280]];
+  const viste = lettere ? (process.argv[3] || '320,360,390').split(',').map(w => ['light', +w]) : [['dark', 390], ['light', 1280]];
   const lavori = [...PAGINE.map(u => [u, false]), ...COMPILA.map(u => [u, true])].flatMap(x => viste.map(v => [...x, ...v]));
   const tutti = lavori.length; let guai = 0;
 
