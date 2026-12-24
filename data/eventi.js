@@ -47,5 +47,8 @@ window.SC_EVENTI = [
    en:{titolo:'Nature seminar — Wealth, Abundance and Mission', dettaglio:'The same themes as Anna Carla and Nicolaos\'s first book · Masseria Chinunno, Bosco di Mercadante (BA)'}},
   {day:29, month:6, year:2024,
    it:{titolo:'Seminario esperienziale — Gli Specchi Esseni e l\'Enneagramma', dettaglio:'Due giorni in natura, il 29 e il 30 giugno, con la collaborazione di Eleonora Digregorio · Masseria Chinunno, Bosco di Mercadante (BA)'},
-   en:{titolo:'Experiential seminar — The Essene Mirrors and the Enneagram', dettaglio:'Two days in nature, 29 and 30 June, with the collaboration of Eleonora Digregorio · Masseria Chinunno, Bosco di Mercadante (BA)'}}
+   en:{titolo:'Experiential seminar — The Essene Mirrors and the Enneagram', dettaglio:'Two days in nature, 29 and 30 June, with the collaboration of Eleonora Digregorio · Masseria Chinunno, Bosco di Mercadante (BA)'}},
+  {day:1, month:9, year:2023,
+   it:{titolo:'Residenziale esperienziale in presenza', dettaglio:'Tre giorni intensivi di lavoro su di sé e di Presenza, dall\'1 al 3 settembre, per gli iscritti del quarto anno, con la collaborazione di Eleonora Digregorio · Masseria Chinunno, Bosco di Mercadante (BA)'},
+   en:{titolo:'In-person experiential residential', dettaglio:'Three intensive days of inner work and Presence, 1 to 3 September, for fourth-year students, with the collaboration of Eleonora Digregorio · Masseria Chinunno, Bosco di Mercadante (BA)'}}
 ];
