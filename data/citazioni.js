@@ -294,5 +294,15 @@ window.SC_QUOTES = [
 {it:{t:"Non basta sapere, bisogna diventare ciò che si sa.",a:"Attribuita a Pitagora"},
  en:{t:"It is not enough to know, one must become what one knows.",a:"Attributed to Pythagoras"}},
 {it:{t:"Chi conosce gli altri è saggio, chi conosce sé stesso è illuminato.",a:"Lao Tzu"},
- en:{t:"He who knows others is wise, he who knows himself is enlightened.",a:"Lao Tzu"}}
+ en:{t:"He who knows others is wise, he who knows himself is enlightened.",a:"Lao Tzu"}},
+{it:{t:"Nel momento in cui incontri te stesso, riconoscendoti nell'ombra e nella luce presente in te, in quel breve istante il mondo esterno non ha più potere su di te e divieni Re del tuo regno; tutto il resto del tempo, quando non sei nel qui e ora, è il mondo che ti possiede… facendo di te ciò che vuole!",a:"Nicolaos Anifantis"},
+ en:{t:"The moment you meet yourself, recognising yourself in the shadow and the light within you, in that brief instant the outer world no longer has power over you and you become King of your realm; all the rest of the time, when you are not in the here and now, it is the world that possesses you… making of you what it wants!",a:"Nicolaos Anifantis"}},
+{it:{t:"Le nostre ferite ci rendono chi siamo ma non ci definiscono. A definirci siamo noi istante dopo istante, vivendo il momento!",a:"Nicolaos Anifantis"},
+ en:{t:"Our wounds make us who we are but do not define us. We are the ones who define ourselves, instant after instant, living the moment!",a:"Nicolaos Anifantis"}},
+{it:{t:"Giudicare l'apparente imperfezione che notiamo all'esterno non ci permette di accogliere l'apparente imperfezione presente al nostro interno.",a:"Nicolaos Anifantis"},
+ en:{t:"Judging the apparent imperfection we notice outside does not allow us to welcome the apparent imperfection present within us.",a:"Nicolaos Anifantis"}},
+{it:{t:"Il Dono più grande che puoi fare al prossimo è insegnargli ad essere felice, divenendo un esempio di quella felicità raggiunta. Ecco perché abbiamo la responsabilità di imparare ad esserlo noi per primi. Solo quando hai raggiunto la gioia, il tuo Dono raggiungerà il cuore altrui.",a:"Anna Carla Digregorio"},
+ en:{t:"The greatest Gift you can give others is to teach them to be happy, by becoming an example of that happiness attained. That is why we have the responsibility to learn to be happy ourselves first. Only when you have reached joy will your Gift reach the hearts of others.",a:"Anna Carla Digregorio"}},
+{it:{t:"Attraverso l'azione compassionevole, si veicolano gli insegnamenti più profondi.",a:"Nicolaos Anifantis"},
+ en:{t:"It is through compassionate action that the deepest teachings are conveyed.",a:"Nicolaos Anifantis"}}
 ];
