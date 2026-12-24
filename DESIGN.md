@@ -992,8 +992,11 @@ Gli elenchi sono righe con filetti, non card. Tre cose rispondono al tocco, in s
   cerchio, semicerchio o croce si accende quel segno nei tre glifi e gli altri si
   attenuano.
 
-I disegni (spirali della quinta legge, piramide della sesta, glifi dei pianeti) sono SVG
-nell'HTML e prendono il colore del testo.
+I disegni (spirali della quinta legge, glifi dei pianeti) sono SVG nell'HTML e prendono il
+colore del testo. La piramide della sesta legge è invece un elenco ritagliato a triangolo, qui
+e nel libro da sfogliare, larga al massimo 400px, con i nomi dentro le fasce. Le nove fasce
+sono alte uguali tranne la prima, più alta perché «Arcangeli» (in inglese «Archangels») stia
+dentro i lati: `calc(136px - 24%)`, cioè di più dove la piramide è stretta.
 
 **Il filo di un tema** (`scheda-lezione.js`, `data/fili.js`): in una lezione i temi che
 tornano in altri anni sono in `--gold-light`, perché si toccano, con sette puntini a fine

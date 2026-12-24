@@ -101,7 +101,12 @@ h1 + .book-subtitle-editorial { font-size: var(--fs-citazione); margin-bottom: 0
 .spirali { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; margin-top: 1.5rem; }
 .spirali figure { margin: 0; } .spirali svg { display: block; width: 100%; height: auto; color: var(--text); stroke-width: 1.4; }
 .spirali figcaption { margin-top: 0.5rem; font-size: var(--fs-nota); line-height: 1.4; text-align: center; color: var(--text-muted); }
-.piramide { list-style: none; margin: 1.5rem 0 0; padding: 0; clip-path: polygon(39% 0, 61% 0, 100% 100%, 0 100%); }
+/* la piramide della sesta legge, qui e nel libro da sfogliare. Ogni nome sta nella sua fascia:
+   perché «Arcangeli» non esca dai lati la prima è più alta, e di più dove la piramide è stretta
+   (la percentuale è sulla sua larghezza) */
+.piramide, .lb-piramide { width: 100%; max-width: 400px; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.piramide li:first-child::before, .lb-piramide li:first-child::before { content: ''; display: block; padding-top: calc(136px - 24%); }
+.piramide { list-style: none; margin: 1.5rem auto 0; padding: 0; }
 .piramide li { margin-bottom: 2px; background: rgba(var(--gold-rgb),.2); font-size: 14px; line-height: 24px; text-align: center; color: var(--text); }
 .piramide .uomo { background: var(--oro); color: var(--s-ink); font-weight: 600; }
 
@@ -262,7 +267,7 @@ html.lb-aperto body::after { display: none; }
 .lb-spirali { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin: 12px 0 20px; }
 .lb-spirali figure { margin: 0; } .lb-spirali svg { display: block; width: 100%; height: auto; color: var(--ink); }
 .lb-spirali figcaption { margin-top: 8px; font: 400 14px/1.35 var(--font-sans); color: var(--nota); text-align: center; text-wrap: balance; }
-.lb-pag .lb-piramide { margin: 10px 0 18px; clip-path: polygon(39% 0, 61% 0, 100% 100%, 0 100%); }
+.lb-pag .lb-piramide { margin: 10px auto 18px; } .lb-pag .lb-piramide:last-child { margin-bottom: 0; }
 .lb-pag .lb-piramide li { display: block; margin: 0 0 2px; padding: 0; border: 0; background: rgba(var(--s-ink-rgb),.09); font: 500 15px/27px var(--font-sans); text-align: center; }
 .lb-pag .lb-piramide li.uomo { background: var(--tav); color: var(--tav-ink); }
 .lb-glifi { margin: 6px 0 16px; padding: 14px 0 6px; border-top: 1px solid rgba(var(--s-ink-rgb),.14); border-bottom: 1px solid rgba(var(--s-ink-rgb),.14); }
@@ -291,6 +296,7 @@ html.lb-aperto body::after { display: none; }
 .lb-pag .lb-in > p.det:last-child, .lb-pag .lb-in > p.aut:last-child { margin-bottom: 0; }
 .lb-pag p.det:has(+ p.aut:last-child) { margin-bottom: 14px; }
 .lb.una .lb-pag .lb-piramide li { padding: 0; line-height: 27px; }
+@media (max-width: 640px) { .lb.una .lb-pag .lb-piramide li { line-height: 22px; } }
 .lb-in > .lb-glifi:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
 .lb.stretto .lb-in { padding: 26px 26px 22px; }
 .lb.stretto .lb-pag p { margin-bottom: 10px; line-height: 1.5; }
@@ -304,8 +310,8 @@ html.lb-aperto body::after { display: none; }
 .lb.stretto .lb-glifo svg { width: 180px; height: 180px; margin: 0 0 28px -26px; }
 @media (max-height: 480px) {
   .lb.una .lb-in { padding: 16px 26px 12px; }
-  .lb.una .lb-pag .lb-piramide { margin: 0; } .lb.una .lb-pag .lb-piramide li { line-height: 21px; font-size: 14px; margin-bottom: 1px; }
+  .lb.una .lb-pag .lb-piramide { margin: 0 auto; } .lb.una .lb-pag .lb-piramide li { line-height: 18px; font-size: 14px; margin-bottom: 1px; } .lb-piramide li:first-child::before { padding-top: 24px; }
   .lb-pag p.nota { margin-top: 10px; padding-top: 10px; }
 }
-@media (max-width: 359px) { .lb.una .lb-testa .lb-num { font-size: 64px; } .lb.una .lb-testa h3 { font-size: 24px; } }
+@media (max-width: 359px) { .lb.una .lb-pag .lb-piramide li { font-size: 14px; } .lb.una .lb-testa .lb-num { font-size: 64px; } .lb.una .lb-testa h3 { font-size: 24px; } }
 .lb:focus { outline: none; }
