@@ -44,12 +44,22 @@ function copie() {
   const con = (nome, che, fai) => { const t = anteprima(nome); if (t === null) console.log('non c’è  ', nome); else esito(nome, che, fai(t)); };
 
   const testi = new Set(), raccogli = x => { if (typeof x === 'string') testi.add(x); else if (x && typeof x === 'object') Object.values(x).forEach(raccogli); };
-  raccogli(new Function(sito('lezioni.js') + ';return [L1,L2,L3,L4,L5,L6,L7,typeof LESP === "undefined" ? [] : LESP]')());
+  const lezioni = new Function(sito('lezioni.js') + ';return [L1,L2,L3,L4,L5,L6,L7,typeof LESP === "undefined" ? [] : LESP]')();
+  raccogli(lezioni);
   for (const c of ['SchedaLezione', 'SpiraleTemi', 'SpiraleAnni']) con(c, 'lezioni.js', t => {
     const righe = [...t.matchAll(/^\s*(?:const )?L(?:\d|ESP) = (\[\{.*\}\])/gm)], no = [];
     if (!righe.length) return ['non trovo le lezioni nell’anteprima'];
     const guarda = x => { if (typeof x === 'string') { if (!testi.has(x)) no.push(x); } else if (x && typeof x === 'object') Object.values(x).forEach(guarda); };
-    righe.forEach(r => guarda(JSON.parse(r[1])));
+    /* e al contrario: i temi del sito che nell'anteprima mancano */
+    const giorno = l => [l.day, l.month, l.year].join('/'), vere = lezioni.flat();
+    righe.forEach(r => {
+      const qui = JSON.parse(r[1]);
+      guarda(qui);
+      qui.filter(l => l.temi && l.day).forEach(l => {
+        const la = vere.find(v => giorno(v) === giorno(l));
+        ((la && la.temi) || []).filter(x => !l.temi.includes(x)).forEach(x => no.push('manca: ' + x));
+      });
+    });
     return no;
   });
 
