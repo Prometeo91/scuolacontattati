@@ -354,7 +354,7 @@ gli stessi valori scritti a mano. Una classe nuova prende un ruolo, non un numer
   caratteri per riga, e lì si usa `--fs-stretto` (circa 48).
 - **I pesi**: i titoli in Garamond sono a 500 in tutte le pagine. Il 600 resta al
   nome della Scuola, ai pulsanti, ai titoli sull'oro pieno e alla scena dei test.
-- **La firma di una citazione** è una sola: Inter tondo 400, `--fs-nota`,
+- **La firma di una citazione** è una sola (tranne nel libro da sfogliare): Inter tondo 400, `--fs-nota`,
   `--text-muted`, senza trattino davanti. I titoli delle opere dentro la firma
   restano in corsivo.
 - **I segni d'elenco stanno fuori dal testo**: la seconda riga comincia sotto la
