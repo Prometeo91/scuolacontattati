@@ -84,6 +84,10 @@ window.SC_FILI=[
     '2-2 La Legge del 9: il Ritorno all’Uno',
     '3-5 Come Ritornare all’Uno'
   ]],
+  ['La Legge di Polarità', 'The Law of Polarity', [
+    '2-1 La Legge di Polarità',
+    '5-2 Legge di Polarità'
+  ]],
   ['La Legge del Ritmo', 'The Law of Rhythm', [
     '1-3 La Legge del Ritmo',
     '5-2 Legge del Ritmo'
