@@ -25,7 +25,7 @@
 window.SC_FILI=[
   ['Il Ricordo di Sé', 'Self-Remembering', [
     '1-6 Identificazione ed il Ricordo di Sé',
-    '2-4 Ricordo di Sé e Buddheità',
+    '2-4 Ricordo di Sé e Buddhità',
     '3-2 La Legge del 13, o del Ricordo di Sé',
     '3-6 Il Ricordo di Sé ed il Testimone Silenzioso'
   ]],
