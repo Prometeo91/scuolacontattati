@@ -726,7 +726,8 @@ prossima lezione è in vista, e tornano pulsanti quando non ce n'è una in
 programma. **Il pulsante pieno deve stare nella prima schermata**:
 
 - **Da 900px di larghezza**: due colonne, presentazione a sinistra e prossima
-  lezione a destra, allineate in basso.
+  lezione a destra, allineate in basso. Il logo è a 128px, il doppio che sotto i
+  900 (64, e 44 sul telefono): si legge la scritta dentro la stella.
 - **Sotto i 900px**: una colonna, la prossima lezione sotto la presentazione.
 - **Telefono in verticale fino a 700px d'altezza** (375×667, 360×640): via il
   logo, titolo a 46px, caratteri e spazi più stretti.

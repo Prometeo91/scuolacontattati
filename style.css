@@ -824,6 +824,8 @@ strong, b { font-weight: 600; }
   .hero { padding: 4rem 2rem 4.5rem; }
   /* min-content: con le lettere allargate la colonna segue «ContattaTi», che altrimenti si spezza */
   .hero-in { grid-template-columns: minmax(min-content, 1.15fr) minmax(0, 1fr); gap: 3rem; align-items: end; }
+  /* il doppio che altrove: si legge la scritta. La stella è a 11px dal bordo del file */
+  .hero-emblem { width: 128px; height: 128px; margin-left: -11px; }
 }
 /* Telefono: spazi più stretti, così il pulsante della prossima lezione resta
    nella prima schermata */
