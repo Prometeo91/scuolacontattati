@@ -14,17 +14,71 @@
    node scripts/design-system.js monta <cartella>
      rifà dal sito le anteprime di EnneagrammaFigura, EnneagrammaRacconto ed
      EnneagrammaDivisione e i loro stili in bundle.css: si lancia dopo aver
-     corretto enneagramma/. I README si aggiornano a mano */
+     corretto enneagramma/. I README si aggiornano a mano
+   node scripts/design-system.js copie <cartella>
+     dice quali copie di lezioni, citazioni e script nelle anteprime sono rimaste
+     indietro rispetto al sito, e se un'anteprima contiene recapiti veri.
+     Non corregge niente */
 const fs = require('fs'), path = require('path'), http = require('http');
 const [comando, cartella, ...resto] = process.argv.slice(2);
 const SITO = path.join(__dirname, '..'), P = path.join(cartella || '', 'project');
-if (!['scatti', 'sito', 'fogli', 'monta'].includes(comando) || !fs.existsSync(P + '/tokens.json')) {
-  console.error('Uso: node scripts/design-system.js scatti|sito|fogli|monta <cartella con dentro project/> …');
+if (!['scatti', 'sito', 'fogli', 'monta', 'copie'].includes(comando) || !fs.existsSync(P + '/tokens.json')) {
+  console.error('Uso: node scripts/design-system.js scatti|sito|fogli|monta|copie <cartella con dentro project/> …');
   process.exit(1);
 }
 if (comando === 'monta') { monta(); process.exit(0); }
+if (comando === 'copie') process.exit(copie() ? 1 : 0);
 const { chromium } = require('playwright');
 const TIPI = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.json': 'application/json' };
+
+/* Le anteprime che portano con sé dati o script del sito */
+function copie() {
+  const sito = f => fs.readFileSync(`${SITO}/${f}`, 'utf8');
+  const anteprima = c => { const f = `${P}/components/${c}/preview.html`; return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null; };
+  const nudo = x => x.replace(/\/\*[\s\S]*?\*\//g, '');
+  let guai = 0;
+  const esito = (nome, che, no) => {
+    if (no.length) guai++;
+    console.log(no.length ? 'INDIETRO ' : 'uguale   ', nome, che, no.length ? `(${no.length})\n    ` + no.slice(0, 5).map(x => x.slice(0, 120)).join('\n    ') : '');
+  };
+  const con = (nome, che, fai) => { const t = anteprima(nome); if (t === null) console.log('non c’è  ', nome); else esito(nome, che, fai(t)); };
+
+  const testi = new Set(), raccogli = x => { if (typeof x === 'string') testi.add(x); else if (x && typeof x === 'object') Object.values(x).forEach(raccogli); };
+  raccogli(new Function(sito('lezioni.js') + ';return [L1,L2,L3,L4,L5,L6,L7,typeof LESP === "undefined" ? [] : LESP]')());
+  for (const c of ['SchedaLezione', 'SpiraleTemi', 'SpiraleAnni']) con(c, 'lezioni.js', t => {
+    const righe = [...t.matchAll(/^\s*(?:const )?L(?:\d|ESP) = (\[\{.*\}\])/gm)], no = [];
+    if (!righe.length) return ['non trovo le lezioni nell’anteprima'];
+    const guarda = x => { if (typeof x === 'string') { if (!testi.has(x)) no.push(x); } else if (x && typeof x === 'object') Object.values(x).forEach(guarda); };
+    righe.forEach(r => guarda(JSON.parse(r[1])));
+    return no;
+  });
+
+  con('CambioCitazione', 'data/citazioni.js', t => {
+    const w = {}, a = 'window.SC_QUOTES = [', i = t.indexOf(a), z = t.indexOf(']].map(', i);
+    if (i < 0 || z < 0) return ['non trovo le citazioni nell’anteprima'];
+    new Function('window', sito('data/citazioni.js') + ';window.Q = typeof SC_QUOTES === "undefined" ? window.SC_QUOTES : SC_QUOTES')(w);
+    const qui = JSON.parse(t.slice(i + a.length - 1, z + 2)).map(q => q.join(' | ')), la = w.Q.map(q => q.it.t + ' | ' + q.it.a);
+    return [...qui.filter(q => !la.includes(q)), ...la.filter(q => !qui.includes(q))];
+  });
+
+  for (const [c, f] of [['LibroDaSfogliare', 'libro/testi.js'], ['LibroDaSfogliare', 'libro/sfoglia.js'], ['SchedaLezione', 'data/fili.js'], ['Fisarmonica', 'fisarmonica.js'],
+    ['FotoTuttoSchermo', 'foto.js'], ['CambioCitazione', 'oracolo.js'], ['TramontoTema', 'tramonto.js'], ['SpiraleTemi', 'argomenti/spirale.js']])
+    con(c, f, t => (t = nudo(t), nudo(sito(f))).split('\n').map(x => x.trim()).filter(x => x.length > 12 && !x.startsWith('//') && !t.includes(x)));
+
+  /* i recapiti veri si leggono dalla home: telefoni con e senza prefisso, ed email */
+  const home = sito('index.html'), veri = new Set([...home.matchAll(/(?:tel:\+39|wa\.me\/39)(\d+)/g)].map(m => m[1]));
+  const email = new Set([...home.matchAll(/mailto:([^"?]+)/g)].map(m => m[1]));
+  const no = [];
+  for (const c of fs.readdirSync(P + '/components')) {
+    const t = anteprima(c); if (t === null) continue;
+    const cifre = t.replace(/[\s.-]|&nbsp;/g, '');
+    veri.forEach(n => { if (cifre.includes(n)) no.push(c + ': un telefono vero'); });
+    email.forEach(e => { if (t.includes(e)) no.push(c + ': un’email vera'); });
+  }
+  if (no.length) guai++;
+  console.log(no.length ? 'RECAPITI VERI: ' + no.join(', ') : 'nessun recapito vero');
+  return guai;
+}
 
 /* L'Enneagramma: tutto viene dalla pagina italiana. Se la pagina cambia forma e un pezzo non
    si trova più, si ferma prima di scrivere */
