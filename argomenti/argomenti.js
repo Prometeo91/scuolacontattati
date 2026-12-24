@@ -66,7 +66,9 @@
       voci[id].posti.push(n+'-'+i);  /* lo stesso nelle due lingue: serve a lingua.js, perché l'alfabeto cambia l'ordine */
     });
   });
-  elenco.sort(function(a,b){ return a.k.localeCompare(b.k,EN?'en':'it',{numeric:true,sensitivity:'base'}); });
+  /* un Collator solo: localeCompare con le opzioni ne crea uno a ogni confronto, e sul telefono erano tre decimi di secondo */
+  var alfabeto=new Intl.Collator(EN?'en':'it',{numeric:true,sensitivity:'base'});
+  elenco.sort(function(a,b){ return alfabeto.compare(a.k,b.k); });
   elenco.forEach(function(v){ var c=v.k.charAt(0).toUpperCase(); v.lettera=/[A-Z]/.test(c)?c:'#'; });
 
   /* la lezione nel calendario della home, già aperta: #anno-3-2 */
@@ -188,7 +190,7 @@
       v.rif.forEach(function(x){ r.appendChild(rimando(x)); });
       li.appendChild(r); ul.appendChild(li);
     });
-    lista.innerHTML=''; lista.appendChild(frag);
+    lista.innerHTML=''; lista.appendChild(frag); disegnaIlResto();
 
     /* Barra delle lettere: solo senza ricerca, perché con pochi risultati
        non serve e le lettere vuote confondono */
@@ -236,6 +238,22 @@
         }
       }
     }
+  }
+
+  /* Le voci lontane non si disegnano subito (argomenti.css): qui si disegnano a trenta
+     per volta, quando il browser è libero, così in pochi secondi le altezze sono tutte
+     vere. Safari non tiene ferma la pagina se cambia l'altezza di ciò che sta sopra: lì si
+     disegnano tutte insieme, subito dopo l'apertura. Una ricerca nuova ricomincia da capo. */
+  var turno=0;
+  function disegnaIlResto(){
+    var mio=++turno, voci=lista.querySelectorAll('li'), i=0, libero=window.requestIdleCallback||function(f){setTimeout(f,30);};
+    var passo=window.CSS&&CSS.supports('overflow-anchor','auto')?30:voci.length;
+    function altre(){
+      if(mio!==turno)return;
+      for(var n=0;n<passo&&i<voci.length;n++)voci[i++].classList.add('vista');
+      if(i<voci.length)requestAnimationFrame(function(){libero(altre);});
+    }
+    libero(altre);
   }
 
   /* La riga delle lettere resta sotto la barra (argomenti.css): qui si segna quella in cui
@@ -287,6 +305,10 @@
   try{ iniziale=new URLSearchParams(location.search).get('q')||''; }catch(e){}
   if(window.SC_LINGUA&&SC_LINGUA.q) iniziale=traduci(SC_LINGUA.q);
   q.value=iniziale;
+  /* tornando indietro o ricaricando il browser rimette la pagina allo stesso pixel: le
+     altezze devono essere vere da subito. Un #ancora e il cambio di lingua hanno già .cv-off */
+  var arrivo=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  if(arrivo&&arrivo.type!=='navigate')document.documentElement.classList.add('cv-off');
   mostra(iniziale,true);
   document.documentElement.classList.remove('arg-attesa');  /* vedi lo script in <head> */
   var timer;
@@ -297,7 +319,7 @@
       history.replaceState(history.state,'',u.pathname+u.search);
     }catch(e){}
   }
-  function aggiorna(){ clearTimeout(timer); mostra(q.value); risegna(); indirizzo(); }
+  function aggiorna(){ clearTimeout(timer); document.documentElement.classList.remove('cv-off'); mostra(q.value); risegna(); indirizzo(); }
   if(window.SC_LINGUA)indirizzo();
   q.addEventListener('input',function(){clearTimeout(timer); timer=setTimeout(aggiorna,120);});
   /* Invio chiude la tastiera del telefono: sotto c'è la spirale */
