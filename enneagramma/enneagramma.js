@@ -230,7 +230,10 @@
   var dv = document.querySelector('.dv');
   if (!dv) return;
   var EN = document.documentElement.lang === 'en', SEGNO = EN ? ' ÷ ' : ' : ', ZERO = EN ? '0.' : '0,';
-  var SETTE = { 1: 1, 2: 2, 4: 3, 5: 4, 7: 5, 8: 6 }, TRE = { 3: 1, 6: 2, 9: 3 }, TRATTO = 270;
+  var SETTE = { 1: 1, 2: 2, 4: 3, 5: 4, 7: 5, 8: 6 }, TRE = { 3: 1, 6: 2, 9: 3 };
+  /* un numero alla volta, perché resti impresso (chiesto da Anna Carla): la linea ci si ferma
+     mentre la sua cifra si scrive, poi va al prossimo. In millisecondi */
+  var FERMA = 850, TRATTO = 650, VOLO = 650;
   var via = dv.querySelector('.dv-via'), conto = dv.querySelector('.dv-conto > span'), cifre = dv.querySelector('.dv-cifre'), nota = dv.querySelector('.dv-nota'), passi = dv.querySelector('.dv-passi');
   var fermo = matchMedia('(prefers-reduced-motion: reduce)'), giro = 0, B = {};
   dv.querySelectorAll('.dv-numeri button').forEach(function (b) { B[b.textContent] = b; });
@@ -252,7 +255,7 @@
   function scegli(n, muovi) {
     var io = ++giro, tre = !!TRE[n], num = TRE[n] || SETTE[n], P = tre ? [] : dividi(num), D = tre ? [n, n, n] : P.map(function (p) { return p.c; });
     document.querySelectorAll('.dv-vola').forEach(function (v) { v.remove(); });
-    for (var k in B) { B[k].setAttribute('aria-pressed', +k === n); B[k].classList.remove('preso'); }
+    for (var k in B) { B[k].setAttribute('aria-pressed', +k === n); B[k].classList.remove('preso', 'ora'); }
     dv.classList.toggle('dv-tre', tre);
     conto.textContent = num + SEGNO + (tre ? 3 : 7) + ' =';
     cifre.innerHTML = ZERO + D.map(function (d) { return '<b class="attesa">' + d + '</b>'; }).join('') + '…';
@@ -274,22 +277,27 @@
       var p = da.getBoundingClientRect(), a = b.getBoundingClientRect(), v = document.createElement('span'), z = parseFloat(getComputedStyle(b).fontSize) / 23;
       var x = p.left + p.width / 2 - a.left - a.width / 2, y = p.top + p.height / 2 - a.top - a.height / 2, qui = 'translate(-50%,-50%) ';
       v.className = 'dv-vola'; v.setAttribute('aria-hidden', 'true'); v.textContent = D[i];
-      v.style.left = a.left + a.width / 2 + 'px'; v.style.top = a.top + a.height / 2 + 'px';
+      v.style.left = a.left + a.width / 2 + scrollX + 'px'; v.style.top = a.top + a.height / 2 + scrollY + 'px';      /* sulla pagina, non sullo schermo: intanto si può scorrere */
       document.body.appendChild(v);
       v.animate([{ transform: qui + 'translate(' + x + 'px,' + y + 'px)' },
         { transform: qui + 'translate(' + x * 0.45 + 'px,' + (y * 0.45 - 64) + 'px) scale(' + (1 + z) / 2 + ')', offset: 0.5 },
-        { transform: qui + 'scale(' + z + ')' }], { duration: 460, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' })
+        { transform: qui + 'scale(' + z + ')' }], { duration: VOLO, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' })
         .onfinish = function () { v.remove(); b.classList.remove('attesa'); };
     }
-    if (!muovi || fermo.matches) { fino(L.length - 1); D.forEach(function (_, i) { arriva(i, false); }); return; }
+    if (!muovi) { fino(L.length - 1); D.forEach(function (_, i) { arriva(i, false); }); return; }
     fino(0);
-    var t0 = performance.now(), fatte = 0;
+    /* le soste: una per cifra e, sulla linea che si chiude, una in più dove torna al primo numero */
+    var soste = tre ? D : D.concat(n), detta = -1, tempo = 0, prima = performance.now();
     requestAnimationFrame(function passo(t) {
       if (io !== giro) return;
-      var q = Math.max(0, t - t0) / TRATTO, i = Math.floor(q), f = q - i;
-      fino(Math.min(L.length - 1, i + f * f * (3 - 2 * f)));
-      while (fatte < D.length && fatte <= q) arriva(fatte++, true);
-      if (q < Math.max(L.length - 1, D.length)) requestAnimationFrame(passo);
+      tempo += Math.min(100, Math.max(0, t - prima)); prima = t;      /* chi cambia scheda e torna la ritrova dov'era */
+      var i = Math.min(soste.length - 1, Math.floor(tempo / (FERMA + TRATTO))), f = (tempo - i * (FERMA + TRATTO) - FERMA) / TRATTO, ultima = i === soste.length - 1;
+      if (i > detta) { detta = i; if (i < D.length) arriva(i, !fermo.matches); }
+      B[soste[i]].classList.toggle('ora', f < 0);
+      f = Math.max(0, Math.min(1, f));
+      /* con «riduci movimento» il ritmo è lo stesso, ma tratti e cifre compaiono al loro posto */
+      if (!tre) fino(ultima || fermo.matches ? i : i + f * f * (3 - 2 * f));
+      if (!ultima || !f) requestAnimationFrame(passo);
     });
   }
   dv.addEventListener('click', function (e) { var b = e.target.closest('.dv-numeri button'); if (b) scegli(+b.textContent, true); });

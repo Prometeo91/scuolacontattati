@@ -927,10 +927,14 @@ linee si interrompono intorno ai numeri con una maschera, perché il fondo della
 di un colore solo. Con «riduci movimento» il punto è subito al suo posto.
 
 **Divisione dell'Enneagramma** (`.dv`, stesso file): i numeri sono pulsanti di 44px, pieni in
-`--s0` quando la linea ci è passata. Un tratto dura 0,27s e la sua cifra vola dal numero al
-risultato in 0,46s; la divisione intera sta sotto i due secondi e un tocco a metà strada la
-ricomincia dal numero nuovo. Il risultato e la nota hanno un'altezza fissa: cambiando numero
-la pagina sotto sta ferma. All'apertura c'è 1 : 7 già fatta.
+`--s0` quando la linea ci è passata. **Un numero alla volta** (24 dicembre 2026, chiesto da
+Anna Carla perché resti impresso; prima un tratto durava 0,27s): la linea si ferma 0,85s su
+un numero, che si ingrandisce di un quarto mentre la sua cifra vola nel risultato in 0,65s,
+poi va al prossimo in 0,65s. Una cifra ogni secondo e mezzo, dieci secondi per la linea
+chiusa; un tocco a metà strada la ricomincia dal numero nuovo. Con «riduci movimento» il ritmo
+è lo stesso, ma tratti e cifre compaiono già al loro posto e il numero non si ingrandisce. Il
+risultato e la nota hanno un'altezza fissa: cambiando numero la pagina sotto sta ferma.
+All'apertura c'è 1 : 7 già fatta.
 
 **Citazioni** (`oracolo.js`, home e `ispirazioni/`): le lettere della citazione letta
 compongono la successiva in 0,9–1,5 secondi secondo la lunghezza. Partono in ordine di
