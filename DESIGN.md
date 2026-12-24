@@ -227,16 +227,18 @@ serve un'immagine si usa una foto della Scuola.
 
 Scheda del browser, Google e schermata del telefono. Ha i colori del logo, non
 quelli della pagina, perché serve a riconoscere la Scuola dove la pagina non
-c'è: prugna `#8a3472` il triangolo che scende, notte `#33327a` quello che sale,
-bordo `#f0dbe8`. Sono le tinte del logo un po' più accese, per reggere a 16px.
+c'è. Nelle misure piccole il triangolo che scende è prugna `#c9559a`, quello che
+sale blu `#6567d6`: sono le tinte del logo schiarite, per staccarsi sia dalle
+schede scure sia da quelle bianche. Niente bordi; stella di raggio 32 e yin-yang
+di raggio 16 su un disegno di 64, così i lati cadono sul bordo dei pixel.
 **Non entrano nella palette del sito.** Stanno in `scripts/icone.js`, che
 disegna tutti i file. Quanti dettagli entrano dipende dalla misura:
 
 | misura | disegno |
 |---|---|
 | 16px | tinte piene, yin-yang senza puntini |
-| da 32px | con i puntini |
-| da 180px | sfumature e filo rosa del logo |
+| oltre i 20px | con i puntini |
+| da 180px | colori veri del logo, sfumature, filo rosa e bordo chiaro |
 | iPhone | come sopra, su `--bg` di Officina fino ai bordi; stella a 0,92 |
 | Android | come iPhone, con la stella a 0,64: alcuni telefoni mostrano solo i due terzi centrali |
 
