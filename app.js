@@ -23,7 +23,7 @@ var SC_T = SC_EN ? {
   anno:'Year', lezione:'Lesson', temi:'Topics',
   inArrivo:'Coming soon', locandinaInArrivo:'Details coming soon',
   di:'of',
-  tuttiEventi:'Show all events ▾', ingressoLibero:'Free entry',
+  tuttiEventi:'Show all events', ingressoLibero:'Free entry',
   formAttendiTitolo:'Please wait',
   formCampiTitolo:'Check the highlighted fields', formCampiTesto:'The message has not been sent yet.',
   erroreObbligatorio:'Required field', erroreEmail:'Enter a valid email address, like name@example.com', errorePrivacy:'To send the message, accept the privacy notice.',
@@ -46,8 +46,8 @@ var SC_T = SC_EN ? {
   formTempoTesto:'We do not know whether your message has arrived. Try again shortly, or write to us directly:',
   formConnTitolo:'Connection error',
   formConnTesto:'Unable to send the message. Check your connection and try again, or write to us directly:',
-  mostraMeno:'Show less ▴', mostraTutte:'Show all photos ▾',
-  mostraRiflessioni:'Show all reflections ▾',
+  mostraMeno:'Show less', mostraTutte:'Show all photos',
+  mostraRiflessioni:'Show all reflections',
   chiudi:'Close'
 } : {
   menu:'Menu', chiudi:'Chiudi',
@@ -62,7 +62,7 @@ var SC_T = SC_EN ? {
   anno:'Anno', lezione:'Lezione', temi:'Temi',
   inArrivo:'In arrivo', locandinaInArrivo:'Locandina in arrivo',
   di:'di',
-  tuttiEventi:'Mostra tutti gli eventi ▾', ingressoLibero:'Ingresso libero',
+  tuttiEventi:'Mostra tutti gli eventi', ingressoLibero:'Ingresso libero',
   formAttendiTitolo:'Attendi un momento',
   formCampiTitolo:'Controlla i campi evidenziati', formCampiTesto:'Il messaggio non è ancora partito.',
   erroreObbligatorio:'Campo obbligatorio', erroreEmail:'Inserisci un indirizzo email valido, come nome@esempio.it', errorePrivacy:'Per inviare il messaggio accetta l’informativa.',
@@ -85,8 +85,8 @@ var SC_T = SC_EN ? {
   formTempoTesto:'Non sappiamo se il messaggio è arrivato. Riprova fra poco, oppure scrivici direttamente:',
   formConnTitolo:'Errore di connessione',
   formConnTesto:'Impossibile inviare il messaggio. Verifica la tua connessione e riprova, oppure scrivici direttamente:',
-  mostraMeno:'Mostra meno ▴', mostraTutte:'Mostra tutte le foto ▾',
-  mostraRiflessioni:'Mostra tutte le riflessioni ▾',
+  mostraMeno:'Mostra meno', mostraTutte:'Mostra tutte le foto',
+  mostraRiflessioni:'Mostra tutte le riflessioni',
   chiudi:'Chiudi'
 };
 

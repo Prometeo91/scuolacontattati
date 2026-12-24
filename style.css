@@ -311,14 +311,15 @@
   [data-theme="light"] body { background-attachment: scroll; }
 }
 /* Vignette dall'alto: alba dorata (era fantasma a 0.08) */
-/* Selezione testo coerente con palette */
-[data-theme="light"] ::selection { background: rgba(var(--gold-light-rgb),0.55); color: var(--text); }
-[data-theme="light"] ::-moz-selection { background: rgba(var(--gold-light-rgb),0.55); color: var(--text); }
-[data-theme="light"] .btn-ghost {
+/* Testo selezionato: un velo d'oro nei due temi. Sull'oro pieno, dove il velo non
+   si vedrebbe, un velo bianco: pieno, nei titoli stretti coprirebbe la riga sopra */
+::selection { background: rgba(var(--gold-rgb),0.4); }
+:is(html[data-theme="light"] .hero, .sp, .arg-mappa, .en-mappa, .fg-lezione, .sl-foglio, .event-row.adesso) ::selection { background: rgba(var(--white-rgb),0.55); color: var(--s-ink); }
+[data-theme="light"] :is(.btn-ghost, .gallery-toggle) {
   border-color: rgba(var(--bronze-rgb),0.35);
   color: var(--gold-ink);
 }
-[data-theme="light"] .btn-ghost:hover {
+[data-theme="light"] :is(.btn-ghost, .gallery-toggle):hover {
   background: rgba(var(--gold-rgb),0.1);
   border-color: rgba(var(--bronze-rgb),0.5);
 }
@@ -869,8 +870,8 @@ strong, b { font-weight: 600; }
 /* Risposta alla pressione: i pulsanti fissi l'avevano, i principali no */
 .btn-primary, .btn-ghost, .pm-head, .faq-question, .btn-portale, .submit-btn, .gallery-toggle, .quote-oracle-btn, .cookie-btn { -webkit-tap-highlight-color: transparent; }
 .btn-primary:active, .btn-ghost:active, .btn-portale:active, .submit-btn:active, .gallery-toggle:active, .quote-oracle-btn:active, .cookie-btn:active { transform: scale(0.97); }
-.btn-ghost { display: inline-block; padding: 0.8rem 2rem; background: transparent; border: 1px solid var(--border-hover); border-radius: var(--radius-sm); color: var(--gold-light); font-family: var(--font-display); font-size: var(--fs-pulsante); line-height: 1.4; font-weight: 500; text-decoration: none; letter-spacing: 0.01em; transition: background var(--t-base), border-color var(--t-base), transform var(--t-press); cursor: pointer; }
-.btn-ghost:hover { background: rgba(var(--gold-rgb),0.08); border-color: var(--gold); }
+.btn-ghost, .gallery-toggle { display: inline-block; padding: 0.8rem 2rem; background: transparent; border: 1px solid var(--border-hover); border-radius: var(--radius-sm); color: var(--gold-light); font-family: var(--font-display); font-size: var(--fs-pulsante); line-height: 1.4; font-weight: 500; text-decoration: none; letter-spacing: 0.01em; transition: background var(--t-base), border-color var(--t-base), transform var(--t-press); cursor: pointer; }
+.btn-ghost:hover, .gallery-toggle:hover { background: rgba(var(--gold-rgb),0.08); border-color: var(--gold); }
 
 /* SECTIONS */
 section { padding: clamp(3rem, 7vw, 5rem) 2rem; max-width: 900px; margin: 0 auto; }
@@ -906,7 +907,6 @@ section#insegnamenti, section#seminario, section#galleria, section#libro, sectio
   --text-muted: var(--oro-nota); --border: rgba(var(--ink-rgb),0.3);
 }
 [data-theme="light"] .hero-prossima { border-top-color: var(--text); }
-[data-theme="light"] .hero ::selection { background: var(--bg-1); }
 
 /* ── SISTEMA DECORATIVO ── */
 /* Eyebrow numerato */
@@ -969,16 +969,6 @@ h1.section-title { font-size: var(--fs-pagina); line-height: 1.06; letter-spacin
 .card-title { font-family: var(--font-display); font-size: var(--fs-titolo); line-height: 1.25; font-weight: 500; margin-bottom: 0.6rem; color: var(--text); display: flex; align-items: center; gap: 0.6rem; letter-spacing: 0.01em; }
 /* i due titoli di «Chi siamo» aprono un blocco, come .blocco-titolo */
 .about-grid .card-title { font-size: var(--fs-blocco); line-height: 1.2; }
-.card-title .text-gold {
-  font-size: 1.35em;
-  line-height: 1;
-  width: 2rem; height: 2rem;
-  display: inline-flex; align-items: center; justify-content: center;
-  background: rgba(var(--gold-rgb),0.1);
-  border: 0.5px solid rgba(var(--gold-rgb),0.25);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
 /* quote-block: la frase sulla spirale, fra il testo e la figura */
 .quote-block { position: relative; padding: 1.25rem 0 0; margin: 0 0 1.75rem; }
 .quote-block::before {
@@ -1240,7 +1230,7 @@ picture > source { display: none; }  /* se no conta nel gap delle righe flex */
    soffio. Il terzo livello d'oro del tema chiaro esiste per questi casi. */
 [data-theme="light"] .conductor-tags-btn { color: var(--gold-deep); }
 .conductor-tags-btn::-webkit-details-marker { display: none; }
-.conductor-tags-btn::after { content: '▾'; font-size: 11px; transition: transform var(--t-move); }
+.conductor-tags-btn::after { content: '▾'; font-size: 12px; transition: transform var(--t-move); }
 .conductor-tags-wrap[open]:not(.chiude) .conductor-tags-btn::after { transform: rotate(180deg); }
 .conductor-tags-wrap[open]:not(.chiude) .conductor-tags-btn { background: var(--surface-hover); border-color: var(--border-hover); }
 .conductor-tags {
@@ -1864,7 +1854,6 @@ input[type="radio"]:focus-visible {
 .body-text + .body-text, .body-text.mt-125 { margin-top: 1.5rem; }
 .body-text-sm { font-size: 16px; color:var(--text-reading); line-height:1.7; }
 .body-text-xxs { font-size: 14px; color:var(--text-muted); }
-.text-gold { color:var(--gold); }
 .text-gold-light { color:var(--gold-light); }
 .mb-1 { margin-bottom:1rem; }
 .mt-1 { margin-top:1rem; }
@@ -2717,10 +2706,12 @@ html[data-theme="light"]::before {
   .riflessione-hidden{display:none}
   .riflessioni-list.expanded .riflessione-hidden{display:block}
   .gallery-grid.expanded .gallery-hidden{display:block}
-  .gallery-toggle{display:block;margin:1.25rem 0 0;background:none;border:1px solid var(--gold);color:var(--gold-light);font-family:var(--font-display);font-size:var(--fs-pulsante);font-weight:500;line-height:1.4;letter-spacing:0.01em;min-height:44px;padding:.75rem 1.6rem;border-radius: var(--radius-sm);cursor:pointer;transition:background var(--t-base), color var(--t-fast), transform var(--t-press)}
+  /* allunga un elenco: l'aspetto è quello di .btn-ghost, la freccia quella di «Leggi tutto» */
+  .gallery-toggle{display:block;margin:1.25rem 0 0}
+  .gallery-toggle::after{content:'▾';display:inline-block;margin-left:0.4rem;font-family:var(--font-sans);font-size:12px;transition:transform var(--t-move)}
+  .gallery-toggle[aria-expanded="true"]::after{transform:rotate(180deg)}
   /* figlio diretto di una fascia (ispirazioni/): il bordo della colonna va ricreato */
   .section-band > .gallery-toggle{margin-left:max(0px, (100% - (var(--col) - 4rem)) / 2)}
-  .gallery-toggle:hover{background:var(--gold);color:var(--on-gold)}
   .lightbox-overlay{position:fixed;inset:0;z-index:9999;background:rgba(var(--black-rgb),.92);display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .2s var(--ease-out)}
   .lightbox-overlay.active{display:flex;opacity:1}
   /* Da display:none la transizione non partiva mai: @starting-style le dà il punto di partenza */

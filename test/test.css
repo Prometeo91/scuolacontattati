@@ -56,7 +56,7 @@
   --on-gold: #1a1000;
   /* pulsante principale e oro pieno (lingua attiva), come in style.css */
   --btn-bg: var(--gold); --btn-bg-hover: var(--gold-light); --btn-ink: var(--on-gold);
-  --oro: #c49847; --s-ink: #1a1000;
+  --oro: #c49847; --s-ink: #1a1000; --oro-segno: var(--gold);
   /* bordo di campi e caselle: almeno 3:1 sul fondo e sulla scheda, come in style.css */
   --campo: rgba(var(--gold-rgb),0.6);
   /* la risposta scelta: oro pieno, col testo in --s-ink; --scelta è la scheda intera */
@@ -103,7 +103,7 @@
   --border-hover: rgba(120,90,30,0.55);
   --on-gold: #f8f2e6;
   --btn-bg: var(--text); --btn-bg-hover: #473009; --btn-ink: #f8f2e6;
-  --oro: #e0bb69; --campo: #a47927;
+  --oro: #e0bb69; --oro-segno: #a47927; --campo: var(--oro-segno);
   --scelto: var(--oro); --scelta: #ead097;
   --gold-deep: #6b4f18;
   --ok-rgb: 30,120,60;
@@ -126,6 +126,7 @@
    nascoste dietro la barra. */
 html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; scroll-padding-bottom: 8.5rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+::selection { background: rgba(var(--gold-rgb),0.4); }  /* come in style.css */
 /* il campo vero è un punto di 1px dentro la scheda: il margine fa entrare
    nello schermo tutta la scheda, non solo quel punto */
 .test-panel input { scroll-margin-block: 3.5rem; }
@@ -173,6 +174,7 @@ nav.topnav {
 }
 .nav-back:hover { color: var(--gold-light); }
 .nav-logo, .nav-back { display: inline-flex; align-items: center; gap: 0.35em; min-height: 44px; }
+.nav-logo svg { width: 17px; height: 17px; flex: none; fill: var(--oro-segno); }  /* la stella della barra, come in style.css */
 /* sotto i 680px la barra non ci sta su una riga: il logo porta già alla
    home, quindi si nasconde il link di ritorno e la scritta del tema */
 @media (max-width: 679px) {
@@ -285,7 +287,7 @@ ol li::marker { color: var(--gold); font-family: var(--font-display); font-style
 }
 .info-card::before {
   content: ''; position: absolute;
-  inset: 6px; border-radius: 9px;
+  inset: 6px; border-radius: 8px;
   border: 0.5px solid rgba(var(--gold-rgb),0.12);
   pointer-events: none;
 }
@@ -539,7 +541,7 @@ h4.temp-group { margin: 1.75rem 0 0.6rem; font-family: var(--font-display); font
 .temp-profile { margin: 0.75rem 0 1.5rem; padding: 1.1rem 1.25rem; border-radius: 14px; border: 0.5px solid var(--border); }
 .temp-profile p { font-size: 16px; }
 .temp-profile p:last-child { margin-bottom: 0; }
-h5.temp-profile-title { margin: 0 0 0.35rem; font-family: var(--font-display); font-size: var(--fs-titolo); line-height: 1.25; font-weight: 500; color: var(--text); }
+h4.temp-profile-title, h5.temp-profile-title { margin: 0 0 0.35rem; font-family: var(--font-display); font-size: var(--fs-titolo); line-height: 1.25; font-weight: 500; color: var(--text); }
 .temp-profile .temp-profile-sub { font-family: var(--font-display); font-style: italic; font-size: var(--fs-citazione); line-height: 1.45; color: var(--text-muted); margin-bottom: 0.75rem; }
 .temp-work { margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 10px; background: var(--surface); }
 .temp-work .temp-work-label { margin: 0 0 0.35rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--text); }
@@ -658,7 +660,7 @@ h5.temp-profile-title { margin: 0 0 0.35rem; font-family: var(--font-display); f
 h2.raggi-titolo { font-size: clamp(30px, 4vw, 36px); line-height: 1.15; margin-bottom: 0.25rem; }
 .raggi-panel > .page-sub { margin-bottom: 1.25rem; }
 .raggi-panel > form { margin-top: 2rem; }
-h5.raggi-h { margin: 1.25rem 0 0.35rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--text); }
+h5.raggi-h { margin-top: 1.25rem; margin-bottom: 0.35rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--text); }
 .temp-profile li { font-size: 16px; }
 /* il Test 2 finché il Test 1 non è finito: solo titolo e pulsante per aprirlo (data-dopo in test.js) */
 .raggi-panel:not(.chiuso) > .test-chiuso, .raggi-panel.chiuso > :not(.raggi-titolo, .test-chiuso) { display: none; }
@@ -722,7 +724,7 @@ h5.raggi-h { margin: 1.25rem 0 0.35rem; font-family: var(--font-sans); font-size
    Sette Raggi direbbero a quale raggio appartiene ogni affermazione, e
    l'ordine sparso non servirebbe più */
 
-.temp-profile.tinta h5.temp-profile-title { color: var(--rg-t); }
+.temp-profile.tinta :is(h4, h5).temp-profile-title { color: var(--rg-t); }
 /* Elementi (e i temperamenti che vi corrispondono): Fuoco rosso, Aria giallo,
    Acqua blu, Terra verde, con gli stessi colori dei raggi 1, 4, 2 e 3 */
 .el-F  { --rg: var(--r1); --rg-t: var(--r1-t); --rg-b: var(--r1-b); --rg-on: var(--r-on); }
@@ -757,6 +759,7 @@ h5.raggi-h { margin: 1.25rem 0 0.35rem; font-family: var(--font-sans); font-size
 .scena { margin: 0 calc(50% - 50vw) 2.5rem; background: var(--rg-b); color: var(--rg-on); font-family: var(--font-display); text-align: left; }
 .scena :is(p, h3, ul, li) { margin: 0; padding: 0; color: inherit; list-style: none; }
 .scena li::marker { content: none; }
+.scena ::selection { background: var(--rg-on); color: var(--rg-b); }
 .sc-dentro { box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; max-width: 1240px; min-height: calc(100svh - 61px); margin: 0 auto; padding: 1.5rem 2rem 1.75rem; }
 .scena .sc-titolo { font-size: 21px; font-weight: 500; line-height: 1.3; }
 .scena .sc-num { display: flex; align-items: baseline; gap: 0.12em; font-size: min(74vw / var(--quanti), 44svh); font-weight: 500; line-height: 0.74; font-variant-numeric: lining-nums; margin: 0.1em 0 0 -0.03em; }

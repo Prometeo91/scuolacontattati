@@ -774,7 +774,7 @@
       var h = '<h3>' + esc(fmt(top.length > 1 ? Lb.primario_pari : Lb.primario, { tipi: lista(top) })) + '</h3>' +
         '<p>' + esc(fmt(top.length > 1 ? Lb.frasi_pari : max === 1 ? Lb.frasi_una : Lb.frasi, { n: max })) + '</p>' + (notaPari ? '<p>' + esc(notaPari) + '</p>' : '');
       h += '<p class="test-scale-note">' + esc(Lb.totale) + ': ' + tot + '</p>';
-      top.forEach(function (k) { h += '<article class="temp-profile tinta r' + k + '"><h5 class="temp-profile-title">' + esc(titolo(k)) + '</h5>' + profilo(k) + '</article>'; });
+      top.forEach(function (k) { h += '<article class="temp-profile tinta r' + k + '"><h4 class="temp-profile-title">' + esc(titolo(k)) + '</h4>' + profilo(k) + '</article>'; });
       var altri = order.filter(function (k) { return top.indexOf(k) < 0; });
       if (altri.length) {
         h += '<section class="temp-profiles"><h4 class="temp-group">' + esc(Lb.altri) + '</h4>';

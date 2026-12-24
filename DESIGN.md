@@ -223,6 +223,13 @@ Gurdjieff: nel tema chiaro ha una cornice più definita e un'ombra che
 la stacca dal fondo. **Non aggiungere nuove illustrazioni generate**: dove
 serve un'immagine si usa una foto della Scuola.
 
+### Testo selezionato
+
+Un velo d'oro (`--gold-rgb` a 0,4) nei due temi, in tutte le pagine tranne i giochi.
+Sull'oro pieno non si vedrebbe: lì è un velo bianco con il testo in `--s-ink`, e chi
+aggiunge un riquadro in oro pieno lo mette nell'elenco in `style.css`. Nella scena di
+un test e nella 404 i due colori della pagina si scambiano.
+
 ### Le eccezioni all'oro
 
 Fuori dalla famiglia oro vivono poche tinte, e solo per distinguere
@@ -516,6 +523,11 @@ della voce. Sul telefono, dove le voci non si vedono, è l'avanzamento nella
 pagina; nelle altre pagine sul computer non c'è, e nella pagina del libro
 resta ferma una riga sotto «Libro».
 
+**La stella** accanto al nome è un disegno (SVG), in `--oro-segno`; sulla prima
+schermata del tema chiaro è in inchiostro. È la stessa anche nei test e nella
+privacy, che hanno una barra loro: fino al 24 dicembre 2026 lì era il carattere ✶,
+diverso da un telefono all'altro.
+
 **Assetti**, misurati sull'italiano, che ha le voci più lunghe:
 
 | Larghezza | Assetto | Altezza |
@@ -643,7 +655,9 @@ entrambi i bordi e l'ombra.
   della card dell'oracolo, centrata anche lei.
 - **`.btn-ghost`**: trasparente, bordo `1px --border-hover`, testo
   `--gold-light`, Garamond 500. Hover: velo `rgba(201,151,58,0.08)` e bordo
-  `--gold`.
+  `--gold`. `.gallery-toggle` («Mostra tutte le foto») ha lo stesso aspetto, in più
+  la freccia: fino al 24 dicembre 2026 aveva un bordo più forte e col mouse si
+  riempiva d'oro.
 - **`.cookie-btn`** («Rifiuta» e «Accetto» del banner dei cookie): in contorno
   tutti e due, bordo `1px --campo`, Inter 500 15px. Devono restare uguali per
   misura e colore, perché rifiutare sia facile quanto accettare.
@@ -1013,7 +1027,9 @@ sistema: `color-scheme: dark` sulla radice, `light` sul tema chiaro.
 ### Le etichette per aprire e chiudere
 
 Sono due famiglie, e non se ne aggiungono altre. Il testo sta nell'HTML,
-mai nel `content` del CSS, che è lo stesso per le due lingue.
+mai nel `content` del CSS, che è lo stesso per le due lingue. La freccia invece
+sta solo nel CSS (`::after`, 12px, 14px nelle FAQ) e quando è aperto si gira: non
+scriverla nel testo del pulsante né in `SC_T`.
 
 | Cosa fa | Italiano | Inglese |
 |---|---|---|
