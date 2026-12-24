@@ -9,9 +9,9 @@
   var T=EN?{
     anno:function(n){return 'Year '+n;}, lez:'lesson', esp:'Experiential seminars',
     voci:function(n){return n+' topics';},
-    trovati:function(n,q){return n===1?'1 topic for «'+q+'»':n+' topics for «'+q+'»';},
+    trovati:function(n,q){return n===1?'1 topic for “'+q+'”':n+' topics for “'+q+'”';},
     anni:function(n){return n===7?', in\u00a0all\u00a07\u00a0years':n===1?', in\u00a0one\u00a0year\u00a0only':', in\u00a0'+n+'\u00a0years\u00a0out\u00a0of\u00a07';}, nAnni:function(n){return n+' years';},
-    nessuno:function(q){return 'No topic contains «'+q+'».';}, forse:'Did you mean ', o:' or ',
+    nessuno:function(q){return 'No topic contains “'+q+'”.';}, forse:'Did you mean ', o:' or ',
     inProgramma:'upcoming', anche:'Also mentioned in the description of these lessons',
     mesi:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
     home:'../index.html'
