@@ -11,7 +11,7 @@
    MANUTENZIONE: i ?v= della lista CORE e VERSION li aggiorna
    node scripts/versione.js (impronta del contenuto di ogni file).
    ═══════════════════════════════════════════════════ */
-var VERSION = 'sc-cache-v246';
+var VERSION = 'sc-cache-v247';
 var CORE = [
   '/',
   '/style.css?v=4a2b019b',
@@ -27,7 +27,7 @@ var CORE = [
   '/oracolo.js?v=8bf3d870',
   '/data/fili.js?v=a3dbbd56',
   '/data/eventi.js?v=f34e8eff',
-  '/site.webmanifest'
+  '/site.webmanifest?v=6ca8d8fb'
 ];
 
 self.addEventListener('install', function(e){

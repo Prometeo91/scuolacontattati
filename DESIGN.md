@@ -223,6 +223,22 @@ Gurdjieff: nel tema chiaro ha una cornice più definita e un'ombra che
 la stacca dal fondo. **Non aggiungere nuove illustrazioni generate**: dove
 serve un'immagine si usa una foto della Scuola.
 
+### L'icona del sito
+
+Scheda del browser, Google e schermata del telefono. Ha i colori del logo, non
+quelli della pagina, perché serve a riconoscere la Scuola dove la pagina non
+c'è: prugna `#8a3472` il triangolo che scende, notte `#33327a` quello che sale,
+bordo `#f0dbe8`. Sono le tinte del logo un po' più accese, per reggere a 16px.
+**Non entrano nella palette del sito.** Stanno in `scripts/icone.js`, che
+disegna tutti i file. Quanti dettagli entrano dipende dalla misura:
+
+| misura | disegno |
+|---|---|
+| 16px | tinte piene, yin-yang senza puntini |
+| da 32px | con i puntini |
+| da 180px | sfumature e filo rosa del logo |
+| telefono | come sopra, su `--bg` di Officina fino ai bordi |
+
 ### Testo selezionato
 
 Un velo d'oro (`--gold-rgb` a 0,4) nei due temi, in tutte le pagine tranne i giochi.
