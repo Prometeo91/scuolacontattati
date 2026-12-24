@@ -402,6 +402,11 @@ document.addEventListener('DOMContentLoaded', function() {
     /* tendina «Test» e menu: si chiudono toccando fuori e con Esc, che
        riporta il fuoco sul comando che li ha aperti */
     var test=barra.querySelector('.nav-drop');
+    /* con le lettere allargate la tendina uscirebbe a destra: si sposta di quanto serve */
+    test.addEventListener('toggle',function(){
+      var m=test.querySelector('.nav-drop-menu'); m.style.marginLeft='';
+      if(test.open&&computer.matches)m.style.marginLeft=Math.min(0,larga-8-m.getBoundingClientRect().right)+'px';
+    });
     document.addEventListener('click',function(e){
       if(test.open&&!test.contains(e.target))test.open=false;
       if(!barra.contains(e.target))apriMenu(false);

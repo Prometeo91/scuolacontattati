@@ -469,13 +469,13 @@
         h += '<div class="excess-desc"><h3>' + esc(N[k]) + ' — ' + esc(excessStatus(s['e' + k])) + '</h3><p>' + esc(d[0]) + '</p><ul>' +
           d[1].map(function (b) { return '<li><strong>' + esc(b[0]) + ':</strong> ' + esc(b[1]) + '</li>'; }).join('') + '</ul></div>';
       });
-      h += '<table class="result-table"><tbody>';
+      h += '<div class="tabella"><table class="result-table"><tbody>';
       ['P', 'S', 'V'].forEach(function (k) { h += row(N[k], s[k], 30, ''); });
       var triLevel = level(triMin, [20, 24, 27, 30], Lb.tri);
       h += row(Lb.centers, triMin, 30, triLevel);
       h += row(N.ATT, s.ATT, 35, level(s.ATT, [24, 27, 30], Lb.att));
       h += row(N.VOL, s.VOL, 35, level(s.VOL, [24, 27, 30], Lb.vol));
-      h += '</tbody></table>';
+      h += '</tbody></table></div>';
 
       /* invito alla consulenza: segnala gli Elementi mancanti (qualità <18) o
          in eccesso (eccesso ≥24, squilibrio compreso) e precompila il messaggio WhatsApp */
@@ -613,7 +613,7 @@
       if (rest.length) {
         h += '<h4 class="temp-group">' + esc(PR.others_title) + '</h4>';
         rest.forEach(function (k) {
-          h += '<details class="temp-profile temp-more"><summary>' + esc(PR.p[k].title) + ' <span class="temp-more-pct">' + P[k] + '% · ' + s[k] + ' / 75</span></summary>' + profile(k) + '</details>';
+          h += '<details class="temp-profile temp-more"><summary><span class="temp-more-nome">' + esc(PR.p[k].title) + '</span> <span class="temp-more-pct">' + P[k] + '% · ' + s[k] + ' / 75</span></summary>' + profile(k) + '</details>';
         });
       }
       h += '</section>';
@@ -650,11 +650,11 @@
         '<span>' + esc(Lb.scariche) + ' <b>' + nScariche + ' / 9</b></span></div>' +
         '<p class="enn-legenda">' + esc(Lb.legenda) + '</p>' +
         '<p class="enn-equilibrio ' + (disp <= 2 ? 'su' : 'giu') + '">' + esc(equilibrio) + '</p>';
-      h += '<table class="result-table enn-table"><caption class="sr-only">' + esc(Lb.tabella) + '</caption><tbody>';
+      h += '<div class="tabella"><table class="result-table enn-table"><caption class="sr-only">' + esc(Lb.tabella) + '</caption><tbody>';
       keys.forEach(function (k, i) {
         h += '<tr><th scope="row">' + esc(fmt(Lb.tipo, { k: k })) + '</th><td class="num">' + vals[i] + ' / 30</td><td><span class="stato ' + cls(vals[i]) + '">' + esc(stato(i)) + '</span></td></tr>';
       });
-      h += '</tbody></table>';
+      h += '</tbody></table></div>';
 
       waLinks(ui, T, text);
       var img = { title: T.share_title, vals: vals, cls: function (k) { return cls(vals[k - 1]); }, lines: [
@@ -708,7 +708,7 @@
       if (Lb.altri && altri.length && titoli[altri[0]]) {
         h += '<section class="temp-profiles"><h4 class="temp-group">' + esc(Lb.altri) + '</h4>';
         altri.forEach(function (k) {
-          h += '<details class="temp-profile temp-more"><summary>' + esc(titoli[k]) + ' <span class="temp-more-pct">' + vals[k - 1] + ' / 30 · ' + pct(vals[k - 1]) + '%</span></summary><p>' + esc(focus[k] || '') + '</p></details>';
+          h += '<details class="temp-profile temp-more"><summary><span class="temp-more-nome">' + esc(titoli[k]) + '</span> <span class="temp-more-pct">' + vals[k - 1] + ' / 30 · ' + pct(vals[k - 1]) + '%</span></summary><p>' + esc(focus[k] || '') + '</p></details>';
         });
         h += '</section>';
       }
@@ -779,7 +779,7 @@
       if (altri.length) {
         h += '<section class="temp-profiles"><h4 class="temp-group">' + esc(Lb.altri) + '</h4>';
         altri.forEach(function (k) {
-          h += '<details class="temp-profile temp-more"><summary>' + esc(titolo(k)) + ' <span class="temp-more-pct">' + vals[k - 1] + ' / 15</span></summary>' + profilo(k) + '</details>';
+          h += '<details class="temp-profile temp-more"><summary><span class="temp-more-nome">' + esc(titolo(k)) + '</span> <span class="temp-more-pct">' + vals[k - 1] + ' / 15</span></summary>' + profilo(k) + '</details>';
         });
         h += '</section>';
       }

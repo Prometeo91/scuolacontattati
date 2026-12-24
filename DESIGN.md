@@ -430,6 +430,30 @@ mentre il glifo medio dell'italiano corrente è 7,8. Un `ch` vale circa 1,37
 caratteri reali, quindi `58ch` non fa 58 caratteri ma 79. Misurare i
 caratteri sul testo renderizzato, non fidarsi dell'unità.
 
+### Con le lettere allargate
+
+Chi è dislessico spesso legge con lettere, parole e righe più distanti: lo fanno
+i browser, le estensioni e i lettori immersivi (misure di riferimento, WCAG
+1.4.12: interlinea 1,5, lettere 0,12em, parole 0,16em, 2em sotto i paragrafi).
+Dal 24 dicembre 2026 da 320px in su niente esce dallo schermo o viene tagliato.
+Le regole che lo permettono entrano in funzione solo quando il testo non ci sta,
+quindi con le lettere normali non si vedono:
+
+- un titolo lungo può spezzare l'ultima parola (`overflow-wrap: break-word`);
+- una riga che sta insieme per scelta ha un punto in cui andare a capo
+  (`flex-wrap: wrap` nella divisione dell'Enneagramma);
+- nei risultati dei test il punteggio scende sotto il nome quando accanto non c'è
+  posto per la parola più lunga (`.temp-more-nome`). Succede anche con le lettere
+  normali sui telefoni stretti: prima il «+» usciva dal riquadro;
+- una tabella scorre da sola dentro `.tabella`, e la pagina resta ferma;
+- la scheda delle citazioni si alza quanto serve alla più lunga, una misura sola
+  per tutte (`allarga` in `oracolo.js`);
+- la tendina «Test» si sposta a sinistra se uscirebbe a destra (`app.js`);
+- sul telefono il nome nella barra va su due righe e la barra si alza; nella prima
+  schermata la colonna di sinistra si allarga quanto «ContattaTi».
+
+Chi scrive `white-space: nowrap` o un'altezza fissa prova la pagina così, a 320px.
+
 ### Font features
 
 I file in `fonts/` non contengono `onum`, `dlig` né `ss01`: chiederli non ha

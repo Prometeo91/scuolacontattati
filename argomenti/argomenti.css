@@ -35,7 +35,7 @@
 .arg-spiega { margin: 0 0 0.5rem; font-size: 15px; line-height: 1.5; }
 .arg-parole { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 1.5rem; }
 .arg-parole button { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; width: 100%; min-height: 44px; padding: 0.45rem 0; border: 0; background: none; color: inherit; font: 500 var(--fs-voce)/1.3 var(--font-display); text-align: left; cursor: pointer; }
-.arg-parole span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.arg-parole span { overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .arg-parole small { font: 400 var(--fs-nota)/1.3 var(--font-sans); color: var(--oro-nota); white-space: nowrap; }
 .arg-s-dove { margin: 0 0 0.3rem; font-size: 15px; font-weight: 600; }
 .arg-s-tema { margin: 0 0 0.3rem; font: 600 25px/1.18 var(--font-display); text-wrap: balance; overflow-wrap: break-word; }

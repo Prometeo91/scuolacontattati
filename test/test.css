@@ -225,6 +225,7 @@ h1.page-title {
   font-family: var(--font-display); font-size: var(--fs-pagina);
   font-weight: 500; color: var(--text);
   line-height: 1.06; margin-bottom: 0.75rem; letter-spacing: -0.005em;
+  overflow-wrap: break-word;  /* per chi allarga le lettere: «dell’Enneagramma» non ci starebbe */
 }
 .page-sub {
   font-family: var(--font-display); font-style: italic;
@@ -372,7 +373,6 @@ a:focus-visible, button:focus-visible {
 .code-legend { font-family: var(--font-sans); font-size: 14px; line-height: 1.5; color: var(--text-muted); margin-top: 0.7rem; font-variant-numeric: normal; }
 .test-scale-note { font-size: var(--fs-nota); color: var(--text-muted); }
 /* soglie dei Quattro Elementi nelle istruzioni: una tabella al posto di sei voci */
-.soglie-table { font-size: 14px; margin: 0.5rem 0 0.75rem; }
 .soglie-table th, .soglie-table td { padding: 0.45rem 0.6rem 0.45rem 0; }
 .soglie-table thead th { color: var(--text-muted); font-size: 14px; font-weight: 500; }
 .soglie-table tbody th { white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -480,7 +480,9 @@ h2 .el-glyph { margin-right: 0.1em; }
   font-family: var(--font-display); font-size: 22px; line-height: 1.5; color: var(--text);
   font-variant-numeric: tabular-nums;
 }
-.result-table { width: 100%; border-collapse: collapse; margin: 0.5rem 0 1.5rem; font-size: 16px; }
+/* con le lettere allargate una tabella può superare lo schermo: scorre lei, non la pagina */
+.tabella { margin: 0.5rem 0 1.5rem; overflow-x: auto; }
+.result-table { width: 100%; border-collapse: collapse; font-size: 16px; }
 .result-table th, .result-table td { text-align: left; padding: 0.6rem 0.5rem; border-bottom: 0.5px solid var(--border); vertical-align: top; }
 .result-table th { font-weight: 500; color: var(--text); }
 .result-table td { color: var(--text-muted); }
@@ -543,20 +545,22 @@ h5.temp-profile-title { margin: 0 0 0.35rem; font-family: var(--font-display); f
 .temp-work .temp-work-label { margin: 0 0 0.35rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--text); }
 .temp-more { padding: 0; }
 .temp-more summary {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px;
-  padding: 0.7rem 1.25rem; cursor: pointer; list-style: none;
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 1rem; min-height: 44px;
+  padding: 0.7rem calc(2.25rem + 11px) 0.7rem 1.25rem; cursor: pointer; list-style: none;
   font-family: var(--font-display); font-size: var(--fs-voce); line-height: 1.3; font-weight: 500; color: var(--gold-light);
 }
+/* il punteggio sta di fianco al nome, e scende sotto solo se accanto non c'è posto per la parola più lunga */
+.temp-more-nome { flex: 1; }
 .temp-more summary::-webkit-details-marker { display: none; }
 /* il più diventa meno: il tratto verticale si accorcia fino a sparire */
 .temp-more summary::after {
-  content: ''; flex: none; width: 11px; height: 11px;
+  content: ''; position: absolute; right: 1.25rem; top: calc(50% - 5.5px); width: 11px; height: 11px;
   background: linear-gradient(var(--gold), var(--gold)) center / 11px 1.5px no-repeat, linear-gradient(var(--gold), var(--gold)) center / 1.5px 11px no-repeat;
   transition: background-size var(--t-move);
 }
 .temp-more[open]:not(.chiude) summary::after { background-size: 11px 1.5px, 1.5px 0; }
 .temp-more summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 14px; }
-.temp-more-pct { margin-left: auto; font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.temp-more-pct { font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .temp-more > :not(summary) { margin-left: 1.25rem; margin-right: 1.25rem; }
 .temp-more[open] { padding-bottom: 1.1rem; }
 /* Aprire e chiudere: il movimento è in fisarmonica.js, regole uguali in style.css.

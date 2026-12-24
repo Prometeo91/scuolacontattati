@@ -55,6 +55,21 @@
     return null;
   }
 
+  function alta(p){return p.offsetHeight+(parseFloat(getComputedStyle(p).marginBottom)||0);}
+  /* Chi allarga le lettere (lo fa chi è dislessico) non vedrebbe la fine delle citazioni
+     lunghe: se la più lunga non sta nella scheda, la scheda si alza quanto serve, una
+     misura sola per tutte. Con le lettere normali ci sta, e non cambia niente. */
+  var lunga=citazioni.reduce(function(m,c,i){return c.t.length>citazioni[m].t.length?i:m;},0);
+  function allarga(){
+    carta.style.minHeight='';
+    var H=spazio.clientHeight, c=parseFloat(getComputedStyle(spazio).getPropertyValue('--cit-min'));
+    if(!H)return;
+    prova.textContent=frase(lunga); prova.style.fontSize=c+'px'; prova.style.lineHeight=c*1.5+'px';
+    var manca=alta(prova)-H;
+    prova.textContent='';
+    if(manca>0)carta.style.minHeight=Math.ceil(carta.offsetHeight+manca+c*1.5)+'px';   /* una riga in più: un'altra quasi lunga uguale può andare a capo peggio */
+  }
+
   /* ── il corpo più grande con cui la citazione sta nella scheda ── */
   function adatta(p){
     var st=getComputedStyle(spazio), H=spazio.clientHeight, W=spazio.clientWidth,
@@ -63,7 +78,7 @@
     function sta(c){
       p.style.fontSize=c+'px';
       p.style.lineHeight=Math.round(c*(1.5-Math.min(1,Math.max(0,(c-20)/28))*0.27))+'px';  /* pixel interi: le righe del canvas combaciano col testo */
-      return p.offsetHeight<=H&&p.scrollWidth<=W;
+      return alta(p)<=H&&p.scrollWidth<=W;
     }
     while(min<max){var m=Math.ceil((min+max)/2);if(sta(m))min=m;else max=m-1;}
     sta(min);
@@ -259,8 +274,12 @@
   /* il corpo si calcola quando la sezione viene disegnata, e di nuovo se cambia larghezza */
   function rifai(){
     if(viaggio){cancelAnimationFrame(raf); dito=null; autore.textContent=firma(viste[pos]); testo.textContent=frase(viste[pos]); chiudi();}
-    adatta(testo);
+    allarga(); adatta(testo);
   }
-  if('ResizeObserver' in window)new ResizeObserver(rifai).observe(spazio); else{rifai(); window.addEventListener('resize',rifai);}
+  if('ResizeObserver' in window){
+    new ResizeObserver(rifai).observe(spazio);
+    /* le lettere si possono allargare anche a pagina aperta */
+    new ResizeObserver(function(){if(!viaggio)rifai();}).observe(testo);
+  }else{rifai(); window.addEventListener('resize',rifai);}
   if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',function(){if(!viaggio)adatta(testo);});
 })();
