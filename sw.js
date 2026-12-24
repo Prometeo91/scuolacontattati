@@ -11,22 +11,22 @@
    MANUTENZIONE: i ?v= della lista CORE e VERSION li aggiorna
    node scripts/versione.js (impronta del contenuto di ogni file).
    ═══════════════════════════════════════════════════ */
-var VERSION = 'sc-cache-v228';
+var VERSION = 'sc-cache-v231';
 var CORE = [
   '/',
-  '/style.css?v=fef4c0d6',
+  '/style.css?v=29bdb4cb',
   '/passaggio.js?v=e07fdc5b',
   '/lingua.js?v=31b0843b',
   '/tramonto.js?v=9616267c',
   '/fisarmonica.js?v=f54495c0',
-  '/app.js?v=505f9cde',
+  '/app.js?v=a4ead177',
   '/foto.js?v=311af20e',
-  '/scheda-lezione.js?v=6b94e6f4',
-  '/lezioni.js?v=37b333da',
-  '/data/citazioni.js?v=734ca38e',
-  '/oracolo.js?v=584119e1',
-  '/data/fili.js?v=8c5048ce',
-  '/data/eventi.js?v=b66ce078',
+  '/scheda-lezione.js?v=2b9d58f4',
+  '/lezioni.js?v=f3be85b3',
+  '/data/citazioni.js?v=222cd051',
+  '/oracolo.js?v=97213104',
+  '/data/fili.js?v=a92481f9',
+  '/data/eventi.js?v=cf6f49ae',
   '/site.webmanifest'
 ];
 

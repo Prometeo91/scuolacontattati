@@ -82,6 +82,13 @@
       src: url('fonts/inter-latin-500-normal.woff2') format('woff2'); }
     @font-face { font-family:'Inter'; font-weight:600; font-style:normal; font-display:swap;
       src: url('fonts/inter-latin-600-normal.woff2') format('woff2'); }
+    /* riserve con le misure dei caratteri veri, come in style.css */
+    @font-face { font-family:'EBGaramond-fallback'; src: local('Times New Roman'), local('Times'), local('Liberation Serif');
+      size-adjust: 97%; ascent-override: 103.8%; descent-override: 30.7%; line-gap-override: 0%; }
+    @font-face { font-family:'EBGaramond-fallback'; font-style:italic; src: local('Times New Roman Italic'), local('Times Italic'), local('Liberation Serif Italic');
+      size-adjust: 90%; ascent-override: 111.9%; descent-override: 33.1%; line-gap-override: 0%; }
+    @font-face { font-family:'Inter-fallback'; src: local('Helvetica Neue'), local('Arial'), local('sans-serif');
+      size-adjust: 107%; ascent-override: 90%; descent-override: 23%; line-gap-override: 0%; }
 
     :root {
       --gold: #c9973a;
@@ -92,8 +99,8 @@
       --surface: rgba(255,255,255,0.04);
       --border: rgba(201,151,58,0.18);
       --border-hover: rgba(201,151,58,0.4);
-      --font-sans: 'Inter', system-ui, sans-serif;
-      --font-display: 'EB Garamond', Georgia, serif;
+      --font-sans: 'Inter', 'Inter-fallback', system-ui, sans-serif;
+      --font-display: 'EB Garamond', 'EBGaramond-fallback', Georgia, serif;
       --on-gold: #1a1000;
       --btn-bg: var(--gold); --btn-bg-hover: var(--gold-light); --btn-ink: var(--on-gold); --oro: #c49847; --s-ink: #1a1000;
       /* Tinte e coppie al posto dei colori scritti nelle regole (dicembre
@@ -158,13 +165,13 @@
       padding: 1rem 2.5rem;
     }
     .nav-logo {
-      font-family: var(--font-display); font-size: 20px; font-weight: 600;
-      color: var(--text); letter-spacing: 0.04em; text-decoration: none;
+      font-family: var(--font-display); font-size: 22px; font-weight: 600;
+      color: var(--text); letter-spacing: 0.01em; text-decoration: none;
     }
     .nav-back {
       font-family: var(--font-sans); font-size: 14px;
       color: var(--text-muted); text-decoration: none;
-      letter-spacing: 0.04em; transition: color 0.2s;
+      transition: color 0.2s;
     }
     .nav-back:hover { color: var(--gold-light); }
     .nav-logo, .nav-back { display: inline-flex; align-items: center; gap: 0.35em; min-height: 44px; }
@@ -175,7 +182,7 @@
       .nav-right { gap: 0.5rem; }
       .nav-back, .theme-toggle .lbl { display: none; }
       .theme-toggle { padding: 5px 10px; }
-      .nav-logo { font-size: 18px; }
+      .nav-logo { font-size: 20px; }
     }
     /* il nome va su due righe strette, così la barra non si alza */
     @media (max-width: 359px) { .nav-logo { line-height: 1.1; } }
@@ -186,7 +193,6 @@
       cursor: pointer; color: var(--text);
       font-size: 14px; line-height: 1;
       font-family: var(--font-sans); font-weight: 500;
-      letter-spacing: 0.04em;
       transition: border-color 0.2s, color 0.2s, background 0.2s;
       display: flex; align-items: center; justify-content: center; gap: 5px;
       white-space: nowrap; min-width: 44px; min-height: 44px;
@@ -213,9 +219,9 @@
     }
 
     h1.page-title {
-      font-family: var(--font-display); font-size: clamp(34px, 5vw, 48px);
+      font-family: var(--font-display); font-size: clamp(min(38px, 10.6vw), 5.2vw, 54px);
       font-weight: 500; color: var(--text);
-      line-height: 1.15; margin-bottom: 0.5rem; letter-spacing: 0.01em;
+      line-height: 1.06; margin-bottom: 0.75rem; letter-spacing: -0.005em;
     }
     .page-sub {
       font-family: var(--font-display); font-style: italic;
@@ -226,13 +232,12 @@
     .page-updated {
       font-family: var(--font-sans); font-size: 14px;
       color: var(--text-muted); margin-bottom: 2.5rem;
-      letter-spacing: 0.05em;
     }
 
     h2 {
-      font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 30px); font-weight: 600;
+      font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 30px); font-weight: 500;
       color: var(--text); margin-top: 2.75rem; margin-bottom: 1rem;
-      line-height: 1.25; text-wrap: balance;
+      line-height: 1.2; text-wrap: balance;
       display: flex; align-items: baseline; gap: 0.75rem;
     }
     h2::before {
@@ -249,16 +254,21 @@
     h2 { counter-increment: section; }
 
     h3 {
-      font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 1.25;
+      font-family: var(--font-display); font-size: 22px; font-weight: 500; line-height: 1.25;
       color: var(--text); margin-top: 1.5rem; margin-bottom: 0.5rem;
       text-wrap: balance;
     }
 
     p {
       font-size: 16px; color: var(--text-muted);
-      line-height: 1.78; margin-bottom: 1rem; text-wrap: pretty;
+      line-height: 1.7; margin-bottom: 1rem; text-wrap: pretty;
     }
     p strong, li strong { color: var(--text); font-weight: 600; }
+    /* i nomi delle chiavi: in Inter come il resto, scuri e un po' più forti */
+    code { font: inherit; font-weight: 500; color: var(--text); white-space: nowrap; }
+    strong code { font-weight: 600; }
+    /* un indirizzo va a capo intero, non al trattino */
+    a[href^="mailto:"], a[href^="tel:"] { display: inline-block; }
     a { color: var(--gold-light); text-decoration: underline; text-underline-offset: 2px; transition: color 0.2s; }
     a:hover { color: var(--gold); }
 
@@ -268,7 +278,7 @@
     }
     li {
       font-size: 16px; color: var(--text-muted);
-      line-height: 1.78; margin-bottom: 0.5rem;
+      line-height: 1.7; margin-bottom: 0.5rem;
       padding-left: 0.25rem;
     }
     ul li::marker { color: var(--gold); content: '◆ '; font-size: 9px; }
@@ -371,8 +381,8 @@
     .toc li::marker { content: ''; }
     .toc li::before {
       content: counter(toc, upper-roman) '.';
-      flex: 0 0 1.75rem;  /* il più lungo è VIII: le voci si incolonnano */
-      font-family: var(--font-display); font-style: italic;
+      flex: 0 0 2.4rem;  /* il più lungo è VIII: le voci si incolonnano */
+      font-family: var(--font-display); font-style: italic; font-size: 18px; line-height: 1;
       color: var(--text-muted);
     }
     main a[href^="tel:"] { white-space: nowrap; }
@@ -432,7 +442,7 @@
     }
 
   /* Language switcher pill */
-  .lang-pill{display:inline-flex;align-items:center;gap:0;border:0.5px solid var(--border);border-radius:999px;padding:2px;margin-right:0.25rem;font-family:var(--font-sans);font-size:12px;font-weight:600;letter-spacing:0.06em}
+  .lang-pill{display:inline-flex;align-items:center;gap:0;border:0.5px solid var(--border);border-radius:999px;padding:2px;margin-right:0.25rem;font-family:var(--font-sans);font-size:13px;font-weight:600}
   .lang-pill a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:32px;padding:4px 10px;border-radius:999px;text-decoration:none;transition:color .2s,background .2s;line-height:1}
   .lang-pill a.lang-active{background:var(--oro);color:var(--s-ink)}
   .lang-pill a:not(.lang-active){color:var(--text-muted)}
@@ -506,7 +516,7 @@
 
   <h3>Dati raccolti automaticamente</h3>
   <p>Come per ogni sito web, il servizio che consegna le pagine riceve dal tuo browser alcune informazioni tecniche: indirizzo IP, tipo di browser, sistema operativo, lingua, pagina di provenienza, data e ora della visita. Se hai dato il consenso a Google Analytics, vengono raccolti anche dati su come navighi, legati a un identificativo casuale del tuo browser (vedi sezione <a href="#cookie">Cookie</a>).</p>
-  <p><strong>Non raccogliamo</strong> dati di geolocalizzazione precisa, dati biometrici, dati sanitari, né dati di alcuna delle categorie particolari di cui all'art. 9 GDPR. Le risposte ai test restano nel tuo browser e non ci vengono inviate.</p>
+  <p><strong>Non raccogliamo</strong> dati di geolocalizzazione precisa, dati biometrici, dati sanitari, né dati di alcuna delle categorie particolari di cui all’art. 9 GDPR. Le risposte ai test restano nel tuo browser e non ci vengono inviate.</p>
 
   <h2 id="finalita">Finalità e basi giuridiche del trattamento</h2>
   <table class="data-table" role="table">
@@ -516,11 +526,11 @@
     <tbody role="rowgroup">
       <tr role="row">
         <td role="cell">Rispondere alle richieste inviate via modulo, telefono o WhatsApp</td>
-        <td role="cell" data-label="Base giuridica">Esecuzione di misure precontrattuali su richiesta dell'interessato (art. 6.1.b GDPR)</td>
+        <td role="cell" data-label="Base giuridica">Esecuzione di misure precontrattuali su richiesta dell’interessato (art. 6.1.b GDPR)</td>
         <td role="cell" data-label="Dati usati">Nome, email, telefono, messaggio</td>
       </tr>
       <tr role="row">
-        <td role="cell">Misurare l'uso del sito (Google Analytics)</td>
+        <td role="cell">Misurare l’uso del sito (Google Analytics)</td>
         <td role="cell" data-label="Base giuridica">Consenso (art. 6.1.a GDPR)</td>
         <td role="cell" data-label="Dati usati">Pagine visitate, durata della visita, tipo di dispositivo, città approssimativa, identificativo casuale del browser</td>
       </tr>
@@ -541,7 +551,7 @@
 
   <h2 id="conservazione">Tempi di conservazione</h2>
   <ul>
-    <li><strong>Messaggi del modulo contatti:</strong> conservati fino a 24 mesi dall'ultima interazione, poi cancellati. Se diventi allievo/a della Scuola, i dati seguono il rapporto formativo per il tempo strettamente necessario.</li>
+    <li><strong>Messaggi del modulo contatti:</strong> conservati fino a 24 mesi dall’ultima interazione, poi cancellati. Se diventi allievo/a della Scuola, i dati seguono il rapporto formativo per il tempo strettamente necessario.</li>
     <li><strong>Dati di Google Analytics:</strong> conservati al massimo 14 mesi, poi cancellati automaticamente da Google.</li>
     <li><strong>Log tecnici (IP, sicurezza):</strong> li tiene Cloudflare, che ospita il sito, per il tempo indicato nella sua <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">informativa privacy</a>.</li>
   </ul>
@@ -554,7 +564,7 @@
     <li><strong>Formspree, Inc.</strong> (Stati Uniti), che riceve il messaggio del modulo contatti e ce lo inoltra per email, come responsabile del trattamento.</li>
     <li><strong>Italiaonline S.p.A.</strong>, che gestisce la casella di posta Libero su cui riceviamo le email.</li>
     <li><strong>Google Ireland Ltd.</strong>, per Google Analytics 4 (solo se hai dato il consenso) e per YouTube (solo se avvii un video).</li>
-    <li><strong>WhatsApp Ireland Ltd.</strong>, solo se ci scrivi su WhatsApp, secondo le condizioni che hai accettato usando l'app.</li>
+    <li><strong>WhatsApp Ireland Ltd.</strong>, solo se ci scrivi su WhatsApp, secondo le condizioni che hai accettato usando l’app.</li>
   </ul>
   <p>Cloudflare, Formspree e Google possono trattare i dati negli Stati Uniti. Cloudflare e Google aderiscono al Data Privacy Framework UE-USA, che la Commissione Europea ha riconosciuto adeguato con la decisione del 10 luglio 2023; per gli altri trasferimenti valgono le garanzie previste dal Capo V del GDPR, come le clausole contrattuali standard.</p>
   <p><strong>Non condividiamo i tuoi dati</strong> con terzi a fini commerciali, pubblicitari o di profilazione.</p>
@@ -568,7 +578,7 @@
     <li><strong><code>sctema2</code></strong> — la tua scelta di tema (chiaro/scuro), per non chiedertela ad ogni visita.</li>
     <li><strong><code>sc-lang</code></strong> — la lingua scelta (italiano o inglese).</li>
     <li><strong><code>sc-cookie</code></strong> — la tua scelta sul banner cookie (accettato / rifiutato), per non mostrartelo di nuovo.</li>
-    <li><strong><code>sc-lingua</code></strong> — quando passi da una lingua all'altra, il testo che hai sullo schermo e il punto in cui sei, per ritrovarti lì. Sta in <code>sessionStorage</code> e si cancella appena si apre la pagina nell'altra lingua.</li>
+    <li><strong><code>sc-lingua</code></strong> — quando passi da una lingua all’altra, il testo che hai sullo schermo e il punto in cui sei, per ritrovarti lì. Sta in <code>sessionStorage</code> e si cancella appena si apre la pagina nell’altra lingua.</li>
     <li><strong>Chiavi che iniziano con <code>sc-test-</code></strong> — le risposte dei test, per riprendere da dove eri rimasto/a e rivedere il risultato.</li>
     <li><strong>Salvataggi dei giochi</strong> — i progressi e i sigilli conquistati nei giochi didattici.</li>
   </ul>
@@ -579,7 +589,7 @@
   <p>Se premi «Accetto» nel banner, attiviamo <strong>Google Analytics 4</strong>, che salva nel browser i cookie <code>_ga</code> e <code>_ga_2NTMVVV5GB</code> (durata 2 anni) per riconoscere le visite successive. Finché non scegli, o se rifiuti, Google Analytics non viene caricato.</p>
   <ul>
     <li><strong>Nessuna pubblicità</strong> — i segnali di Google e la personalizzazione degli annunci sono disattivati, e non condividiamo dati con i servizi pubblicitari di Google.</li>
-    <li><strong>Nessun indirizzo IP registrato</strong> — Google Analytics 4 usa l'IP per stimare la città e non lo conserva.</li>
+    <li><strong>Nessun indirizzo IP registrato</strong> — Google Analytics 4 usa l’IP per stimare la città e non lo conserva.</li>
     <li><strong>Conservazione</strong> — al massimo 14 mesi.</li>
   </ul>
   <p>Google Analytics ci aiuta a capire, in forma aggregata, quali sezioni del sito sono utili e quali confondono, per migliorarle. Niente di più.</p>
@@ -597,7 +607,7 @@
   <ul>
     <li><strong>Accedere</strong> ai dati che abbiamo su di te (art. 15)</li>
     <li><strong>Rettificare</strong> dati inesatti o incompleti (art. 16)</li>
-    <li><strong>Cancellare</strong> i tuoi dati ("diritto all'oblio", art. 17)</li>
+    <li><strong>Cancellare</strong> i tuoi dati («diritto all’oblio», art. 17)</li>
     <li><strong>Limitare</strong> il trattamento in casi specifici (art. 18)</li>
     <li><strong>Ricevere</strong> i tuoi dati in formato strutturato e portabile (art. 20)</li>
     <li><strong>Opporti</strong> al trattamento basato sul legittimo interesse (art. 21)</li>
@@ -606,7 +616,7 @@
   <p>Per esercitare uno qualsiasi di questi diritti basta scriverci a <span id="priv-email-2"></span>. Risponderemo entro 30 giorni, di persona, senza moduli né burocrazia.</p>
 
   <div class="info-card">
-    <h3>Reclamo all'autorità di controllo</h3>
+    <h3>Reclamo all’autorità di controllo</h3>
     <p>Se ritieni che il trattamento dei tuoi dati avvenga in violazione del GDPR, hai sempre il diritto di proporre reclamo al <strong>Garante per la protezione dei dati personali</strong>: <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">www.garanteprivacy.it</a>.</p>
   </div>
 
@@ -622,7 +632,7 @@
 
   <div class="epigraphic-rule" aria-hidden="true"><span class="glyph">◆ &nbsp; ◆ &nbsp; ◆</span></div>
 
-  <p style="text-align:center; font-family:var(--font-display); font-style:italic; color:var(--text); font-size:20px; line-height:1.5; margin-top:1.5rem;">"Siamo trasparenti perché crediamo che la Verità sia parte del cammino."</p>
+  <p style="text-align:center; font-family:var(--font-display); font-style:italic; color:var(--text); font-size:20px; line-height:1.5; margin-top:1.5rem;">«Siamo trasparenti perché crediamo che la Verità sia parte del cammino.»</p>
 </main>
 
 <footer>

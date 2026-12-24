@@ -33,8 +33,9 @@
 
   /* ── quali si sono viste ── */
   var viste=[], pos=-1, estratta=-1;
-  function frase(i){return '\u201C'+citazioni[i].t+'\u201D';}
-  function firma(i){return '\u2014 '+citazioni[i].a;}
+  /* i segni della lingua, come nel resto del sito */
+  function frase(i){return lingua==='en'?'\u201C'+citazioni[i].t+'\u201D':'\u00AB'+citazioni[i].t+'\u00BB';}
+  function firma(i){return citazioni[i].a;}
   function estrai(){
     if(estratta<0){
       var gia=viste.length>=citazioni.length?viste.slice(-1):viste;

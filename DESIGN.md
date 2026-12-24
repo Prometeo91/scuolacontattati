@@ -29,6 +29,12 @@ typography:
     fontWeight: 600
     lineHeight: 0.98
     letterSpacing: "-0.01em"
+  page-title:
+    fontFamily: "'EB Garamond', 'EBGaramond-fallback', Georgia, serif"
+    fontSize: "clamp(min(38px, 10.6vw), 5.2vw, 54px)"
+    fontWeight: 500
+    lineHeight: 1.06
+    letterSpacing: "-0.005em"
   headline:
     fontFamily: "'EB Garamond', 'EBGaramond-fallback', Georgia, serif"
     fontSize: "clamp(32px, 5vw, 42px)"
@@ -300,7 +306,13 @@ il 600.
 
 Entrambe sono self-hosted in `fonts/` come woff2 con `unicode-range` per
 sottoinsieme, e hanno un fallback con metriche corrette (`size-adjust`,
-`ascent-override`) per limitare il layout shift durante il caricamento.
+`ascent-override`) per limitare il layout shift durante il caricamento. Le
+misure del Garamond sono state rifatte il 24 dicembre 2026: 97% per il tondo e
+90% per il corsivo, che nel Times è più largo (il 116% di prima faceva le righe
+larghe un quinto più del vero). Bloccando i file dei caratteri, i titoli e la
+citazione di «Chi siamo» tengono la stessa altezza. Le stesse dichiarazioni sono
+in `test/test.css`, nelle due privacy e nella 404. Chi le misura in un container
+Linux usa `local('Liberation Serif')`: `local('Times New Roman')` lì non c'è.
 Dal 22 dicembre 2026 c'è anche il corsivo dell'Inter (400): prima il browser
 inclinava da sé il tondo in ogni `<em>`. Il 700 e il 300 non sono dichiarati:
 `strong` e `b` sono a 600.
@@ -324,31 +336,52 @@ gli stessi valori scritti a mano. Una classe nuova prende un ruolo, non un numer
 
 | variabile | fino a 899px | da 900px | dove |
 |---|---|---|---|
+| `--fs-pagina` | 34–47 | 47–54 | **Titolo di pagina** (500, lh 1.06, ls -0.005em): l'`h1` di Ispirazioni, Giochi, Argomenti, Enneagramma, test e privacy. Fino al 24 dicembre 2026 era grande quanto i titoli delle sezioni sotto (42) o aveva misure proprie. A 320px scende a 34 perché «dell'Enneagramma:» ci stia. Il libro ha la sua, 40–58 |
 | `--fs-sezione` | 32–42 | 42 | **Headline** (500, lh 1.15): `.section-title` |
 | `--fs-scheda`, `--fs-scheda-lunga` | 34–46, 28–38 | 46, 38 | titolo di una lezione a tutto schermo (600, lh 1.06–1.1); la seconda misura è per i titoli oltre 58 caratteri. Solo in `scheda-lezione.js` |
 | `--fs-blocco` | 26–29 | 29–30 | **Titolo di blocco** (500, lh 1.2): `.blocco-titolo`, gruppi delle FAQ, «Incontri passati», nome dei conduttori, i due titoli di «Chi siamo» |
 | `--fs-titolo` | 22 | 24 | **Title** (500, lh 1.25): `.card-title`, pilastri, domande delle FAQ (sul telefono `--fs-voce`, perché a 22px andavano a capo anche le più corte) |
 | `--fs-voce` | 20 | 21 | **Voce d'elenco** (500): anni e lezioni del calendario, righe dei test, giochi, spirale |
+| `--fs-frase` | 25–31 | 32 | **Frase in evidenza** (corsivo 400, lh 1.3): una per sezione, a tutta colonna. «Chi siamo», la montagna di `enneagramma/`, le frasi grandi del libro |
 | `--fs-citazione` | 20 | 22 | **Citazione** (corsivo 400, lh 1.45–1.5): frasi delle lezioni, libro. La firma sotto è in Inter. Fa eccezione l'oracolo, dove il corpo si adatta alla lunghezza (18–34 sul telefono, 28–40 su desktop) perché la scheda resti della stessa altezza |
 | `--fs-pulsante` | 18 | 18 | testo dei pulsanti |
 | `--fs-chiosa` | 18 | 18 | righe brevi in Garamond: è il minimo |
+| `--fs-stretto` | 16 | 17 | **Inter**, testo da leggere in mezza colonna: le due schede di «Chi siamo», pilastri, biografie, leggi e punti del libro, Karma e Dharma |
+| `--fs-nota` | 14 | 15 | **Inter**, note, didascalie, ruoli, firme delle citazioni. Non la barra, il footer, le pastiglie e i pulsanti |
+
+- **Il corpo segue la larghezza della riga** (24 dicembre 2026). A tutta colonna,
+  da 900px, i paragrafi sono a 19px; in mezza colonna 19px lasciavano circa 40
+  caratteri per riga, e lì si usa `--fs-stretto` (circa 48).
+- **I pesi**: i titoli in Garamond sono a 500 in tutte le pagine. Il 600 resta al
+  nome della Scuola, ai pulsanti, ai titoli sull'oro pieno e alla scena dei test.
+- **La firma di una citazione** è una sola: Inter tondo 400, `--fs-nota`,
+  `--text-muted`, senza trattino davanti. I titoli delle opere dentro la firma
+  restano in corsivo.
+- **I segni d'elenco stanno fuori dal testo**: la seconda riga comincia sotto la
+  prima parola, non sotto il segno (`.pillar-list`, `.lesson-topics`).
+- **La punteggiatura** è quella tipografica: apostrofo ’ (mai '), virgolette
+  «» in italiano con “” per quelle interne, “” in inglese con ‘’ per quelle
+  interne. Vale anche per `lezioni.js` e `data/*.js`; l'oracolo mette da sé i
+  segni della lingua (`frase` in `oracolo.js`). Restano con l'apostrofo dritto i
+  testi dei quindici giochi.
 
 - **Un blocco dentro una sezione ha un titolo, non un occhiello.** Fino al
   dicembre 2026 erano occhielli da 14px, più piccoli dei titoli che
   contenevano, e `#insegnamenti` si leggeva come un blocco solo lungo sei
   schermate. Lo stesso valeva per le pagine Libro e Ispirazioni.
 - **A capo**: i titoli hanno `text-wrap: balance`, i testi `pretty`. Dove una
-  coppia non va divisa («3° piano») si mette `&nbsp;`.
+  coppia non va divisa («3° piano», «A alla Z») si mette `&nbsp;`; email e nomi
+  tecnici della privacy vanno a capo interi, non al trattino.
 - **Body** (Inter 400, 16px, lh 1.7): testo corrente. I sottotitoli di
   sezione (`.section-sub`) vanno a 17px; la misura è la colonna intera
   (`--measure: var(--col)`, scelta di Fabio: vedi il commento in
   `style.css`).
 - **Misure minime** (novembre 2026): testo da leggere ad almeno 16px, note
   e didascalie ad almeno 14px, etichette di competenza, badge e contatori a
-  13px. Sotto restano solo i segni grafici e la pastiglia della lingua. I
+  13px. Sotto restano solo i segni grafici. I
   testi lunghi sono in Inter, non in Garamond: sono le condizioni che aiutano
   anche chi è dislessico.
-- **Da 900px di larghezza** i paragrafi lunghi (`.body-text`, `.card-body`,
+- **Da 900px di larghezza** i paragrafi lunghi a tutta colonna (`.body-text`, `.card-body`,
   `.faq-answer`, `.section-sub`…) sono a 19px con interlinea 1,7 e i titoli
   salgono con loro (tabella sopra): con la colonna a 900px le righe erano di
   80-100 caratteri, ora la media è 72-75.
@@ -374,12 +407,12 @@ più vicino.
 | 22–24 | frase della prima schermata, giorno degli eventi, nome dei conduttori accanto alla foto piccola |
 | 20 | logo, frase della prima schermata sul telefono, simboli dei comandi |
 | 18–19 | paragrafi lunghi da 900px in su (19), prima schermata sui telefoni bassi (18) |
-| 17 | sottotitoli di sezione, `.body-text` |
+| 17 | sottotitoli di sezione, `.body-text`, `--fs-stretto` da 900px |
 | 16 | ruolo **Body** |
-| 15 | voci di menu, pulsanti piccoli |
+| 15 | voci di menu, pulsanti piccoli, `--fs-nota` da 900px |
 | 14 | ruolo **Label**, didascalie, note |
 | 13 | tag di competenza, badge, durata del video, contatori |
-| 12 | lingua, triangolini di «Leggi tutto» |
+| 12 | triangolini di «Leggi tutto» |
 | 8–11 | segni d'elenco e ornamenti, non testo |
 
 ### Misura di lettura

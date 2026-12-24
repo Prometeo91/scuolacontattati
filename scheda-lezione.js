@@ -358,7 +358,7 @@ document.addEventListener('DOMContentLoaded',function(){
         (c.sottotitolo?'<p class="sl-sotto">'+c.sottotitolo+'</p>':'')+
         (c.desc?'<p class="body-text sl-desc">'+c.desc+'</p>':'')+
         (c.temi?'<h3 class="sl-capo">'+SC_T.temi+'</h3>'+(c.temi.some(function(t,i){return filoDelTema(x,i);})?'<p class="sl-legenda">'+T.legenda+'</p>':'')+'<ul class="sl-temi">'+c.temi.map(function(t,i){return tema(x,t,i);}).join('')+'</ul>':'')+
-        (c.citazione?'<blockquote class="sl-cit">'+c.citazione+'<cite>&mdash; '+c.autore+'</cite></blockquote>':'')+
+        (c.citazione?'<blockquote class="sl-cit">'+c.citazione+'<cite>'+c.autore+'</cite></blockquote>':'')+
         (dopo?'<button type="button" class="sl-dopo"><span>'+dove(dopo)+'</span><b>'+titolo(dopo)+'</b>'+icona('M5 12h14M13 6l6 6-6 6')+'</button>':'')+
       '</div></div></div>';
     p.testa=p.el.firstChild; p.carta=p.el.lastChild; p.dentro=p.carta.firstChild;

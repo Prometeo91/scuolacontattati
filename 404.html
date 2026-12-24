@@ -33,6 +33,12 @@
       src: url('/fonts/inter-latin-400-normal.woff2') format('woff2'); }
     @font-face { font-family:'Inter'; font-weight:500; font-style:normal; font-display:swap;
       src: url('/fonts/inter-latin-500-normal.woff2') format('woff2'); }
+    @font-face { font-family:'EBGaramond-fallback'; src: local('Times New Roman'), local('Times'), local('Liberation Serif');
+      size-adjust: 97%; ascent-override: 103.8%; descent-override: 30.7%; line-gap-override: 0%; }
+    @font-face { font-family:'EBGaramond-fallback'; font-style:italic; src: local('Times New Roman Italic'), local('Times Italic'), local('Liberation Serif Italic');
+      size-adjust: 90%; ascent-override: 111.9%; descent-override: 33.1%; line-gap-override: 0%; }
+    @font-face { font-family:'Inter-fallback'; src: local('Helvetica Neue'), local('Arial'), local('sans-serif');
+      size-adjust: 107%; ascent-override: 90%; descent-override: 23%; line-gap-override: 0%; }
 
     :root {
       --bg: #0d0b1a;
@@ -41,8 +47,8 @@
       --gold: #c9973a;
       --haze: rgba(46,31,110,0.25);       /* foschia viola dall'alto */
       --btn-bg: #c9973a; --btn-bg-hover: #e8c97a; --btn-ink: #0d0b1a;
-      --font-display: 'EB Garamond', Georgia, serif;
-      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-display: 'EB Garamond', 'EBGaramond-fallback', Georgia, serif;
+      --font-sans: 'Inter', 'Inter-fallback', system-ui, sans-serif;
     }
     [data-theme="light"] {
       /* oro pieno, come la prima schermata della home: --oro, --s-ink e
@@ -65,7 +71,7 @@
     }
     main{max-width:480px}
     .seal{font-size:40px;color:var(--gold);margin-bottom:1.5rem;line-height:1}
-    h1{font-family:var(--font-display);font-size:clamp(64px,14vw,96px);font-weight:500;color:var(--text);line-height:1;letter-spacing:0.02em}
+    h1{font-family:var(--font-display);font-size:clamp(64px,14vw,96px);font-weight:500;color:var(--text);line-height:1;font-variant-numeric:lining-nums}
     .motto{font-family:var(--font-display);font-size:21px;font-weight:500;color:var(--text);margin:1rem 0 1.75rem}
     p{font-size:17px;line-height:1.7;color:var(--text-muted);margin-bottom:0.5rem;text-wrap:pretty}
     p[lang="en"]{font-size:16px;margin-bottom:2rem}
@@ -85,7 +91,7 @@
     a.home:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
     .quote{margin-top:2.5rem;font-family:var(--font-display);font-style:italic;font-size:20px;line-height:1.5;text-wrap:balance;color:var(--text-muted)}
     /* l'autore sotto la citazione, come .section-blockquote cite della home */
-    .quote cite{display:block;margin-top:0.5rem;font-family:var(--font-sans);font-size:15px;font-style:normal;font-weight:500;color:var(--text-muted)}
+    .quote cite{display:block;margin-top:0.5rem;font-family:var(--font-sans);font-size:15px;font-style:normal;color:var(--text-muted)}
   </style>
 </head>
 <body>
@@ -96,7 +102,7 @@
     <p>La pagina che cerchi non esiste o è stata spostata.</p>
     <p lang="en">The page you are looking for does not exist or has been moved.</p>
     <a class="home" href="/"><span>Torna alla Home · <span lang="en">Back to Home</span></span></a>
-    <blockquote class="quote">“Non tutti quelli che vagano sono perduti.”<cite>J.R.R. Tolkien</cite></blockquote>
+    <blockquote class="quote">«Non tutti quelli che vagano sono perduti.»<cite>J.R.R. Tolkien</cite></blockquote>
   </main>
 </body>
 </html>

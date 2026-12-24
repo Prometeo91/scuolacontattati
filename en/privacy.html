@@ -82,6 +82,13 @@
       src: url('../fonts/inter-latin-500-normal.woff2') format('woff2'); }
     @font-face { font-family:'Inter'; font-weight:600; font-style:normal; font-display:swap;
       src: url('../fonts/inter-latin-600-normal.woff2') format('woff2'); }
+    /* riserve con le misure dei caratteri veri, come in style.css */
+    @font-face { font-family:'EBGaramond-fallback'; src: local('Times New Roman'), local('Times'), local('Liberation Serif');
+      size-adjust: 97%; ascent-override: 103.8%; descent-override: 30.7%; line-gap-override: 0%; }
+    @font-face { font-family:'EBGaramond-fallback'; font-style:italic; src: local('Times New Roman Italic'), local('Times Italic'), local('Liberation Serif Italic');
+      size-adjust: 90%; ascent-override: 111.9%; descent-override: 33.1%; line-gap-override: 0%; }
+    @font-face { font-family:'Inter-fallback'; src: local('Helvetica Neue'), local('Arial'), local('sans-serif');
+      size-adjust: 107%; ascent-override: 90%; descent-override: 23%; line-gap-override: 0%; }
 
     :root {
       --gold: #c9973a;
@@ -92,8 +99,8 @@
       --surface: rgba(255,255,255,0.04);
       --border: rgba(201,151,58,0.18);
       --border-hover: rgba(201,151,58,0.4);
-      --font-sans: 'Inter', system-ui, sans-serif;
-      --font-display: 'EB Garamond', Georgia, serif;
+      --font-sans: 'Inter', 'Inter-fallback', system-ui, sans-serif;
+      --font-display: 'EB Garamond', 'EBGaramond-fallback', Georgia, serif;
       --on-gold: #1a1000;
       --btn-bg: var(--gold); --btn-bg-hover: var(--gold-light); --btn-ink: var(--on-gold); --oro: #c49847; --s-ink: #1a1000;
       /* Tinte e coppie al posto dei colori scritti nelle regole (dicembre
@@ -158,13 +165,13 @@
       padding: 1rem 2.5rem;
     }
     .nav-logo {
-      font-family: var(--font-display); font-size: 20px; font-weight: 600;
-      color: var(--text); letter-spacing: 0.04em; text-decoration: none;
+      font-family: var(--font-display); font-size: 22px; font-weight: 600;
+      color: var(--text); letter-spacing: 0.01em; text-decoration: none;
     }
     .nav-back {
       font-family: var(--font-sans); font-size: 14px;
       color: var(--text-muted); text-decoration: none;
-      letter-spacing: 0.04em; transition: color 0.2s;
+      transition: color 0.2s;
     }
     .nav-back:hover { color: var(--gold-light); }
     .nav-logo, .nav-back { display: inline-flex; align-items: center; gap: 0.35em; min-height: 44px; }
@@ -175,7 +182,7 @@
       .nav-right { gap: 0.5rem; }
       .nav-back, .theme-toggle .lbl { display: none; }
       .theme-toggle { padding: 5px 10px; }
-      .nav-logo { font-size: 18px; }
+      .nav-logo { font-size: 20px; }
     }
     /* il nome va su due righe strette, così la barra non si alza */
     @media (max-width: 359px) { .nav-logo { line-height: 1.1; } }
@@ -186,7 +193,6 @@
       cursor: pointer; color: var(--text);
       font-size: 14px; line-height: 1;
       font-family: var(--font-sans); font-weight: 500;
-      letter-spacing: 0.04em;
       transition: border-color 0.2s, color 0.2s, background 0.2s;
       display: flex; align-items: center; justify-content: center; gap: 5px;
       white-space: nowrap; min-width: 44px; min-height: 44px;
@@ -213,9 +219,9 @@
     }
 
     h1.page-title {
-      font-family: var(--font-display); font-size: clamp(34px, 5vw, 48px);
+      font-family: var(--font-display); font-size: clamp(min(38px, 10.6vw), 5.2vw, 54px);
       font-weight: 500; color: var(--text);
-      line-height: 1.15; margin-bottom: 0.5rem; letter-spacing: 0.01em;
+      line-height: 1.06; margin-bottom: 0.75rem; letter-spacing: -0.005em;
     }
     .page-sub {
       font-family: var(--font-display); font-style: italic;
@@ -226,13 +232,12 @@
     .page-updated {
       font-family: var(--font-sans); font-size: 14px;
       color: var(--text-muted); margin-bottom: 2.5rem;
-      letter-spacing: 0.05em;
     }
 
     h2 {
-      font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 30px); font-weight: 600;
+      font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 30px); font-weight: 500;
       color: var(--text); margin-top: 2.75rem; margin-bottom: 1rem;
-      line-height: 1.25; text-wrap: balance;
+      line-height: 1.2; text-wrap: balance;
       display: flex; align-items: baseline; gap: 0.75rem;
     }
     h2::before {
@@ -249,16 +254,21 @@
     h2 { counter-increment: section; }
 
     h3 {
-      font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 1.25;
+      font-family: var(--font-display); font-size: 22px; font-weight: 500; line-height: 1.25;
       color: var(--text); margin-top: 1.5rem; margin-bottom: 0.5rem;
       text-wrap: balance;
     }
 
     p {
       font-size: 16px; color: var(--text-muted);
-      line-height: 1.78; margin-bottom: 1rem; text-wrap: pretty;
+      line-height: 1.7; margin-bottom: 1rem; text-wrap: pretty;
     }
     p strong, li strong { color: var(--text); font-weight: 600; }
+    /* i nomi delle chiavi: in Inter come il resto, scuri e un po' più forti */
+    code { font: inherit; font-weight: 500; color: var(--text); white-space: nowrap; }
+    strong code { font-weight: 600; }
+    /* un indirizzo va a capo intero, non al trattino */
+    a[href^="mailto:"], a[href^="tel:"] { display: inline-block; }
     a { color: var(--gold-light); text-decoration: underline; text-underline-offset: 2px; transition: color 0.2s; }
     a:hover { color: var(--gold); }
 
@@ -268,7 +278,7 @@
     }
     li {
       font-size: 16px; color: var(--text-muted);
-      line-height: 1.78; margin-bottom: 0.5rem;
+      line-height: 1.7; margin-bottom: 0.5rem;
       padding-left: 0.25rem;
     }
     ul li::marker { color: var(--gold); content: '◆ '; font-size: 9px; }
@@ -371,8 +381,8 @@
     .toc li::marker { content: ''; }
     .toc li::before {
       content: counter(toc, upper-roman) '.';
-      flex: 0 0 1.75rem;  /* il più lungo è VIII: le voci si incolonnano */
-      font-family: var(--font-display); font-style: italic;
+      flex: 0 0 2.4rem;  /* il più lungo è VIII: le voci si incolonnano */
+      font-family: var(--font-display); font-style: italic; font-size: 18px; line-height: 1;
       color: var(--text-muted);
     }
     main a[href^="tel:"] { white-space: nowrap; }
@@ -432,7 +442,7 @@
     }
 
   /* Language switcher pill */
-  .lang-pill{display:inline-flex;align-items:center;gap:0;border:0.5px solid var(--border);border-radius:999px;padding:2px;margin-right:0.25rem;font-family:var(--font-sans);font-size:12px;font-weight:600;letter-spacing:0.06em}
+  .lang-pill{display:inline-flex;align-items:center;gap:0;border:0.5px solid var(--border);border-radius:999px;padding:2px;margin-right:0.25rem;font-family:var(--font-sans);font-size:13px;font-weight:600}
   .lang-pill a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:32px;padding:4px 10px;border-radius:999px;text-decoration:none;transition:color .2s,background .2s;line-height:1}
   .lang-pill a.lang-active{background:var(--oro);color:var(--s-ink)}
   .lang-pill a:not(.lang-active){color:var(--text-muted)}
@@ -530,7 +540,7 @@
         <td role="cell" data-label="Data used">IP, technical browser data</td>
       </tr>
       <tr role="row">
-        <td role="cell">Delivering the site's pages and protecting it from abuse (e.g. spam, attacks)</td>
+        <td role="cell">Delivering the site’s pages and protecting it from abuse (e.g. spam, attacks)</td>
         <td role="cell" data-label="Legal basis">Legitimate interest (Art. 6.1.f GDPR)</td>
         <td role="cell" data-label="Data used">IP, technical security data</td>
       </tr>
@@ -549,7 +559,7 @@
   <h2 id="destinatari">Recipients and data transfers</h2>
   <p>Your data remains accessible only to those who need to process it for the purposes listed above. In particular:</p>
   <ul>
-    <li><strong>The School's conductors</strong> (Anna Carla, Nicolaos), who read and reply to messages.</li>
+    <li><strong>The School’s conductors</strong> (Anna Carla, Nicolaos), who read and reply to messages.</li>
     <li><strong>Cloudflare, Inc.</strong> (United States), which hosts the site and delivers the pages to your browser: it receives your IP address on every visit.</li>
     <li><strong>Formspree, Inc.</strong> (United States), which receives the contact form message and forwards it to us by email, as data processor.</li>
     <li><strong>Italiaonline S.p.A.</strong>, which runs the Libero mailbox where we receive emails.</li>
@@ -560,25 +570,25 @@
   <p>We <strong>do not share your data</strong> with third parties for commercial, advertising, or profiling purposes.</p>
 
   <h2 id="cookie">Cookies, browser storage and video</h2>
-  <p>The site does not use cookies of its own. It saves some information in your browser's storage and, only if you consent, activates Google Analytics, which uses cookies.</p>
+  <p>The site does not use cookies of its own. It saves some information in your browser’s storage and, only if you consent, activates Google Analytics, which uses cookies.</p>
 
   <h3>Browser storage (always active)</h3>
   <p>We save in your browser, via <code>localStorage</code>, only what is needed for the features you use. This data stays on your device and is not sent to us:</p>
   <ul>
-    <li><strong><code>sctema2</code></strong> — your theme choice (light/dark), so we don't ask you on every visit.</li>
+    <li><strong><code>sctema2</code></strong> — your theme choice (light/dark), so we don’t ask you on every visit.</li>
     <li><strong><code>sc-lang</code></strong> — your chosen language (Italian or English).</li>
-    <li><strong><code>sc-cookie</code></strong> — your cookie banner choice (accepted / declined), so we don't show it again.</li>
+    <li><strong><code>sc-cookie</code></strong> — your cookie banner choice (accepted / declined), so we don’t show it again.</li>
     <li><strong><code>sc-lingua</code></strong> — when you switch language, the text on your screen and the point you have reached, so you find yourself in the same place. It is kept in <code>sessionStorage</code> and deleted as soon as the page opens in the other language.</li>
     <li><strong>Keys starting with <code>sc-test-</code></strong> — your test answers, so you can pick up where you left off and see your result again.</li>
     <li><strong>Game saves</strong> — progress and seals earned in the educational games.</li>
   </ul>
-  <p>The browser also keeps a copy of the site's pages (the <em>service worker</em> cache), so they open faster on your next visit.</p>
-  <p>For these tools <strong>your consent is not required</strong>, as they are strictly necessary to provide what you asked for (Art. 122 Italian Privacy Code). You can delete them at any time from your browser settings by clearing this site's data.</p>
+  <p>The browser also keeps a copy of the site’s pages (the <em>service worker</em> cache), so they open faster on your next visit.</p>
+  <p>For these tools <strong>your consent is not required</strong>, as they are strictly necessary to provide what you asked for (Art. 122 Italian Privacy Code). You can delete them at any time from your browser settings by clearing this site’s data.</p>
 
   <h3>Google Analytics (only with your consent)</h3>
-  <p>If you press "Accept" in the banner, we activate <strong>Google Analytics 4</strong>, which saves the cookies <code>_ga</code> and <code>_ga_2NTMVVV5GB</code> (lasting 2 years) in your browser to recognise later visits. Until you choose, or if you decline, Google Analytics is not loaded.</p>
+  <p>If you press “Accept” in the banner, we activate <strong>Google Analytics 4</strong>, which saves the cookies <code>_ga</code> and <code>_ga_2NTMVVV5GB</code> (lasting 2 years) in your browser to recognise later visits. Until you choose, or if you decline, Google Analytics is not loaded.</p>
   <ul>
-    <li><strong>No advertising</strong> — Google signals and ad personalisation are turned off, and we do not share data with Google's advertising services.</li>
+    <li><strong>No advertising</strong> — Google signals and ad personalisation are turned off, and we do not share data with Google’s advertising services.</li>
     <li><strong>No IP address stored</strong> — Google Analytics 4 uses the IP to estimate the city and does not keep it.</li>
     <li><strong>Retention</strong> — at most 14 months.</li>
   </ul>
@@ -597,7 +607,7 @@
   <ul>
     <li><strong>Access</strong> the data we hold about you (Art. 15)</li>
     <li><strong>Rectify</strong> inaccurate or incomplete data (Art. 16)</li>
-    <li><strong>Erase</strong> your data ("right to be forgotten", Art. 17)</li>
+    <li><strong>Erase</strong> your data (“right to be forgotten”, Art. 17)</li>
     <li><strong>Restrict</strong> processing in specific cases (Art. 18)</li>
     <li><strong>Receive</strong> your data in a structured and portable format (Art. 20)</li>
     <li><strong>Object</strong> to processing based on legitimate interest (Art. 21)</li>
@@ -622,7 +632,7 @@
 
   <div class="epigraphic-rule" aria-hidden="true"><span class="glyph">◆ &nbsp; ◆ &nbsp; ◆</span></div>
 
-  <p style="text-align:center; font-family:var(--font-display); font-style:italic; color:var(--text); font-size:20px; line-height:1.5; margin-top:1.5rem;">"We are transparent because we believe that Truth is part of the path."</p>
+  <p style="text-align:center; font-family:var(--font-display); font-style:italic; color:var(--text); font-size:20px; line-height:1.5; margin-top:1.5rem;">“We are transparent because we believe that Truth is part of the path.”</p>
 </main>
 
 <footer>

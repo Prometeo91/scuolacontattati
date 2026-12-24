@@ -280,7 +280,7 @@ document.addEventListener('DOMContentLoaded', function() {
   function loc(l){ return (SC_EN && l.en) ? l.en : l; }
   function temiHTML(t){return '<ul class="lesson-topics">'+t.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';}
   /* il titolo della lezione sta già nella riga sopra: nel pannello resta il sottotitolo */
-  function panelHTML(l){var c=loc(l);return '<div class="lesson-panel"><div class="lesson-panel-inner">'+(c.sottotitolo?'<p class="lesson-panel-title">'+c.sottotitolo+'</p>':'')+(c.desc?'<p class="body-text-sm mb-1 lesson-desc">'+c.desc+'</p>':'')+temiHTML(c.temi)+(c.citazione?'<div class="lesson-quote">'+c.citazione+'<cite>&mdash; '+c.autore+'</cite></div>':'')+'</div></div>';}
+  function panelHTML(l){var c=loc(l);return '<div class="lesson-panel"><div class="lesson-panel-inner">'+(c.sottotitolo?'<p class="lesson-panel-title">'+c.sottotitolo+'</p>':'')+(c.desc?'<p class="body-text-sm mb-1 lesson-desc">'+c.desc+'</p>':'')+temiHTML(c.temi)+(c.citazione?'<div class="lesson-quote">'+c.citazione+'<cite>'+c.autore+'</cite></div>':'')+'</div></div>';}
 
   /* per scheda-lezione.js. Gli orari si leggono qui perché il giorno della
      lezione «Aggiungi al calendario», che li porta, sparisce dalla pagina */

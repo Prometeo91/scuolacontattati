@@ -58,13 +58,26 @@
 @font-face { font-family:'Inter'; font-weight:600; font-style:normal; font-display:swap;
   src: url('fonts/inter-latin-600-normal.woff2') format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 
-/* Fallback fonts with adjusted metrics — reduces layout shift during font load */
+/* Caratteri di riserva con le misure dei nostri: finché quelli veri non arrivano
+   le righe vanno a capo nello stesso punto e la pagina non si sposta. Il Garamond
+   era al 116% ed era largo un quinto più del vero (misurato il 24 dicembre 2026:
+   gli stessi titoli fanno 11.338 px nel Garamond e 11.728 nel Times). */
 @font-face {
   font-family: 'EBGaramond-fallback';
-  src: local('Times New Roman'), local('Georgia');
-  size-adjust: 116%;
-  ascent-override: 82%;
-  descent-override: 22%;
+  src: local('Times New Roman'), local('Times'), local('Liberation Serif');
+  size-adjust: 97%;
+  ascent-override: 103.8%;
+  descent-override: 30.7%;
+  line-gap-override: 0%;
+}
+/* il corsivo del Garamond è più stretto del suo tondo, quello del Times no */
+@font-face {
+  font-family: 'EBGaramond-fallback';
+  font-style: italic;
+  src: local('Times New Roman Italic'), local('Times Italic'), local('Liberation Serif Italic');
+  size-adjust: 90%;
+  ascent-override: 111.9%;
+  descent-override: 33.1%;
   line-gap-override: 0%;
 }
 @font-face {
@@ -151,15 +164,22 @@
      sotto i 18px, che valgono un Inter da 13, e ogni titolo è almeno 5px sopra
      l'Inter che introduce. Da 900px in su crescono insieme ai paragrafi: vedi
      subito sotto :root. */
+  --fs-pagina: clamp(min(38px, 10.6vw), 5.2vw, 54px);  /* titolo di una pagina propria (h1), un gradino sopra le sezioni */
   --fs-sezione: clamp(32px, 5vw, 42px);  /* titolo di sezione */
   --fs-blocco: clamp(26px, 3.2vw, 30px); /* titolo di un blocco dentro la sezione */
   --fs-titolo: 22px;      /* titolo di scheda, persona, domanda delle FAQ */
   --fs-voce: 20px;        /* riga di un elenco: anno, lezione, test, gioco */
+  --fs-frase: clamp(25px, 3.5vw, 32px);  /* la frase in evidenza di una sezione, in corsivo */
   --fs-citazione: 20px;   /* citazione breve, in corsivo */
   --fs-pulsante: 18px;
   --fs-scheda: clamp(34px, 9.6vw, 46px);        /* titolo di una lezione a tutto schermo */
   --fs-scheda-lunga: clamp(28px, 7.7vw, 38px);  /* lo stesso, oltre i 58 caratteri */
   --fs-chiosa: 18px;      /* il minimo in Garamond: unità, motti, sottotitoli */
+  /* E due in Inter. Il corpo segue la larghezza della riga: a tutta colonna da
+     900px si sale a 19px, ma in mezza colonna 19px lasciavano 40 caratteri per
+     riga; a 17 sono circa 48. */
+  --fs-stretto: 16px;     /* testo da leggere in mezza colonna */
+  --fs-nota: 14px;        /* note, didascalie, firme delle citazioni */
   /* Timings di transizione — voce cinetica unificata */
   --t-fast: 0.18s ease;   /* color, opacity */
   --t-base: 0.25s ease;   /* background, border, transform, box-shadow */
@@ -217,7 +237,7 @@
   --t-giro: 0.45s var(--ease-out);
 }
 @media (min-width: 900px) {
-  :root { --fs-titolo: 24px; --fs-voce: 21px; --fs-citazione: 22px; }
+  :root { --fs-titolo: 24px; --fs-voce: 21px; --fs-citazione: 22px; --fs-stretto: 17px; --fs-nota: 15px; }
 }
 
 /* Cifre tabellari dove i numeri stanno in colonna o cambiano da soli. I file in
@@ -751,7 +771,7 @@ strong, b { font-weight: 600; }
 /* «Puoi iniziare da questa lezione: scrivici»: porta ai contatti con l'oggetto già scritto */
 .hp-partecipa { margin: 1.1rem 0 0; }
 /* margini più stretti degli altri pulsanti: in inglese la frase è più lunga e a due colonne non ci stava */
-.hp-partecipa .btn-primary { padding-inline: 1.25rem; }
+.hp-partecipa .btn-primary { padding-inline: 1.25rem; text-wrap: balance; }
 /* «Aggiungi al calendario»: il file .ics lo prepara app.js dalla prossima lezione */
 .hp-calendario { margin: 0.5rem 0 0; font-family: var(--font-sans); font-size: 16px; }
 .hp-calendario a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; color: var(--gold-light); text-decoration: underline; text-decoration-color: rgba(var(--gold-light-rgb),0.45); text-underline-offset: 3px; }
@@ -904,6 +924,9 @@ section#insegnamenti, section#seminario, section#galleria, section#libro, sectio
 /* Capolettera — drop cap editoriale (rimosso: non funziona bene su fondo scuro) */
 
 .section-title { font-family: var(--font-display); font-size: var(--fs-sezione); font-weight: 500; color: var(--text); margin-bottom: 0.75rem; line-height: 1.15; letter-spacing: 0; }
+/* Nelle pagine proprie (Ispirazioni, Giochi, Argomenti, Enneagramma) il titolo
+   della pagina era grande quanto quelli delle sue sezioni. */
+h1.section-title { font-size: var(--fs-pagina); line-height: 1.06; letter-spacing: -0.005em; margin-bottom: 1rem; }
 .section-sub { font-size: 17px; color: var(--text-reading); max-width: var(--measure); line-height: 1.7; margin-bottom: 2.5rem; letter-spacing: 0; }
 /* Titolo di un blocco dentro una sezione («Le 4 chiavi del risveglio», «Per gli
    studenti»). Fino al dicembre 2026 erano occhielli da 14px, più piccoli dei
@@ -962,7 +985,7 @@ section#insegnamenti, section#seminario, section#galleria, section#libro, sectio
   opacity: 0.7;
 }
 .quote-block p { font-family: var(--font-display); font-size: var(--fs-citazione); font-style: italic; font-weight: 400; color: var(--text); line-height: 1.5; margin-bottom: 0.5rem; }
-.quote-block cite { font-size: 14px; color: var(--text-muted); }
+.quote-block cite { font-size: var(--fs-nota); font-style: normal; color: var(--text-muted); }
 
 /* PERCORSO SETTENNALE */
 /* Indice dei sette anni negli Insegnamenti: numero e titolo per riga, ogni
@@ -1012,7 +1035,7 @@ section#insegnamenti, section#seminario, section#galleria, section#libro, sectio
 .test-lista li { border-bottom: 0.5px solid var(--border); }
 .test-lista a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 1rem; min-height: 44px; padding: 0.85rem 0; text-decoration: none; }
 .tl-nome { display: block; font-family: var(--font-display); font-size: var(--fs-voce); font-weight: 500; line-height: 1.25; color: var(--text); transition: color var(--t-fast); }
-.tl-desc { display: block; margin-top: 0.2rem; font-size: 14px; line-height: 1.55; color: var(--text-muted); }
+.tl-desc { display: block; margin-top: 0.2rem; font-size: 16px; line-height: 1.5; color: var(--text-muted); }
 @media (hover: hover) { .test-lista a:hover .tl-nome { color: var(--gold-light); } }
 /* «Chiedi un primo colloquio» sotto il paragrafo del Percorso Individuale */
 .pind-cta { margin-top: 1.5rem; }
@@ -1025,7 +1048,7 @@ section#insegnamenti, section#seminario, section#galleria, section#libro, sectio
   background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
   opacity: 0.7;
 }
-.carrozza-source { font-family: var(--font-sans); font-size: 14px; color: var(--text-muted); margin-top: 0.4rem; font-style: normal; }
+.carrozza-source { font-family: var(--font-sans); font-size: var(--fs-nota); color: var(--text-muted); margin-top: 0.4rem; font-style: normal; }
 /* Illustrazione della Carrozza dentro il «Leggi tutto» della chiave 3: la card
    a sé ripeteva la metafora per la terza volta. */
 .chiave-figura { margin: 1rem 0 0.5rem; }
@@ -1045,7 +1068,7 @@ picture > source { display: none; }  /* se no conta nel gap delle righe flex */
 /* i 12px d'aria dentro «Leggi tutto» si scalano dal fondo della scheda; da aperta li rimette il testo */
 .riflessione-item { padding-bottom: calc(1.85rem - 0.75rem); }
 .riflessione-item .chiave-extra { padding-bottom: 0.75rem; }
-.riflessione-firma { font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: var(--text-muted); margin-bottom: 0.7rem; }
+.riflessione-firma { font-family: var(--font-sans); font-size: var(--fs-nota); color: var(--text-muted); margin-bottom: 0.7rem; }
 
 /* GRIDS */
 /* Le due colonne di «Chi siamo»: foto, titolo e testo, senza card intorno */
@@ -1114,7 +1137,8 @@ picture > source { display: none; }  /* se no conta nel gap delle righe flex */
 .pillar-title span[aria-hidden="true"] { font-size: 28px; opacity: 0.85; }
 .pillar-list { list-style: none; flex: 1; }
 .pillar-list li:last-child { border-bottom: none; }
-.pillar-list li::before { content: '✶ '; color: var(--gold); font-size: 11px; }
+/* il segno sta fuori dal testo: la seconda riga comincia sotto la prima parola */
+.pillar-list li::before, .lesson-topics li::before { content: '✶'; display: inline-block; width: 1.15rem; text-indent: 0; color: var(--gold); font-size: 11px; }
 
 /* BOOK — layout editoriale */
 .book-editorial {
@@ -1136,11 +1160,11 @@ picture > source { display: none; }  /* se no conta nel gap delle righe flex */
   width: 6px; background: linear-gradient(90deg, rgba(var(--spine-dark-rgb),0.6), rgba(var(--spine-rgb),0.3), transparent);
   border-radius: 2px 0 0 2px; z-index: 2;
 }
-.book-publisher-tag { font-size: 14px; font-weight: 500; color: var(--text-muted); margin-bottom: 0.75rem; display: block; }
+.book-publisher-tag { font-size: var(--fs-nota); color: var(--text-muted); margin-bottom: 0.75rem; display: block; }
 .book-title-editorial { font-family: var(--font-display); font-size: clamp(28px,4vw,38px); font-weight: 500; color: var(--text); line-height: 1.15; margin-bottom: 0.35rem; letter-spacing: 0.01em; }
 .book-subtitle-editorial { font-family: var(--font-display); font-size: clamp(18px,2.5vw,20px); font-style: italic; font-weight: 400; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.35; }
 .book-authors-editorial { font-size: 16px; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.5; }
-.book-desc-editorial { font-size: 16px; color: var(--text); line-height: 1.7; margin-bottom: 1.5rem; }
+.book-desc-editorial { font-size: var(--fs-stretto); color: var(--text); line-height: 1.7; margin-bottom: 1.5rem; }
 .book-quote-editorial { font-family: var(--font-display); font-size: var(--fs-citazione); font-style: italic; color: var(--text); line-height: 1.5; position: relative; padding-top: 1.1rem; margin: 1.5rem 0; }
 .book-quote-editorial::before {
   content: ''; position: absolute; top: 0; left: 0;
@@ -1148,7 +1172,7 @@ picture > source { display: none; }  /* se no conta nel gap delle righe flex */
   background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
   opacity: 0.7;
 }
-.book-quote-editorial cite { display: block; font-family: var(--font-sans); font-size: 14px; font-style: normal; color: var(--text-muted); margin-top: 0.4rem; }
+.book-quote-editorial cite { display: block; font-family: var(--font-sans); font-size: var(--fs-nota); font-style: normal; color: var(--text-muted); margin-top: 0.4rem; }
 .book-where-editorial { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.25rem; }
 .book-where-pill { font-size: 14px; padding: 6px 14px; border-radius: var(--radius-pill); background: rgba(var(--gold-rgb),0.1); border: 0.5px solid rgba(var(--gold-rgb),0.3); color: var(--text); display: inline-flex; align-items: center; gap: 6px; }
 @media (max-width: 700px) {
@@ -1193,11 +1217,9 @@ picture > source { display: none; }  /* se no conta nel gap delle righe flex */
   font-weight: 500; color: var(--text);
   margin-bottom: 0.35rem; line-height: 1.15;
 }
-.conductor-role {
- font-size: 14px; color: var(--text-muted); 
-}
+.conductor-role { font-size: var(--fs-nota); color: var(--text-muted); }
 .conductor-bio {
-  font-size: 16px; color: var(--text-reading);
+  font-size: var(--fs-stretto); color: var(--text-reading);
   line-height: 1.7; margin-bottom: 1.25rem;
 }
 .conductor-tags-wrap { margin-top: auto; }
@@ -1283,19 +1305,19 @@ picture > source { display: none; }  /* se no conta nel gap delle righe flex */
   box-shadow: var(--card-shadow);
 }
 .collab-group-photo figcaption {
-  margin-top: 0.8rem; font-size: 14px; color: var(--text-muted);
+  margin-top: 0.8rem; font-size: var(--fs-nota); color: var(--text-muted);
   font-family: var(--font-sans);
 }
 /* Foto dei diplomati del 7° Anno, in fondo a #chi-siamo. La didascalia era
    a 13px, sotto il minimo di 14px per note e didascalie. */
 .foto-diplomati { margin: var(--blocco) auto 0; max-width: 900px; text-align: center; }
 .foto-diplomati img { width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--border); }
-.foto-diplomati figcaption { margin-top: 0.75rem; font-size: 14px; color: var(--text-muted); font-style: italic; }
+.foto-diplomati figcaption { margin-top: 0.75rem; font-size: var(--fs-nota); color: var(--text-muted); }
 .teacher-name { font-family: var(--font-display); font-size: var(--fs-titolo); line-height: 1.25; font-weight: 500; color: var(--text); margin-bottom: 0.3rem; letter-spacing: 0.01em; }
 /* Minuscolo: è una descrizione da leggere («Collaboratrice · lezioni e
    seminari esperienziali»), non una firma. In maiuscolo spaziato andava su
    due righe sul telefono. Le firme delle citazioni restano in maiuscolo. */
-.teacher-role { font-size: 14px; color: var(--text-muted); font-family: var(--font-sans); }
+.teacher-role { font-size: var(--fs-nota); color: var(--text-muted); font-family: var(--font-sans); }
 
 /* CALENDARIO — event-row stile pergamena (più snella) */
 .calendar-list { display: flex; flex-direction: column; gap: 14px; position: relative; padding-left: 3.5rem; }
@@ -1395,11 +1417,10 @@ picture > source { display: none; }  /* se no conta nel gap delle righe flex */
 }
 @media (max-width: 480px) { .lesson-topics { grid-template-columns: 1fr; } }
 .lesson-topics li {
-  font-size: 16px; color: var(--text); line-height: 1.7;
-  padding: 0.2rem 0; border-bottom: 0.5px solid rgba(var(--gold-rgb),0.06);
+  font-size: 16px; color: var(--text); line-height: 1.5;
+  padding: 0.3rem 0 0.3rem 1.15rem; text-indent: -1.15rem; border-bottom: 0.5px solid rgba(var(--gold-rgb),0.06);
   letter-spacing: 0;
 }
-.lesson-topics li::before { content: '✶ '; color: var(--gold); font-size: 10px; }
 /* La descrizione della lezione aveva una barretta oro a sinistra, messa
    inline da app.js. È testo corrente: non serve un accento, serve respiro. */
 .lesson-desc { margin-bottom: 1rem; }
@@ -1418,7 +1439,7 @@ picture > source { display: none; }  /* se no conta nel gap delle righe flex */
   background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
   opacity: 0.7;
 }
-.lesson-quote cite { display: block; font-family: var(--font-sans); font-size: 14px; color: var(--text-muted); margin-top: 0.3rem; font-style: normal; }
+.lesson-quote cite { display: block; font-family: var(--font-sans); font-size: var(--fs-nota); color: var(--text-muted); margin-top: 0.3rem; font-style: normal; }
 
 /* SCHEDA DELLA LEZIONE (scheda-lezione.js) — una lezione a tutto schermo.
    Posizioni, ritaglio e trasparenze li scrive lo script a ogni fotogramma; qui
@@ -1463,7 +1484,7 @@ picture > source { display: none; }  /* se no conta nel gap delle righe flex */
 .sl-temi { list-style: none; margin: 0 0 2.5rem; padding: 0; }
 .sl-temi li { padding: 0.62rem 0; border-bottom: 1px solid var(--border); font-family: var(--font-display); font-size: var(--fs-voce); font-weight: 500; line-height: 1.3; text-wrap: pretty; }
 .sl-cit { margin: 0 0 2.75rem; padding: 0; border: 0; font-family: var(--font-display); font-size: calc(var(--fs-citazione) + 3px); font-style: italic; line-height: 1.38; color: var(--text); text-wrap: pretty; }
-.sl-cit cite { display: block; margin-top: 0.75rem; font-family: var(--font-sans); font-size: 14px; font-style: normal; line-height: 1.5; color: var(--text-muted); }
+.sl-cit cite { display: block; margin-top: 0.75rem; font-family: var(--font-sans); font-size: var(--fs-nota); font-style: normal; line-height: 1.5; color: var(--text-muted); }
 .sl-dopo { display: grid; grid-template-columns: 1fr 24px; gap: 0.15rem 1.25rem; align-items: center; width: 100%; padding: 1.1rem 0 1.2rem; border: 0; border-block: 1px solid var(--border-hover); background: none; color: var(--text); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .sl-dopo span { font: 400 15px/1.4 var(--font-sans); color: var(--text-muted); }
 .sl-dopo b { grid-row: 2; font: 500 var(--fs-voce)/1.25 var(--font-display); color: var(--gold-light); }
@@ -1583,7 +1604,7 @@ html.sl-aperta body::after { display: none; }
   font-style: italic; font-weight: 400; color: var(--text);
   line-height: 1.5; text-wrap: balance;
 }
-.quote-oracle-author { font-size: 14px; line-height: 1.5; min-height: 1.5em; color: var(--text-muted); }
+.quote-oracle-author { font-size: var(--fs-nota); line-height: 1.5; min-height: 1.5em; color: var(--text-muted); }
 .quote-oracle-tela { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
 /* con «riduci movimento» c'è una dissolvenza al posto del passaggio */
 @media (prefers-reduced-motion: reduce) { .quote-oracle-text, .quote-oracle-author { transition: opacity 0.2s ease; } }
@@ -1818,8 +1839,8 @@ input[type="radio"]:focus-visible {
 .evento-giorno { font-family:var(--font-display); font-size:22px; font-weight:500; color:var(--text); line-height:1; font-variant-numeric: lining-nums tabular-nums; }
 .evento-mese { font-size: 14px; color:var(--text-muted); }
 .evento-vline { width:0.5px; height:32px; background:var(--border); flex-shrink:0; }
-.evento-titolo { font-size: 16px; font-weight:500; color:var(--text); }
-.evento-dettaglio { font-size: 14px; color:var(--text-muted); }
+.evento-titolo { font-family: var(--font-display); font-size: var(--fs-voce); font-weight: 500; line-height: 1.25; color:var(--text); }
+.evento-dettaglio { margin-top: 0.2rem; font-size: 16px; line-height: 1.5; color:var(--text-muted); }
 /* «Ingresso libero» sotto il testo: a destra, sul telefono, toglieva alla
    colonna del titolo metà della larghezza. */
 .evento-badge { margin-top: 0.45rem; }
@@ -1845,9 +1866,10 @@ input[type="radio"]:focus-visible {
 .mt-125 { margin-top:1.25rem; }
 
 .serif-footer { font-family:var(--font-display); color:rgba(var(--gold-rgb),0.85); font-size:var(--fs-chiosa); }
+footer .serif-footer { line-height: 1.4; text-wrap: balance; }
 
 /* Conduttori: bio card layout */
-.teacher-bio { font-size: 16px; color:var(--text-reading); line-height:1.7; margin-top:0.75rem; }
+.teacher-bio { font-size: var(--fs-stretto); color:var(--text-reading); line-height:1.7; margin-top:0.75rem; }
 
 /* Esperienziali banner */
 .esp-video-block { margin-bottom: 1.5rem; text-align: center; }
@@ -1907,15 +1929,15 @@ input[type="radio"]:focus-visible {
   padding: 1.5rem 0 0;
   border-top: 1px solid var(--border-hover);
   font-family: var(--font-display);
-  font-size: clamp(25px, 3.6vw, 33px);
+  font-size: var(--fs-frase);
   font-style: italic;
-  line-height: 1.35;
+  line-height: 1.3;
   text-wrap: pretty;
   color: var(--text);
 }
 .section-blockquote cite {
   display: block; margin-top: 0.9rem;
-  font-family: var(--font-sans); font-size: 15px; font-style: normal; font-weight: 500; color: var(--text-muted);
+  font-family: var(--font-sans); font-size: var(--fs-nota); font-style: normal; color: var(--text-muted);
 }
 /* Citazione breve dentro una scheda delle Chiavi */
 .chiave-quote {
@@ -2270,6 +2292,8 @@ footer a:hover { color: var(--gold-light); }
    ispessisce. A 700 però lo spazio fra le due parole scaricava l'intero file
    latino 700 (23KB) per un solo carattere; a 600 usa quello già caricato. */
 strong[lang="el"], [lang="el"] strong { font-weight: 600; }
+/* dentro un testo in Inter il greco è in Garamond, che a pari corpo si legge più piccolo */
+.body-text [lang="el"] { font-size: 1.15em; line-height: 1; }
 
 /* SECTION DECORATIONS */
 
@@ -2552,7 +2576,7 @@ section#ispirazioni > * { position: relative; z-index: 1; }
 .card-body { font-size: 16px; color: var(--text-reading); line-height: 1.7; letter-spacing: 0; }
 
 /* pillar-card: stessa dimensione testo del card-body */
-.pillar-list li { font-size: 16px; color: var(--text-reading); line-height: 1.7; padding: 0.5rem 0; border-bottom: 0.5px solid rgba(var(--gold-rgb),0.07); letter-spacing: 0; }
+.pillar-list li { font-size: var(--fs-stretto); color: var(--text-reading); line-height: 1.6; padding: 0.5rem 0 0.5rem 1.15rem; text-indent: -1.15rem; border-bottom: 0.5px solid rgba(var(--gold-rgb),0.07); letter-spacing: 0; }
 
 /* contact-info h3 → già rimosso, ma preveniamo stili orfani */
 .contact-info .section-eyebrow { margin-bottom: 0.75rem; }
@@ -2680,7 +2704,7 @@ html[data-theme="light"]::before {
   @media(max-width:480px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:6px !important}}
   .gallery-event{margin-top:var(--blocco)}
   .gallery-event-title{font-family:var(--font-display);font-size:var(--fs-blocco);font-weight:500;line-height:1.2;color:var(--text);margin-bottom:.25rem}
-  .gallery-event-sub{font-size:14px;color:var(--text-muted);margin-bottom:1.25rem}
+  .gallery-event-sub{font-size:16px;line-height:1.5;color:var(--text-muted);margin-bottom:1.25rem}
   .gallery-item{overflow:hidden !important;border-radius: var(--radius-md);cursor:pointer;aspect-ratio:4/3}
   .gallery-item img{width:100% !important;height:100% !important;display:block !important;object-fit:cover !important;transition:transform .35s ease, filter .35s ease}
   @media (hover: hover) and (pointer: fine){.gallery-item:hover img{transform:scale(1.05);filter:brightness(1.1)}}
@@ -2820,7 +2844,7 @@ html[data-theme="light"]::before {
   .contributo-amount{font-family:var(--font-display);font-size:var(--fs-blocco);font-weight:500;color:var(--text);line-height:1.15}
   .contributo-unit{font-size:var(--fs-chiosa);color:var(--text-muted);font-weight:400}
   .contributo-was{font-size:15px;color:var(--text-muted);text-decoration:line-through;opacity:0.85;margin-left:0.3rem;font-family:var(--font-sans)}
-  .contributo-note{font-size:14px;color:var(--text-muted);margin-top:0.45rem;line-height:1.55}
+  .contributo-note{font-size:var(--fs-nota);color:var(--text-muted);margin-top:0.45rem;line-height:1.55}
   .contributo-divider{width:0.5px;background:var(--border);align-self:stretch}
 
 /* Riga in fondo al calendario che rimanda alle FAQ per le domande pratiche */
@@ -2875,5 +2899,7 @@ html[data-theme="light"]::before {
    Sul telefono le righe sono già corte (35-43 caratteri) e non cambia nulla.
    Sta in fondo al file perché deve venire dopo le regole base. */
 @media (min-width: 900px) {
-  .section-sub, .body-text, .body-text-sm, .card-body, .faq-answer, .shared-story p, .chiave-extra p, .pm-desc, .pillar-list li { font-size: 19px; line-height: 1.7; }
+  .section-sub, .body-text, .body-text-sm, .card-body, .faq-answer, .shared-story p, .chiave-extra p, .pm-desc { font-size: 19px; line-height: 1.7; }
+  /* due colonne affiancate: righe corte, corpo più piccolo */
+  .about-grid .card-body { font-size: var(--fs-stretto); }
 }

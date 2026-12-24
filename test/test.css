@@ -20,6 +20,13 @@
   src: url('../fonts/inter-latin-500-normal.woff2') format('woff2'); }
 @font-face { font-family:'Inter'; font-weight:600; font-style:normal; font-display:swap;
   src: url('../fonts/inter-latin-600-normal.woff2') format('woff2'); }
+/* riserve con le misure dei caratteri veri, come in style.css */
+@font-face { font-family:'EBGaramond-fallback'; src: local('Times New Roman'), local('Times'), local('Liberation Serif');
+  size-adjust: 97%; ascent-override: 103.8%; descent-override: 30.7%; line-gap-override: 0%; }
+@font-face { font-family:'EBGaramond-fallback'; font-style:italic; src: local('Times New Roman Italic'), local('Times Italic'), local('Liberation Serif Italic');
+  size-adjust: 90%; ascent-override: 111.9%; descent-override: 33.1%; line-gap-override: 0%; }
+@font-face { font-family:'Inter-fallback'; src: local('Helvetica Neue'), local('Arial'), local('sans-serif');
+  size-adjust: 107%; ascent-override: 90%; descent-override: 23%; line-gap-override: 0%; }
 
 :root {
   --gold: #c9973a;
@@ -34,16 +41,18 @@
   --surface: rgba(255,255,255,0.04);
   --border: rgba(var(--gold-rgb),0.18);
   --border-hover: rgba(var(--gold-rgb),0.4);
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-display: 'EB Garamond', Georgia, serif;
+  --font-sans: 'Inter', 'Inter-fallback', system-ui, sans-serif;
+  --font-display: 'EB Garamond', 'EBGaramond-fallback', Georgia, serif;
   /* I ruoli del Garamond, gli stessi di style.css: a parità di pixel il Garamond
      si legge come un Inter più piccolo di un quarto, quindi un titolo sta sempre
      sopra il testo che introduce e nessun Garamond scende sotto i 18px */
+  --fs-pagina: clamp(min(38px, 10.6vw), 5.2vw, 54px);  /* a 320px «dell’Enneagramma:» deve starci */
   --fs-blocco: clamp(26px, 3.2vw, 30px);
   --fs-titolo: 22px;
   --fs-voce: 20px;
   --fs-citazione: 20px;
   --fs-pulsante: 18px;
+  --fs-nota: 14px;        /* note e avvertenze, in Inter */
   --on-gold: #1a1000;
   /* pulsante principale e oro pieno (lingua attiva), come in style.css */
   --btn-bg: var(--gold); --btn-bg-hover: var(--gold-light); --btn-ink: var(--on-gold);
@@ -154,13 +163,13 @@ nav.topnav {
   padding: 1rem 2.5rem;
 }
 .nav-logo {
-  font-family: var(--font-display); font-size: 20px; font-weight: 600;
-  color: var(--text); letter-spacing: 0.04em; text-decoration: none;
+  font-family: var(--font-display); font-size: 22px; font-weight: 600;
+  color: var(--text); letter-spacing: 0.01em; text-decoration: none;
 }
 .nav-back {
   font-family: var(--font-sans); font-size: 14px;
   color: var(--text-muted); text-decoration: none;
-  letter-spacing: 0.04em; transition: color 0.2s;
+  transition: color 0.2s;
 }
 .nav-back:hover { color: var(--gold-light); }
 .nav-logo, .nav-back { display: inline-flex; align-items: center; gap: 0.35em; min-height: 44px; }
@@ -171,7 +180,7 @@ nav.topnav {
   .nav-right { gap: 0.5rem; }
   .nav-back, .theme-toggle .lbl { display: none; }
   .theme-toggle { padding: 5px 10px; }
-  .nav-logo { font-size: 18px; }
+  .nav-logo { font-size: 20px; }
 }
 /* il nome va su due righe strette, così la barra non si alza */
 @media (max-width: 359px) { .nav-logo { line-height: 1.1; } }
@@ -182,7 +191,6 @@ nav.topnav {
   cursor: pointer; color: var(--text);
   font-size: 14px; line-height: 1;
   font-family: var(--font-sans); font-weight: 500;
-  letter-spacing: 0.04em;
   transition: border-color 0.2s, color 0.2s, background 0.2s;
   display: flex; align-items: center; justify-content: center; gap: 5px;
   white-space: nowrap; min-width: 44px; min-height: 44px;
@@ -190,7 +198,7 @@ nav.topnav {
 .theme-toggle:hover { border-color: var(--border-hover); color: var(--gold); background: var(--surface); }
 .theme-toggle-icon { display: inline-flex; line-height: 1; }
 
-@media (min-width: 900px) { :root { --fs-titolo: 24px; --fs-voce: 21px; --fs-citazione: 22px; } }
+@media (min-width: 900px) { :root { --fs-titolo: 24px; --fs-voce: 21px; --fs-citazione: 22px; --fs-nota: 15px; } }
 :is(h1, h2, h3, h4, h5, .sp-domanda, .btn-test, .temp-more summary):not(.scena *) { text-wrap: balance; }
 :is(p, li, legend):not(.scena *) { text-wrap: pretty; }
 
@@ -214,9 +222,9 @@ main {
 }
 
 h1.page-title {
-  font-family: var(--font-display); font-size: clamp(34px, 5vw, 48px);
+  font-family: var(--font-display); font-size: var(--fs-pagina);
   font-weight: 500; color: var(--text);
-  line-height: 1.15; margin-bottom: 0.5rem; letter-spacing: 0.01em;
+  line-height: 1.06; margin-bottom: 0.75rem; letter-spacing: -0.005em;
 }
 .page-sub {
   font-family: var(--font-display); font-style: italic;
@@ -226,27 +234,27 @@ h1.page-title {
 .page-updated {
   font-family: var(--font-sans); font-size: 14px;
   color: var(--text-muted); margin-bottom: 2.5rem;
-  letter-spacing: 0.05em;
 }
 
 h2 {
-  font-family: var(--font-display); font-size: var(--fs-blocco); font-weight: 600;
+  font-family: var(--font-display); font-size: var(--fs-blocco); font-weight: 500;
   color: var(--text); margin-top: 2.75rem; margin-bottom: 1rem;
-  line-height: 1.25;
+  line-height: 1.2;
   display: flex; align-items: baseline; gap: 0.75rem;
 }
 
 
 h3 {
-  font-family: var(--font-display); font-size: var(--fs-titolo); font-weight: 600; line-height: 1.25;
+  font-family: var(--font-display); font-size: var(--fs-titolo); font-weight: 500; line-height: 1.25;
   color: var(--text); margin-top: 1.5rem; margin-bottom: 0.5rem;
 }
 
 p {
   font-size: 16px; color: var(--text-muted);
-  line-height: 1.78; margin-bottom: 1rem;
+  line-height: 1.7; margin-bottom: 1rem;
 }
-p strong { color: var(--text); font-weight: 600; }
+strong { font-weight: 600; }  /* il 700 non è fra i caratteri caricati */
+p strong { color: var(--text); }
 a { color: var(--gold-light); text-decoration: underline; text-underline-offset: 2px; transition: color 0.2s; }
 a:hover { color: var(--gold); }
 
@@ -256,7 +264,7 @@ ul, ol {
 }
 li {
   font-size: 16px; color: var(--text-muted);
-  line-height: 1.78; margin-bottom: 0.5rem;
+  line-height: 1.7; margin-bottom: 0.5rem;
   padding-left: 0.25rem;
 }
 ul li::marker { color: var(--gold); content: '◆ '; font-size: 9px; }
@@ -341,7 +349,7 @@ a:focus-visible, button:focus-visible {
 }
 
   /* Language switcher pill */
-  .lang-pill{display:inline-flex;align-items:center;gap:0;border:0.5px solid var(--border);border-radius:999px;padding:2px;margin-right:0.25rem;font-family:var(--font-sans);font-size:12px;font-weight:600;letter-spacing:0.06em}
+  .lang-pill{display:inline-flex;align-items:center;gap:0;border:0.5px solid var(--border);border-radius:999px;padding:2px;margin-right:0.25rem;font-family:var(--font-sans);font-size:13px;font-weight:600}
   .lang-pill a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:32px;padding:4px 10px;border-radius:999px;text-decoration:none;transition:color .2s,background .2s;line-height:1}
   .lang-pill a.lang-active{background:var(--oro);color:var(--s-ink)}
   .lang-pill a:not(.lang-active){color:var(--text-muted)}
@@ -362,7 +370,7 @@ a:focus-visible, button:focus-visible {
 .test-intro > :not(summary) { margin-top: 0.5rem; }
 .test-intro + .test-scale-note { margin-bottom: 2rem; }
 .code-legend { font-family: var(--font-sans); font-size: 14px; line-height: 1.5; color: var(--text-muted); margin-top: 0.7rem; font-variant-numeric: normal; }
-.test-scale-note { font-size: 14px; color: var(--text-muted); }
+.test-scale-note { font-size: var(--fs-nota); color: var(--text-muted); }
 /* soglie dei Quattro Elementi nelle istruzioni: una tabella al posto di sei voci */
 .soglie-table { font-size: 14px; margin: 0.5rem 0 0.75rem; }
 .soglie-table th, .soglie-table td { padding: 0.45rem 0.6rem 0.45rem 0; }
@@ -375,8 +383,8 @@ a:focus-visible, button:focus-visible {
   font-family: var(--font-display); font-style: italic;
   font-size: var(--fs-citazione); line-height: 1.45; color: var(--text-muted); margin-bottom: 0.5rem;
 }
-.test-section-note { font-size: 14px; color: var(--text-muted); margin-bottom: 1rem; }
-.test-center { font-family: var(--font-display); font-size: var(--fs-titolo); font-weight: 600; line-height: 1.25; color: var(--text); margin: 1.5rem 0 0.5rem; }
+.test-section-note { font-size: var(--fs-nota); color: var(--text-muted); margin-bottom: 1rem; }
+.test-center { font-family: var(--font-display); font-size: var(--fs-titolo); font-weight: 500; line-height: 1.25; color: var(--text); margin: 1.5rem 0 0.5rem; }
 
 /* ogni domanda è una scheda piena, senza bordo: il bordo dorato segna quella
    scelta (frasi da spuntare) o quella ancora da compilare (.missing) */
@@ -512,7 +520,7 @@ a.btn-test-ghost:hover { color: var(--gold-light); }
 .el-card { padding: 0.9rem 1.1rem 1rem; border-radius: 14px; border: 0.5px solid var(--border); background: var(--card-soft); }
 .el-card.off { border-color: var(--border-hover); }
 .el-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
-.el-name { display: inline-flex; align-items: center; gap: 0.4em; font-family: var(--font-display); font-size: var(--fs-titolo); line-height: 1.25; font-weight: 600; color: var(--text); }
+.el-name { display: inline-flex; align-items: center; gap: 0.4em; font-family: var(--font-display); font-size: var(--fs-titolo); line-height: 1.25; font-weight: 500; color: var(--text); }
 .el-status { font-size: 14px; color: var(--text-muted); }
 .el-bars { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.5rem 0.65rem; align-items: center; font-size: 14px; color: var(--text-muted); }
 .el-bars .num { color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -525,11 +533,11 @@ a.btn-test-ghost:hover { color: var(--gold-light); }
 /* Profilo temperamentale */
 .temp-profiles { margin-top: 2.5rem; }
 .temp-profiles > h3 { font-size: var(--fs-blocco); line-height: 1.2; color: var(--text); margin-bottom: 0.5rem; }
-h4.temp-group { margin: 1.75rem 0 0.6rem; font-family: var(--font-display); font-size: var(--fs-titolo); line-height: 1.25; font-weight: 600; color: var(--text); }
+h4.temp-group { margin: 1.75rem 0 0.6rem; font-family: var(--font-display); font-size: var(--fs-titolo); line-height: 1.25; font-weight: 500; color: var(--text); }
 .temp-profile { margin: 0.75rem 0 1.5rem; padding: 1.1rem 1.25rem; border-radius: 14px; border: 0.5px solid var(--border); }
 .temp-profile p { font-size: 16px; }
 .temp-profile p:last-child { margin-bottom: 0; }
-h5.temp-profile-title { margin: 0 0 0.35rem; font-family: var(--font-display); font-size: var(--fs-titolo); line-height: 1.25; font-weight: 600; color: var(--text); }
+h5.temp-profile-title { margin: 0 0 0.35rem; font-family: var(--font-display); font-size: var(--fs-titolo); line-height: 1.25; font-weight: 500; color: var(--text); }
 .temp-profile .temp-profile-sub { font-family: var(--font-display); font-style: italic; font-size: var(--fs-citazione); line-height: 1.45; color: var(--text-muted); margin-bottom: 0.75rem; }
 .temp-work { margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 10px; background: var(--surface); }
 .temp-work .temp-work-label { margin: 0 0 0.35rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--text); }
@@ -537,7 +545,7 @@ h5.temp-profile-title { margin: 0 0 0.35rem; font-family: var(--font-display); f
 .temp-more summary {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px;
   padding: 0.7rem 1.25rem; cursor: pointer; list-style: none;
-  font-family: var(--font-display); font-size: var(--fs-voce); line-height: 1.3; font-weight: 600; color: var(--gold-light);
+  font-family: var(--font-display); font-size: var(--fs-voce); line-height: 1.3; font-weight: 500; color: var(--gold-light);
 }
 .temp-more summary::-webkit-details-marker { display: none; }
 /* il più diventa meno: il tratto verticale si accorcia fino a sparire */
@@ -558,7 +566,7 @@ h5.temp-profile-title { margin: 0 0 0.35rem; font-family: var(--font-display); f
 @media (prefers-reduced-motion: reduce) { .test-intro summary::after, .temp-more summary::after { transition: none; } }
 
 /* Mappa antropologica dell'Enneagramma */
-.test-attrib { font-size: 14px; color: var(--text-muted); margin: -1.25rem 0 2rem; }
+.test-attrib { font-size: var(--fs-nota); color: var(--text-muted); margin: -1.25rem 0 2rem; }
 .scale-2 { grid-template-columns: repeat(2, 1fr); }
 /* dai 640px in su Sì e No stanno a destra del testo, nella stessa colonna
    scheda dopo scheda. Il fieldset non mette la legend in riga con flex o
@@ -624,7 +632,7 @@ h5.temp-profile-title { margin: 0 0 0.35rem; font-family: var(--font-display); f
 .q-text { flex: 1; font-size: 17px; line-height: 1.5; color: var(--text); }
 .q-check:has(input:checked) { border-color: var(--gold); background: var(--scelta); }
 .enn-focus { padding: 0.9rem 1.1rem; border-radius: 14px; border: 0.5px solid var(--border); }
-.enn-focus strong { font-family: var(--font-display); font-size: var(--fs-titolo); font-weight: 600; color: var(--text); }
+.enn-focus strong { font-family: var(--font-display); font-size: var(--fs-titolo); font-weight: 500; color: var(--text); }
 .temp-more > p { margin-top: 0.25rem; }
 .temp-more-pct { white-space: nowrap; }
 .stato.su, .enn-equilibrio.su { color: var(--ok-text); }
@@ -634,7 +642,7 @@ h5.temp-profile-title { margin: 0 0 0.35rem; font-family: var(--font-display); f
 .tri-guide, .enn-guide { margin-top: 2rem; }
 .tri-guide-lead { color: var(--text); }
 .tri-guide li, .enn-guide li { font-size: 16px; margin-bottom: 0.5rem; }
-.tri-guide h3, .enn-guide h4 { margin: 1.75rem 0 0.4rem; font-family: var(--font-display); font-size: var(--fs-titolo); line-height: 1.25; font-weight: 600; color: var(--text); }
+.tri-guide h3, .enn-guide h4 { margin: 1.75rem 0 0.4rem; font-family: var(--font-display); font-size: var(--fs-titolo); line-height: 1.25; font-weight: 500; color: var(--text); }
 /* i titoli della guida stanno direttamente nel riquadro: stesso rientro degli altri figli di .temp-more */
 .enn-guide .temp-more > h4 { margin-left: 1.25rem; margin-right: 1.25rem; }
 .tri-you { margin-top: -0.2rem; font-size: 14px; color: var(--text-muted); }
@@ -643,7 +651,7 @@ h5.temp-profile-title { margin: 0 0 0.35rem; font-family: var(--font-display); f
 /* Sette Raggi: due test in una pagina e, in fondo, il dialogo fra i due risultati */
 .raggi-panel, .raggi-dialogo { margin-top: 4rem; padding-top: 0.5rem; border-top: 0.5px solid var(--border); }
 .raggi-dialogo { padding-top: 3.25rem; }  /* qui apre l'occhiello: la stessa aria che negli altri due dà il titolo */
-h2.raggi-titolo { font-size: clamp(30px, 4vw, 36px); line-height: 1.2; margin-bottom: 0.25rem; }
+h2.raggi-titolo { font-size: clamp(30px, 4vw, 36px); line-height: 1.15; margin-bottom: 0.25rem; }
 .raggi-panel > .page-sub { margin-bottom: 1.25rem; }
 .raggi-panel > form { margin-top: 2rem; }
 h5.raggi-h { margin: 1.25rem 0 0.35rem; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--text); }
@@ -695,7 +703,8 @@ h5.raggi-h { margin: 1.25rem 0 0.35rem; font-family: var(--font-sans); font-size
   .test-result :is(.enn-focus, .tri-guide-lead, .tri-guide-consult),
   .test-consult p,
   .raggi-panel > p:not(.page-sub), .test-chiuso p, .test-spareggio > p:not(.test-scale-note) { font-size: 19px; line-height: 1.7; }
-  .raggi-dialogo > p:not(.test-scale-note), .raggi-dialogo > ol li { font-size: 19px; line-height: 1.7; }
+  .raggi-dialogo > p:not(.test-scale-note), .raggi-dialogo > ol li,
+  main > p:not([class]), .info-card p { font-size: 19px; line-height: 1.7; }
 }
 .r1 { --rg: var(--r1); --rg-b: var(--r1-b); --rg-t: var(--r1-t); --rg-on: var(--r-on); }
 .r2 { --rg: var(--r2); --rg-b: var(--r2-b); --rg-t: var(--r2-t); --rg-on: var(--r-on); }

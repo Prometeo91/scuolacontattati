@@ -45,18 +45,18 @@ window.SC_FILI=[
     '1-1 Il Processo di Solve et Coagula',
     '4-3 La Fiamma Violetta di Saint Germain: Solve et Coagula'
   ]],
-  ['L\'Ego', 'The Ego', [
-    '1-1 La prigione dell\'Ego',
-    '1-2 Gli Schemi dell\'Ego',
-    '1-3 La Mente e l\'Ego Spirituale',
-    '2-2 La Trappola dell\'Ego'
+  ['L’Ego', 'The Ego', [
+    '1-1 La prigione dell’Ego',
+    '1-2 Gli Schemi dell’Ego',
+    '1-3 La Mente e l’Ego Spirituale',
+    '2-2 La Trappola dell’Ego'
   ]],
   ['I 3 Veleni', 'The 3 Poisons', [
     '1-1 I 3 Veleni e i 3 Rimedi',
     '4-3 I 3 veleni: ignoranza, avversione, attaccamento'
   ]],
   ['Kairos e Kronos', 'Kairos and Kronos', [
-    '1-2 L\'Hic et Nunc — Kairos e Kronos',
+    '1-2 L’Hic et Nunc — Kairos e Kronos',
     '7-1 Kronos, Kairos e Aion il Tempo di Dio'
   ]],
   ['Il Qui ed Ora', 'Here and Now', [
@@ -75,14 +75,14 @@ window.SC_FILI=[
     '1-2 La Legge di Liberazione',
     '3-4 Legge di Liberazione'
   ]],
-  ['L\'Attenzione', 'Attention', [
-    '1-2 Mindfulness e Sati — L\'Attenzione',
-    '5-1 Arte dell\'Attenzione'
+  ['L’Attenzione', 'Attention', [
+    '1-2 Mindfulness e Sati — L’Attenzione',
+    '5-1 Arte dell’Attenzione'
   ]],
-  ['Il Ritorno all\'Uno', 'The Return to the One', [
-    '1-3 La Legge del Ritorno all\'Uno',
-    '2-2 La Legge del 9: il Ritorno all\'Uno',
-    '3-5 Come Ritornare all\'Uno'
+  ['Il Ritorno all’Uno', 'The Return to the One', [
+    '1-3 La Legge del Ritorno all’Uno',
+    '2-2 La Legge del 9: il Ritorno all’Uno',
+    '3-5 Come Ritornare all’Uno'
   ]],
   ['La Legge del Ritmo', 'The Law of Rhythm', [
     '1-3 La Legge del Ritmo',
@@ -90,12 +90,12 @@ window.SC_FILI=[
   ]],
   ['Il Pendolo', 'The Pendulum', [
     '1-3 La Legge del Pendolo',
-    '1-3 L\'Idea di Sé e i Pendoli Mentali',
+    '1-3 L’Idea di Sé e i Pendoli Mentali',
     '3-6 Trascendere la Dualità del Pendolo'
   ]],
-  ['L\'Eden', 'Eden', [
-    '1-3 La Caduta dall\'Eden',
-    '3-1 Caduta e Risalita all\'Eden'
+  ['L’Eden', 'Eden', [
+    '1-3 La Caduta dall’Eden',
+    '3-1 Caduta e Risalita all’Eden'
   ]],
   ['Il Pi Greco', 'Pi', [
     '1-3 Legge delle Infinite Possibilità: il Pi Greco — π — e la Trinità',
@@ -107,7 +107,7 @@ window.SC_FILI=[
   ]],
   ['La Responsabilità', 'Responsibility', [
     '1-4 Responsabilità e Colpa: Stoicismo',
-    '1-5 Leggi di Responsabilità e Legge dell\'Accettazione',
+    '1-5 Leggi di Responsabilità e Legge dell’Accettazione',
     '5-2 Legge di Assunzione o Responsabilità'
   ]],
   ['La Legge di Attrazione', 'The Law of Attraction', [
@@ -135,7 +135,7 @@ window.SC_FILI=[
     '4-3 I 4 Lipika: i Signori del Karma'
   ]],
   ['La Legge Mistica', 'The Mystical Law', [
-    '1-5 Il Seme Divino e l\'Imago Dei: la Legge Mistica',
+    '1-5 Il Seme Divino e l’Imago Dei: la Legge Mistica',
     '2-4 Legge Mistica'
   ]],
   ['Gli Autosabotaggi', 'Self-sabotage', [
@@ -150,7 +150,7 @@ window.SC_FILI=[
     '3-2 La Spirale Aurea e la Costante di Fidia Φ (PHI)',
     '4-2 Legge della Misura',
     '6-2 Legge della Misura',
-    '7-1 Multidimensionalità: il Tempo come Spirale e l\'Io come Frattale'
+    '7-1 Multidimensionalità: il Tempo come Spirale e l’Io come Frattale'
   ]],
   ['La Trasmutazione', 'Transmutation', [
     '1-6 Legge Trasmutativa',
@@ -172,7 +172,7 @@ window.SC_FILI=[
     '3-6 Il Discernimento'
   ]],
   ['La Legge della Scelta', 'The Law of Choice', [
-    '2-1 La Legge dell\'8, o della Scelta',
+    '2-1 La Legge dell’8, o della Scelta',
     '3-4 Legge del 6 o Legge della Ricongiunzione degli Opposti o della Scelta'
   ]],
   ['La Personalità', 'Personality', [
@@ -189,21 +189,21 @@ window.SC_FILI=[
     '3-3 Legge di Compensazione'
   ]],
   ['Il Cuore', 'The Heart', [
-    '2-6 La Legge dell\'Amore ed Apertura del Cuore',
+    '2-6 La Legge dell’Amore ed Apertura del Cuore',
     '3-4 La Via Solare della Coscienza o Via del Cuore',
     '5-3 La Magia del Cuore Puro: Tiphareth, Chokmah'
   ]],
   ['Eros', 'Eros', [
-    '2-6 Le 3 Forme dell\'Amore: Eros, Agapè, Philìa',
+    '2-6 Le 3 Forme dell’Amore: Eros, Agapè, Philìa',
     '7-3 Eros, Centro Sessuale e Magnetismo Bianco'
   ]],
-  ['L\'Adam Kadmon', 'Adam Kadmon', [
-    '3-1 L\'Adam Kadmon',
+  ['L’Adam Kadmon', 'Adam Kadmon', [
+    '3-1 L’Adam Kadmon',
     '6-3 Pentacolo-Adam Kadmon-Gloria'
   ]],
-  ['L\'Akasha', 'Akasha', [
+  ['L’Akasha', 'Akasha', [
     '3-1 Registri Akashici',
-    '3-4 Da\'at la Sephira Nascosta — L\'Akasha',
+    '3-4 Da’at la Sephira Nascosta — L’Akasha',
     '4-3 Legge Akashica'
   ]],
   ['Il Femminino Sacro', 'The Sacred Feminine', [
@@ -212,11 +212,11 @@ window.SC_FILI=[
   ]],
   ['La Coscienza Cristica', 'Christ Consciousness', [
     '3-2 La Coscienza Cristica o Cristallo',
-    '4-3 L\'IO SONO e la coscienza cristica'
+    '4-3 L’IO SONO e la coscienza cristica'
   ]],
   ['La Magia Ermetica', 'Hermetic Magic', [
     '3-3 La Magia Naturale e la Magia Ermetica',
-    '3-4 Ho\'oponopono e la Magia Ermetica',
+    '3-4 Ho’oponopono e la Magia Ermetica',
     '5-1 La Magia Ermetica',
     '5-3 15 Elementi nella Magia Ermetica',
     '7-1 Magia Ermetica e Sciamanesimo: un Percorso di Trasformazione'

@@ -36,7 +36,7 @@
 .arg-parole { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 1.5rem; }
 .arg-parole button { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; width: 100%; min-height: 44px; padding: 0.45rem 0; border: 0; background: none; color: inherit; font: 500 var(--fs-voce)/1.3 var(--font-display); text-align: left; cursor: pointer; }
 .arg-parole span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-.arg-parole small { font: 400 14px/1.3 var(--font-sans); color: var(--oro-nota); white-space: nowrap; }
+.arg-parole small { font: 400 var(--fs-nota)/1.3 var(--font-sans); color: var(--oro-nota); white-space: nowrap; }
 .arg-s-dove { margin: 0 0 0.3rem; font-size: 15px; font-weight: 600; }
 .arg-s-tema { margin: 0 0 0.3rem; font: 600 25px/1.18 var(--font-display); text-wrap: balance; overflow-wrap: break-word; }
 .arg-s-lezione { display: inline-block; padding: 0.35rem 0 0.6rem; color: inherit; font-size: 16px; line-height: 1.45; }
@@ -102,8 +102,8 @@ main .arg-gruppo[id] { scroll-margin-top: 44px; }
   main .arg-gruppo[id], .arg-lista a { scroll-margin-top: 0; }
 }
 
-.arg-gruppo { font-family: var(--font-display); font-size: 30px; font-weight: 600; color: var(--oro-segno); margin: 2rem 0 0.25rem; line-height: 1.2; }
-.arg-gruppo-desc { font-size: 22px; font-weight: 500; color: var(--text); }
+.arg-gruppo { font-family: var(--font-display); font-size: var(--fs-blocco); font-weight: 500; color: var(--oro-segno); margin: 2rem 0 0.25rem; line-height: 1.2; }
+.arg-gruppo-desc { font-size: var(--fs-titolo); font-weight: 500; color: var(--text); }
 .arg-voci { list-style: none; margin: 0; padding: 0; border-top: 0.5px solid var(--border); }
 .arg-voci li { padding: 0.8rem 0; border-bottom: 0.5px solid var(--border); }
 .arg-tema { display: block; font-size: 17px; color: var(--text); line-height: 1.45; }

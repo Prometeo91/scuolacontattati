@@ -50,7 +50,7 @@ h1 + .book-subtitle-editorial { font-size: var(--fs-citazione); margin-bottom: 0
 
 #ricchezza .section-sub, #abbondanza .section-sub, #mission .section-sub { margin-bottom: 0.9rem; }
 .lib-tesi, .lib-frase { font: italic 400 var(--fs-citazione)/1.4 var(--font-display); color: var(--text); text-wrap: balance; }
-.lib-frase { font-size: clamp(23px, 3vw, 28px); line-height: 1.3; margin-top: 2rem; }
+.lib-frase { font-size: var(--fs-frase); line-height: 1.3; margin-top: 2rem; }
 .lib-cap { margin-top: 1rem; }
 
 /* le 8 forme: la grandezza del nome è la sua priorità */
@@ -89,18 +89,18 @@ h1 + .book-subtitle-editorial { font-size: var(--fs-citazione); margin-bottom: 0
 .dinamiche summary::after { content: '▾'; text-align: center; font: 14px/1 var(--font-sans); color: var(--text-muted); transition: transform var(--t-move); }
 .dinamiche details[open]:not(.chiude) summary::after { transform: rotate(180deg); }
 .dinamiche b { font-weight: 500; font-variant-numeric: lining-nums tabular-nums; color: var(--text-muted); }
-.dinamiche details p { padding: 0 0 1rem 2.1rem; font-size: 16px; line-height: 1.65; color: var(--text-reading); }
+.dinamiche details p { padding: 0 0 1rem 2.1rem; font-size: var(--fs-stretto); line-height: 1.65; color: var(--text-reading); }
 
 /* le 6 leggi: le ultime due hanno il disegno delle slide */
 .leggi { list-style: none; counter-reset: legge; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2.25rem 2.5rem; margin: 1.75rem 0 0; padding: 0; }
 .leggi > li { counter-increment: legge; display: flex; flex-direction: column; }
 .leggi h4 { font: 500 var(--fs-titolo)/1.2 var(--font-display); color: var(--text); }
 .leggi h4::before { content: counter(legge) '\2002'; font-variant-numeric: lining-nums; color: var(--text-muted); }
-.leggi p { font-size: 16px; line-height: 1.65; color: var(--text-reading); }
+.leggi p { font-size: var(--fs-stretto); line-height: 1.65; color: var(--text-reading); }
 .leggi .leggi-cuore { margin: 0.35rem 0 0.5rem; font: italic 400 var(--fs-citazione)/1.35 var(--font-display); color: var(--text); }
 .spirali { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; margin-top: 1.5rem; }
 .spirali figure { margin: 0; } .spirali svg { display: block; width: 100%; height: auto; color: var(--text); stroke-width: 1.4; }
-.spirali figcaption { margin-top: 0.5rem; font-size: 14px; line-height: 1.4; text-align: center; color: var(--text-muted); }
+.spirali figcaption { margin-top: 0.5rem; font-size: var(--fs-nota); line-height: 1.4; text-align: center; color: var(--text-muted); }
 .piramide { list-style: none; margin: 1.5rem 0 0; padding: 0; clip-path: polygon(39% 0, 61% 0, 100% 100%, 0 100%); }
 .piramide li { margin-bottom: 2px; background: rgba(var(--gold-rgb),.2); font-size: 14px; line-height: 24px; text-align: center; color: var(--text); }
 .piramide .uomo { background: var(--oro); color: var(--s-ink); font-weight: 600; }
@@ -125,17 +125,17 @@ h1 + .book-subtitle-editorial { font-size: var(--fs-citazione); margin-bottom: 0
 .chiave { display: grid; grid-template-columns: minmax(0,15rem) minmax(0,1fr); gap: 0.75rem 2rem; padding: 1.75rem 0 1rem; border-top: 1px solid var(--tav-filo); }
 .chiave h4 { font: 500 var(--fs-blocco)/1.15 var(--font-display); color: var(--tav-ink); }
 .chiave .chiave-domanda { margin-top: 0.35rem; font: italic 400 var(--fs-citazione)/1.3 var(--font-display); text-wrap: balance; }
-.chiave p, .chiave dd { font-size: 16px; line-height: 1.65; }
+.chiave p, .chiave dd { font-size: var(--fs-stretto); line-height: 1.65; }
 .chiave .chiave-details { margin-top: 0.25rem; }
 .chiave .chiave-more { color: var(--tav-ink); }
 .chiave dl { margin: 1rem 0; } .chiave dt { font-size: 14px; font-weight: 500; color: var(--tav-ink); }
 .chiave dd { margin: 0 0 0.75rem; }
 .chiave .chiave-cita { margin-bottom: 0.75rem; font: italic 400 var(--fs-citazione)/1.4 var(--font-display); color: var(--tav-ink); }
-.chiave cite { display: block; margin-top: 0.25rem; font: normal 400 14px/1.5 var(--font-sans); color: var(--tav-nota); }
-.lib-fine { margin: var(--blocco) 0 0; font: italic 400 clamp(23px, 3vw, 28px)/1.35 var(--font-display); color: var(--text); text-wrap: pretty; }
-.lib-fine cite { display: block; margin-top: 0.75rem; font: normal 400 14px/1.5 var(--font-sans); color: var(--text-muted); }
+.chiave cite { display: block; margin-top: 0.25rem; font: normal 400 var(--fs-nota)/1.5 var(--font-sans); color: var(--tav-nota); }
+.lib-fine { margin: var(--blocco) 0 0; font: italic 400 var(--fs-frase)/1.3 var(--font-display); color: var(--text); text-wrap: pretty; }
+.lib-fine cite { display: block; margin-top: 0.75rem; font: normal 400 var(--fs-nota)/1.5 var(--font-sans); color: var(--text-muted); }
 #dove .blocco-titolo { margin-top: 0; }
-.lib-nota { margin-top: 1.25rem; font-size: 14px; line-height: 1.6; color: var(--text-muted); }
+.lib-nota { margin-top: 1.25rem; font-size: var(--fs-nota); line-height: 1.6; color: var(--text-muted); }
 @media (max-width: 700px) {
   .dinamiche, .leggi { grid-template-columns: minmax(0,1fr); }
   .dinamiche ol + ol { border-top: 0; } .dinamiche ol:first-child { border-bottom: 0; }
