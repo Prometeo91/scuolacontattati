@@ -237,7 +237,8 @@ disegna tutti i file. Quanti dettagli entrano dipende dalla misura:
 | 16px | tinte piene, yin-yang senza puntini |
 | da 32px | con i puntini |
 | da 180px | sfumature e filo rosa del logo |
-| telefono | come sopra, su `--bg` di Officina fino ai bordi |
+| iPhone | come sopra, su `--bg` di Officina fino ai bordi; stella a 0,92 |
+| Android | come iPhone, con la stella a 0,64: alcuni telefoni mostrano solo i due terzi centrali |
 
 ### Testo selezionato
 
