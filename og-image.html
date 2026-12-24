@@ -13,17 +13,22 @@
   @font-face { font-family:'EB Garamond'; font-weight:600; src:url('fonts/eb-garamond-latin-600-normal.woff2') format('woff2'); }
   @font-face { font-family:'EB Garamond'; font-weight:400; font-style:italic; src:url('fonts/eb-garamond-latin-400-italic.woff2') format('woff2'); }
   @font-face { font-family:'EB Garamond Greco'; font-weight:400; src:url('fonts/eb-garamond-greek-400-normal.woff2') format('woff2'); }
-  /* gli stessi valori della prima schermata del tema chiaro in style.css */
-  :root { --oro:#e0bb69; --text:#2a1f08; --oro-nota:#473009; }
+  /* gli stessi valori della prima schermata del tema scuro in style.css */
+  :root { --bg:#0d0b1a; --night-rgb:13,11,26; --text:#e8e0f0; --text-muted:#c4b8d0; --gold:#c9973a; }
   * { margin:0; box-sizing:border-box; }
-  body { position:relative; width:1600px; height:840px; overflow:hidden; background:var(--oro); color:var(--text); font-family:'EB Garamond',serif; }
+  body { position:relative; width:1600px; height:840px; overflow:hidden; color:var(--text); font-family:'EB Garamond',serif;
+    background:
+      linear-gradient(to bottom, rgba(var(--night-rgb),0.78) 0%, rgba(var(--night-rgb),0.88) 55%, var(--bg) 96%),
+      url('images/hero-cielo.webp') center top / cover no-repeat var(--bg); }
   /* la stessa foto, una striscia per persona: si guardano attraverso il nome */
   .foto { position:absolute; top:0; bottom:0; width:336px; background:url('images/nico-anna-carla.webp') no-repeat; }
   .nicolaos { left:0; background-position:0 -44px; }
   .anna-carla { right:0; background-position:-380px -44px; }
   .testo { position:absolute; inset:0 336px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
   h1 { font-size:174px; font-weight:600; line-height:.98; letter-spacing:-.01em; }
-  p { margin-top:48px; color:var(--oro-nota); font-size:58px; font-style:italic; line-height:1.25; }
+  /* il filetto in oro della prossima lezione, largo quanto «Scuola» */
+  h1::after { content:''; display:block; width:440px; height:6px; margin:46px auto 0; background:var(--gold); }
+  p { margin-top:40px; color:var(--text-muted); font-size:58px; font-style:italic; line-height:1.25; }
   [lang="el"] { display:block; font-family:'EB Garamond Greco',serif; font-style:normal; }
 </style>
 </head>
