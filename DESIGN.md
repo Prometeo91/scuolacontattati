@@ -997,7 +997,10 @@ Gli elenchi sono righe con filetti, non card. Tre cose rispondono al tocco, in s
   attenuano.
 
 I disegni (spirali della quinta legge, glifi dei pianeti) sono SVG nell'HTML e prendono il
-colore del testo. La piramide della sesta legge è invece un elenco ritagliato a triangolo, qui
+colore del testo. La spirale dell'abbondanza (24 dicembre 2026) è ricalcata su un disegno di Anna
+Carla: un cerchio, un arco e la spirale che dal disco al centro arriva al cerchio. Le linee sono a
+3,4 su un disegno di 100, un po' più sottili delle sue e come quelle dei glifi. In «Il nucleo» e
+«I semi» la spirale è la stessa, senza il disco e senza il primo mezzo giro. La piramide della sesta legge è invece un elenco ritagliato a triangolo, qui
 e nel libro da sfogliare, larga al massimo 400px, con i nomi dentro le fasce. Le nove fasce
 sono alte uguali tranne la prima, più alta perché «Arcangeli» (in inglese «Archangels») stia
 dentro i lati: `calc(136px - 24%)`, cioè di più dove la piramide è stretta.

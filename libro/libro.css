@@ -91,7 +91,7 @@ h1 + .book-subtitle-editorial { font-size: var(--fs-citazione); margin-bottom: 0
 .dinamiche b { font-weight: 500; font-variant-numeric: lining-nums tabular-nums; color: var(--text-muted); }
 .dinamiche details p { padding: 0 0 1rem 2.1rem; font-size: var(--fs-stretto); line-height: 1.65; color: var(--text-reading); }
 
-/* le 6 leggi: le ultime due hanno il disegno delle slide */
+/* le 6 leggi: le ultime due hanno un disegno, la spirale di Anna Carla e la piramide delle slide */
 .leggi { list-style: none; counter-reset: legge; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2.25rem 2.5rem; margin: 1.75rem 0 0; padding: 0; }
 .leggi > li { counter-increment: legge; display: flex; flex-direction: column; }
 .leggi h4 { font: 500 var(--fs-titolo)/1.2 var(--font-display); color: var(--text); }
@@ -99,7 +99,7 @@ h1 + .book-subtitle-editorial { font-size: var(--fs-citazione); margin-bottom: 0
 .leggi p { font-size: var(--fs-stretto); line-height: 1.65; color: var(--text-reading); }
 .leggi .leggi-cuore { margin: 0.35rem 0 0.5rem; font: italic 400 var(--fs-citazione)/1.35 var(--font-display); color: var(--text); }
 .spirali { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; margin-top: 1.5rem; }
-.spirali figure { margin: 0; } .spirali svg { display: block; width: 100%; height: auto; color: var(--text); stroke-width: 1.4; }
+.spirali figure { margin: 0; } .spirali svg { display: block; width: 100%; height: auto; color: var(--text); }
 .spirali figcaption { margin-top: 0.5rem; font-size: var(--fs-nota); line-height: 1.4; text-align: center; color: var(--text-muted); }
 /* la piramide della sesta legge, qui e nel libro da sfogliare. Ogni nome sta nella sua fascia:
    perché «Arcangeli» non esca dai lati la prima è più alta, e di più dove la piramide è stretta

@@ -31,14 +31,16 @@
       PLUTONE=sg('<circle cx="12" cy="5.8" r="3.1"/><path d="M5 5.4a7 7 0 0 0 14 0M12 12.4v9M8 17.2h8"/>');
   function glifo(d,it,en){return '<div><span>'+sg(d)+'</span>'+p(it,en)+'</div>';}
 
-  /* la spirale racchiusa in un cerchio, ripetuta tre volte */
-  function spirale(centro,r0,it,en){
-    var d='',giri=2.75,k; for(k=0;k<=110;k++){var u=k/110,a=u*giri*2*Math.PI-.5*Math.PI,r=r0+(45-r0)*Math.pow(u,1.25); d+=(k?'L':'M')+(50+r*Math.cos(a)).toFixed(1)+' '+(50+r*Math.sin(a)).toFixed(1);}
-    return '<figure><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="50" cy="50" r="48"/><path d="'+d+'"/>'+centro+'</svg><figcaption>'+t(it,en)+'</figcaption></figure>';
+  /* la spirale dell'abbondanza, ricalcata sul disegno di Anna Carla: un cerchio, un arco e la spirale
+     che dal centro arriva al cerchio. Ripetuta tre volte, come nella pagina (libro/index.html) */
+  function spirale(giro,centro,it,en){
+    return '<figure><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="50" cy="50" r="46.5"/><path d="M9.3 70.3A37.9 37.9 0 0 1 46.2 40.9A37.9 37.9 0 0 1 84.1 80.2"/><path d="'+giro+'"/>'+centro+'</svg><figcaption>'+t(it,en)+'</figcaption></figure>';
   }
-  var cuore='<path fill="currentColor" d="M50 57c-9-6-10.5-10-9-13 1.8-3.4 7-3.2 9 .8 2-4 7.2-4.2 9-.8 1.5 3 0 7-9 13z"/>',
-      semi=[[50,43,0],[43.5,49,60],[56.5,49,-60],[46.5,56.5,20],[54.5,56.5,-20]].map(function(s){return '<ellipse fill="currentColor" stroke="none" cx="'+s[0]+'" cy="'+s[1]+'" rx="2" ry="3.3" transform="rotate('+s[2]+' '+s[0]+' '+s[1]+')"/>';}).join('');
-  var SPIRALI='<div class="lb-spirali">'+spirale('',0,'La spirale','The spiral')+spirale(cuore,14,'Il nucleo','The core')+spirale(semi,14,'I semi','The seeds')+'</div>';
+  var disco='<circle cx="48.3" cy="73.2" r="6.5" fill="currentColor" stroke="none"/>',
+      cuore='<path fill="currentColor" stroke="none" d="M48.3 79.8c-7.6-4.9-9.2-8.7-7.8-11.6 1.6-3.1 6.2-2.9 7.8.7 1.6-3.6 6.2-3.8 7.8-.7 1.4 2.9-.2 6.7-7.8 11.6z"/>',
+      semi='<ellipse fill="currentColor" stroke="none" cx="48.3" cy="67.4" rx="1.9" ry="3" transform="rotate(0 48.3 67.4)"/><ellipse fill="currentColor" stroke="none" cx="42.8" cy="71.6" rx="1.9" ry="3" transform="rotate(72 42.8 71.6)"/><ellipse fill="currentColor" stroke="none" cx="53.8" cy="71.6" rx="1.9" ry="3" transform="rotate(-72 53.8 71.6)"/><ellipse fill="currentColor" stroke="none" cx="44.9" cy="77.9" rx="1.9" ry="3" transform="rotate(36 44.9 77.9)"/><ellipse fill="currentColor" stroke="none" cx="51.7" cy="77.9" rx="1.9" ry="3" transform="rotate(-36 51.7 77.9)"/>',
+      aperta='M36 75.8C34.8 72.9 35.4 69.3 37 66.5C38.6 63.7 41.5 61.6 44.6 60.8C47.7 59.9 51 60.3 53.8 61.7C56.7 63.1 58.9 65.6 59.9 68.5C61 71.4 61.1 74.6 60.2 77.7C59.4 80.7 57.5 83.6 54.7 85.8C51.9 88.1 48 89.4 43.8 89.1C39.7 88.8 35.2 86.9 32 83.3C28.8 79.6 27.1 74.4 27.7 69.2C28.3 64.1 31.2 59 35.4 55.8C39.7 52.6 45.3 51.3 50.5 52C55.7 52.8 60.5 55.5 63.8 59.5C67.1 63.4 68.9 68.5 68.7 73.5C68.5 78.5 66.3 83.3 63.1 87.2C59.9 91.1 55.6 94.7 50 96.4';      /* senza il disco: al centro ci stanno il cuore e i semi */
+  var SPIRALI='<div class="lb-spirali">'+spirale('M51.6 77C51 78.2 50 79.6 48.1 80.7C46.2 81.8 43.5 81.9 41 80.8C38.5 79.6 36.1 77.2 35.5 74.1C34.8 71 36 67.6 38 65.1C39.9 62.5 43 60.9 46.1 60.4C49.2 60 52.5 60.7 55.1 62.4C57.7 64.1 59.5 66.8 60.3 69.7C61.1 72.7 60.9 75.8 59.9 78.8C58.8 81.7 56.7 84.5 53.7 86.6C50.8 88.6 46.8 89.6 42.6 89C38.4 88.4 34.1 86.1 31.2 82.3C28.3 78.5 27 73.2 27.9 68.1C28.8 63 31.9 58.2 36.2 55.2C40.6 52.3 46.2 51.3 51.3 52.2C56.4 53.1 61 55.9 64.2 59.9C67.3 63.9 69 68.9 68.7 73.9C68.4 78.8 66.2 83.5 63 87.3C59.8 91.2 55.5 94.8 50 96.4',disco,'La spirale','The spiral')+spirale(aperta,cuore,'Il nucleo','The core')+spirale(aperta,semi,'I semi','The seeds')+'</div>';
   var PIRAMIDE='<ol class="lb-piramide">'+t(['Dio','Arcangeli','Angeli','Uomo','Animali','Piante','Minerali','Cose','Demoni'],['God','Archangels','Angels','Human','Animals','Plants','Minerals','Things','Demons']).map(function(x,i){return '<li'+(i===3?' class="uomo"':'')+'>'+x+'</li>';}).join('')+'</ol>';
 
   window.SC_LIBRO={
