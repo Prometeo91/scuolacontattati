@@ -71,9 +71,9 @@ var SC_T = SC_EN ? {
   oggi:'oggi', domani:'domani', inCorsoFino:'Lezione in corso, fino alle ', comeArrivare:'Come arrivare',
   portaOggi:'Porta penna e quaderno.', strisceOggi:'Oggi le strisce blu del centro sono gratuite.',
   porta:'Porta una penna e il tuo «Quaderno Conosci Te Stesso».', strisceBlu:'La domenica le strisce blu del centro sono gratuite.',
-  puntuali:'Si inizia alle {ora}: arrivare qualche minuto prima lascia il tempo di firmare le presenze e versare la quota.',
+  puntuali:'Si inizia alle {ora}: arrivare qualche minuto prima lascia il tempo di firmare le presenze e versare il contributo.',
   promemoria:'Domani lezione alle {ora}', apriLezione:'Apri questa lezione',
-  lezioneDiOggi:'La lezione di oggi', annoLezione:'{anno}° Anno, lezione {n} di {tot}', rileggi:'Rileggi i {n} temi', laProssima:'La prossima', lezioniAnno:'Le lezioni del {anno}° Anno',
+  lezioneDiOggi:'La lezione di oggi', annoLezione:'{anno}° anno, lezione {n} di {tot}', rileggi:'Rileggi i {n} temi', laProssima:'La prossima', lezioniAnno:'Le lezioni del {anno}° anno',
   apriFile:'Apri il file per salvarla', seraPrima:'Promemoria: la sera prima alle 18', giornoOra:'{giorno}, alle {ora}', apriFileVoce:'Apri il file scaricato per salvare la data.',
   formErroreTitolo:'Errore nell’invio',
   formErroreTesto:'Qualcosa è andato storto. Puoi scriverci direttamente:',
@@ -457,6 +457,7 @@ document.addEventListener('DOMContentLoaded', function() {
       var gia=el.children[i];
       var w=document.createElement('div');w.className='lesson-wrap';
       var hasDate=l.day&&l.month&&l.year;
+      var data=hasDate?l.day+' '+(SC_EN?mesiL[l.month-1]:mesiL[l.month-1].toLowerCase())+' '+l.year:'';
       var st=hasDate?stato(l.day,l.month,l.year):null;
       var isPr=st==='futura'&&!prossimaTrovata;
       if(st==='futura')prossimaTrovata=true;
@@ -472,12 +473,12 @@ document.addEventListener('DOMContentLoaded', function() {
       var sfx=st==='in-corso'?SC_T.inCorsoOra:isPr?SC_T.prossima:'';
       if(!l.titolo){
         var dataBadge=hasDate?'<span class="'+bc+'">'+bt+'</span>':'<span class="badge badge-muted">'+SC_T.inArrivo+'</span>';
-        w.innerHTML='<div class="event-row tbd'+(st?' '+st:'')+(ad?' adesso':'')+'"><div class="event-date"><p class="event-day ev-num">'+toRoman(l.num)+'</p><p class="event-month">'+label+'</p></div><div class="event-vline"></div><div class="event-info"><p class="event-title">'+SC_T.lezione+' '+toRoman(l.num)+sfx+'</p>'+(hasDate?'<p class="event-sub">'+l.day+' '+mesiL[l.month-1]+' '+l.year+'</p>':'<p class="event-sub">'+SC_T.locandinaInArrivo+'</p>')+'</div>'+dataBadge+'</div>';
+        w.innerHTML='<div class="event-row tbd'+(st?' '+st:'')+(ad?' adesso':'')+'"><div class="event-date"><p class="event-day ev-num">'+toRoman(l.num)+'</p><p class="event-month">'+label+'</p></div><div class="event-vline"></div><div class="event-info"><p class="event-title">'+SC_T.lezione+' '+toRoman(l.num)+sfx+'</p>'+(hasDate?'<p class="event-sub">'+data+'</p>':'<p class="event-sub">'+SC_T.locandinaInArrivo+'</p>')+'</div>'+dataBadge+'</div>';
         if(gia)aggiornaRiga(gia.firstElementChild,w.firstElementChild); else el.appendChild(w);
         return;
       }
       var badgeHTML=hasDate?'<span class="'+bc+'">'+bt+'</span>':'';
-      w.innerHTML='<div class="event-row has-detail'+(st?' '+st:'')+(ad?' adesso':'')+'" role="button" tabindex="0" aria-expanded="false"><div class="event-date"><p class="event-day ev-num">'+toRoman(l.num)+'</p><p class="event-month">'+label+'</p></div><div class="event-vline"></div><div class="event-info"><p class="event-title">'+SC_T.lezione+' '+toRoman(l.num)+sfx+'</p><p class="event-sub">'+loc(l).titolo+'</p>'+(hasDate?'<p style="font-size:14px;color:var(--text-muted);margin-top:2px;">'+l.day+' '+mesiL[l.month-1]+' '+l.year+'</p>':'')+'</div>'+badgeHTML+'<span class="detail-pill">'+SC_T.temi+' ▾</span></div>'+panelHTML(l);
+      w.innerHTML='<div class="event-row has-detail'+(st?' '+st:'')+(ad?' adesso':'')+'" role="button" tabindex="0" aria-expanded="false"><div class="event-date"><p class="event-day ev-num">'+toRoman(l.num)+'</p><p class="event-month">'+label+'</p></div><div class="event-vline"></div><div class="event-info"><p class="event-title">'+SC_T.lezione+' '+toRoman(l.num)+sfx+'</p><p class="event-sub">'+loc(l).titolo+'</p>'+(hasDate?'<p style="font-size:14px;color:var(--text-muted);margin-top:2px;">'+data+'</p>':'')+'</div>'+badgeHTML+'<span class="detail-pill">'+SC_T.temi+' ▾</span></div>'+panelHTML(l);
       if(gia){aggiornaRiga(gia.firstElementChild,w.firstElementChild);return;}
       el.appendChild(w);
       var row=w.querySelector('.event-row'),panel=w.querySelector('.lesson-panel');
@@ -853,10 +854,10 @@ document.addEventListener('DOMContentLoaded', function() {
         var dove=a.getAttribute('href').slice(6).split('-');   /* #anno-5, o #anno-5-2 */
         vaiAnno(dove[0],e,+(dove[1]||a.getAttribute('data-lezione')));
       });
-      /* «5° Anno: domenica 10 gennaio», con l'anno solare se diverso */
+      /* «5° anno: domenica 10 gennaio», con l'anno solare se diverso */
       function altroAnno(x){
         var p=document.createElement('p');
-        p.appendChild(document.createTextNode((SC_EN?'Year '+x.anno:x.anno+'° Anno')+': '));
+        p.appendChild(document.createTextNode((SC_EN?'Year '+x.anno:x.anno+'° anno')+': '));
         var a=document.createElement('a'); a.href='#anno-'+x.anno;
         a.textContent=giorno(x.d,x.l)+(x.l.year!==pross.l.year?' '+x.l.year:'');
         p.appendChild(a);
@@ -914,7 +915,7 @@ document.addEventListener('DOMContentLoaded', function() {
         p.textContent=SC_T.rileggi.replace('{n}',loc(fatta.l).temi.length); p.href='#anno-'+fatta.anno+'-'+(k+1); p.removeAttribute('data-oggetto');
         if(pross){
           var a=altroAnno(pross), q=a.lastChild; a.className='hp-altri';
-          a.textContent=SC_T.laProssima+': '; a.appendChild(q); a.appendChild(document.createTextNode(', '+(SC_EN?'Year '+pross.anno:pross.anno+'° Anno')));
+          a.textContent=SC_T.laProssima+': '; a.appendChild(q); a.appendChild(document.createTextNode(', '+(SC_EN?'Year '+pross.anno:pross.anno+'° anno')));
           hp.appendChild(a);
         }
         hp.hidden=false;
@@ -926,11 +927,11 @@ document.addEventListener('DOMContentLoaded', function() {
           document.getElementById('hp-data').textContent=hg+' '+pross.l.day+' '+(SC_EN?hm:hm.toLowerCase());
           document.getElementById('hp-count').innerHTML=conto(pross.d);
           var ht=document.getElementById('hp-titolo'), htl=loc(pross.l);
-          ht.textContent=(SC_EN?'Year '+pross.anno:pross.anno+'° Anno')+(htl.titolo?': '+htl.titolo:'');
+          ht.textContent=(SC_EN?'Year '+pross.anno:pross.anno+'° anno')+(htl.titolo?': '+htl.titolo:'');
           ht.href='#anno-'+pross.anno;
-          /* l'oggetto del messaggio dice quale lezione: «Partecipare alla lezione di domenica 8 novembre (2° Anno)» */
+          /* l'oggetto del messaggio dice quale lezione: «Partecipare alla lezione di domenica 8 novembre (2° anno)» */
           var hpp=document.getElementById('hp-partecipa');
-          if(hpp)hpp.setAttribute('data-oggetto',(SC_EN?'Joining the lesson on ':'Partecipare alla lezione di ')+giorno(pross.d,pross.l)+' ('+(SC_EN?'Year '+pross.anno:pross.anno+'° Anno')+')');
+          if(hpp)hpp.setAttribute('data-oggetto',(SC_EN?'Joining the lesson on ':'Partecipare alla lezione di ')+giorno(pross.d,pross.l)+' ('+(SC_EN?'Year '+pross.anno:pross.anno+'° anno')+')');
           /* «Aggiungi al calendario»: un file .ics con la lezione. Orario e
              sede sono quelli scritti sul pulsante (ora di Roma, portata in UTC:
              l'ora legale va dall'ultima domenica di marzo all'ultima di ottobre). */

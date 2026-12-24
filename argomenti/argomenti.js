@@ -16,9 +16,9 @@
     mesi:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
     home:'../index.html'
   }:{
-    anno:function(n){return n+'° Anno';}, lez:'lezione', esp:'Seminari esperienziali',
+    anno:function(n){return n+'° anno';}, lez:'lezione', esp:'Seminari esperienziali',
     voci:function(n){return n+' argomenti';},
-    trovati:function(n,q){return n===1?'1 argomento per «'+q+'»':n+' argomenti per «'+q+'»';},
+    trovati:function(n,q){return n===1?'1 tema per «'+q+'»':n+' temi per «'+q+'»';},
     anni:function(n){return n===7?', in tutti e\u00a07\u00a0gli\u00a0anni':n===1?', in\u00a0un\u00a0anno\u00a0solo':', in\u00a0'+n+'\u00a0anni\u00a0su\u00a07';}, nAnni:function(n){return n+' anni';},
     nessuno:function(q){return 'Nessun tema contiene «'+q+'».';}, forse:'Forse cercavi ', o:' o ',
     inProgramma:'in programma', anche:'Se ne parla anche nella descrizione di queste lezioni',

@@ -701,7 +701,7 @@ programma. **Il pulsante pieno deve stare nella prima schermata**:
 
 **Finita la lezione** (dalle 13:30 a mezzanotte, classe `.finita` su
 `#hero-prossima`) il riquadro tiene quella di oggi: titolo al posto della data,
-«5° Anno, lezione 2 di 3», le lezioni dell'anno su un tratto di spirale
+«5° anno, lezione 2 di 3», le lezioni dell'anno su un tratto di spirale
 (`.hp-tappe`) e il pulsante pieno «Rileggi i 19 temi». I punti sono pieni per le
 lezioni fatte e vuoti per le prossime, quello di oggi ha l'anello; il colore è
 `--text` nel chiaro e `--oro` nello scuro. Il disegno è fermo. Fino a quattro lezioni

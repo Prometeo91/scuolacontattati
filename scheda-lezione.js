@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded',function(){
     dove:'Year {a}, lesson {n}', legenda:'The themes in gold come back in other lessons: the dots show in which of the seven years.', torna:'Back to the lesson', in_:'In {n} lessons, in years {a}', e:' and ', qui:'{d}: you are here', filo:'The thread: {n}. {q}', esp:'Experiential seminar', senzaData:'Date to be set', prossima:'Next lesson, {o}', ore:'{o}'
   }:{
     chiudi:'Chiudi', prec:'Lezione precedente', succ:'Lezione successiva', precEsp:'Seminario precedente', succEsp:'Seminario successivo',
-    dove:'{a}° Anno, lezione {n}', legenda:'I temi in oro tornano in altre lezioni: i puntini dicono in quali dei sette anni.', torna:'Torna alla lezione', in_:'In {n} lezioni, nel {a} anno', e:' e ', qui:'{d}: sei qui', filo:'Il filo: {n}. {q}', esp:'Seminario esperienziale', senzaData:'Data da definire', prossima:'Prossima lezione, ore {o}', ore:'Ore {o}'
+    dove:'{a}° anno, lezione {n}', legenda:'I temi in oro tornano in altre lezioni: i puntini dicono in quali dei sette anni.', torna:'Torna alla lezione', in_:'In {n} lezioni, nel {a} anno', e:' e ', qui:'{d}: sei qui', filo:'Il filo: {n}. {q}', esp:'Seminario esperienziale', senzaData:'Data da definire', prossima:'Prossima lezione, ore {o}', ore:'Ore {o}'
   };
   var html=document.documentElement, TAU=Math.PI*2, K=1.62;
   var calmo=matchMedia('(prefers-reduced-motion: reduce)');
